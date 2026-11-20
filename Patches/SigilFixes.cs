@@ -191,22 +191,22 @@ namespace MagnificusMod
 		[HarmonyPatch(typeof(TailParams), "GetDefaultTail")]
 		public class setMagDefaultTail
 		{
-			public static bool Prefix( ref CardInfo __result, CardInfo info)
+		    public static bool Prefix( ref CardInfo __result, CardInfo info)
+		    {
+			if (SceneLoader.ActiveSceneName == "finale_magnificus")
 			{
-				if (SceneLoader.ActiveSceneName == "finale_magnificus")
-                {
-					__result = CardLoader.GetCardByName("mag_defaultastralprojection");
-					return false;
-                }
-				CardInfo cardByName = CardLoader.GetCardByName("DefaultTail");
-				CardModificationInfo item = new CardModificationInfo
-				{
-					nameReplacement = string.Format(Localization.Translate("{0} Tail"), info.DisplayedNameLocalized)
-				};
-				cardByName.Mods.Add(item);
-				__result = cardByName;
-				return false;
+			    __result = CardLoader.GetCardByName("mag_defaultastralprojection");
+			    return false;
 			}
+			CardInfo cardByName = CardLoader.GetCardByName("DefaultTail");
+			CardModificationInfo item = new CardModificationInfo
+			{
+			    nameReplacement = string.Format(Localization.Translate("{0} Tail"), info.DisplayedNameLocalized)
+			};
+			cardByName.Mods.Add(item);
+			__result = cardByName;
+			return false;
+		    }
 		}
 
 		[HarmonyPatch(typeof(CardSpawner), "SpawnPlayableCardWithCopiedMods")]
@@ -215,11 +215,29 @@ namespace MagnificusMod
 			public static bool Prefix(ref PlayableCard __result, CardInfo info, PlayableCard copyFrom, ref Ability excludedAbility)
 			{
 				if (excludedAbility == Ability.TailOnHit && SceneLoader.ActiveSceneName == "finale_magnificus")
-                {
+				{
 					excludedAbility = SigilCode.AstralProjection.ability;
 				}
 				return true;
 			}
+		}
+
+
+                [HarmonyPatch(typeof(PlayableCard), "GetPassiveAttackBuffs")]
+		public class animatorFix
+		{
+		    public static void Postfix(ref PlayableCard __instance, ref int __result)
+		    {
+			if (__instance.OnBoard && !__instance.Info.HasTrait(Trait.Gem) && __instance.Info.Attack == 0) {
+			    foreach (CardSlot slot in Singleton<BoardManager>.Instance.GetSlots(!__instance.OpponentCard))
+			    {
+				if (slot.Card != null && slot.Card.HasAbility(SigilCode.Animator.ability))
+				{
+				    __result += 2;
+				}
+			    }
+			}
+		    }
 		}
 
 

@@ -967,11 +967,12 @@ namespace MagnificusMod
 
                     for (int i = 0; i < GameObject.Find("scenery").transform.childCount; i++)
                     {
-                        GameObject.Find("scenery").transform.GetChild(i).gameObject.SetActive(GameObject.Find("scenery").transform.GetChild(i).name == "lights");
+			GameObject child = GameObject.Find("scenery").transform.GetChild(i).gameObject;
+                        child.SetActive(child.name == "lanterns" || child.name == "lights");
                     }
 
-                    //	GameObject.Find("GameEnvironment").transform.Find("battleRoom").gameObject.SetActive(true);
-                    //GameObject.Find("GameEnvironment").transform.Find("battleRoom").position = new Vector3(GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.x - 60, 0, GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.z + 100);
+                    GameObject.Find("GameEnvironment").transform.Find("battleRoom").gameObject.SetActive(true);
+		    GameObject.Find("GameEnvironment").transform.Find("battleRoom").position = new Vector3(GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.x - 60, 0, GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.z + 100);
                     if (RunState.Run.regionTier == 0)
                     {
                         GameObject.Find("roof").SetActive(false);
@@ -980,13 +981,13 @@ namespace MagnificusMod
                     }
                     else if (RunState.Run.regionTier == 2)
                     {
-                        Singleton<FirstPersonController>.Instance.GetComponentInChildren<Camera>().farClipPlane = 150f;
+                        Singleton<FirstPersonController>.Instance.GetComponentInChildren<Camera>().farClipPlane = 100f;
                         GameObject.Find("deckLight").GetComponent<Light>().intensity = 1.5f;
                         GameObject.Find("deckLight").transform.parent.gameObject.GetComponent<Light>().intensity = 1.5f;
                     }
                     else if (RunState.Run.regionTier == 1)
                     {
-                        Singleton<FirstPersonController>.Instance.GetComponentInChildren<Camera>().farClipPlane = 150f;
+                        Singleton<FirstPersonController>.Instance.GetComponentInChildren<Camera>().farClipPlane = 100f;
                     }
 
                     Generation.lastView = GameObject.Find("Player").GetComponent<FirstPersonController>().LookDirection;
@@ -1118,7 +1119,7 @@ namespace MagnificusMod
                     Tween.Rotation(GameObject.Find("Player").transform, Quaternion.Euler(0, 0, 0), 0.25f, 1);
                     Tween.LocalPosition(GameObject.Find("tbPillar").transform, new Vector3(0, -6.83f, 6.5f), 0.25f, 1);
 
-                    GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    /*GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                     obj.transform.parent = GameObject.Find("GameTable").transform;
                     obj.name = "battlebg";
                     MeshFilter meshCollider = obj.GetComponent<MeshFilter>();
@@ -1136,8 +1137,8 @@ namespace MagnificusMod
                     obj.transform.localPosition = new Vector3(0f, 0f, 7f);
                     obj.transform.localScale = Vector3.one * 500;
 
-                    Tween.LocalScale(obj.transform, new Vector3(110, 100, 100), 2.5f, 0f, Tween.EaseIn);
-                    Tween.LocalPosition(GameObject.Find("walls").transform, new Vector3(0, -45f, 9), 5f, 0f, Tween.EaseOut);
+                    Tween.LocalScale(obj.transform, new Vector3(115, 100, 100), 2.5f, 0f, Tween.EaseIn);*/
+                    Tween.LocalPosition(GameObject.Find("walls").transform, new Vector3(0, -45f, 9), 1f, 0f, Tween.EaseOut);
                 }
             };
 

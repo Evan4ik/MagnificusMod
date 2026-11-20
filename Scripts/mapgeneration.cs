@@ -269,11 +269,13 @@ namespace MagnificusMod
             public int group;
         }
 
+        private static int pedestalClues = 0;
+
         public static IEnumerator generateMap(List<List<string>> map, bool loading)
         {
             if (SavedVars.GeneratedEvents == null) { SavedVars.GeneratedEvents = ""; SaveManager.SaveToFile(); }
             if (!loading) { SavedVars.GeneratedEvents = ""; }
-            int pedestalClues = 0;
+	    pedestalClues = 0;
             nodes.Clear();
             int[] size = { 0, 0 };
             size[1] = map.Count;
@@ -306,531 +308,7 @@ namespace MagnificusMod
                 {
                     if (map[y][x][0] == 'W')
                     {
-                        GameObject gameObject = GameObject.Instantiate(GameObject.Find("wall"));
-                        gameObject.name = "x" + x.ToString() + " y" + y.ToString();
-                        gameObject.transform.parent = GameObject.Find("walls").transform;
-                        gameObject.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
-                        gameObject.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
-                        switch (map[y][x][1])
-                        {
-                            case 'n':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0f, 0f, 0f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.none;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.shaderKeywords = new string[0];
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().lightmapIndex = 0;
-                                break;
-                            case 'g':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.51f, 1f, 0.51f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.goo;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.gooNormal);
-                                break;
-                            case 'z':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.lava;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.lavaNormal);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureOffset = new Vector2(0, 0);
-                                break;
-                            case '0':
-                                //gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("brickwall.png");
-                                break;
-                            case '1':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1, 0.6866f, 0.1936f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().lightmapIndex = 0;
-                                break;
-                            case '2':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1, 0.6866f, 0.1936f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().lightmapIndex = 0;
-                                GameObject gooWall = new GameObject("GooWall");
-                                gooWall.transform.parent = gameObject.transform;
-                                gooWall.AddComponent<SpriteRenderer>();
-                                int rand = Random.RandomRangeInt(0, 11);
-                                gooWall.GetComponent<SpriteRenderer>().sprite = WallTextures.gooDrips[rand];
-                                gooWall.GetComponent<SpriteRenderer>().receiveShadows = true;
-                                gooWall.GetComponent<SpriteRenderer>().lightmapIndex = 0;
-                                gooWall.transform.localScale = new Vector3(0.137f, 0.063f, 0.1f);
-                                if (rand != 9 && rand != 10)
-                                {
-                                    gooWall.GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.5f, 1);
-                                }
-                                gooWall.transform.localPosition = new Vector3(0, 0.175f, 0f);
-                                switch (map[y][x][2])
-                                {
-                                    case 'N':
-                                        gooWall.transform.localPosition = new Vector3(0, 0.175f, -0.01f);
-                                        break;
-                                    case 'S':
-                                        gooWall.transform.localPosition = new Vector3(0, 0.175f, -0.01f);
-                                        break;
-                                    case 'W':
-                                        gooWall.transform.localPosition = new Vector3(-0, 0.175f, 0.01f);
-                                        break;
-                                    case 'E':
-                                        gooWall.transform.localPosition = new Vector3(0, 0.175f, -0.01f);
-                                        break;
-                                }
-                                break;
-                            case '3':
-                                //1 0.7487 0.1241 1
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1f, 0.7487f, 0.1241f, 1);
-                                break;
-                            case '4':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.3f, 0.3f, 0.3f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.dungeon;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().lightmapIndex = 0;
-                                break;
-                            case '5':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.lava;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.lavaNormal);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureOffset = new Vector2(0, 0);
-                                if (UnityEngine.Random.RandomRangeInt(0, 100) > 93 && y > 6)
-                                {
-                                    gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureOffset = new Vector2(0, 0.25f);
-                                    gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.3f, 0.3f, 0.3f, 1);
-                                    gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.dungeon;
-                                    gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
-                                    gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().lightmapIndex = 0;
-                                    GameObject shrooms = new GameObject("shrooms");
-                                    shrooms.transform.parent = gameObject.transform;
-                                    shrooms.transform.localPosition = new Vector3(0, 0, 0);
-                                    for (int i = 0; i < 3; i++)
-                                    {
-                                        GameObject shroom = GameObject.Instantiate(GameObject.Find("shroom"));
-                                        shroom.name = "wallShroom";
-                                        shroom.transform.parent = shrooms.transform;
-                                        switch (i)
-                                        {
-                                            case 0:
-                                                shroom.transform.localPosition = new Vector3(-2.8f, UnityEngine.Random.RandomRangeInt(-2, 5), 0.58f);
-                                                break;
-                                            case 1:
-                                                shroom.transform.localPosition = new Vector3(2.8201f, 1.9f + UnityEngine.Random.RandomRangeInt(-3, 5), 0.58f);
-                                                break;
-                                            case 2:
-                                                shroom.transform.localPosition = new Vector3(1.1601f, 6.76f + UnityEngine.Random.RandomRangeInt(-6, 5), 0.58f);
-                                                break;
-                                        }
-                                        shroom.transform.rotation = Quaternion.Euler(UnityEngine.Random.RandomRangeInt(270, 320), UnityEngine.Random.RandomRangeInt(-50, 50), 0);
-                                    }
-                                }
-                                break;
-                            case '6':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.3f, 0.3f, 0.3f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.dungeon;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().lightmapIndex = 0;
-                                GameObject sword = GameObject.Instantiate(GameObject.Find("swordModel"));
-                                sword.transform.parent = gameObject.transform;
-                                sword.transform.localPosition = new Vector3(0f, 0.3f, -0.2f);
-                                sword.transform.rotation = Quaternion.Euler(180, 0, 0);
-                                break;
-                            case '7':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.3f, 0.3f, 0.3f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.dungeon;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().lightmapIndex = 0;
-                                GameObject pedestalClue = new GameObject("pedestalClue");
-                                pedestalClue.transform.parent = gameObject.transform;
-                                pedestalClue.transform.localPosition = new Vector3(0, 0, -0.2f);
-                                GameObject pedestalSprite = new GameObject("pedestalSprite");
-                                pedestalSprite.transform.parent = pedestalClue.transform;
-                                pedestalSprite.AddComponent<SpriteRenderer>();
-                                pedestalSprite.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("pedestal_clue_dot.png");
-                                pedestalSprite.transform.localScale = new Vector3(2, 2, 2);
-                                pedestalSprite.transform.localPosition = new Vector3(0, 18, 0);
-                                pedestalSprite.transform.rotation = Quaternion.Euler(0, 0, Random.RandomRangeInt(0, 360));
-                                float colorE = Random.RandomRangeInt(0, 6);
-                                colorE /= 10;
-                                if (pedestalClues == 0)
-                                {
-                                    makePedestalClue(pedestalSprite, pedestalClues);
-                                }
-                                pedestalSprite.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1 - colorE);
-                                for (int i = 1; i < 3; i++)
-                                {
-                                    GameObject pedestalSprite2 = GameObject.Instantiate(pedestalSprite);
-                                    pedestalSprite2.transform.parent = pedestalClue.transform;
-                                    int offset = 3 * i;
-                                    pedestalSprite2.transform.localScale = new Vector3(2, 2, 2);
-                                    pedestalSprite2.transform.localPosition = new Vector3(0, 18 - offset, 0);
-                                    pedestalSprite2.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("pedestal_clue_dot.png");
-                                    pedestalSprite2.transform.rotation = Quaternion.Euler(0, 0, Random.RandomRangeInt(0, 360));
-                                    if (pedestalClues == i)
-                                    {
-                                        makePedestalClue(pedestalSprite2, pedestalClues);
-                                    }
-                                    colorE = Random.RandomRangeInt(0, 6);
-                                    colorE /= 10;
-                                    pedestalSprite2.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1 - colorE);
-                                }
-
-                                if (config.isometricMode)
-                                {
-                                    GameObject ceilPedestal = GameObject.Instantiate(pedestalSprite);
-                                    ceilPedestal.name = "ceilHint";
-                                    ceilPedestal.transform.parent = pedestalClue.transform;
-                                    ceilPedestal.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("puzzlehint_unknown.png");
-                                    ceilPedestal.transform.localScale = new Vector3(8, 8, 8);
-                                    ceilPedestal.transform.localPosition = new Vector3(0, 26, 10);
-                                    ceilPedestal.transform.rotation = Quaternion.Euler(90, 0, 0);
-
-                                }
-
-
-                                pedestalClues++;
-                                break;
-                            case '8':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1f, 1f, 1f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.bookShelf;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.shaderKeywords = new string[0];
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().lightmapIndex = 0;
-                                break;
-
-                        }
-                        switch (map[y][x][2])
-                        {
-                            case 'N':
-                                gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 0, 0));
-                                gameObject.transform.position -= new Vector3(0, 0, 10);
-                                break;
-                            case 'S':
-                                gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 180, 0));
-                                gameObject.transform.position += new Vector3(0, 0, 10);
-                                break;
-                            case 'E':
-                                gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 270, 0));
-                                gameObject.transform.position -= new Vector3(-10, 0, 0);
-                                break;
-                            case 'W':
-                                gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 90, 0));
-                                gameObject.transform.position += new Vector3(-10, 0, 0);
-                                break;
-                            case 'D':
-                            case 'd':
-                            case 'H':
-                            case 'J'://stupid offsets ugghh
-                            case 'K':
-                            case 'L':
-                            case 'l':
-                                for (int i = 0; i < 4; i++)
-                                {
-                                    if (map[y][x][2] == 'D' && i == 1 || map[y][x][2] == 'D' && i == 3 || map[y][x][2] == 'L' && i == 1 || map[y][x][2] == 'L' && i == 3)
-                                    {
-                                        continue;
-                                    }
-                                    if (map[y][x][2] == 'd' && i == 0 || map[y][x][2] == 'd' && i == 2 || map[y][x][2] == 'l' && i == 0 || map[y][x][2] == 'l' && i == 2)
-                                    {
-                                        continue;
-                                    }
-                                    if (map[y][x][2] == 'J' && i == 0)
-                                    {
-                                        gameObject.transform.position -= new Vector3(0, 0, 10);
-                                        continue;
-                                    }
-
-                                    GameObject wall = GameObject.Instantiate(gameObject);
-                                    wall.transform.rotation = Quaternion.Euler(new Vector3(0, 90 * i, 0));
-                                    wall.transform.parent = GameObject.Find("walls").transform;
-                                    wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
-                                    if (i == 3)
-                                    {
-                                        float xOffset = UnityEngine.Random.RandomRangeInt(-10, 10);
-                                        xOffset /= 100;
-                                        wall.transform.position += new Vector3(9.998f + xOffset, 0, 0);
-                                    }
-                                    else if (i == 1)
-                                    {
-                                        float xOffset = UnityEngine.Random.RandomRangeInt(-10, 10);
-                                        xOffset /= 100;
-                                        wall.transform.position -= new Vector3(9.99f + xOffset, 0, -0);
-                                    }
-                                    else if (i == 2)
-                                    {
-                                        wall.transform.position += new Vector3(0, 0, 9.998f);
-                                    }
-                                    else if (i == 0)
-                                    {
-                                        wall.transform.position += new Vector3(0, 0, -10);
-                                    }
-                                    if (map[y][x][1] == '2')
-                                    {
-                                        switch (90 * i)
-                                        {
-                                            case 0:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
-                                                break;
-                                            case 180:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
-                                                break;
-                                            case 270:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(-0, 0.175f, 0.01f);
-                                                break;
-                                            case 90:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
-                                                break;
-                                        }
-                                        int rand = Random.RandomRangeInt(0, 11);
-                                        wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().sprite = WallTextures.gooDrips[rand];
-                                        if (rand == 9 || rand == 10)
-                                        {
-                                            wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
-                                        }
-                                        else
-                                        {
-                                            wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.5f, 1);
-                                        }
-                                    }
-                                }
-                                break;
-                            case 'C':
-                                for (int i = 0; i < 4; i++)
-                                {
-                                    GameObject wall = GameObject.Instantiate(gameObject);
-                                    wall.transform.rotation = Quaternion.Euler(new Vector3(0, 90 * i, 0));
-                                    wall.transform.parent = GameObject.Find("walls").transform;
-                                    wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
-                                    if (i == 3)
-                                    {
-                                        wall.transform.position += new Vector3(10, 0, 0);
-                                    }
-                                    else if (i == 1)
-                                    {
-                                        wall.transform.position -= new Vector3(10, 0, 0);
-                                    }
-                                    else if (i == 2)
-                                    {
-                                        wall.transform.position += new Vector3(0, 0, 10);
-                                    }
-                                    else if (i == 0)
-                                    {
-                                        wall.transform.position -= new Vector3(0, 0, 10);
-                                    }
-                                    if (map[y][x][1] == '2')
-                                    {
-                                        switch (90 * i)
-                                        {
-                                            case 0:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
-                                                break;
-                                            case 180:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
-                                                break;
-                                            case 270:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(-0, 0.175f, 0.01f);
-                                                break;
-                                            case 90:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
-                                                break;
-                                        }
-                                        int rand = Random.RandomRangeInt(0, 11);
-                                        wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().sprite = WallTextures.gooDrips[rand];
-                                        if (rand == 9 || rand == 10)
-                                        {
-                                            wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
-                                        }
-                                        else
-                                        {
-                                            wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.5f, 1);
-                                        }
-                                    }
-                                }
-                                break;
-                            case 'P':
-                                for (int i = 0; i < 4; i++)
-                                {
-                                    GameObject wall = GameObject.Instantiate(gameObject);
-                                    wall.transform.rotation = Quaternion.Euler(new Vector3(0, 90 * i, 0));
-                                    wall.transform.parent = GameObject.Find("walls").transform;
-                                    wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
-                                    if (i == 3)
-                                    {
-                                        wall.transform.localScale = new Vector3(10.5f, 50, 1);
-                                        wall.transform.position += new Vector3(10, 0, 5.1f);
-                                    }
-                                    else if (i == 1)
-                                    {
-                                        wall.transform.localScale = new Vector3(10.5f, 50, 1);
-                                        wall.transform.position -= new Vector3(10, 0, -5.1f);
-                                    }
-                                    else if (i == 2)
-                                    {
-                                        wall.transform.position += new Vector3(0, 0, 10);
-                                    }
-                                    if (map[y][x][1] == '2')
-                                    {
-                                        switch (90 * i)
-                                        {
-                                            case 0:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
-                                                break;
-                                            case 180:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
-                                                break;
-                                            case 270:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
-                                                break;
-                                            case 90:
-                                                wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
-                                                break;
-                                        }
-                                        int rand = Random.RandomRangeInt(0, 11);
-                                        wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().sprite = WallTextures.gooDrips[rand];
-                                        if (rand == 9 || rand == 10)
-                                        {
-                                            wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
-                                        }
-                                        else
-                                        {
-                                            wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.5f, 1);
-                                        }
-                                    }
-                                }
-                                break;
-                            case 'F':
-                                gameObject.transform.rotation = Quaternion.Euler(new Vector3(90, 0, 0));
-                                gameObject.transform.localScale = new Vector3(20f, 20f, 1);
-                                if (map[y][x][1] == '2')
-                                {
-                                    //gameObject.transform.localScale = new Vector3(20f, 25f, 1);
-                                    GameObject.Destroy(gameObject.transform.Find("GooWall").gameObject);
-                                }
-                                gameObject.transform.position += new Vector3(0f, 0, 0.5f);
-                                float offset = UnityEngine.Random.Range(0.001f, .0150f);
-                                gameObject.transform.position = new Vector3(gameObject.transform.position.x, offset, gameObject.transform.position.z);
-                                if (map[y][x][1] != '3')
-                                {
-                                    gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0, 0, 0, 1);
-                                    gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.none;
-                                    if (RunState.Run.regionTier == 2)
-                                    {
-                                        gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1);
-                                        gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.lavafloor;
-                                        gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(1, 1);
-                                        gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureOffset = new Vector2(0, 0);
-                                        gameObject.transform.Find("BrickGround").gameObject.AddComponent<Light>().range = 50;
-                                        gameObject.transform.Find("BrickGround").gameObject.GetComponent<Light>().color = new Color(1, 0.5f, 0, 1);
-                                        gameObject.transform.Find("BrickGround").gameObject.GetComponent<Light>().intensity = 2;
-                                    }
-                                    gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.shaderKeywords = new string[0];
-                                }
-                                else
-                                {
-                                    GameObject manHole = new GameObject("ManHole");
-                                    GameObject.Destroy(gameObject.transform.Find("BrickGround").gameObject);
-                                    manHole.transform.parent = gameObject.transform;
-                                    manHole.AddComponent<SpriteRenderer>();
-                                    manHole.GetComponent<SpriteRenderer>().sprite = WallTextures.manhole;
-                                    manHole.transform.localPosition = new Vector3(0, -0.1f, 0);
-                                    manHole.transform.localRotation = Quaternion.Euler(0, 0, 0);
-                                    manHole.transform.localScale = new Vector3(0.065f, 0.065f, 0.065f);
-                                }
-                                break;
-                        }
-                        if (map[y][x].Length > 3)
-                        {
-                            switch (map[y][x][3])//postfix
-                            {
-                                case 'S':
-                                    gameObject.transform.position += new Vector3(0, 0, 20);
-                                    break;
-                            }
-                        }
-                        if (config.isometricMode == true && map[y][x][2] != 'F' && map[y][x][2] != 'D' && map[y][x][2] != 'L')
-                        {
-                            GameObject wallcover = GameObject.Instantiate(gameObject);
-                            wallcover.name = "x" + x.ToString() + " y" + y.ToString() + " cover";
-                            wallcover.transform.parent = GameObject.Find("walls").transform;
-                            wallcover.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
-                            Vector3 offset = new Vector3(0, 0, 0);
-                            if (map[y][x][2] == 'N') { offset = new Vector3(0, 0, 10); } else if (map[y][x][2] == 'E') { offset = new Vector3(-10, 0, 0); } else if (map[y][x][2] == 'S') { offset = new Vector3(0, 0, -10); } else if (map[y][x][2] == 'W') { offset = new Vector3(10, 0, 0); } else if (map[y][x][2] == 'J') { offset = new Vector3(0, 0, 10); } else if (map[y][x][2] == 'P') { offset = new Vector3(0, 0, 5); }
-                            float yOffset = UnityEngine.Random.Range(0.0000f, .0150f);
-                            wallcover.transform.position = new Vector3(gameObject.transform.position.x, 31f + yOffset, gameObject.transform.position.z) + offset;
-                            wallcover.transform.localScale = new Vector3(20, 20, 1);
-                            wallcover.transform.localRotation = Quaternion.Euler(90, 0, 0);
-                            if (map[y][x][2] == 'P') { wallcover.transform.localScale = new Vector3(20, 10, 1); }
-                            wallcover.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(1, 1);
-                            if (wallcover.transform.childCount >= 4)
-                            {
-                                GameObject.Destroy(wallcover.transform.GetChild(3).gameObject);
-                            }
-                            if (map[y][x][2] == 'S')
-                            {
-                                GameObject gameObject2 = GameObject.Instantiate(gameObject);
-                                gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
-                                gameObject2.transform.parent = GameObject.Find("walls").transform;
-                                gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
-                                gameObject2.transform.position = gameObject.transform.position + new Vector3(0, 0, -20);
-                                gameObject2.transform.rotation = Quaternion.Euler(0, 0, 0);
-                            }
-                            else if (map[y][x][2] == 'E')
-                            {
-                                GameObject gameObject2 = GameObject.Instantiate(gameObject);
-                                gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
-                                gameObject2.transform.parent = GameObject.Find("walls").transform;
-                                gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
-                                gameObject2.transform.position = gameObject.transform.position + new Vector3(-20, 0, 0);
-                                gameObject2.transform.rotation = Quaternion.Euler(0, 90, 0);
-                            }
-                            else if (map[y][x][2] == 'N')
-                            {
-                                GameObject gameObject2 = GameObject.Instantiate(gameObject);
-                                gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
-                                gameObject2.transform.parent = GameObject.Find("walls").transform;
-                                gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
-                                gameObject2.transform.position = gameObject.transform.position + new Vector3(0, 0, 20);
-                                gameObject2.transform.rotation = Quaternion.Euler(0, 180, 0);
-                            }
-                            else if (map[y][x][2] == 'W')
-                            {
-                                GameObject gameObject2 = GameObject.Instantiate(gameObject);
-                                gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
-                                gameObject2.transform.parent = GameObject.Find("walls").transform;
-                                gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
-                                gameObject2.transform.position = gameObject.transform.position + new Vector3(20, 0, 0);
-                                gameObject2.transform.rotation = Quaternion.Euler(0, 270, 0);
-                            }
-                            else if ((map[y][x][2] == 'J' || map[y][x][2] == 'H') && map[y][x + 1][0] == 'W')
-                            {
-                                bool ignore = false;
-                                if (map[y][x + 1][2] != 'D' && map[y][x + 1][2] != 'L') { ignore = true; }
-                                if (!ignore)
-                                {
-                                    GameObject cover2 = GameObject.Instantiate(wallcover);
-                                    cover2.name = "x" + x.ToString() + " y" + y.ToString() + " cover2";
-                                    cover2.transform.parent = GameObject.Find("walls").transform;
-                                    cover2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
-                                    yOffset = UnityEngine.Random.Range(0, 10);
-                                    yOffset /= 100;
-                                    cover2.transform.position = wallcover.transform.position + new Vector3(20, 0, 0);
-                                    if (cover2.transform.childCount >= 4)
-                                    {
-                                        GameObject.Destroy(cover2.transform.GetChild(3).gameObject);
-                                    }
-                                }
-                            }
-                            /*
-							else if (map[y][x][2] == 'C')
-							{
-								bool checkRight = true;
-								bool dontCheck = false;
-								if (map[y].Count <= x + 1 || map[y][x + 1][0] != 'W' || map[y][x + 1][2] == 'C')
-								{
-									checkRight = false;
-									if (map[y][x - 1][0] != 'W') { dontCheck = true;  }
-								}
-								if (!dontCheck)
-								{
-									int checkX = checkRight ? x + 1 : x - 1;
-									if (map[y][checkX][2] == 'N')
-									{
-										wallcover.transform.position += new Vector3(0, 0, 5);
-										wallcover.transform.localScale = new Vector3(20, 30, 1);
-										wallcover.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(1, 2);
-									}
-								}
-							}*/
-                            gameObject.AddComponent<BoxCollider>().size = new Vector3(1, 1f, 1f);
-                            gameObject.GetComponent<BoxCollider>().center = new Vector3(0, -0.65f, 0);
-                        }
+			generateWall(map, x, y, map[y][x][1], map[y][x][2]);
                         continue;
                     }
                     else if (map[y][x] == "PK")
@@ -2152,6 +1630,535 @@ namespace MagnificusMod
             yield break;
         }
 
+	public static void generateWall(List<List<string>> map, int x, int y, char wallType, char wallDir, String parent = "walls") {
+	    GameObject gameObject = GameObject.Instantiate(GameObject.Find("wall"));
+	    MeshRenderer brickGround = gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>();
+	    gameObject.name = "x" + x.ToString() + " y" + y.ToString();
+	    gameObject.transform.parent = GameObject.Find(parent).transform;
+	    gameObject.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
+	    gameObject.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
+	    switch (wallType)
+	    {
+		case 'n':
+		    brickGround.material.color = new Color(0f, 0f, 0f, 1);
+		    brickGround.material.mainTexture = WallTextures.none;
+		    brickGround.material.shaderKeywords = new string[0];
+		    brickGround.lightmapIndex = 0;
+		    break;
+		case 'g':
+		    brickGround.material.color = new Color(0.51f, 1f, 0.51f, 1);
+		    brickGround.material.mainTexture = WallTextures.goo;
+		    brickGround.material.SetTexture("_BumpMap", WallTextures.gooNormal);
+		    break;
+		case 'z':
+		    brickGround.material.mainTexture = WallTextures.lava;
+		    brickGround.material.SetTexture("_BumpMap", WallTextures.lavaNormal);
+		    brickGround.material.mainTextureOffset = new Vector2(0, 0);
+		    break;
+		case '0':
+		    //brickGround.material.mainTexture = Tools.getImage("brickwall.png");
+		    break;
+		case '1':
+		    brickGround.material.color = new Color(1, 0.6866f, 0.1936f, 1);
+		    brickGround.lightmapIndex = 0;
+		    break;
+		case '2':
+		    brickGround.material.color = new Color(1, 0.6866f, 0.1936f, 1);
+		    brickGround.lightmapIndex = 0;
+		    GameObject gooWall = new GameObject("GooWall");
+		    gooWall.transform.parent = gameObject.transform;
+		    gooWall.AddComponent<SpriteRenderer>();
+		    int rand = Random.RandomRangeInt(0, 11);
+		    gooWall.GetComponent<SpriteRenderer>().sprite = WallTextures.gooDrips[rand];
+		    gooWall.GetComponent<SpriteRenderer>().receiveShadows = true;
+		    gooWall.GetComponent<SpriteRenderer>().lightmapIndex = 0;
+		    gooWall.transform.localScale = new Vector3(0.137f, 0.063f, 0.1f);
+		    if (rand != 9 && rand != 10)
+		    {
+			gooWall.GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.5f, 1);
+		    }
+		    gooWall.transform.localPosition = new Vector3(0, 0.175f, 0f);
+		    switch (wallDir)
+		    {
+			case 'N':
+			    gooWall.transform.localPosition = new Vector3(0, 0.175f, -0.01f);
+			    break;
+			case 'S':
+			    gooWall.transform.localPosition = new Vector3(0, 0.175f, -0.01f);
+			    break;
+			case 'W':
+			    gooWall.transform.localPosition = new Vector3(-0, 0.175f, 0.01f);
+			    break;
+			case 'E':
+			    gooWall.transform.localPosition = new Vector3(0, 0.175f, -0.01f);
+			    break;
+		    }
+		    break;
+		case '3':
+		    //1 0.7487 0.1241 1
+		    brickGround.material.color = new Color(1f, 0.7487f, 0.1241f, 1);
+		    break;
+		case '4':
+		    brickGround.material.color = new Color(0.3f, 0.3f, 0.3f, 1);
+		    brickGround.material.mainTexture = WallTextures.dungeon;
+		    brickGround.material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
+		    brickGround.lightmapIndex = 0;
+		    break;
+		case '5':
+		    brickGround.material.mainTexture = WallTextures.lava;
+		    brickGround.material.SetTexture("_BumpMap", WallTextures.lavaNormal);
+		    brickGround.material.mainTextureOffset = new Vector2(0, 0);
+		    if (UnityEngine.Random.RandomRangeInt(0, 100) > 93 && y > 6)
+		    {
+			brickGround.material.mainTextureOffset = new Vector2(0, 0.25f);
+			brickGround.material.color = new Color(0.3f, 0.3f, 0.3f, 1);
+			brickGround.material.mainTexture = WallTextures.dungeon;
+			brickGround.material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
+			brickGround.lightmapIndex = 0;
+			GameObject shrooms = new GameObject("shrooms");
+			shrooms.transform.parent = gameObject.transform;
+			shrooms.transform.localPosition = new Vector3(0, 0, 0);
+			for (int i = 0; i < 3; i++)
+			{
+			    GameObject shroom = GameObject.Instantiate(GameObject.Find("shroom"));
+			    shroom.name = "wallShroom";
+			    shroom.transform.parent = shrooms.transform;
+			    switch (i)
+			    {
+				case 0:
+				    shroom.transform.localPosition = new Vector3(-2.8f, UnityEngine.Random.RandomRangeInt(-2, 5), 0.58f);
+				    break;
+				case 1:
+				    shroom.transform.localPosition = new Vector3(2.8201f, 1.9f + UnityEngine.Random.RandomRangeInt(-3, 5), 0.58f);
+				    break;
+				case 2:
+				    shroom.transform.localPosition = new Vector3(1.1601f, 6.76f + UnityEngine.Random.RandomRangeInt(-6, 5), 0.58f);
+				    break;
+			    }
+			    shroom.transform.rotation = Quaternion.Euler(UnityEngine.Random.RandomRangeInt(270, 320), UnityEngine.Random.RandomRangeInt(-50, 50), 0);
+			}
+		    }
+		    break;
+		case '6':
+		    brickGround.material.color = new Color(0.3f, 0.3f, 0.3f, 1);
+		    brickGround.material.mainTexture = WallTextures.dungeon;
+		    brickGround.material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
+		    brickGround.lightmapIndex = 0;
+		    GameObject sword = GameObject.Instantiate(GameObject.Find("swordModel"));
+		    sword.transform.parent = gameObject.transform;
+		    sword.transform.localPosition = new Vector3(0f, 0.3f, -0.2f);
+		    sword.transform.rotation = Quaternion.Euler(180, 0, 0);
+		    break;
+		case '7':
+		    brickGround.material.color = new Color(0.3f, 0.3f, 0.3f, 1);
+		    brickGround.material.mainTexture = WallTextures.dungeon;
+		    brickGround.material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
+		    brickGround.lightmapIndex = 0;
+		    GameObject pedestalClue = new GameObject("pedestalClue");
+		    pedestalClue.transform.parent = gameObject.transform;
+		    pedestalClue.transform.localPosition = new Vector3(0, 0, -0.2f);
+		    GameObject pedestalSprite = new GameObject("pedestalSprite");
+		    pedestalSprite.transform.parent = pedestalClue.transform;
+		    pedestalSprite.AddComponent<SpriteRenderer>();
+		    pedestalSprite.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("pedestal_clue_dot.png");
+		    pedestalSprite.transform.localScale = new Vector3(2, 2, 2);
+		    pedestalSprite.transform.localPosition = new Vector3(0, 18, 0);
+		    pedestalSprite.transform.rotation = Quaternion.Euler(0, 0, Random.RandomRangeInt(0, 360));
+		    float colorE = Random.RandomRangeInt(0, 6);
+		    colorE /= 10;
+		    if (pedestalClues == 0)
+		    {
+			makePedestalClue(pedestalSprite, pedestalClues);
+		    }
+		    pedestalSprite.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1 - colorE);
+		    for (int i = 1; i < 3; i++)
+		    {
+			GameObject pedestalSprite2 = GameObject.Instantiate(pedestalSprite);
+			pedestalSprite2.transform.parent = pedestalClue.transform;
+			int offset = 3 * i;
+			pedestalSprite2.transform.localScale = new Vector3(2, 2, 2);
+			pedestalSprite2.transform.localPosition = new Vector3(0, 18 - offset, 0);
+			pedestalSprite2.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("pedestal_clue_dot.png");
+			pedestalSprite2.transform.rotation = Quaternion.Euler(0, 0, Random.RandomRangeInt(0, 360));
+			if (pedestalClues == i)
+			{
+			    makePedestalClue(pedestalSprite2, pedestalClues);
+			}
+			colorE = Random.RandomRangeInt(0, 6);
+			colorE /= 10;
+			pedestalSprite2.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1 - colorE);
+		    }
+
+		    if (config.isometricMode)
+		    {
+			GameObject ceilPedestal = GameObject.Instantiate(pedestalSprite);
+			ceilPedestal.name = "ceilHint";
+			ceilPedestal.transform.parent = pedestalClue.transform;
+			ceilPedestal.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("puzzlehint_unknown.png");
+			ceilPedestal.transform.localScale = new Vector3(8, 8, 8);
+			ceilPedestal.transform.localPosition = new Vector3(0, 26, 10);
+			ceilPedestal.transform.rotation = Quaternion.Euler(90, 0, 0);
+
+		    }
+
+
+		    pedestalClues++;
+		    break;
+		case '8':
+		    brickGround.material.color = new Color(1f, 1f, 1f, 1);
+		    brickGround.material.mainTexture = WallTextures.bookShelf;
+		    brickGround.material.shaderKeywords = new string[0];
+		    brickGround.lightmapIndex = 0;
+		    break;
+
+	    }
+	    switch (wallDir)
+	    {
+		case 'N':
+		    gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 0, 0));
+		    gameObject.transform.position -= new Vector3(0, 0, 10);
+		    break;
+		case 'S':
+		    gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 180, 0));
+		    gameObject.transform.position += new Vector3(0, 0, 10);
+		    break;
+		case 'E':
+		    gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 270, 0));
+		    gameObject.transform.position -= new Vector3(-10, 0, 0);
+		    break;
+		case 'W':
+		    gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 90, 0));
+		    gameObject.transform.position += new Vector3(-10, 0, 0);
+		    break;
+		case 'D':
+		case 'd':
+		case 'H':
+		case 'J'://stupid offsets ugghh
+		case 'K':
+		case 'L':
+		case 'l':
+		    for (int i = 0; i < 4; i++)
+		    {
+			if (wallDir == 'D' && i == 1 || wallDir == 'D' && i == 3 || wallDir == 'L' && i == 1 || wallDir == 'L' && i == 3)
+			{
+			    continue;
+			}
+			if (wallDir == 'd' && i == 0 || wallDir == 'd' && i == 2 || wallDir == 'l' && i == 0 || wallDir == 'l' && i == 2)
+			{
+			    continue;
+			}
+			if (wallDir == 'J' && i == 0)
+			{
+			    gameObject.transform.position -= new Vector3(0, 0, 10);
+			    continue;
+			}
+
+			GameObject wall = GameObject.Instantiate(gameObject);
+			wall.transform.rotation = Quaternion.Euler(new Vector3(0, 90 * i, 0));
+			wall.transform.parent = GameObject.Find(parent).transform;
+			wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
+			if (i == 3)
+			{
+			    float xOffset = UnityEngine.Random.RandomRangeInt(-10, 10);
+			    xOffset /= 100;
+			    wall.transform.position += new Vector3(9.998f + xOffset, 0, 0);
+			}
+			else if (i == 1)
+			{
+			    float xOffset = UnityEngine.Random.RandomRangeInt(-10, 10);
+			    xOffset /= 100;
+			    wall.transform.position -= new Vector3(9.99f + xOffset, 0, -0);
+			}
+			else if (i == 2)
+			{
+			    wall.transform.position += new Vector3(0, 0, 9.998f);
+			}
+			else if (i == 0)
+			{
+			    wall.transform.position += new Vector3(0, 0, -10);
+			}
+			if (wallType == '2')
+			{
+			    switch (90 * i)
+			    {
+				case 0:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
+				    break;
+				case 180:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
+				    break;
+				case 270:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(-0, 0.175f, 0.01f);
+				    break;
+				case 90:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
+				    break;
+			    }
+			    int rand = Random.RandomRangeInt(0, 11);
+			    wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().sprite = WallTextures.gooDrips[rand];
+			    if (rand == 9 || rand == 10)
+			    {
+				wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
+			    }
+			    else
+			    {
+				wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.5f, 1);
+			    }
+			}
+		    }
+		    break;
+		case 'C':
+		    for (int i = 0; i < 4; i++)
+		    {
+			GameObject wall = GameObject.Instantiate(gameObject);
+			wall.transform.rotation = Quaternion.Euler(new Vector3(0, 90 * i, 0));
+			wall.transform.parent = GameObject.Find(parent).transform;
+			wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
+			if (i == 3)
+			{
+			    wall.transform.position += new Vector3(10, 0, 0);
+			}
+			else if (i == 1)
+			{
+			    wall.transform.position -= new Vector3(10, 0, 0);
+			}
+			else if (i == 2)
+			{
+			    wall.transform.position += new Vector3(0, 0, 10);
+			}
+			else if (i == 0)
+			{
+			    wall.transform.position -= new Vector3(0, 0, 10);
+			}
+			if (wallType == '2')
+			{
+			    switch (90 * i)
+			    {
+				case 0:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
+				    break;
+				case 180:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
+				    break;
+				case 270:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(-0, 0.175f, 0.01f);
+				    break;
+				case 90:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
+				    break;
+			    }
+			    int rand = Random.RandomRangeInt(0, 11);
+			    wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().sprite = WallTextures.gooDrips[rand];
+			    if (rand == 9 || rand == 10)
+			    {
+				wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
+			    }
+			    else
+			    {
+				wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.5f, 1);
+			    }
+			}
+		    }
+		    break;
+		case 'P':
+		    for (int i = 0; i < 4; i++)
+		    {
+			GameObject wall = GameObject.Instantiate(gameObject);
+			wall.transform.rotation = Quaternion.Euler(new Vector3(0, 90 * i, 0));
+			wall.transform.parent = GameObject.Find(parent).transform;
+			wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
+			if (i == 3)
+			{
+			    wall.transform.localScale = new Vector3(10.5f, 50, 1);
+			    wall.transform.position += new Vector3(10, 0, 5.1f);
+			}
+			else if (i == 1)
+			{
+			    wall.transform.localScale = new Vector3(10.5f, 50, 1);
+			    wall.transform.position -= new Vector3(10, 0, -5.1f);
+			}
+			else if (i == 2)
+			{
+			    wall.transform.position += new Vector3(0, 0, 10);
+			}
+			if (wallType == '2')
+			{
+			    switch (90 * i)
+			    {
+				case 0:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
+				    break;
+				case 180:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
+				    break;
+				case 270:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
+				    break;
+				case 90:
+				    wall.transform.Find("GooWall").localPosition = new Vector3(0, 0.175f, -0.01f);
+				    break;
+			    }
+			    int rand = Random.RandomRangeInt(0, 11);
+			    wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().sprite = WallTextures.gooDrips[rand];
+			    if (rand == 9 || rand == 10)
+			    {
+				wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
+			    }
+			    else
+			    {
+				wall.transform.Find("GooWall").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.5f, 1);
+			    }
+			}
+		    }
+		    break;
+		case 'F':
+		    gameObject.transform.rotation = Quaternion.Euler(new Vector3(90, 0, 0));
+		    gameObject.transform.localScale = new Vector3(20f, 20f, 1);
+		    if (wallType == '2')
+		    {
+			//gameObject.transform.localScale = new Vector3(20f, 25f, 1);
+			GameObject.Destroy(gameObject.transform.Find("GooWall").gameObject);
+		    }
+		    gameObject.transform.position += new Vector3(0f, 0, 0.5f);
+		    float offset = UnityEngine.Random.Range(0.001f, .0150f);
+		    gameObject.transform.position = new Vector3(gameObject.transform.position.x, offset, gameObject.transform.position.z);
+		    if (wallType != '3')
+		    {
+			brickGround.material.color = new Color(0, 0, 0, 1);
+			brickGround.material.mainTexture = WallTextures.none;
+			if (RunState.Run.regionTier == 2)
+			{
+			    brickGround.material.color = new Color(1, 1, 1, 1);
+			    brickGround.material.mainTexture = WallTextures.lavafloor;
+			    brickGround.material.mainTextureScale = new Vector2(1, 1);
+			    brickGround.material.mainTextureOffset = new Vector2(0, 0);
+			    gameObject.transform.Find("BrickGround").gameObject.AddComponent<Light>().range = 50;
+			    gameObject.transform.Find("BrickGround").gameObject.GetComponent<Light>().color = new Color(1, 0.5f, 0, 1);
+			    gameObject.transform.Find("BrickGround").gameObject.GetComponent<Light>().intensity = 2;
+			}
+			brickGround.material.shaderKeywords = new string[0];
+		    }
+		    else
+		    {
+			GameObject manHole = new GameObject("ManHole");
+			GameObject.Destroy(gameObject.transform.Find("BrickGround").gameObject);
+			manHole.transform.parent = gameObject.transform;
+			manHole.AddComponent<SpriteRenderer>();
+			manHole.GetComponent<SpriteRenderer>().sprite = WallTextures.manhole;
+			manHole.transform.localPosition = new Vector3(0, -0.1f, 0);
+			manHole.transform.localRotation = Quaternion.Euler(0, 0, 0);
+			manHole.transform.localScale = new Vector3(0.065f, 0.065f, 0.065f);
+		    }
+		    break;
+	    }
+	    if (map[y][x].Length > 3)
+	    {
+		switch (map[y][x][3])//postfix
+		{
+		    case 'S':
+			gameObject.transform.position += new Vector3(0, 0, 20);
+			break;
+		}
+	    }
+	    if (config.isometricMode == true && wallDir != 'F' && wallDir != 'D' && wallDir != 'L')
+	    {
+		GameObject wallcover = GameObject.Instantiate(gameObject);
+		wallcover.name = "x" + x.ToString() + " y" + y.ToString() + " cover";
+		wallcover.transform.parent = GameObject.Find(parent).transform;
+		wallcover.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
+		Vector3 offset = new Vector3(0, 0, 0);
+		if (wallDir == 'N') { offset = new Vector3(0, 0, 10); } else if (wallDir == 'E') { offset = new Vector3(-10, 0, 0); } else if (wallDir == 'S') { offset = new Vector3(0, 0, -10); } else if (wallDir == 'W') { offset = new Vector3(10, 0, 0); } else if (wallDir == 'J') { offset = new Vector3(0, 0, 10); } else if (wallDir == 'P') { offset = new Vector3(0, 0, 5); }
+		float yOffset = UnityEngine.Random.Range(0.0000f, .0150f);
+		wallcover.transform.position = new Vector3(gameObject.transform.position.x, 31f + yOffset, gameObject.transform.position.z) + offset;
+		wallcover.transform.localScale = new Vector3(20, 20, 1);
+		wallcover.transform.localRotation = Quaternion.Euler(90, 0, 0);
+		if (wallDir == 'P') { wallcover.transform.localScale = new Vector3(20, 10, 1); }
+		wallcover.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(1, 1);
+		if (wallcover.transform.childCount >= 2)
+		{
+		    GameObject.Destroy(wallcover.transform.GetChild(1).gameObject);
+		}
+		if (wallDir == 'S')
+		{
+		    GameObject gameObject2 = GameObject.Instantiate(gameObject);
+		    gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
+		    gameObject2.transform.parent = GameObject.Find(parent).transform;
+		    gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
+		    gameObject2.transform.position = gameObject.transform.position + new Vector3(0, 0, -20);
+		    gameObject2.transform.rotation = Quaternion.Euler(0, 0, 0);
+		}
+		else if (wallDir == 'E')
+		{
+		    GameObject gameObject2 = GameObject.Instantiate(gameObject);
+		    gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
+		    gameObject2.transform.parent = GameObject.Find(parent).transform;
+		    gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
+		    gameObject2.transform.position = gameObject.transform.position + new Vector3(-20, 0, 0);
+		    gameObject2.transform.rotation = Quaternion.Euler(0, 90, 0);
+		}
+		else if (wallDir == 'N')
+		{
+		    GameObject gameObject2 = GameObject.Instantiate(gameObject);
+		    gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
+		    gameObject2.transform.parent = GameObject.Find(parent).transform;
+		    gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
+		    gameObject2.transform.position = gameObject.transform.position + new Vector3(0, 0, 20);
+		    gameObject2.transform.rotation = Quaternion.Euler(0, 180, 0);
+		}
+		else if (wallDir == 'W')
+		{
+		    GameObject gameObject2 = GameObject.Instantiate(gameObject);
+		    gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
+		    gameObject2.transform.parent = GameObject.Find(parent).transform;
+		    gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
+		    gameObject2.transform.position = gameObject.transform.position + new Vector3(20, 0, 0);
+		    gameObject2.transform.rotation = Quaternion.Euler(0, 270, 0);
+		}
+		else if ((wallDir == 'J' || wallDir == 'H') && map[y][x + 1][0] == 'W')
+		{
+		    bool ignore = false;
+		    if (map[y][x + 1][2] != 'D' && map[y][x + 1][2] != 'L') { ignore = true; }
+		    if (!ignore)
+		    {
+			GameObject cover2 = GameObject.Instantiate(wallcover);
+			cover2.name = "x" + x.ToString() + " y" + y.ToString() + " cover2";
+			cover2.transform.parent = GameObject.Find(parent).transform;
+			cover2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
+			yOffset = UnityEngine.Random.Range(0, 10);
+			yOffset /= 100;
+			cover2.transform.position = wallcover.transform.position + new Vector3(20, 0, 0);
+			if (cover2.transform.childCount >= 4)
+			{
+			    GameObject.Destroy(cover2.transform.GetChild(3).gameObject);
+			}
+		    }
+		}
+		/*
+		  else if (map[y][x][2] == 'C')
+		  {
+		  bool checkRight = true;
+		  bool dontCheck = false;
+		  if (map[y].Count <= x + 1 || map[y][x + 1][0] != 'W' || map[y][x + 1][2] == 'C')
+		  {
+	  checkRight = false;
+		  if (map[y][x - 1][0] != 'W') { dontCheck = true;  }
+		  }
+		  if (!dontCheck)
+		  {
+		  int checkX = checkRight ? x + 1 : x - 1;
+		  if (map[y][checkX][2] == 'N')
+		  {
+		  wallcover.transform.position += new Vector3(0, 0, 5);
+		  wallcover.transform.localScale = new Vector3(20, 30, 1);
+		  wallcover.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(1, 2);
+		  }
+		  }
+		  }*/
+		gameObject.AddComponent<BoxCollider>().size = new Vector3(1, 1f, 1f);
+		gameObject.GetComponent<BoxCollider>().center = new Vector3(0, -0.65f, 0);
+	    }
+	}
+
         public static void makePedestalClue(GameObject pedestalSprite, int pedestalClues)
         {
             pedestalSprite.transform.localRotation = Quaternion.Euler(0, 0, 0);
@@ -2188,121 +2195,7 @@ namespace MagnificusMod
                 {
                     if (map[y][x][0] == 'W')
                     {
-                        GameObject gameObject = GameObject.Instantiate(GameObject.Find("wall"));
-                        gameObject.name = "x" + x.ToString() + " y" + y.ToString();
-                        gameObject.transform.parent = GameObject.Find("battleRoom").transform;
-                        gameObject.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
-                        gameObject.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
-                        switch (map[y][x][1])//THIS IS THE BATTLE ROOM DUNNY
-                        {
-                            case 'n':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0f, 0f, 0f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.none;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.shaderKeywords = new string[0];
-                                break;
-                            case 'g':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.51f, 1f, 0.51f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.goo;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.gooNormal);
-                                break;
-                            case '0':
-                                //gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("brickwall.png");
-                                break;
-                            case '1':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.51f, 0.5266001f, 0.51f, 1);
-                                break;
-                            case '2':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.51f, 0.5266001f, 0.51f, 1);
-                                GameObject gooWall = new GameObject("GooWall");
-                                gooWall.transform.parent = gameObject.transform;
-                                gooWall.AddComponent<SpriteRenderer>();
-                                int rand = Random.RandomRangeInt(0, 11);
-                                gooWall.GetComponent<SpriteRenderer>().sprite = WallTextures.gooDrips[rand];
-                                gooWall.transform.localScale = new Vector3(0.137f, 0.063f, 0.1f);
-                                if (rand != 9 && rand != 10)
-                                {
-                                    gooWall.GetComponent<SpriteRenderer>().color = new Color(0.5f, 1, 0.5f, 1);
-                                }
-                                gooWall.transform.localPosition = new Vector3(0, 0.18f, 0f);
-                                switch (map[y][x][2])
-                                {
-                                    case 'N':
-                                        gooWall.transform.localPosition = new Vector3(0, 0.175f, -0.01f);
-                                        break;
-                                    case 'S':
-                                        gooWall.transform.localPosition = new Vector3(0, 0.175f, -0.01f);
-                                        break;
-                                    case 'W':
-                                        gooWall.transform.localPosition = new Vector3(-0, 0.175f, 0.01f);
-                                        break;
-                                    case 'E':
-                                        gooWall.transform.localPosition = new Vector3(0, 0.175f, -0.01f);
-                                        break;
-                                }
-                                break;
-                            case '3':
-                                //1 0.7487 0.1241 1
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1f, 0.7487f, 0.1241f, 1);
-                                break;
-                            case '4':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.3f, 0.3f, 0.3f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.dungeon;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
-                                break;
-                            case '5':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.lava;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureOffset = new Vector2(0, 0);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.lavaNormal);
-                                break;
-                            case '8':
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1f, 1f, 1f, 1);
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.bookShelf;
-                                gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.shaderKeywords = new string[0];
-                                break;
-                        }
-                        switch (map[y][x][2])
-                        {
-                            case 'N':
-                                gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 0, 0));
-                                break;
-                            case 'S':
-                                gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 180, 0));
-                                gameObject.transform.position += new Vector3(0, 0, 10);
-                                break;
-                            case 'E':
-                                gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 270, 0));
-                                gameObject.transform.position -= new Vector3(-10, 0, 0);
-                                break;
-                            case 'W':
-                                gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 90, 0));
-                                gameObject.transform.position += new Vector3(-10, 0, 0);
-                                break;
-                            case 'C':
-                                for (int i = 0; i < 4; i++)
-                                {
-                                    GameObject wall = GameObject.Instantiate(gameObject);
-                                    wall.transform.rotation = Quaternion.Euler(new Vector3(0, 90 * i, 0));
-                                    wall.transform.parent = GameObject.Find("battleRoom").transform;
-                                    wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
-                                    if (i == 3)
-                                    {
-                                        wall.transform.position += new Vector3(10, 0, 0);
-                                    }
-                                    else if (i == 1)
-                                    {
-                                        wall.transform.position -= new Vector3(10, 0, 0);
-                                    }
-                                    else if (i == 2)
-                                    {
-                                        wall.transform.position += new Vector3(0, 0, 10);
-                                    }
-                                    else if (i == 0)
-                                    {
-                                        wall.transform.position -= new Vector3(0, 0, 10);
-                                    }
-                                }
-                                break;
-                        }
+			generateWall(map, x, y, map[y][x][1], map[y][x][2], "battleRoom");
                     }
                 }
             }
@@ -2324,7 +2217,7 @@ namespace MagnificusMod
 
 
         [HarmonyPatch(typeof(Scales3D), "AddDamage")]
-        public class afasfadfefrgbdsgfdbf
+        public class fixDamage
         {
             public static bool Prefix(ref int damage, int numWeights, bool toPlayer, GameObject alternatePrefab)
             {
@@ -2343,11 +2236,7 @@ namespace MagnificusMod
                 }
                 return true;
             }
-
-
         }
-
-
 
         public static IEnumerator LifeManagerStuff(int damage, bool toPlayer)
         {
@@ -2511,11 +2400,10 @@ namespace MagnificusMod
                 GameObject wall = GameObject.Instantiate<GameObject>(GameObject.Find("MagnificusSceneGround"));
                 wall.name = "wall";
                 wall.transform.parent = GameObject.Find("MagnificusEnvironment").transform;
-                wall.transform.Find("Background").gameObject.SetActive(false);
-                //wall.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("brickwall.png");
-                //wall.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.shaderKeywords = new string[0];
-                wall.transform.Find("Floor_Mask").gameObject.SetActive(false);
-                // emo mode wall.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().lightmapIndex = 1;
+
+                GameObject.DestroyImmediate(wall.transform.Find("Background").gameObject);
+                GameObject.DestroyImmediate(wall.transform.Find("Floor_Mask").gameObject);
+
                 wall.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(1f, 2f);
                 GameObject.Find("Directional Light").GetComponent<Light>().intensity = 0f;
                 GameObject.Find("Directional Light").GetComponent<Light>().range = 500;
@@ -4302,7 +4190,6 @@ namespace MagnificusMod
                     environment = GameObject.Instantiate(new GameObject());
                     environment.name = "GameEnvironment";
                     GameObject.Find("battleRoom").transform.parent = environment.transform;
-                    GameObject.Find("battleRoom").SetActive(false);
 
                     walls = GameObject.Instantiate(new GameObject()); walls.name = "walls";
                     walls.transform.parent = environment.transform;
@@ -4364,6 +4251,13 @@ namespace MagnificusMod
                     LightSource.GetComponent<Light>().range = 175;
                     LightSource.GetComponent<Light>().color = new Color(0.8f, 1, 0.8f, 1);
                     LightSource.GetComponent<Light>().renderMode = LightRenderMode.ForcePixel;
+		    
+		    GameObject battleRoomLight = GameObject.Instantiate(LightSource);
+		    battleRoomLight.transform.parent = GameObject.Find("battleRoom").transform;
+		    battleRoomLight.transform.localPosition = new Vector3(60f, 50f, 80f);
+                    battleRoomLight.GetComponent<Light>().intensity = 1f;
+                    battleRoomLight.GetComponent<Light>().range = 125;
+                    GameObject.Find("battleRoom").SetActive(false);
 
                     GameObject.Find("deckLight").transform.parent.localPosition = new Vector3(0f, 14f, 5);
                     GameObject.Find("deckLight").transform.parent.gameObject.GetComponent<Light>().color = new Color(0.8f, 1, 0.8f, 1);
@@ -4443,6 +4337,7 @@ namespace MagnificusMod
                     scenery.transform.parent = environment.transform;
 
                     floor = GameObject.Instantiate(GameObject.Find("wall"));
+
                     floor.name = "floor";
                     floor.transform.localScale = new Vector3(1000, 1000, 1);
                     floor.transform.position = new Vector3(80, -0.25f, -160);
@@ -4696,7 +4591,7 @@ namespace MagnificusMod
                     environment = GameObject.Instantiate(new GameObject());
                     environment.name = "GameEnvironment";
 
-                    path = GameObject.Instantiate(GameObject.Find("wall"));
+		    path = GameObject.Instantiate<GameObject>(GameObject.Find("MagnificusSceneGround"));
                     path.name = "floor";
                     //path.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0, 0, 0.25f);
                     path.transform.localPosition = new Vector3(81f, 10f, 0);

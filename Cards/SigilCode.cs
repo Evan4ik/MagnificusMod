@@ -1548,6 +1548,7 @@ namespace MagnificusMod
 
         public class Animator : AbilityBehaviour
         {
+	    // All moved to SigilFixes.cs in animatorFix patch for PlayableCard
             public override Ability Ability
             {
                 get
@@ -1556,83 +1557,83 @@ namespace MagnificusMod
                 }
             }
 
-            public override bool RespondsToResolveOnBoard()
-            {
-                return true;
-            }
-
-            public override IEnumerator OnResolveOnBoard()
-            {
-                List<CardSlot> list = Singleton<BoardManager>.Instance.PlayerSlotsCopy.FindAll((CardSlot x) => x.Card != null);
-                if (!base.Card.slot.IsPlayerSlot)
-                {
-                    list = Singleton<BoardManager>.Instance.opponentSlots.FindAll((CardSlot x) => x.Card != null);
-                }
-                yield return base.PreSuccessfulTriggerSequence();
-                CardModificationInfo mod = new CardModificationInfo();
-                mod.attackAdjustment = 2;
-                mod.singletonId = "puppet";
-                foreach (CardSlot slot in list)
-                {
-                    if (slot.Card != null && slot.Card.Attack == 0 && !slot.Card.HasTrait(Trait.Gem) && slot.Card != base.Card)
-                    {
-                        slot.Card.AddTemporaryMod(mod);
-                    }
-                }
-                yield return base.LearnAbility(0f);
-                yield break;
-            }
-
-            public override bool RespondsToOtherCardResolve(PlayableCard otherCard)
-            {
-                return (otherCard.slot.IsPlayerSlot && base.Card.slot.IsPlayerSlot) || (base.Card.OpponentCard && otherCard.OpponentCard);
-            }
-
-            public override IEnumerator OnOtherCardResolve(PlayableCard otherCard)
-            {
-                CardModificationInfo mod = new CardModificationInfo();
-                mod.attackAdjustment = 2;
-                mod.singletonId = "puppet";
-                if (otherCard.Attack == 0 && !otherCard.HasTrait(Trait.Gem))
-                {
-                    otherCard.AddTemporaryMod(mod);
-                }
-                yield return base.LearnAbility(0f);
-                yield break;
-            }
-
-            public override bool RespondsToDie(bool wasSacrifice, PlayableCard killer)
-            {
-                return true;
-            }
-
-            public override IEnumerator OnDie(bool wasSacrifice, PlayableCard killer)
-            {
-                List<CardSlot> list = Singleton<BoardManager>.Instance.PlayerSlotsCopy.FindAll((CardSlot x) => x.Card != null);
-                if (!base.Card.slot.IsPlayerSlot)
-                {
-                    list = Singleton<BoardManager>.Instance.opponentSlots.FindAll((CardSlot x) => x.Card != null);
-                }
-                foreach (CardSlot slot in list)
-                {
-                    if (slot.Card != null)
-                    {
-                        for (int i = 0; i < slot.Card.temporaryMods.Count; i++)
-                        {
-                            if (slot.Card.temporaryMods[i].singletonId != null)
-                            {
-                                if (slot.Card.temporaryMods[i].singletonId == "puppet")
-                                {
-                                    slot.Card.temporaryMods.RemoveAt(i);
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                yield return base.LearnAbility(0f);
-                yield break;
-            }
+            //public override bool RespondsToResolveOnBoard()
+            //{
+	    //return true;
+            //}
+	    //
+            //public override IEnumerator OnResolveOnBoard()
+            //{
+	    //List<CardSlot> list = Singleton<BoardManager>.Instance.PlayerSlotsCopy.FindAll((CardSlot x) => x.Card != null);
+	    //if (!base.Card.slot.IsPlayerSlot)
+	    //{
+	    //list = Singleton<BoardManager>.Instance.opponentSlots.FindAll((CardSlot x) => x.Card != null);
+	    //}
+	    //yield return base.PreSuccessfulTriggerSequence();
+	    //CardModificationInfo mod = new CardModificationInfo();
+	    //mod.attackAdjustment = 2;
+	    //mod.singletonId = "puppet";
+	    //foreach (CardSlot slot in list)
+	    //{
+	    //if (slot.Card != null && slot.Card.Attack == 0 && !slot.Card.HasTrait(Trait.Gem) && slot.Card != base.Card)
+	    //{
+	    //slot.Card.AddTemporaryMod(mod);
+	    //}
+	    //}
+	    //yield return base.LearnAbility(0f);
+	    //yield break;
+            //}
+	    //
+            //public override bool RespondsToOtherCardResolve(PlayableCard otherCard)
+            //{
+	    //return (otherCard.slot.IsPlayerSlot && base.Card.slot.IsPlayerSlot) || (base.Card.OpponentCard && otherCard.OpponentCard);
+            //}
+	    //
+            //public override IEnumerator OnOtherCardResolve(PlayableCard otherCard)
+            //{
+	    //CardModificationInfo mod = new CardModificationInfo();
+	    //mod.attackAdjustment = 2;
+	    //mod.singletonId = "puppet";
+	    //if (otherCard.Attack == 0 && !otherCard.HasTrait(Trait.Gem))
+	    //{
+	    //otherCard.AddTemporaryMod(mod);
+	    //}
+	    //yield return base.LearnAbility(0f);
+	    //yield break;
+            //}
+	    //
+            //public override bool RespondsToDie(bool wasSacrifice, PlayableCard killer)
+            //{
+	    //return true;
+            //}
+	    //
+            //public override IEnumerator OnDie(bool wasSacrifice, PlayableCard killer)
+            //{
+	    //List<CardSlot> list = Singleton<BoardManager>.Instance.PlayerSlotsCopy.FindAll((CardSlot x) => x.Card != null);
+	    //if (!base.Card.slot.IsPlayerSlot)
+	    //{
+	    //list = Singleton<BoardManager>.Instance.opponentSlots.FindAll((CardSlot x) => x.Card != null);
+	    //}
+	    //foreach (CardSlot slot in list)
+	    //{
+	    //if (slot.Card != null)
+	    //{
+	    //for (int i = 0; i < slot.Card.temporaryMods.Count; i++)
+	    //{
+	    //if (slot.Card.temporaryMods[i].singletonId != null)
+	    //{
+	    //if (slot.Card.temporaryMods[i].singletonId == "puppet")
+	    //{
+	    //slot.Card.temporaryMods.RemoveAt(i);
+	    //break;
+	    //}
+	    //}
+	    //}
+	    //}
+	    //}
+	    //yield return base.LearnAbility(0f);
+	    //yield break;
+            //}
 
             public static Ability ability;
         }
@@ -1923,8 +1924,6 @@ namespace MagnificusMod
                 {
                     Singleton<ViewManager>.Instance.SwitchToView(View.WizardBattleSlots);
                     CardInfo cardLol = CardLoader.GetCardByName(base.Card.slot.opposingSlot.Card.Info.name);
-
-
 
                     List<CardModificationInfo> mods = base.Card.Info.mods;
                     mods.AddRange(base.Card.slot.opposingSlot.Card.temporaryMods);

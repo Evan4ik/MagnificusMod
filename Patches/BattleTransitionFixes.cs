@@ -29,7 +29,7 @@ namespace MagnificusMod
         {
             public static bool Prefix(ref GameFlowManager __instance, ref GameState gameState)
             {
-                if (SceneLoader.ActiveSceneName == "finale_magnificus" && RunState.Run.regionTier == 2) { GameObject.Find("lanterns").transform.position = new Vector3(0, 35, 0); }
+                if (SceneLoader.ActiveSceneName == "finale_magnificus" && RunState.Run.regionTier == 2) { GameObject.Find("scenery").transform.Find("lanterns").position = new Vector3(0, 35, 0); }
                 if (SceneLoader.ActiveSceneName == "finale_magnificus" && RunState.Run.regionTier == 3) { GameObject.Find("GameTable").transform.Find("light").Find("floorLight").gameObject.SetActive(true); }
                 if (gameState == GameState.Map && SceneLoader.ActiveSceneName == "finale_magnificus")
                 {
@@ -71,28 +71,20 @@ namespace MagnificusMod
 
                     foreach (string n in list)
                     {
-                        bool flag2 = GameObject.Find("GameTable").transform.Find(n) != null;
-                        if (flag2)
-                        {
-                            GameObject npc = GameObject.Find("GameTable").transform.Find(n).gameObject;
-                            if (npc.transform.position.y > 1)
-                            {
-                                float why = npc.transform.position.y;
-                                if (why > -1)
-                                {
-                                    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.SpinThisMan(npc, npc.transform.rotation.eulerAngles.y));
-                                }
-
-                            }
-                            else
-                            {
-                                npc.transform.position = new Vector3(0, -900, 0);
-                            }
-                        }
+                        if (GameObject.Find("GameTable").transform.Find(n) == null)
+			    continue;
+			GameObject npc = GameObject.Find("GameTable").transform.Find(n).gameObject;
+			if (npc.transform.position.y > 1)
+			{
+			    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.SpinThisMan(npc, npc.transform.rotation.eulerAngles.y));
+			}
+			else
+			{
+			    npc.transform.position = new Vector3(0, -900, 0);
+			}
                     }
 
-                    bool flag3 = GameObject.Find(name).transform.Find("nodeIcon") != null;
-                    if (flag3)
+                    if (GameObject.Find(name).transform.Find("nodeIcon") != null)
                     {
                         MagnificusMod.Generation.nodes.Remove(GameObject.Find(name).transform.Find("nodeIcon").gameObject);
                         GameObject.Destroy(GameObject.Find(name).transform.Find("nodeIcon").gameObject);
@@ -105,28 +97,19 @@ namespace MagnificusMod
                     bool battleRoom = false;
                     try
                     {
-                        if (GameObject.Find("battlebg").activeSelf)
-                        {
-                            battleRoom = true;
-                        }
-                    }
-                    catch { }
-                    bool battleRoomO = false;
-                    try
-                    {
                         if (GameObject.Find("battleRoom").activeSelf)
                         {
-                            battleRoomO = true;
+                            battleRoom = true;
                         }
                     }
                     catch { }
                     if (config.isometricMode == true)
                     {
                         Singleton<FirstPersonController>.Instance.enabled = false;
-                        float delay = (battleRoom || battleRoomO) ? 1.25f : 0.4f;
+                        float delay = (battleRoom) ? 1.25f : 0.4f;
                         __instance.StartCoroutine(Generation.unIsometricTransition(delay));
                     }
-                    if (battleRoom || battleRoomO)
+                    if (battleRoom)
                     {
                         if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("FadingMox"))
                         {
@@ -145,16 +128,11 @@ namespace MagnificusMod
                         }
 
 
-                        if (battleRoom) { Tween.LocalScale(GameObject.Find("battlebg").transform, new Vector3(1500, 1500, 1500), 2.5f, 0f, Tween.EaseOut); }
                         GameObject.Find("GameEnvironment").transform.Find("walls").gameObject.SetActive(true);
                         GameObject.Find("GameEnvironment").transform.Find("walls").position = new Vector3(GameObject.Find("walls").transform.position.x, -50.5f, GameObject.Find("walls").transform.position.z);
-                        if (battleRoomO)
-                        {
-                            Tween.Position(GameObject.Find("GameEnvironment").transform.Find("battleRoom"), new Vector3(GameObject.Find("battleRoom").transform.position.x, 70.5f, GameObject.Find("battleRoom").transform.position.z), 0.75f, 0.2f);
-                            Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.WaitThenDisable(GameObject.Find("GameEnvironment").transform.Find("battleRoom").gameObject, 1.5f));
-                        }
+			Tween.Position(GameObject.Find("GameEnvironment").transform.Find("battleRoom"), new Vector3(GameObject.Find("battleRoom").transform.position.x, 70.5f, GameObject.Find("battleRoom").transform.position.z), 0.75f, 0.2f);
+			Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.WaitThenDisable(GameObject.Find("GameEnvironment").transform.Find("battleRoom").gameObject, 1.5f));
                         Tween.Position(GameObject.Find("walls").transform, new Vector3(GameObject.Find("walls").transform.position.x, 0, GameObject.Find("walls").transform.position.z), 0.75f, 0.2f);
-                        if (battleRoom) { Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.WaitThenDestroy(GameObject.Find("battlebg").gameObject, 2.65f)); }
                         if (RunState.Run.regionTier == 0)
                         {
                             GameObject.Find("GameEnvironment").transform.Find("walls layer 2").gameObject.SetActive(true);

@@ -4010,7 +4010,7 @@ namespace MagnificusMod
                         color = !displeased ? new Color(0.25f, 1f, 1f, 1) : new Color(1f, 0.075f, 0.075f, 1);
                         break;
                     case 5:
-                        description = !displeased ? "The Enchanted Grounds are absolutely bursting with sacrifical energy." : "The Enchanted Grounds are furious.";
+                        description = !displeased ? "are absolutely bursting with sacrifical energy." : "are furious.";
                         color = !displeased ? new Color(0f, 1f, 1f, 1) : new Color(1f, 0f, 0f, 1);
                         break;
                 }

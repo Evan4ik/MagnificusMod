@@ -1081,7 +1081,7 @@ namespace MagnificusMod
 				if (SceneLoader.ActiveSceneName == "finale_magnificus")
 				{
 					playableCard.transform.parent = Singleton<BoardManager>.Instance.transform.Find("OpponentSlots").GetChild(slot.Index + 4);
-					if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && Singleton<TurnManager>.Instance.TurnNumber % 2 == 0 && Singleton<TurnManager>.Instance.TurnNumber > 1)
+					if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && Singleton<TurnManager>.Instance.TurnNumber % 2 == 0 && Singleton<TurnManager>.Instance.TurnNumber > 1 && Random.RandomRangeInt(0, 100) > 100 - (RunState.Run.regionTier * 10) + (SavedVars.NodesCleared * 2f) && !playableCard.Info.HasTrait(Trait.Gem)) 
 					{
 						List<Ability> modAbilites = new List<Ability> { Ability.BuffGems, Ability.ExplodeGems, Ability.ExplodeOnDeath,Ability.Reach, Ability.BuffNeighbours, Ability.DrawRabbits, SigilCode.GemGuardianFix.ability, SigilCode.Stimulation.ability,
 						SigilCode.MoxStrafe.ability, Ability.StrafePush, Ability.MoveBeside, Ability.DrawRandomCardOnDeath, Ability.Submerge, Ability.MadeOfStone, SigilCode.MoxCycling.ability, SigilCode.LifeUpOmega.ability, SigilCode.GoobertDebuff.ability,
@@ -1093,7 +1093,7 @@ namespace MagnificusMod
 
 						CardModificationInfo sigilMod = new CardModificationInfo();
 						sigilMod.abilities = new List<Ability> { modAbilites[Random.RandomRangeInt(0, modAbilites.Count)] };
-						if (Random.RandomRangeInt(0, 100) > 100 - (RunState.Run.regionTier * 10) + (SavedVars.NodesCleared * 2f)) sigilMod.abilities.Add(modAbilites[Random.RandomRangeInt(0, modAbilites.Count)]);
+						sigilMod.abilities.Add(modAbilites[Random.RandomRangeInt(0, modAbilites.Count)]);
 						playableCard.AddTemporaryMod(sigilMod);
 						ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.PaintedSigils);
 					}

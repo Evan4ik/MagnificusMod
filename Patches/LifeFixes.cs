@@ -53,7 +53,12 @@ namespace MagnificusMod
 					__state.playerLife = KayceeStorage.FleetingLife;
 					__state.playerLifeCounter.ShowValue(KayceeStorage.FleetingLife);
 				}
-				__state.opponentLifeCounter.transform.localPosition = new Vector3(12.5f, 20, 46);
+				__state.opponentLifeCounter.transform.localPosition = new Vector3(10f, 23, 46);
+				__state.opponentLifeCounter.transform.localScale = Vector3.one * 0.8f;
+				__state.opponentLifeCounter.transform.localRotation  = Quaternion.Euler(0, 4, 0);
+				__state.playerLifeCounter.transform.localPosition  = new Vector3(-18f, 23, 46);
+				__state.playerLifeCounter.transform.localRotation  = Quaternion.Euler(0, 356, 0);
+				__state.playerLifeCounter.transform.localScale = Vector3.one * 0.8f;
 				__state.transform.localPosition = new Vector3(0, 0, 0);
 				Vector3 position = __state.transform.position;
 				__state.transform.position += Vector3.up * 30f;
@@ -66,7 +71,7 @@ namespace MagnificusMod
 				{
 					SavedVars.LearnedMechanics += "liferace;";
 					yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("You are a simpleton for expecting scales.", -1f, 0.6f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-					yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("This is a simple race to 0.", -1f, 0.6f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+					yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Card Dueling shall be a simple race to 0.", -1f, 0.6f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
 					yield return new WaitForSeconds(1.5f);
 					Tween.Position(GameObject.Find("Hand").transform, new Vector3(GameObject.Find("GameTable").transform.position.x + 1f, 12.75f, GameObject.Find("GameTable").transform.position.z - 5.1f), 0.6f, 0f, Tween.EaseInOut, Tween.LoopType.None, null, null, true);
 					Singleton<ViewManager>.Instance.SwitchToView(View.Default);
