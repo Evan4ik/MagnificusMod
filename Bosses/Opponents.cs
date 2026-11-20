@@ -1806,9 +1806,6 @@ namespace MagnificusMod
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
                 yield break;
             }
-
-
-            private CardModificationInfo mod;
         }
 
         public class GoobertSequencer : Part1BossBattleSequencer

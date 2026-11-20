@@ -38,61 +38,7 @@ namespace MagnificusMod
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = list;
         }
-        /*
-		public static void ChangeAquaSquirrel()
-		{
 
-			List<Ability> list = new List<Ability>();
-			List<Trait> list2 = new List<Trait>();
-			list2.Add(Trait.Gem);
-			list2.Add(Trait.Terrain);
-			list.Add(SigilCode.MoxRandom.ability);
-			list.Add(Ability.Submerge);
-			byte[] data = File.ReadAllBytes(Path.Combine(base.Info.Location.Replace("SigilCode.dll", ""), "blank mox.png"));
-			Texture2D texture2D = new Texture2D(2, 2);
-			texture2D.LoadImage(data);
-			List<Texture> list3 = new List<Texture>();
-			list3.Add(texture2D);
-			byte[] data2 = File.ReadAllBytes(Path.Combine(base.Info.Location.Replace("SigilCode.dll", ""), "invisible card.png"));
-			Texture2D texture2D2 = new Texture2D(2, 2);
-			texture2D2.LoadImage(data2);
-			CardInfo customCard = InscryptionAPI.Card.CardManager.BaseGameCards.CardByName("AquaSquirrel");
-			customCard.displayedName = "Mox";
-			customCard.baseAttack = 0;
-			customCard.abilities = list;
-			customCard.decals = list3;
-			customCard.SetPortrait(texture2D2);
-			customCard.traits = list2;
-			customCard.SetAltPortrait(texture2D2);
-		}
-		
-		public static void ChangeBee()
-		{
-			List<Ability> list = new List<Ability>();
-			List<Trait> list2 = new List<Trait>();
-			list2.Add(Trait.Gem);
-			list2.Add(Trait.Terrain);
-			list.Add(SigilCode.MoxRandom.ability);
-			list.Add(Ability.Sharp);
-			byte[] data = File.ReadAllBytes(Path.Combine(base.Info.Location.Replace("SigilCode.dll", ""), "blank mox.png"));
-			Texture2D texture2D = new Texture2D(2, 2);
-			texture2D.LoadImage(data);
-			List<Texture> list3 = new List<Texture>();
-			list3.Add(texture2D);
-			byte[] data2 = File.ReadAllBytes(Path.Combine(base.Info.Location.Replace("SigilCode.dll", ""), "invisible card.png"));
-			Texture2D texture2D2 = new Texture2D(2, 2);
-			texture2D2.LoadImage(data2);
-			CardInfo customCard = InscryptionAPI.Card.CardManager.BaseGameCards.CardByName("Bee");
-			customCard.displayedName = "Mox";
-			customCard.baseAttack = 0;
-			customCard.abilities = list;
-			customCard.decals = list3;
-			customCard.SetPortrait(texture2D2);
-			customCard.traits = list2;
-			customCard.SetAltPortrait(texture2D2);
-		}
-
-		*/
         public static void AddRubyMox()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
@@ -131,18 +77,6 @@ namespace MagnificusMod
                     .SetAffectedByTidalLock(true)
                     .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground);
             myCard.traits = new List<Trait> { Trait.Gem };
-            myCard.metaCategories = list;
-            myCard.temple = CardTemple.Wizard;
-        }
-
-        public static void AddSpearCard()
-        {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-
-            CardInfo myCard = CardManager.New("mag", "mag_spear", "Spear", 0, 3, "ayo")
-                    .SetCost(bloodCost: 0)
-                    .SetPortrait(Tools.getImage("mag_spear.png"))
-                    .AddAbilities(Ability.Sharp);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -324,27 +258,13 @@ namespace MagnificusMod
         public static void ChangeWolf()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.FamiliarA.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_wolf", "Wolf Familiar", 2, 1, "It rips into its enemies with little to no remorse.")
                     .SetPixelPortrait(Tools.getImage("mag_wizwolf_pixel.png"))
                     .SetPortrait(Tools.getImage("mag_wizwolf.png"))
                     .SetCost(bloodCost: 1)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.FamiliarA.ability);
             myCard.SetExtendedProperty("ManaCost", true);
-            myCard.temple = CardTemple.Wizard;
-            myCard.metaCategories = list;
-        }
-
-        public static void AddObelisk()
-        {
-            List<CardMetaCategory> list = new List<CardMetaCategory> { };
-
-            CardInfo myCard = CardManager.New("mag", "mag_obelisk", "Trading Obelisk", 0, 1, "draft token aka pelt no way jose")
-                    .SetPortrait(Tools.getImage("obelisk.png"))
-                    .SetPixelPortrait(Tools.getImage("pixelportrait_obelisk.png"))
-                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = list;
         }
@@ -391,143 +311,31 @@ namespace MagnificusMod
             myCard4.metaCategories = list;
             myCard4.temple = CardTemple.Wizard;
         }
+
         public static void AddMoxLarva()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.GemDependant);
-            list2.Add(Ability.Evolve);
 
-            string text = "mag_moxlarva";
-            string text2 = "Mox Larva";
-            int num = 0;
-            int num2 = 1;
-            List<CardMetaCategory> list3 = list;
-            CardComplexity cardComplexity = CardComplexity.Simple;
-            CardTemple cardTemple = CardTemple.Nature;
-            string text3 = "";
-            bool flag = false;
-            int num3 = 0;
-            int num4 = 0;
-            int num5 = 0;
-            List<GemType> list4 = null;
-
-            CardInfo myCard = CardManager.New("mag", text, text2, num, num2, text3).SetEvolve("mag_moxbeast", 1)
-
-                    .SetCost()
-                    .SetPortrait(Tools.getImage("GemLarva.png"))
-                    .SetPixelPortrait(Tools.getSprite("pixelportrait_gemlarva.png"))
-                    .AddAbilities(list2[0], list2[1])
-                    .AddMetaCategories();
+            CardInfo myCard = CardManager.New("mag", "mag_moxlarva", "Mox Larva", 0, 1, "").SetEvolve("mag_moxbeast", 1)
+		.SetCost()
+		.SetPortrait(Tools.getImage("GemLarva.png"))
+		.SetPixelPortrait(Tools.getSprite("pixelportrait_gemlarva.png"))
+		.AddAbilities(Ability.GemDependant, Ability.Evolve)
+		.AddMetaCategories();
             myCard.metaCategories = new List<CardMetaCategory>();
         }
 
         public static void AddMoxBeast()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.MagDropRubyOnDeath.ability);
 
-            string text = "mag_moxbeast";
-            string text2 = "Mox Beast";
-            int num = 2;
-            int num2 = 2;
-            List<CardMetaCategory> list3 = list;
-            CardComplexity cardComplexity = CardComplexity.Simple;
-            CardTemple cardTemple = CardTemple.Nature;
-            string text3 = "";
-            bool flag = false;
-            int num3 = 0;
-            int num4 = 0;
-            int num5 = 0;
-            List<GemType> list4 = null;
-            SpecialStatIcon specialStatIcon = SpecialStatIcon.None;
-            List<Tribe> list5 = null;
-            List<Trait> list6 = null;
-
-            CardInfo myCard = CardManager.New("mag", text, text2, num, num2, text3)
-
+            CardInfo myCard = CardManager.New("mag", "mag_moxbeast", "Mox Beast", 2, 2, "")
                     .SetCost()
                     .SetPortrait(Tools.getImage("MoxBeast.png"))
-                    .AddAbilities(list2[0])
+                    .AddAbilities(SigilCode.MagDropRubyOnDeath.ability)
                     .AddMetaCategories();
             myCard.metaCategories = new List<CardMetaCategory>();
         }
-
-        /*
-		public static void ChangeCuckoo()
-		{
-			List<Tribe> list = new List<Tribe>();
-			List<GemType> list2 = new List<GemType>();
-			list2.Add(GemType.Orange);
-			List<Ability> list5 = new List<Ability>();
-			list5.Add(Ability.Submerge);
-			Sprite pixelTex = Tools.getSprite("molluscmage_pixel.png");
-			CardInfo customCard = CardManager.BaseGameCards.CardByName("Cuckoo");
-			customCard.displayedName = "Mollusk Mage";
-			customCard.baseHealth = 1;
-			customCard.baseAttack = 2;
-			customCard.cost = 0;
-			customCard.tribes = list;
-			customCard.gemsCost = list2;
-			customCard.description = "It is an apprentice to Master Cephalo.";
-			customCard.abilities = list5;
-			customCard.SetPortrait(Tools.getImage("mollusc mage.png"));
-			customCard.SetPixelPortrait(pixelTex);
-			customCard.metaCategories = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-			customCard.temple = CardTemple.Wizard;
-		}
-		
-		public static void ChangeRaccoon()
-		{
-			List<Tribe> list = new List<Tribe>();
-			List<GemType> list2 = new List<GemType>();
-			list2.Add(GemType.Green);
-
-			List<Ability> list5 = new List<Ability>();
-			list5.Add(Ability.QuadrupleBones);
-
-			Sprite pixelTex = Tools.getSprite("multiplymage_pixel.png");
-			CardInfo customCard = CardManager.BaseGameCards.CardByName("Raccoon");
-			customCard.displayedName = "Multiply Mage";
-			customCard.baseHealth = 3;
-			customCard.baseAttack = 0;
-			customCard.cost = 0;
-			customCard.tribes = list;
-			customCard.gemsCost = list2;
-			customCard.description = "The clumsy Multiply Mage. It cast a spell to quadruple itself.";
-			customCard.abilities = list5;
-			customCard.SetPortrait(Tools.getImage("multiplymage.png"));
-			customCard.SetPixelPortrait(pixelTex);
-			customCard.metaCategories = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-			customCard.temple = CardTemple.Wizard;
-		}
-
-		public static void ChangeDireWolf()
-		{
-			List<CardMetaCategory> metacategories = new List<CardMetaCategory> { CardMetaCategory.Rare };
-			List<Tribe> list = new List<Tribe>();
-			List<GemType> list2 = new List<GemType>();
-			list2.Add(GemType.Orange);
-
-
-			Sprite pixelTex = Tools.getSprite("wiztwo_pixel.png");
-			CardInfo customCard = CardManager.BaseGameCards.CardByName("DireWolf");
-			customCard.displayedName = "Wiz Sr.";
-			customCard.baseHealth = 1;
-			customCard.baseAttack = 2;
-			customCard.cost = 0;
-			customCard.tribes = list;
-			customCard.gemsCost = list2;
-			customCard.description = "It learned how to control its split vision, and now bears special spectacles to use its [c:g3]''Double Wizion''.[c:]";
-			customCard.SetPortrait(Tools.getImage("two wiz.png"));
-			customCard.SetPixelPortrait(pixelTex);
-			customCard.SetRare();
-			customCard.metaCategories = metacategories;
-			customCard.temple = CardTemple.Wizard;
-
-		}*/
-
 
         public static void ChangeSnowTree()
         {
@@ -598,39 +406,22 @@ namespace MagnificusMod
         public static void ChangeOuroboros()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.Rare };
-            List<Ability> list2 = new List<Ability> { Ability.DrawCopyOnDeath };
 
             List<GemType> gemCost = new List<GemType> { GemType.Green };
+
             CardInfo myCard = CardManager.New("mag", "mag_ouro", "Ouroberyl", 1, 1, "It gleams and takes different forms.. How majestic..")
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
                     .SetPortrait(Tools.getImage("mag_oroborous.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
                     .AddSpecialAbilities(SpecialTriggeredAbility.Ouroboros, MagMod.OuroChange)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.DrawCopyOnDeath);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
 
-        /*public static void ChangeGeck()
-		{
-			List<CardMetaCategory> list = new List<CardMetaCategory>();
-			List<GemType> list2 = new List<GemType>();
-			list2.Add(GemType.Blue);
-			List<Tribe> tribes = new List<Tribe>();
-
-			Sprite pixelTex = Tools.getSprite("wizgeck_pixel.png");
-			CardInfo customCard = CardManager.BaseGameCards.CardByName("Geck");
-			customCard.displayedName = "Wiz-Geck";
-			customCard.description = "What? How did [c:g2]his[c:] cards get in here?";
-			customCard.SetPixelPortrait(pixelTex);
-			customCard.SetPortrait(Tools.getImage("wizgeck.png"));
-		}*/
-
-
         public static void ChangePackrat()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.Rare };
-            List<Ability> list2 = new List<Ability> { SigilCode.DrawSpell.ability };
 
             List<GemType> gemCost = new List<GemType> { GemType.Blue };
             CardInfo myCard = CardManager.New("mag", "mag_spellcaster", "Spellcaster", 1, 2, "It reads out spells from its book and casts them directly to your hand.")
@@ -638,7 +429,7 @@ namespace MagnificusMod
                     .SetPixelPortrait(Tools.getSprite("pixelportrait_spellcaster.png"))
                     .SetPortrait(Tools.getImage("pack mage.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.DrawSpell.ability);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = list;
 
@@ -647,14 +438,14 @@ namespace MagnificusMod
         public static void AddChaosMage()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.Rare };
-            List<Ability> list2 = new List<Ability> { SigilCode.WhirlwindSpell.ability };
 
             List<GemType> gemCost = new List<GemType> { GemType.Green };
+
             CardInfo myCard = CardManager.New("mag", "mag_chaosmage", "Chaos Magician", 1, 2, "A scholar proficient in Chaos Theory, channeling a scramble unto the entire board.")
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
                     .SetPortrait(Tools.getImage("ChaosMage.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.WhirlwindSpell.ability);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = list;
 
@@ -672,19 +463,15 @@ namespace MagnificusMod
             myCard.metaCategories = new List<CardMetaCategory>();
         }
 
-
-
         public static void AddGemDetonator()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
             list.Add(CardMetaCategory.ChoiceNode);
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.ExplodeGems);
-            CardInfo myCard = CardManager.New("mag", "mag_gemdetonator", "Gem Detonator", 1, 2, "It went berserk after hearing mysterious whispers in a crypt.")
 
+            CardInfo myCard = CardManager.New("mag", "mag_gemdetonator", "Gem Detonator", 1, 2, "It went berserk after hearing mysterious whispers in a crypt.")
                     .SetCost(bloodCost: 1)
                     .SetPortrait(Tools.getImage("mag_gemexploder.png"))
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.ExplodeGems);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
@@ -693,26 +480,22 @@ namespace MagnificusMod
         public static void Addhim()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.PreventAttack);
-            CardInfo myCard = CardManager.New("mag", "mag_he", "he", 2, 2, "its he.")
 
+            CardInfo myCard = CardManager.New("mag", "mag_he", "he", 2, 2, "its he.")
                     .SetCost(bloodCost: 1)
                     .SetPortrait(Tools.getImage("him.png"))
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.PreventAttack);
             myCard.metaCategories = list;
         }
 
         public static void AddHomunculus()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.FamiliarA.ability);
-            CardInfo myCard = CardManager.New("mag", "mag_homunculus", "Homunculus", 1, 1, "A strange, to say the least creature.")
 
+            CardInfo myCard = CardManager.New("mag", "mag_homunculus", "Homunculus", 1, 1, "A strange, to say the least creature.")
                     .SetPortrait(Tools.getImage("homunculus.png"))
                     .SetPixelPortrait(Tools.getSprite("pixelportrait_homonculus.png"))
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.FamiliarA.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -720,30 +503,13 @@ namespace MagnificusMod
         public static void AddMismagius()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.Ditto.ability);
+
             CardInfo myCard = CardManager.New("mag", "mag_mismagius", "Mimagius", 0, 0, "It distorts itself into the form of the opposing card.")
 
                     .SetPortrait(Tools.getImage("mismagius.png"))
                     .SetCost(bloodCost: 1)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.Ditto.ability);
             myCard.SetExtendedProperty("ManaCost", true);
-            myCard.metaCategories = list;
-            myCard.temple = CardTemple.Wizard;
-        }
-
-        public static void AddDeflector()
-        {
-            List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.Sharp);
-            list2.Add(Ability.Deathtouch);
-            List<GemType> gemCost = new List<GemType> { GemType.Blue };
-            CardInfo myCard = CardManager.New("mag", "mag_deflector", "Deflector", 0, 2, "You would not want to end up on the wrong side of it..")
-
-                    .SetPortrait(Tools.getImage("deflector.png"))
-                    .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0], list2[1]);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -751,14 +517,12 @@ namespace MagnificusMod
         public static void AddAuspex()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.Tutor);
             List<GemType> gemCost = new List<GemType> { GemType.Blue };
-            CardInfo myCard = CardManager.New("mag", "mag_auspex", "Auspex", 0, 1, "It harnesses the power of the stars for you..")
 
+            CardInfo myCard = CardManager.New("mag", "mag_auspex", "Auspex", 0, 1, "It harnesses the power of the stars for you..")
                     .SetPortrait(Tools.getImage("auspex.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.Tutor);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -799,51 +563,16 @@ namespace MagnificusMod
             myCard.metaCategories = list;
         }
 
-        public static void AddRascal()
-        {
-            List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.TailOnHit);
-            list2.Add(Ability.DrawRandomCardOnDeath);
-            List<GemType> gemCost = new List<GemType> { GemType.Blue };
-            CardInfo myCard = CardManager.New("mag", "mag_rascal", "Trinket Bearer", 0, 1, "A mischevious little goblin creature. It carries around valueables in its backpack.")
-
-                    .SetPortrait(Tools.getImage("rascal.png"))
-                    .SetPixelPortrait(Tools.getImage("pixelportrait_rascal.png"))
-                    .SetTail("mag_rascalpack", Tools.getImage("rascal1.png"))
-                    .SetLostTailPortrait(Tools.getImage("rascal1.png"))
-                    .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0], list2[1]);
-            myCard.metaCategories = list;
-            myCard.temple = CardTemple.Wizard;
-        }
-
-        public static void AddRascalPack()
-        {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.DrawRandomCardOnDeath);
-            List<GemType> gemCost = new List<GemType> { GemType.Blue };
-            CardInfo myCard = CardManager.New("mag", "mag_rascalpack", "Backpack", 0, 1, "fhqwghads")
-
-                    .SetPortrait(Tools.getImage("rascalpack.png"))
-                    .SetCost(bloodCost: 0)
-                    .AddAbilities(list2[0]);
-            myCard.metaCategories = list;
-        }
-
         public static void AddStimMachine()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.Rare };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.StimulationHP.ability);
             List<GemType> gemCost = new List<GemType> { GemType.Orange };
-            CardInfo myCard = CardManager.New("mag", "mag_stimmachine", "Stimbot", 1, 2, "Powered by stimulation, and steam..")
 
+            CardInfo myCard = CardManager.New("mag", "mag_stimmachine", "Stimbot", 1, 2, "Powered by stimulation, and steam..")
                     .SetPortrait(Tools.getImage("stim machine.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
-                    .AddAbilities(list2[0], Ability.GemDependant);
+                    .AddAbilities(SigilCode.StimulationHP.ability, Ability.GemDependant);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -851,32 +580,27 @@ namespace MagnificusMod
         public static void AddMagimorph()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.RandomAbility);
             List<GemType> gemCost = new List<GemType> { GemType.Blue };
+
             CardInfo myCard = CardManager.New("mag", "mag_magimorph", "Magimorph", 1, 1, "Its disgusting gooey body warps and distorts into distant forms. It's wonderous if you look at it right.")
                     .SetPixelPortrait(Tools.getImage("pixelportrait_magimorph.png"))
                     .SetPortrait(Tools.getImage("magimorph.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.RandomAbility);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
 
-
-
         public static void AddPerformer()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.DrawRabbits);
             List<GemType> gemCost = new List<GemType> { GemType.Blue };
-            CardInfo myCard = CardManager.New("mag", "mag_bunnymage", "Performer", 1, 1, "Watch it create a rabbit out of its wand..")
 
+            CardInfo myCard = CardManager.New("mag", "mag_bunnymage", "Performer", 1, 1, "Watch it create a rabbit out of its wand..")
                     .SetPortrait(Tools.getImage("bnuymage.png"))
                     .SetPixelPortrait(Tools.getImage("pixelportrait_bunnymage.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.DrawRabbits);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -884,14 +608,13 @@ namespace MagnificusMod
         public static void AddSeniorSage()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.Rare };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.DoubleStrike);
             List<GemType> gemCost = new List<GemType> { GemType.Green, GemType.Green };
+
             CardInfo myCard = CardManager.New("mag", "mag_srsage", "Senior Sage", 2, 1, "A Junior Sage that has mastered the art of Magicks.")
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
                     .SetPortrait(Tools.getImage("two wiz.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.DoubleStrike);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -955,14 +678,12 @@ namespace MagnificusMod
         public static void AddGrazer()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.FrostyA.ability);
             List<GemType> gemCost = new List<GemType> { GemType.Blue, GemType.Blue };
-            CardInfo myCard = CardManager.New("mag", "mag_gazer", "The Gazer", 1, 2, "A quiet mage with a cold, piercing gaze.")
 
+            CardInfo myCard = CardManager.New("mag", "mag_gazer", "The Gazer", 1, 2, "A quiet mage with a cold, piercing gaze.")
                     .SetPortrait(Tools.getImage("gazer.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.FrostyA.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -970,13 +691,12 @@ namespace MagnificusMod
         public static void AddSoulCatcher()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.WispOnHit.ability);
+
             CardInfo myCard = CardManager.New("mag", "mag_soulcatcher", "Spirit Catcher", 1, 3, "A barren husk of what was left of a Mage. Infused by Spirits, its inanimate body serves as a host")
 
                     .SetPortrait(Tools.getImage("souldude.png"))
                     .SetCost(bloodCost: 2)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.WispOnHit.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
             myCard.SetExtendedProperty("ManaCost", true);
@@ -985,17 +705,14 @@ namespace MagnificusMod
         public static void AddWispGreen()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.GainGemGreen);
-            list2.Add(Ability.Brittle);
 
             CardInfo myCard = CardManager.New("mag", "mag_wispgreen", "Green Spirit", 1, 1, "")
-                                .SetCost(bloodCost: 0)
-                                .SetAffectedByTidalLock(true)
-                                .SetPortrait(Tools.getImage("wispG.png"))
-                                .AddTraits(Trait.Gem)
-                                .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
-                                .AddAbilities(list2[0], list2[1]);
+		.SetCost(bloodCost: 0)
+		.SetAffectedByTidalLock(true)
+		.SetPortrait(Tools.getImage("wispG.png"))
+		.AddTraits(Trait.Gem)
+		.AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
+		.AddAbilities(Ability.GainGemGreen, Ability.Brittle);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
         }
@@ -1003,17 +720,14 @@ namespace MagnificusMod
         public static void AddWispBlue()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.GainGemBlue);
-            list2.Add(Ability.Brittle);
 
             CardInfo myCard = CardManager.New("mag", "mag_wispblue", "Blue Spirit", 1, 1, "")
-                                .SetCost(bloodCost: 0)
-                                .SetAffectedByTidalLock(true)
-                                .SetPortrait(Tools.getImage("wispB.png"))
-                                .AddTraits(Trait.Gem)
-                                .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
-                                .AddAbilities(list2[0], list2[1]);
+		.SetCost(bloodCost: 0)
+		.SetAffectedByTidalLock(true)
+		.SetPortrait(Tools.getImage("wispB.png"))
+		.AddTraits(Trait.Gem)
+		.AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
+		.AddAbilities(Ability.GainGemBlue, Ability.Brittle);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
         }
@@ -1022,35 +736,27 @@ namespace MagnificusMod
         public static void AddWispOrange()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.GainGemOrange);
-            list2.Add(Ability.Brittle);
 
             CardInfo myCard = CardManager.New("mag", "mag_wisporange", "Orange Spirit", 1, 1, "")
-                                .SetCost(bloodCost: 0)
-                                .SetAffectedByTidalLock(true)
-                                .SetPortrait(Tools.getImage("wispO.png"))
-                                .AddTraits(Trait.Gem)
-                                .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
-                                .AddAbilities(list2[0], list2[1]);
+		.SetCost(bloodCost: 0)
+		.SetAffectedByTidalLock(true)
+		.SetPortrait(Tools.getImage("wispO.png"))
+		.AddTraits(Trait.Gem)
+		.AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
+		.AddAbilities(Ability.GainGemOrange, Ability.Brittle);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
         }
 
-
-
-
         public static void AddCoffeMage()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.NullifySigils.ability);
             List<GemType> gemCost = new List<GemType> { GemType.Orange, GemType.Orange };
-            CardInfo myCard = CardManager.New("mag", "mag_coffeemage", "Cider Mage", 1, 2, "This mage has a secret formula of cider that nullifies the opponents spells..")
 
+            CardInfo myCard = CardManager.New("mag", "mag_coffeemage", "Cider Mage", 1, 2, "This mage has a secret formula of cider that nullifies the opponents spells..")
                     .SetPortrait(Tools.getImage("coffeemage.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.NullifySigils.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -1058,14 +764,12 @@ namespace MagnificusMod
         public static void AddTeaMage()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.DrawMoxFromSideDeck.ability);
             List<GemType> gemCost = new List<GemType> { GemType.Blue, GemType.Blue };
-            CardInfo myCard = CardManager.New("mag", "mag_teamage", "Brewer Sage", 0, 4, "A sage, sitting still and perfecting his art of brewing..")
 
+            CardInfo myCard = CardManager.New("mag", "mag_teamage", "Brewer Sage", 0, 4, "A sage, sitting still and perfecting his art of brewing..")
                     .SetPortrait(Tools.getImage("teamage.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.DrawMoxFromSideDeck.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -1073,13 +777,12 @@ namespace MagnificusMod
         public static void AddSodaMage()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability> { SigilCode.GoobertDebuff.ability, SigilCode.GoobertDebuff.ability };
             List<GemType> gemCost = new List<GemType> { GemType.Green, GemType.Green };
-            CardInfo myCard = CardManager.New("mag", "mag_sodamage", "Soda Mage", 1, 3, "This pathetic mage melted away from drinking too much carbonated liquid..")
 
-                    .SetPortrait(Tools.getImage("sodermage.png"))
-                    .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0], list2[1]);
+            CardInfo myCard = CardManager.New("mag", "mag_sodamage", "Soda Mage", 1, 3, "This pathetic mage melted away from drinking too much carbonated liquid..")
+		.SetPortrait(Tools.getImage("sodermage.png"))
+		.SetCost(bloodCost: 0, gemsCost: gemCost)
+		.AddAbilities(SigilCode.GoobertDebuff.ability, SigilCode.GoobertDebuff.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -1087,14 +790,12 @@ namespace MagnificusMod
         public static void AddWhiteSmith()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.PlatingWork.ability);
             List<GemType> gemCost = new List<GemType> { GemType.Orange, GemType.Orange };
-            CardInfo myCard = CardManager.New("mag", "mag_whitesmith", "Whitesmith", 0, 4, "Their life's work was dedicated to reinforcing gems.")
 
+            CardInfo myCard = CardManager.New("mag", "mag_whitesmith", "Whitesmith", 0, 4, "Their life's work was dedicated to reinforcing gems.")
                     .SetPortrait(Tools.getImage("whitesmith.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.PlatingWork.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -1102,30 +803,26 @@ namespace MagnificusMod
         public static void AddPuppeteer()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.Animator.ability);
             List<GemType> gemCost = new List<GemType> { GemType.Blue, GemType.Blue };
-            CardInfo myCard = CardManager.New("mag", "mag_puppeteer", "Puppeteer", 1, 2, "Its mastery of control magicks lets even Practice Wizards contribute.")
 
+            CardInfo myCard = CardManager.New("mag", "mag_puppeteer", "Puppeteer", 1, 2, "Its mastery of control magicks lets even Practice Wizards contribute.")
                     .SetPortrait(Tools.getImage("puppeteer.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.Animator.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
 
-
         public static void AddJester()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.MoxCycling.ability);
+
             CardInfo myCard = CardManager.New("mag", "mag_jester", "Juggler", 0, 3, "It juggles around your mox cards, as if they were juggling balls..")
 
                     .SetPortrait(Tools.getImage("jester.png"))
                     .SetPixelPortrait(Tools.getImage("pixelportrait_jester.png"))
                     .SetCost(bloodCost: 1)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.MoxCycling.ability);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
@@ -1156,6 +853,7 @@ namespace MagnificusMod
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
+
         public static void AddBossValkyrie()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
@@ -1221,55 +919,47 @@ namespace MagnificusMod
         public static void AddEdaxioLegs()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.EdaxioLegs);
             List<GemType> gemCost = new List<GemType> { GemType.Green };
-            CardInfo myCard = CardManager.New("mag", "mag_edaxiolegs", "Chained Legs", 2, 1, "")
 
+            CardInfo myCard = CardManager.New("mag", "mag_edaxiolegs", "Chained Legs", 2, 1, "")
                     .SetPortrait(Tools.getImage("edaxio_legs.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.EdaxioLegs);
             myCard.metaCategories = list;
         }
 
         public static void AddEdaxioTorso()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.EdaxioTorso);
             List<GemType> gemCost = new List<GemType> { GemType.Orange };
-            CardInfo myCard = CardManager.New("mag", "mag_edaxiotorso", "Sealed Body", 0, 5, "")
 
+            CardInfo myCard = CardManager.New("mag", "mag_edaxiotorso", "Sealed Body", 0, 5, "")
                     .SetPortrait(Tools.getImage("edaxio_body.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.EdaxioTorso);
             myCard.metaCategories = list;
         }
 
         public static void AddEdaxioArms()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.EdaxioArms);
             List<GemType> gemCost = new List<GemType> { GemType.Blue };
-            CardInfo myCard = CardManager.New("mag", "mag_edaxioarms", "Bound Arms", 1, 4, "")
 
+            CardInfo myCard = CardManager.New("mag", "mag_edaxioarms", "Bound Arms", 1, 4, "")
                     .SetPortrait(Tools.getImage("edaxio_arms.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.EdaxioArms);
             myCard.metaCategories = list;
         }
 
         public static void AddEdaxioHead()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.EdaxioHead);
-            CardInfo myCard = CardManager.New("mag", "mag_edaxiohead", "Imprisoned Tyrant", 2, 2, "")
 
+            CardInfo myCard = CardManager.New("mag", "mag_edaxiohead", "Imprisoned Tyrant", 2, 2, "")
                     .SetPortrait(Tools.getImage("edaxio_head.png"))
                     .SetCost(bloodCost: 1)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(Ability.EdaxioHead);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }
@@ -1277,15 +967,12 @@ namespace MagnificusMod
         public static void AddMultiplyMage()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.FecundityCycle.ability);
             CardInfo myCard = CardManager.New("mag", "mag_multiplymage", "Multiplication mage", 1, 1, "This cycle can go on forever..")
-
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Blue })
                     .SetPortrait(Tools.getImage("multiplymage.png"))
                     .SetPixelPortrait(Tools.getImage("multiplymage_pixel.png"))
                     .AddSpecialAbilities(MagMod.OuroChange)
-                    .AddAbilities(list2[0]);
+                    .AddAbilities(SigilCode.FecundityCycle.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -1319,47 +1006,6 @@ namespace MagnificusMod
             myCard.temple = CardTemple.Wizard;
         }
 
-        /*
-		public static void AddMultiplyMage()
-		{
-			List<CardMetaCategory> list = new List<CardMetaCategory>();
-			list.Add(CardMetaCategory.ChoiceNode);
-			
-			List<GemType> list2 = new List<GemType>();
-			list2.Add(GemType.Green);
-			List<Ability> list3 = new List<Ability>();
-			list3.Add(SigilCode.Multiplication.ability);
-			List<Texture> list4 = new List<Texture>();
-			byte[] data = File.ReadAllBytes(Path.Combine(base.Info.Location.Replace("SigilCode.dll", ""), "green mox.png"));
-			Texture2D texture2D = new Texture2D(2, 2);
-			texture2D.LoadImage(data);
-			list4.Add(texture2D);
-			byte[] data2 = File.ReadAllBytes(Path.Combine(base.Info.Location.Replace("SigilCode.dll", ""), "invisible mage.png"));
-			Texture2D texture2D2 = new Texture2D(2, 2);
-			texture2D2.LoadImage(data2);
-			string text = "mag_multiplymage";
-			string text2 = "Multiplying Mage";
-			int num = 0;
-			int num2 = 1;
-			List<CardMetaCategory> list5 = list;
-			CardComplexity cardComplexity = CardComplexity.Simple;
-			CardTemple cardTemple = CardTemple.Nature;
-			string text3 = "When placed, it casts a spell that creates a clone. The clone casts a spell that creates a clone. The clone casts a spell...";
-			bool flag = false;
-			int num3 = 0;
-			int num4 = 0;
-			int num5 = 0;
-			List<GemType> list6 = list2;
-			SpecialStatIcon specialStatIcon = SpecialStatIcon.None;
-			List<Tribe> list7 = null;
-			List<Trait> list8 = null;
-			List<SpecialTriggeredAbility> list9 = null;
-			Texture2D texture2D3 = texture2D2;
-			List<Texture> list10 = list4;
-			//NewCard.Add(text, text2, num, num2, list5, cardComplexity, cardTemple, text3, flag, num3, num4, num5, list6, specialStatIcon, list7, list8, list9, list3, null, null, null, null, null, null, false, false, null, texture2D3, null, null, null, null, null, list10, null, null, null);
-		}
-
-		*/
         public static void AddGemShielder()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
@@ -1395,14 +1041,11 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory>();
             list.Add(CardMetaCategory.ChoiceNode);
 
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.GemAbsorber.ability);
             CardInfo myCard = CardManager.New("mag", "mag_gemabsorber", "Gem Absorber", 0, 1, "It seeks out to consume all mana within Mox to grow stronger.")
-
                         .SetCost(bloodCost: 1)
                         .SetPortrait(Tools.getImage("mag_gemabsorber.png"))
                         .SetPixelPortrait(Tools.getSprite("pixelportrait_gemabsorber.png"))
-                        .AddAbilities(list2[0]);
+                        .AddAbilities(SigilCode.GemAbsorber.ability);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
@@ -1411,57 +1054,35 @@ namespace MagnificusMod
 
         public static void AddSkeleMagus()
         {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-            list.Add(CardMetaCategory.ChoiceNode);
-
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.Brittle);
-            list2.Add(Ability.GemDependant);
-
-            Sprite pixelTex = Tools.getSprite("pixelportrait_skeletonmage.png");
             CardInfo myCard = CardManager.New("mag", "mag_skelemage", "Skelemagus", 3, 1, "Great power for a few, fleeting moments..")
-
-                            .SetCost(bloodCost: 1)
-                            .SetPortrait(Tools.getImage("mag_skelemagus.png"))
-                            .SetPixelPortrait(Tools.convertToSprite(Resources.Load("art/gbc/cards/pixelportraits/pixelportrait_skeletonmage") as Texture2D))
-                            .AddAbilities(list2[0], list2[1])
-                            .SetPixelPortrait(pixelTex)
-                            .AddMetaCategories(list[0]);
+		.SetCost(bloodCost: 1)
+		.SetPortrait(Tools.getImage("mag_skelemagus.png"))
+		.SetPixelPortrait(Tools.convertToSprite(Resources.Load("art/gbc/cards/pixelportraits/pixelportrait_skeletonmage") as Texture2D))
+		.AddAbilities(Ability.Brittle, Ability.GemDependant)
+		.AddMetaCategories(CardMetaCategory.ChoiceNode);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.temple = CardTemple.Wizard;
         }
 
         public static void AddSkeleSage()
         {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-            list.Add(CardMetaCategory.ChoiceNode);
-
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.MagDropEmeraldOnDeath.ability);
             CardInfo myCard = CardManager.New("mag", "mag_skelejrsage", "Skelesage", 1, 3, "One of my own Junior Sages, lost and revived.")
-
                             .SetCost(bloodCost: 2)
                             .SetPortrait(Tools.getImage("mag_skelejrsage.png"))
-                            .AddAbilities(list2[0])
-                            .AddMetaCategories(list[0]);
+                            .AddAbilities(SigilCode.MagDropEmeraldOnDeath.ability)
+                            .AddMetaCategories(CardMetaCategory.ChoiceNode);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.temple = CardTemple.Wizard;
         }
 
         public static void AddErraticScholar()
         {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-            list.Add(CardMetaCategory.ChoiceNode);
-
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.MoxStrafe.ability);
             CardInfo myCard = CardManager.New("mag", "mag_erraticscholar", "Erratic Scholar", 1, 1, "A panicked scholar.. Always running from its problems..")
-
                             .SetCost(bloodCost: 1)
                             .SetPixelPortrait(Tools.getSprite("pixelportrait_erraticscholar.png"))
                             .SetPortrait(Tools.getImage("erraticscholar.png"))
-                            .AddAbilities(list2[0])
-                            .AddMetaCategories(list[0]);
+                            .AddAbilities(SigilCode.MoxStrafe.ability)
+                            .AddMetaCategories(CardMetaCategory.ChoiceNode);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.temple = CardTemple.Wizard;
         }
@@ -1599,7 +1220,6 @@ namespace MagnificusMod
             list.Add(CardMetaCategory.ChoiceNode);
 
             CardInfo myCard = CardManager.New("mag", "mag_sabesage", "Grootslang", 1, 2, "The mere graze of its fangs is enough to kill any creature. No matter the size.")
-
                             .SetCost(bloodCost: 1)
                             .SetPortrait(Tools.getImage("SaberSage.png"))
                             .AddAbilities(Ability.Deathtouch, SigilCode.FamiliarA.ability)
@@ -1629,17 +1249,13 @@ namespace MagnificusMod
 
             List<GemType> list2 = new List<GemType>();
             list2.Add(GemType.Green);
-            List<Ability> list4 = new List<Ability>();
-            list4.Add(Ability.MoveBeside);
-            list4.Add(Ability.BuffNeighbours);
 
             CardInfo myCard = CardManager.New("mag", "mag_alchemist", "Alchemist", 0, 1, "A supporting one. It brews potions to empower your cards.")
-
-                    .SetCost(bloodCost: 0, gemsCost: list2)
-                    .SetPixelPortrait(Tools.getSprite("pixelportrait_alchemist.png"))
-                    .SetPortrait(Tools.getImage("alchemist.png"))
-                    .AddAbilities(list4[0], list4[1])
-                    .AddMetaCategories(list[0]);
+		.SetCost(bloodCost: 0, gemsCost: list2)
+		.SetPixelPortrait(Tools.getSprite("pixelportrait_alchemist.png"))
+		.SetPortrait(Tools.getImage("alchemist.png"))
+		.AddAbilities(Ability.MoveBeside, Ability.BuffNeighbours)
+		.AddMetaCategories(list[0]);
             myCard.temple = CardTemple.Wizard;
         }
 
@@ -1647,30 +1263,14 @@ namespace MagnificusMod
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
             list.Add(CardMetaCategory.Rare);
-            List<GemType> list2 = new List<GemType>();
-            list2.Add(GemType.Orange);
-            List<CardAppearanceBehaviour.Appearance> list3 = new List<CardAppearanceBehaviour.Appearance>();
-            list3.Add(CardAppearanceBehaviour.Appearance.RareCardBackground);
-            List<SpecialTriggeredAbility> list4 = new List<SpecialTriggeredAbility>();
-            list4.Add(SpecialTriggeredAbility.Daus);
-            List<Ability> list6 = new List<Ability>();
-            list6.Add(Ability.CreateBells);
 
-            string text = "mag_BellMage";
-            string text2 = "Chime Mage";
-            int num = 0;
-            int num2 = 2;
-            string text3 = "Its chime can prove to be quite annoying..";
-            List<Ability> list12 = list6;
-            List<CardAppearanceBehaviour.Appearance> list13 = list3;
-            CardInfo myCard = CardManager.New("mag", text, text2, num, num2, text3)
-
-                    .SetCost(bloodCost: 0, gemsCost: list2)
-                    .SetPortrait(Tools.getImage("mag_chimemage.png"))
-                    .AddSpecialAbilities(list4[0])
-                    .AddAbilities(list6[0], Ability.BuffNeighbours)
-                    .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
-                    .AddMetaCategories(list[0]);
+            CardInfo myCard = CardManager.New("mag", "mag_BellMage", "Chime Mage", 0, 1, "Its chime can prove to be quite annoying..")
+		.SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Orange} )
+		.SetPortrait(Tools.getImage("mag_chimemage.png"))
+		.AddSpecialAbilities(SpecialTriggeredAbility.Daus)
+		.AddAbilities(Ability.CreateBells, Ability.BuffNeighbours)
+		.AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
+		.AddMetaCategories(CardMetaCategory.Rare);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
 
@@ -1681,33 +1281,22 @@ namespace MagnificusMod
 
         public static void AddAlmondCookie()
         {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-            list.Add(CardMetaCategory.ChoiceNode);
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.LifeUpOmega.ability);
-
             CardInfo myCard = CardManager.New("mag", "mag_almondcookie", "Revivor", 0, 3, "It brings a mage back from the dead, at the cost of its own health.")
-
                                 .SetCost(bloodCost: 1)
                                 .SetPortrait(Tools.getImage("almond cookie.png"))
-                                .AddAbilities(list2[0])
-                                .AddMetaCategories(list[0]);
+                                .AddAbilities(SigilCode.LifeUpOmega.ability)
+                                .AddMetaCategories(CardMetaCategory.ChoiceNode);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.temple = CardTemple.Wizard;
         }
 
         public static void AddRuneMage()
         {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-            list.Add(CardMetaCategory.ChoiceNode);
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.SummonRunes.ability);
-
             CardInfo myCard = CardManager.New("mag", "mag_runemage", "Rune Mage", 1, 2, "It conjures explosive runes alongside it when summoned. Not a good idea, I must say.")
                                 .SetCost(bloodCost: 1)
                                 .SetPortrait(Tools.getImage("runemage.png"))
-                                .AddAbilities(list2[0])
-                                .AddMetaCategories(list[0]);
+                                .AddAbilities(SigilCode.SummonRunes.ability)
+                                .AddMetaCategories(CardMetaCategory.ChoiceNode);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.temple = CardTemple.Wizard;
         }
@@ -1757,18 +1346,12 @@ namespace MagnificusMod
 
         public static void AddSnipeSage()
         {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-            list.Add(CardMetaCategory.ChoiceNode);
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.Sniper);
-
             CardInfo myCard = CardManager.New("mag", "mag_snipesage", "Sniper Sage", 1, 1, "A mage whose training allows it to cast spells from afar.")
-
                                 .SetGemsCost(new List<GemType> { GemType.Orange })
                                 .SetPortrait(Tools.getImage("snipesage.png"))
                                 .SetPixelPortrait(Tools.getImage("pixelportrait_snipesage.png"))
-                                .AddAbilities(list2[0])
-                                .AddMetaCategories(list[0]);
+                                .AddAbilities(Ability.Sniper)
+                                .AddMetaCategories(CardMetaCategory.ChoiceNode);
             myCard.temple = CardTemple.Wizard;
         }
 
@@ -1776,14 +1359,12 @@ namespace MagnificusMod
         public static void AddRunes()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.Runic.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_runes", "Rune", 0, 1, "This is the last call, for alcohol.")
                                 .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
                                 .SetCost(bloodCost: 0)
                                 .SetPortrait(Tools.getImage("runeexplosive.png"))
-                                .AddAbilities(list2[0]);
+                                .AddAbilities(SigilCode.Runic.ability);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
         }
@@ -1791,13 +1372,11 @@ namespace MagnificusMod
         public static void AddFire()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.BuffEnemy);
 
             CardInfo myCard = CardManager.New("mag", "mag_orluflame", "Flame", 0, 1, "This is the last call, for alcohol.")
                                 .SetCost(bloodCost: 0)
                                 .SetPortrait(Tools.getImage("orluflame.png"))
-                                .AddAbilities(list2[0]);
+                                .AddAbilities(Ability.BuffEnemy);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
         }
@@ -1805,8 +1384,6 @@ namespace MagnificusMod
         public static void AddMoxRabbit()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.GainGemBlue);
 
             CardInfo myCard = CardManager.New("mag", "mag_moxrabbit", "Rabbit", 0, 1, "This is the last call, for alcohol.")
                                 .SetCost(bloodCost: 0)
@@ -1814,7 +1391,7 @@ namespace MagnificusMod
                                 .SetPortrait(Tools.getImage("moxrabbit.png"))
                                 .AddTraits(Trait.Gem)
                                 .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
-                                .AddAbilities(list2[0]);
+                                .AddAbilities(Ability.GainGemBlue);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
         }
@@ -1822,8 +1399,6 @@ namespace MagnificusMod
         public static void AddGreenMoxRabbit()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.GainGemGreen);
 
             CardInfo myCard = CardManager.New("mag", "greenmoxrabbit", "Rabbit", 0, 1, "This is the last call, for booze.")
                                 .SetCost(bloodCost: 0)
@@ -1831,7 +1406,7 @@ namespace MagnificusMod
                                 .SetPortrait(Tools.getImage("moxrabbitgreen.png"))
                                 .AddTraits(Trait.Gem)
                                 .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
-                                .AddAbilities(list2[0]);
+                                .AddAbilities(Ability.GainGemGreen);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
         }
@@ -1839,8 +1414,6 @@ namespace MagnificusMod
         public static void AddOrangeMoxRabbit()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(Ability.GainGemOrange);
 
             CardInfo myCard = CardManager.New("mag", "mag_orangemoxrabbit", "Rabbit", 0, 1, "This is the last call, for ale.")
                                 .SetCost(bloodCost: 0)
@@ -1848,7 +1421,7 @@ namespace MagnificusMod
                                 .SetPortrait(Tools.getImage("moxrabbitorange.png"))
                                 .AddTraits(Trait.Gem)
                                 .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
-                                .AddAbilities(list2[0]);
+                                .AddAbilities(Ability.GainGemOrange);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
         }
@@ -1902,7 +1475,7 @@ namespace MagnificusMod
 
             List<CardAppearanceBehaviour.Appearance> list3 = new List<CardAppearanceBehaviour.Appearance>();
             list3.Add(CardAppearanceBehaviour.Appearance.RareCardBackground);
-            CardInfo myCard = CardManager.New("mag", "mag_mastertriple1", "Master Magnus", 1, 1, "my name is.. Shake-Zula! The Mic rula! The Old Schoola! You want a trip? I'll bring it to ya...")
+            CardInfo myCard = CardManager.New("mag", "mag_mastertriple1", "Master Magnus", 1, 1, "Yo")
 
                     .SetPortrait(Tools.getImage("MasterMagnus_1.png"))
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Green })
@@ -1920,7 +1493,7 @@ namespace MagnificusMod
 
             List<CardAppearanceBehaviour.Appearance> list3 = new List<CardAppearanceBehaviour.Appearance>();
             list3.Add(CardAppearanceBehaviour.Appearance.RareCardBackground);
-            CardInfo myCard = CardManager.New("mag", "mag_mastertriple2", "Master Magnus", 2, 1, "Frylock yeah Im on top rock you like a cop, meatwad you're up next with your knock knock!")
+            CardInfo myCard = CardManager.New("mag", "mag_mastertriple2", "Master Magnus", 2, 1, "Yo")
 
                     .SetPortrait(Tools.getImage("MasterMagnus_2.png"))
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Orange })
@@ -1935,13 +1508,10 @@ namespace MagnificusMod
         public static void AddMasterMagnus3()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.MagGainGemTriple.ability);
-            list2.Add(Ability.MadeOfStone);
-            list2.Add(Ability.RandomAbility);
             List<CardAppearanceBehaviour.Appearance> list3 = new List<CardAppearanceBehaviour.Appearance>();
             list3.Add(CardAppearanceBehaviour.Appearance.RareCardBackground);
-            CardInfo myCard = CardManager.New("mag", "mag_mastertriple3", "Master Magnus", 2, 1, "Meatwad get the money, see. Meatwad get the honeys, G. ")
+
+            CardInfo myCard = CardManager.New("mag", "mag_mastertriple3", "Master Magnus", 2, 1, "Yo")
 
                     .SetPortrait(Tools.getImage("MasterMagnus_3.png"))
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Blue })
@@ -2314,59 +1884,6 @@ namespace MagnificusMod
             myCard.temple = CardTemple.Wizard;
         }
 
-
-        /*
-		public static void AddSharko()
-		{
-			List<CardMetaCategory> list = new List<CardMetaCategory>();
-			list.Add(CardMetaCategory.ChoiceNode);
-			List<GemType> list2 = new List<GemType>();
-			list2.Add(GemType.Blue);
-			List<Texture> list4 = new List<Texture>();
-			byte[] data = File.ReadAllBytes(Path.Combine(base.Info.Location.Replace("SigilCode.dll", ""), "blue mox.png"));
-			Texture2D texture2D = new Texture2D(2, 2);
-			texture2D.LoadImage(data);
-			list4.Add(texture2D);
-			List<Ability> list5 = new List<Ability>();
-			list5.Add(sharkoKick.ability);
-			Texture2D texture2D2 = Tools.getImage("sharko.png");
-			string text = "mag_sharko";
-			string text2 = "Sea Beast";
-			int num = 1;
-			int num2 = 2;
-			List<CardMetaCategory> list6 = list;
-			CardComplexity cardComplexity = CardComplexity.Simple;
-			CardTemple cardTemple = CardTemple.Nature;
-			string text3 = "One of Master Cephalo's sea beasts. This one has to be one of the strangest ones.";
-			bool flag = false;
-			int num3 = 0;
-			int num4 = 0;
-			int num5 = 0;
-			List<GemType> list7 = list2;
-			SpecialStatIcon specialStatIcon = SpecialStatIcon.None;
-			List<Tribe> list8 = null;
-			List<Trait> list9 = null;
-			List<SpecialTriggeredAbility> list10 = null;
-			List<Ability> list11 = list5;
-			EvolveParams evolveParams = null;
-			string text4 = null;
-			TailParams tailParams = null;
-			IceCubeParams iceCubeParams = null;
-			bool flag2 = false;
-			bool flag3 = false;
-			Texture2D texture2D3 = texture2D2;
-			List<Texture> list14 = list4;
-			CardInfo myCard = CardManager.New("mag", text, text2, num, num2, text3)
-					
-					.SetCost(bloodCost: 0, gemsCost: list2)
-					.SetPortrait(texture2D2)
-					.AddAbilities(list5[0])
-					.AddDecal(list4[0])
-					.AddMetaCategories(list[0]);
-						
-		}
-
-		*/
         public static void AddBGMox()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
@@ -2403,190 +1920,46 @@ namespace MagnificusMod
             myCard.temple = CardTemple.Wizard;
         }
 
-        public static void AddGoobert()
-        {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-            list.Add(CardMetaCategory.Rare);
-            List<GemType> list2 = new List<GemType>();
-            list2.Add(GemType.Green);
-            List<CardAppearanceBehaviour.Appearance> list3 = new List<CardAppearanceBehaviour.Appearance>();
-            list3.Add(CardAppearanceBehaviour.Appearance.RareCardBackground);
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.GoobertDebuff.ability);
-
-            string text = "mag_goobert";
-            string text2 = "Goobert";
-            int num = 1;
-            int num2 = 3;
-            List<CardMetaCategory> list6 = list;
-            CardComplexity cardComplexity = CardComplexity.Simple;
-            CardTemple cardTemple = CardTemple.Nature;
-            string text3 = "A replica of my goo mage.. Its loyalty is only matched by its suffering.";
-            bool flag = false;
-            int num3 = 0;
-            int num4 = 0;
-            int num5 = 0;
-            List<GemType> list7 = list2;
-            SpecialStatIcon specialStatIcon = SpecialStatIcon.None;
-            List<Tribe> list8 = null;
-            List<Trait> list9 = null;
-            List<SpecialTriggeredAbility> list10 = null;
-            List<Ability> list11 = list5;
-            EvolveParams evolveParams = null;
-            string text4 = null;
-            TailParams tailParams = null;
-            IceCubeParams iceCubeParams = null;
-            bool flag2 = false;
-
-            CardInfo myCard = CardManager.New("mag", text, text2, num, num2, text3)
-
-                    .SetCost(bloodCost: 0, gemsCost: list2)
-                    .SetPortrait(Tools.getImage("mag_goobert.png"))
-                    .AddAbilities(list5[0])
-                    .AddMetaCategories(list[0])
-                    .SetRare();
-            myCard.temple = CardTemple.Wizard;
-        }
         public static void AddBossExclusive()
         {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<CardAppearanceBehaviour.Appearance> list2 = new List<CardAppearanceBehaviour.Appearance>();
-            list2.Add(CardAppearanceBehaviour.Appearance.TerrainBackground);
-            List<CardAppearanceBehaviour.Appearance> list3 = new List<CardAppearanceBehaviour.Appearance>();
-            list3.Add(CardAppearanceBehaviour.Appearance.RareCardBackground);
-            List<Trait> list4 = new List<Trait>();
-            list4.Add(Trait.Uncuttable);
-            List<Trait> list5 = new List<Trait>();
-            list5.Add(Trait.Uncuttable);
-            list5.Add(Trait.Giant);
-            List<SpecialTriggeredAbility> list6 = new List<SpecialTriggeredAbility>();
-            list6.Add(SpecialTriggeredAbility.GiantCard);
-            List<Ability> list7 = new List<Ability>();
-            list7.Add(SigilCode.GoobertDebuff.ability);
-            List<Ability> list8 = new List<Ability>();
-            list8.Add(Ability.Sharp);
-            List<Ability> list9 = new List<Ability>();
-            list9.Add(SigilCode.Stimulation.ability);
-            List<Ability> list10 = new List<Ability>();
-            list10.Add(SigilCode.StimulationHP.ability);
-            list10.Add(Ability.WhackAMole);
-            List<Ability> list11 = new List<Ability>();
-            list11.Add(SigilCode.Stimulation.ability);
-            list11.Add(Ability.PreventAttack);
-            List<Ability> list12 = new List<Ability>();
-            list12.Add(SigilCode.ImprovedSteelTrap.ability);
-            List<Ability> list13 = new List<Ability>();
-            list13.Add(SigilCode.GoobertDebuff.ability);
-            list13.Add(Ability.WhackAMole);
-            List<Ability> list14 = new List<Ability>();
-            list14.Add(Ability.Sharp);
-            list14.Add(Ability.WhackAMole);
-            List<Ability> list15 = new List<Ability>();
-            list15.Add(SigilCode.Stimulation.ability);
-            list15.Add(Ability.WhackAMole);
-            List<Ability> list16 = new List<Ability>();
-            list16.Add(Ability.AllStrike);
-            list16.Add(Ability.Reach);
-            string text3 = "";
-            string text = "mag_goo";
-            string text2 = "Goo";
-            int num = 0;
-            int num2 = 1;
-            List<CardMetaCategory> list17 = list;
-
-            CardInfo myCard = CardManager.New("mag", text, text2, num, num2, text3)
-
+            CardInfo myCard = CardManager.New("mag", "mag_goo", "Goo", 0, 1, "")
                     .SetCost()
                     .SetPortrait(Tools.getImage("mag_goo.png"))
-                    .AddAbilities(list7[0])
+                    .AddAbilities(SigilCode.GoobertDebuff.ability)
                     .AddMetaCategories();
             myCard.metaCategories = new List<CardMetaCategory>();
-            CardInfo myCard2 = CardManager.New("mag", "mag_scarecrow", "Scarecrow", 1, 1, "")
 
+            CardInfo myCard2 = CardManager.New("mag", "mag_scarecrow", "Scarecrow", 1, 1, "")
                     .SetCost()
                     .SetPortrait(Tools.getImage("mag_scarecrow.png"))
                     .AddAbilities(SigilCode.MagDropSpear.ability)
                     .AddMetaCategories();
             myCard2.metaCategories = new List<CardMetaCategory>();
-            string text5 = "mag_BOSSspear";
-            string text6 = "Spear";
-            int num6 = 0;
-            int num7 = 1;
-            List<CardMetaCategory> list25 = list;
-            CardComplexity cardComplexity2 = CardComplexity.Simple;
-            CardTemple cardTemple2 = CardTemple.Nature;
-            string text7 = "";
-            bool flag4 = false;
-            int num8 = 0;
-            int num9 = 0;
-            int num10 = 0;
-            List<GemType> list26 = null;
-            SpecialStatIcon specialStatIcon2 = SpecialStatIcon.None;
-            List<Tribe> list27 = null;
-            List<Trait> list28 = null;
-            List<SpecialTriggeredAbility> list29 = null;
-            List<Ability> list30 = list8;
-            EvolveParams evolveParams2 = null;
-            string text8 = null;
-            TailParams tailParams2 = null;
-            IceCubeParams iceCubeParams2 = null;
-            bool flag5 = false;
-            bool flag6 = false;
-            CardInfo myCard3 = CardManager.New("mag", text5, text6, num6, num7, text3)
 
+            CardInfo myCard3 = CardManager.New("mag", "mag_BOSSspear", "Spear", 0, 1, "")
                     .SetCost()
                     .SetPortrait(Tools.getImage("mag_spear.png"))
-                    .AddAbilities(list8[0])
+                    .AddAbilities(Ability.Sharp)
                     .SetTraits(Trait.Terrain)
                     .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
                     .AddMetaCategories();
             myCard3.metaCategories = new List<CardMetaCategory>();
-            CardInfo myCard4 = CardManager.New("mag", "mag_triplescarecrow", "Scarecrow Twins", 2, 2, text3)
 
+            CardInfo myCard4 = CardManager.New("mag", "mag_triplescarecrow", "Scarecrow Twins", 2, 2, "")
                     .SetCost()
                     .SetPortrait(Tools.getImage("mag_threescarecrow.png"))
                     .AddAbilities(SigilCode.MagDropSpear.ability)
                     .AddMetaCategories();
             myCard4.metaCategories = new List<CardMetaCategory>();
-            List<GemType> gemcoststim = new List<GemType> { GemType.Blue };
-            CardInfo myCard5 = CardManager.New("mag", "mag_BOSSstimmage", "Stim Sage", 1, 2, text3)
 
-                    .SetCost(bloodCost: 0, gemsCost: gemcoststim)
-                    .SetPortrait(Tools.getImage("boss stimmage.png"))
-                    .AddAbilities(list9[0])
-                    .AddMetaCategories();
+            CardInfo myCard5 = CardManager.New("mag", "mag_BOSSstimmage", "Stim Sage", 1, 2, "")
+		.SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Blue })
+		.SetPortrait(Tools.getImage("boss stimmage.png"))
+		.AddAbilities(SigilCode.Stimulation.ability)
+		.AddMetaCategories();
             myCard5.metaCategories = new List<CardMetaCategory>();
-            string text9 = "mag_BOSSlonelymage";
-            string text10 = "Lonely Mage";
-            int num11 = 2;
-            int num12 = 9;
-            List<CardMetaCategory> list33 = list;
-            CardComplexity cardComplexity3 = CardComplexity.Simple;
-            CardTemple cardTemple3 = CardTemple.Nature;
-            string text11 = "";
-            bool flag7 = false;
-            int num13 = 0;
-            int num14 = 0;
-            int num15 = 0;
-            List<GemType> list34 = null;
-            SpecialStatIcon specialStatIcon3 = SpecialStatIcon.None;
-            List<Tribe> list35 = null;
-            List<Trait> list36 = null;
-            List<SpecialTriggeredAbility> list37 = null;
-            List<Ability> list38 = list10;
-            string text17 = "mag_BOSStrapspear";
-            string text18 = "Spear";
-            List<GemType> list50 = null;
-            SpecialStatIcon specialStatIcon5 = SpecialStatIcon.None;
-            List<Tribe> list51 = null;
-            List<Trait> list52 = null;
-            List<SpecialTriggeredAbility> list53 = null;
-            List<Ability> list54 = new List<Ability>();
-            EvolveParams evolveParams5 = null;
 
-            CardInfo myCard8 = CardManager.New("mag", text17, "Enchanted Spear", 0, 1, text3)
-
+            CardInfo myCard8 = CardManager.New("mag", "mag_BOSStrapspear", "Enchanted Spear", 0, 1, "")
                     .SetCost()
                     .SetPortrait(Tools.getImage("mag_enchspear.png"))
                     .SetTraits(Trait.Terrain)
@@ -2594,9 +1967,20 @@ namespace MagnificusMod
                     .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
                     .AddMetaCategories();
             myCard8.metaCategories = new List<CardMetaCategory>();
-
-            //NewCard.Add(text30, text31, num41, num42, list68, cardComplexity9, cardTemple9, text32, flag19, num43, num44, num45, list69, specialStatIcon9, list70, list5, list6, list60, null, null, null, null, null, null, false, false, list61, texture2D10, null, null, null, null, null, null, null, null, null);
         }
+
+        public static void AddSpearCard() // for the sigil
+        {
+            List<CardMetaCategory> list = new List<CardMetaCategory>();
+
+            CardInfo myCard = CardManager.New("mag", "mag_spear", "Spear", 0, 3, "ayo")
+                    .SetCost(bloodCost: 0)
+                    .SetPortrait(Tools.getImage("mag_spear.png"))
+                    .AddAbilities(Ability.Sharp);
+            myCard.metaCategories = list;
+            myCard.temple = CardTemple.Wizard;
+        }
+
 
         public static void AddPortraitMage()
         {
@@ -2623,20 +2007,13 @@ namespace MagnificusMod
         public static void AddHPspell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.HPSpell.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_hpspell", "Revitilization", 0, 1, "This spell casts several healing auras to all of your cards.")
-
                     .SetPortrait(Tools.getImage("health_spell.png"))
-                    .AddAbilities(list5[0])
+                    .AddAbilities(SigilCode.HPSpell.ability)
                     .SetBloodCost(0)
-                    .AddTraits(traits[0])
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddTraits(Trait.EatsWarrens)
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
@@ -2647,20 +2024,14 @@ namespace MagnificusMod
         public static void AddATKspell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.ATKSpell.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_atkspell", "Carnage", 0, 1, "This spell channels raw hellcow energy unto your cards.. Boosting their attack.")
 
                     .SetPortrait(Tools.getImage("attack_spell.png"))
-                    .AddAbilities(list5[0])
+                    .AddAbilities(SigilCode.ATKSpell.ability)
                     .SetBloodCost(1)
-                    .AddTraits(traits[0])
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddTraits(Trait.EatsWarrens)
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
@@ -2672,21 +2043,13 @@ namespace MagnificusMod
         public static void AddFrostspell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-            List<Texture> list4 = new List<Texture>();
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.FrostSpell.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_frostspell", "Blizzard", 0, 1, "Freeze over the battle with a mighty blizzard..")
-
                     .SetPortrait(Tools.getImage("spell of frost.png"))
-                    .AddAbilities(list5[0])
-                    .AddTraits(traits[0])
+                    .AddAbilities(SigilCode.FrostSpell.ability)
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
@@ -2697,22 +2060,13 @@ namespace MagnificusMod
         public static void AddWindspell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-            List<Texture> list4 = new List<Texture>();
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.WindSpell.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_windspell", "Cyclone", 0, 1, "This spell shall summon a whirlwind that boosts your cards into the air.")
-
                     .SetPortrait(Tools.getImage("spell of wind.png"))
-                    .AddAbilities(list5[0])
-                    .AddTraits(traits[0])
+                    .AddAbilities(SigilCode.WindSpell.ability)
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
-
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
@@ -2723,22 +2077,14 @@ namespace MagnificusMod
         public static void AddWaterspell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-            List<Texture> list4 = new List<Texture>();
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.WaterSpell.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_waterspell", "Flood", 0, 1, "When used, it will summon a tsunami that wipes away the sigils of every card on the board.")
-
                     .SetPortrait(Tools.getImage("spell of water.png"))
-                    .AddAbilities(list5[0])
-                    .AddTraits(traits[0])
+                    .AddAbilities(SigilCode.WaterSpell.ability)
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
 
-                    .AddAppearances(appearanceBehaviours[0]);
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
             myCard.SetExtendedProperty("ManaCost", true);
@@ -2748,17 +2094,13 @@ namespace MagnificusMod
         public static void AddTargetFlameSpell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
 
             CardInfo myCard = CardManager.New("mag", "mag_tarflamespell", "Engulf", 0, 1, "Set the whole battle ablaze, and watch it burn.")
-
                     .SetPortrait(Tools.getImage("spell of flame.png"))
                     .AddAbilities(SigilCode.Engulf.ability)
-                    .AddTraits(traits[0])
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
-
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
             myCard.SetExtendedProperty("ManaCost", true);
@@ -2767,25 +2109,13 @@ namespace MagnificusMod
         public static void AddMagnusspell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { Trait.Gem, Trait.EatsWarrens };
-
-            List<Texture> list4 = new List<Texture>();
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(Ability.GainGemGreen);
-            list5.Add(Ability.GainGemOrange);
-            list5.Add(Ability.GainGemBlue);
 
             CardInfo myCard = CardManager.New("mag", "mag_magnusspell", "Ethereal Gems", 0, 1, "A frail spirit of a late magnus mox.. Only sustains for a turn.")
-
-                    .SetPortrait(Tools.getImage("spell of magnus mox.png"))
-                    .AddAbilities(SigilCode.MagGainGemTriple.ability)
-                    .AddTraits(traits[0], traits[1])
-                    .SetBloodCost(0)
-
-                    .AddAppearances(appearanceBehaviours[0]);
+		.SetPortrait(Tools.getImage("spell of magnus mox.png"))
+		.AddAbilities(SigilCode.MagGainGemTriple.ability)
+		.AddTraits(Trait.Gem, Trait.EatsWarrens)
+		.SetBloodCost(0)
+		.AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.SetExtendedProperty("PhysicalSpell", true);
             myCard.metaCategories = list;
@@ -2794,22 +2124,13 @@ namespace MagnificusMod
         public static void AddVaseofgreed()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-            List<Texture> list4 = new List<Texture>();
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.VaseofGreed.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_vaseofgreed", "Vase of Greed", 0, 1, "The vase of greed.. Look at its smug face..")
-
                     .SetPortrait(Tools.getImage("vase of greed.png"))
-                    .AddAbilities(list5[0])
-                    .AddTraits(traits[0])
+                    .AddAbilities(SigilCode.VaseofGreed.ability)
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
-
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
@@ -2820,23 +2141,14 @@ namespace MagnificusMod
         public static void AddTrasmogification()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-            List<Texture> list4 = new List<Texture>();
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.GnomeSpell.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_gnomespell", "Gnomification", 0, 1, "Conjure a plain old garden gnome on the board..")
 
-                    .SetPortrait(Tools.getImage("trasmogification spell.png"))
                     .SetPixelPortrait(Tools.getSprite("pixelportrait_gnome.png"))
-                    .AddAbilities(list5[0])
-                    .AddTraits(traits[0])
+                    .AddAbilities(SigilCode.GnomeSpell.ability)
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
-
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
@@ -2846,19 +2158,14 @@ namespace MagnificusMod
         public static void AddCursedSkull()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-
 
             CardInfo myCard = CardManager.New("mag", "mag_cursedskull", "Cursed Skull", 0, 1, "Hmm, a cursed skull. Handle it with care.")
-
                     .SetPortrait(Tools.getImage("cursed skull.png"))
                     .AddAbilities(Ability.ExplodeOnDeath)
-                    .AddTraits(traits[0])
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
 
-                    .AddAppearances(appearanceBehaviours[0]);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }
@@ -2866,20 +2173,13 @@ namespace MagnificusMod
         public static void AddOrluSpell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.OrluInspiration.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_orluinspiration", "Inspiration", 0, 1, "A culmination of the great Master Orlu's essence.")
-
                     .SetPortrait(Tools.getImage("spell_orlusinsperation.png"))
-                    .AddAbilities(list5[0])
-                    .AddTraits(traits[0])
+                    .AddAbilities(SigilCode.OrluInspiration.ability)
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
-
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
@@ -2888,20 +2188,13 @@ namespace MagnificusMod
         public static void AddGoranjSpell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.GoranjRage.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_goranjrage", "Rage", 0, 1, "The embodiement of the tenacious Master Goranj.")
-
                     .SetPortrait(Tools.getImage("spell_goranjrage.png"))
-                    .AddAbilities(list5[0])
-                    .AddTraits(traits[0])
+                    .AddAbilities(SigilCode.GoranjRage.ability)
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
-
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
@@ -2911,20 +2204,13 @@ namespace MagnificusMod
         public static void AddBleeneSpell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.BleeneCalculus.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_bleenecalculus", "Calculus", 0, 1, "The spirit of the brave Master Bleene.")
-
                     .SetPortrait(Tools.getImage("spell_bleenecalculus.png"))
-                    .AddAbilities(list5[0])
-                    .AddTraits(traits[0])
+                    .AddAbilities(SigilCode.BleeneCalculus.ability)
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
-
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
@@ -2934,20 +2220,13 @@ namespace MagnificusMod
         public static void AddFireball()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-            List<Trait> traits = new List<Trait> { Trait.EatsWarrens };
-
-            List<Ability> list5 = new List<Ability>();
-            list5.Add(SigilCode.Fireball.ability);
 
             CardInfo myCard = CardManager.New("mag", "mag_fireball", "Fireball", 0, 1, "Conjure up a fireball, and shoot it towards your enemy.")
-
                     .SetPortrait(Tools.getImage("fireball.png"))
-                    .AddAbilities(list5[0])
-                    .AddTraits(traits[0])
+                    .AddAbilities(SigilCode.Fireball.ability)
+                    .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
-
-                    .AddAppearances(appearanceBehaviours[0]);
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
@@ -2966,7 +2245,7 @@ namespace MagnificusMod
             myCard.metaCategories = list;
         }
 
-        public static void AddPotion()
+        /*public static void AddPotion()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
             List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
@@ -2985,41 +2264,25 @@ namespace MagnificusMod
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", true);
             myCard.metaCategories = list;
-        }
+	    }*/
 
         public static void AddGnome()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { };
-            List<Texture> list4 = new List<Texture>();
-
-            List<Ability> list5 = new List<Ability>();
 
             CardInfo myCard = CardManager.New("mag", "mag_gnome", "Gnome", 0, 1, "joem")
                     .SetAffectedByTidalLock(true)
                     .SetPortrait(Tools.getImage("gnome.png"));
-            myCard.metaCategories = list;
-
             myCard.metaCategories = list;
         }
 
         public static void AddScubaGnome()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
-            List<CardAppearanceBehaviour.Appearance> appearanceBehaviours = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainLayout };
-
-            List<Trait> traits = new List<Trait> { };
-            List<Texture> list4 = new List<Texture>();
-
-            List<Ability> list5 = new List<Ability>();
 
             CardInfo myCard = CardManager.New("mag", "mag_scubagnome", "Scuba Gnome", 0, 1, "Huber")
                     .AddAbilities(Ability.Submerge)
                     .SetPortrait(Tools.getImage("gnomesubmerge.png"));
-            myCard.metaCategories = list;
-
             myCard.metaCategories = list;
         }
     }

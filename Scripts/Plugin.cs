@@ -110,7 +110,6 @@ namespace MagnificusMod
 
             //this.RemoveAll();
             Cards.ChangeSquirrel();
-            Cards.AddObelisk();
             Cards.AddAlmondCookie();
             Cards.AddAlchemist();
             Cards.AddBellMage();
@@ -260,6 +259,7 @@ namespace MagnificusMod
             Sigils.RageAbility();
             Sigils.CalculusAbility();
 
+	    // Spells
 
             Cards.AddHPspell();
             Cards.AddATKspell();
@@ -276,7 +276,7 @@ namespace MagnificusMod
             Cards.AddBleeneSpell();
             Cards.AddFireball();
 
-            Cards.AddPotion();
+            //           //Cards.AddPotion();
 
             Cards.AddSeniorSage();
             Cards.AddWhiteSmith();
@@ -298,6 +298,8 @@ namespace MagnificusMod
             Cards.AddEdaxioHead();
 
             Sigils.StrongPullAbility();
+
+	    // Solar system
 
             Cards.AddMoon();
             Cards.AddMoonShards();

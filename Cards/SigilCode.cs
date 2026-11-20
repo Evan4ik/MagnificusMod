@@ -258,16 +258,11 @@ namespace MagnificusMod
                 int attack = 0;
                 foreach (CardModificationInfo mod in base.Card.temporaryMods)
                 {
-                    bool flag = mod.singletonId == "stim";
-                    if (flag)
-                    {
+                    if (mod.singletonId == "stim")
                         attack = mod.attackAdjustment;
-                    }
                 }
-                List<CardModificationInfo>.Enumerator enumerator = default(List<CardModificationInfo>.Enumerator);
                 string title = base.Card.Info.name;
-                bool flag2 = base.Card.Attack < base.Card.Info.baseAttack + 4 || title == "mag_lonelymage" || (title == "mag_BOSSlonelymage2" && base.Card.Attack < 10) || (title == "mag_BOSSmagnificuslonelymage" && base.Card.Attack < 10);
-                if (flag2)
+                if (base.Card.Attack < base.Card.Info.baseAttack + 4 || title == "mag_lonelymage" || (title == "mag_BOSSlonelymage2" && base.Card.Attack < 10) || (title == "mag_BOSSmagnificuslonelymage" && base.Card.Attack < 10))
                 {
                     base.Card.Anim.StrongNegationEffect();
                     CardModificationInfo cardModificationInfo = new CardModificationInfo();
@@ -282,8 +277,6 @@ namespace MagnificusMod
             }
 
             public static Ability ability;
-
-            private CardModificationInfo mod;
         }
 
         public class StimulationHP : AbilityBehaviour
@@ -1491,11 +1484,8 @@ namespace MagnificusMod
             public override IEnumerator OnResolveOnBoard()
             {
                 List<CardSlot> list = Singleton<BoardManager>.Instance.PlayerSlotsCopy.FindAll((CardSlot x) => x.Card != null);
-                bool flag = !base.Card.slot.IsPlayerSlot;
-                if (flag)
-                {
+                if (!base.Card.slot.IsPlayerSlot)
                     list = Singleton<BoardManager>.Instance.opponentSlots.FindAll((CardSlot x) => x.Card != null);
-                }
                 yield return base.PreSuccessfulTriggerSequence();
                 CardModificationInfo mod = new CardModificationInfo();
                 mod.abilities.Add(Ability.Sharp);
@@ -1519,7 +1509,6 @@ namespace MagnificusMod
                         }
                     }
                 }
-                List<CardSlot>.Enumerator enumerator = default(List<CardSlot>.Enumerator);
                 yield return base.LearnAbility(0f);
                 yield break;
             }
@@ -1534,11 +1523,8 @@ namespace MagnificusMod
                 CardModificationInfo mod = new CardModificationInfo();
                 mod.abilities.Add(Ability.Sharp);
                 mod.healthAdjustment = 1;
-                bool flag = otherCard.Info.HasTrait(Trait.Gem);
-                if (flag)
-                {
+                if (otherCard.Info.HasTrait(Trait.Gem))
                     otherCard.AddTemporaryMod(mod);
-                }
                 yield return base.LearnAbility(0f);
                 yield break;
             }
@@ -1663,7 +1649,7 @@ namespace MagnificusMod
                 mod.abilities.Add(Ability.DeathShield);
                 foreach (CardSlot slot in list)
                 {
-                    if (slot.Card == null || slot.Card.Info.HasTrait(Trait.Gem))
+                    if (slot.Card == null || !slot.Card.Info.HasTrait(Trait.Gem) || slot.Card == base.Card)
 			continue;
 		    slot.Card.ResetShield();
 		    slot.Card.AddTemporaryMod(mod);
@@ -1676,20 +1662,17 @@ namespace MagnificusMod
 
             public override bool RespondsToOtherCardResolve(PlayableCard otherCard)
             {
-                return (otherCard.slot.IsPlayerSlot && base.Card.slot.IsPlayerSlot) || (base.Card.OpponentCard && otherCard.OpponentCard);
+                return otherCard != null && otherCard.slot.IsPlayerSlot == base.Card.slot.IsPlayerSlot && otherCard.Info.HasTrait(Trait.Gem);
             }
 
             public override IEnumerator OnOtherCardResolve(PlayableCard otherCard)
             {
                 CardModificationInfo mod = new CardModificationInfo();
                 mod.abilities.Add(Ability.DeathShield);
-                if (otherCard != null && otherCard.Info.HasTrait(Trait.Gem))
-                {
-                    otherCard.ResetShield();
-                    otherCard.AddTemporaryMod(mod);
-                    otherCard.Status.hiddenAbilities.Remove(Ability.DeathShield);
-                    otherCard.RenderCard();
-                }
+		otherCard.ResetShield();
+		otherCard.AddTemporaryMod(mod);
+		otherCard.Status.hiddenAbilities.Remove(Ability.DeathShield);
+		otherCard.RenderCard();
                 yield return base.LearnAbility(0f);
                 yield break;
             }

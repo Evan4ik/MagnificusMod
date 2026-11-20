@@ -597,7 +597,6 @@ namespace MagnificusMod
                     {
                         VARIABLE.ExitBoard(0.3f, new Vector3(-1f, -1f, 6f));
                     }
-                    List<SelectableCard>.Enumerator enumerator = default(List<SelectableCard>.Enumerator);
                     component.gameObject.GetComponent<BoxCollider>().enabled = true;
                     component.Initialize(component.Info, new Action<SelectableCard>(this.cardpickingupscropt), null, false, null);
                     this.confirmStone.Enter();
@@ -2225,7 +2224,6 @@ namespace MagnificusMod
                 {
                     VARIABLE.ExitBoard(0.3f, new Vector3(-1f, -1f, 6f));
                 }
-                List<SelectableCard>.Enumerator enumerator = default(List<SelectableCard>.Enumerator);
                 component.gameObject.GetComponent<BoxCollider>().enabled = true;
                 component.Initialize(component.Info, new Action<SelectableCard>(this.tookCardWingMan), null, false, null);
                 this.confirmStone.Enter();
@@ -2823,7 +2821,7 @@ namespace MagnificusMod
             {
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default);
                 component.ExitBoard(0.3f, new Vector3(0f, 0f, -6f));
-                potion.ExitBoard(0.3f, new Vector3(0f, 0f, -6f));
+                //potion.ExitBoard(0.3f, new Vector3(0f, 0f, -6f));
                 RunState.Run.playerDeck.RemoveCard(component.Info);
                 Tween.LocalPosition(Singleton<DeckSpellBook>.Instance.transform, new Vector3(0.75f, 5.65f, -7f), 0.55f, 0.35f, Tween.EaseInOut);
                 base.StartCoroutine(this.NodeOutroSequence());
@@ -2865,7 +2863,7 @@ namespace MagnificusMod
                 }
             }
 
-            public SelectableCard potion;
+            //public SelectableCard potion;
 
 
             public IEnumerator spawnCards()
@@ -3317,7 +3315,6 @@ namespace MagnificusMod
                 GameObject.Find("TESTSTONE").transform.Find("Anim").Find("model").Find("ConfirmButton").Find("Quad").gameObject.GetComponent<MeshRenderer>().material.mainTexture = (Resources.Load("art/cards/copycard_button") as Texture2D);
                 GameObject.Find("TESTSTONE").AddComponent<BoxCollider>().size = new Vector3(1.4f, 0.2f, 2.1f);
                 Tween.Position(GameObject.Find("TESTSTONE").transform, new Vector3(table.transform.position.x, 14.75f, -2.6f + table.transform.position.z), 0.15f, 0.1f, null, Tween.LoopType.None, null, null, true);
-                List<SelectableCard>.Enumerator enumerator = default(List<SelectableCard>.Enumerator);
                 component.gameObject.GetComponent<BoxCollider>().enabled = true;
                 component.Initialize(component.Info, new Action<SelectableCard>(this.cardpickingupscropt), null, false, null);
                 this.confirmStone.Enter();
@@ -4072,7 +4069,6 @@ namespace MagnificusMod
                     {
                         VARIABLE.ExitBoard(0.3f, new Vector3(0.5662f, 4.999f, 2.12f));
                     }
-                    List<SelectableCard>.Enumerator enumerator = default(List<SelectableCard>.Enumerator);
                     this.confirmStone.Enter();
                     float onex = component.Info.HasTrait(Trait.EatsWarrens) ? 0.25f : -0.4f;
                     GameObject.Find("TESTSTONE").transform.localPosition = new Vector3(onex, 10, -2.3f);
