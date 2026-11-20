@@ -333,7 +333,7 @@ namespace MagnificusMod
 
             public override bool RespondsToOtherCardDie(PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer)
             {
-                return base.Card.OnBoard && deathSlot.Card != null && deathSlot.Card.OpponentCard == base.Card.OpponentCard && deathSlot.Card != base.Card && !card.HasTrait(Trait.EatsWarrens);
+                return base.Card.OnBoard && deathSlot.Card != null && deathSlot.Card.OpponentCard == base.Card.OpponentCard && deathSlot.Card != base.Card && !card.HasTrait(Trait.EatsWarrens) && !card.HasTrait(Trait.Gem);
             }
 
             public override IEnumerator OnOtherCardDie(PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer)
@@ -533,6 +533,32 @@ namespace MagnificusMod
                 yield return base.PreSuccessfulTriggerSequence();
                 yield return new WaitForSeconds(0.1f);
                 base.Card.Anim.PlaySacrificeParticles();
+                if (Singleton<CardDrawPiles>.Instance.Deck.cards.Count > 0)
+                {
+                    yield return Singleton<CardDrawPiles>.Instance.DrawCardFromDeck(null, null);
+                }
+                this.currentlyResurrectingCards.Clear();
+                yield return Singleton<CardDrawPiles3D>.Instance.pile.DestroyCards(0.5f);
+                Singleton<CardDrawPiles>.Instance.Deck.cards = this.originalDeckCards;
+                yield return Singleton<CardDrawPiles3D>.Instance.pile.SpawnCards(this.originalDeckCards.Count, 0.5f);
+                yield return base.LearnAbility(0.5f);
+                Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
+                yield break;
+            }
+
+            public override bool RespondsToDie(bool wasSacrifice, PlayableCard killer)
+            {
+                return base.Card.OnBoard;
+            }
+
+            public override IEnumerator OnDie(bool wasSacrifice, PlayableCard killer)
+            {
+                if (this.originalDeckCards == null)
+                {
+                    this.originalDeckCards = Singleton<CardDrawPiles>.Instance.Deck.cards;
+                }
+                yield return base.PreSuccessfulTriggerSequence();
+                yield return new WaitForSeconds(0.1f);
                 if (Singleton<CardDrawPiles>.Instance.Deck.cards.Count > 0)
                 {
                     yield return Singleton<CardDrawPiles>.Instance.DrawCardFromDeck(null, null);
@@ -1099,7 +1125,7 @@ namespace MagnificusMod
 
             public static StatIconManager.FullStatIcon InitStatIconAndAbility()
             {
-                AbilityInfo KillSquide = AbilityManager.New(Plugin.PluginGuid, "Murder Power", "The value represented with this sigil will be equal the total amount of power on the opponents board.", typeof(SigilCode.KillSquid), Tools.getImage("killsquid_icon.png"))
+                AbilityInfo KillSquide = AbilityManager.New(Plugin.PluginGuid, "Counter Power", "The value represented with this sigil will be equal the total amount of power on the opponents board.", typeof(SigilCode.KillSquid), Tools.getImage("killsquid_icon.png"))
                     .SetDefaultPart1Ability()
                     .SetIcon(Tools.getImage("killsquid_icon.png"));
                 KillSquide.powerLevel = 10;
@@ -1108,7 +1134,7 @@ namespace MagnificusMod
                 StatIconInfo info = ScriptableObject.CreateInstance<StatIconInfo>();
                 info.appliesToAttack = true;
                 info.appliesToHealth = false;
-                info.rulebookName = "Murder Power";
+                info.rulebookName = "Counter Power";
                 info.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook };
                 info.rulebookDescription =
                     "The value represented with this sigil will be equal to half the total amount of power on your board.";
@@ -1140,7 +1166,7 @@ namespace MagnificusMod
             }
 
             public static StatIconManager.FullStatIcon InitStatIconAndAbility()
-            {
+            {// TODO make base spellbook smaller
                 AbilityInfo SpellPowere = AbilityManager.New(Plugin.PluginGuid, "Spell Power", "The value represented with this sigil will be equal to total amount of spells played during this current dungeon.", typeof(SigilCode.SpellPower), Tools.getImage("spellpower.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("spellpower.png"));
@@ -1175,7 +1201,7 @@ namespace MagnificusMod
             public override SpecialStatIcon IconType => FullStatIcon.Id;
 
             public override int[] GetStatValues()
-            {
+            { // TODO implement per turn
                 int[] array = new int[2];
                 int hp = base.PlayableCard.slot.IsPlayerSlot ? Singleton<MagnificusLifeManager>.Instance.playerLife : Singleton<MagnificusLifeManager>.Instance.opponentLife;
                 float damage = 10 - hp;
@@ -1189,7 +1215,7 @@ namespace MagnificusMod
 
             public static StatIconManager.FullStatIcon InitStatIconAndAbility()
             {
-                AbilityInfo BPowere = AbilityManager.New(Plugin.PluginGuid, "Counterbattery Power", "The value represented with this sigil will be equal to the amount of damage taken by you this battle, divided by two.", typeof(SigilCode.CounterBatteryPower), Tools.getImage("spellpower.png"))
+                AbilityInfo BPowere = AbilityManager.New(Plugin.PluginGuid, "Retaliation Power", "The value represented with this sigil will be equal to the amount of damage taken by you this turn.", typeof(SigilCode.CounterBatteryPower), Tools.getImage("spellpower.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("batterypower.png"));
                 BPowere.powerLevel = 10;
@@ -1198,10 +1224,10 @@ namespace MagnificusMod
                 StatIconInfo info = ScriptableObject.CreateInstance<StatIconInfo>();
                 info.appliesToAttack = true;
                 info.appliesToHealth = false;
-                info.rulebookName = "Counterbattery Power";
+                info.rulebookName = "Retaliation Power";
                 info.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook };
                 info.rulebookDescription =
-                    "The value represented with this sigil will be equal to the amount of damage taken by you this battle, divided by two.";
+                    "The value represented with this sigil will be equal to the amount of damage taken by you this turn.";
                 info.gbcDescription = BPowere.ability.ToString();
 
                 info.iconGraphic = Tools.getImage("batterypower.png");
@@ -1251,11 +1277,9 @@ namespace MagnificusMod
                 yield return new WaitForSeconds(0.1f);
                 yield return base.LearnAbility(0.5f);
                 this.currentlyResurrectingCards.Clear();
-                bool flag = base.Card != null && !base.Card.Dead;
-                if (flag)
+                if (base.Card != null && !base.Card.Dead)
                 {
-                    bool flag2 = !SaveManager.SaveFile.IsPart2;
-                    if (flag2)
+                    if (!SaveManager.SaveFile.IsPart2)
                     {
                         Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, false);
                         yield return new WaitForSeconds(0.1f);
@@ -1273,8 +1297,7 @@ namespace MagnificusMod
                         base.Card.AddTemporaryMod(mod);
                     }
                     yield return base.LearnAbility(0.25f);
-                    bool flag3 = !SaveManager.SaveFile.IsPart2;
-                    if (flag3)
+                    if (!SaveManager.SaveFile.IsPart2)
                     {
                         yield return new WaitForSeconds(0.1f);
                     }
@@ -2370,16 +2393,26 @@ namespace MagnificusMod
 
             public override bool RespondsToUpkeep(bool playerUpkeep)
             {
-                return playerUpkeep;
+                return playerUpkeep && base.Card != null && !base.Card.Dead;
             }
 
             public override IEnumerator OnUpkeep(bool playerUpkeep)
             {
-                if (!base.Card.Dead)
-                {
-                    ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.FadingMox);
-                    yield return base.Card.Die(false);
-                }
+                yield return base.PreSuccessfulTriggerSequence();
+                yield return new WaitForSeconds(0.1f);
+                yield return base.LearnAbility(0.5f);
+		CardModificationInfo mod = new CardModificationInfo();
+		mod.healthAdjustment = -1;
+		int predict = base.Card.Health - 1;
+		if (predict <= 0)
+		{
+		    yield return base.Card.Die(false);
+
+		}
+		else
+		{
+		    base.Card.AddTemporaryMod(mod);
+		}
                 yield break;
             }
 

@@ -47,7 +47,6 @@ namespace MagnificusMod
         {
             //Achievements.addAchievements();
             WallTextures.getImages();
-            base.Logger.LogInfo("Loaded MagnificusMod!");
 
             Plugin.Directory = base.Info.Location.Replace("MagnificusMod.dll", "");
             Harmony harmony = new Harmony("silenceman.inscryption.magnificusmod");
@@ -112,7 +111,6 @@ namespace MagnificusMod
             Cards.ChangeSquirrel();
             Cards.AddAlmondCookie();
             Cards.AddAlchemist();
-            Cards.AddBellMage();
             Cards.AddBlueMage();
             Cards.AddBlueSporeMage();
             //Cards.AddBoneSquid();
@@ -148,12 +146,8 @@ namespace MagnificusMod
             Cards.AddGOMox();
             Cards.AddBGMox();
             Cards.AddBOMox();
-            Cards.AddMasterGO();
-            Cards.AddMasterBG();
-            Cards.AddMasterOB();
             Cards.AddMagnusMox();
             Cards.AddSapphireMech();
-            Cards.AddMidasCard();
             Cards.AddJoker();
 
             Cards.AddMasterMagnus();
@@ -165,7 +159,6 @@ namespace MagnificusMod
             Cards.AddRubyMox();
             Cards.AddSapphireMox();
             Cards.AddStimMage();
-            Cards.AddStimMachine();
             Cards.AddSkeleMagus();
             Cards.AddSkeleSage();
             Cards.AddSpearCard();
@@ -183,9 +176,7 @@ namespace MagnificusMod
             Cards.AddPortraitMage();
 
             Cards.ChangeStinkbug();
-            Cards.ChangeOuroboros();
             Cards.AddDruid();
-            Cards.ChangePackrat();
             //Cards.ChangeAmalgam();
             Cards.AddBossExclusive();
             Cards.AddBossValkyrie();
@@ -222,10 +213,8 @@ namespace MagnificusMod
             Cards.AddAstralSorcererProjection();
             Cards.AddAstralProjector();
             Cards.AddGemboundRipper();
-            Cards.AddMoxMage();
             Cards.AddErraticScholar();
             Cards.AddValkyrie();
-            Cards.AddPrismaticShards();
             Cards.AddTutorWorm();
             Cards.AddRubyMenace();
             Cards.AddBleenesMonster();
@@ -278,7 +267,6 @@ namespace MagnificusMod
 
             //           //Cards.AddPotion();
 
-            Cards.AddSeniorSage();
             Cards.AddWhiteSmith();
             Cards.AddPuppeteer();
             Cards.AddGrazer();
@@ -286,11 +274,26 @@ namespace MagnificusMod
             Cards.AddTeaMage();//brewery
             Cards.AddSodaMage();
             Cards.AddMasterKraken();
+            Cards.AddBleenehound();
+
+	    // Rare Cards
 
             Cards.AddChaosMage();
+            Cards.AddGemifyMage();
+            Cards.AddMoxMage();
             Cards.AddPheonix();
-            Cards.AddBleenehound();
+            Cards.AddMidasCard();
+            Cards.AddPrismaticShards();
+            Cards.AddBellMage();
+	    Cards.AddBell();
+            Cards.ChangeOuroboros();
+            Cards.ChangePackrat();
+            Cards.AddMasterGO();
+            Cards.AddMasterBG();
+            Cards.AddMasterOB();
             Cards.AddFire();
+
+	    // Edaxio
 
             Cards.AddEdaxioLegs();
             Cards.AddEdaxioTorso();
@@ -343,6 +346,29 @@ namespace MagnificusMod
             ControlsHintFrames[2] = Tools.getSprite("controlshint_qe.png");
             ControlsHintFrames[3] = Tools.getSprite("controlshint_qe_faded.png");
 
+            base.Logger.LogInfo("=====================================");
+	    base.Logger.LogInfo("         #######                     ");
+	    base.Logger.LogInfo("      #############                  ");
+	    base.Logger.LogInfo("    #################                ");
+	    base.Logger.LogInfo("    ***###############               ");
+	    base.Logger.LogInfo("   #####  ***#########     ###       ");
+	    base.Logger.LogInfo("    ###   *++**####**++*######       ");
+	    base.Logger.LogInfo("          *++++****+++**######       ");
+	    base.Logger.LogInfo("    ###  ##**+++++*****#####         ");
+	    base.Logger.LogInfo("    #########*****#########          ");
+	    base.Logger.LogInfo("      #############                  ");
+	    base.Logger.LogInfo("                                     ");
+	    base.Logger.LogInfo("                       @@@@@@@@      ");
+	    base.Logger.LogInfo("                     @@@@@   @@@@    ");
+	    base.Logger.LogInfo("         @@@@@@@@@   @@@@@   @@@@    ");
+	    base.Logger.LogInfo("       @@@@   @@@@@    @@@@@@@@@     ");
+	    base.Logger.LogInfo("       @@@@   @@@@@                  ");
+	    base.Logger.LogInfo("         @@@@@@@@@                   ");
+	    base.Logger.LogInfo("                                     ");
+	    base.Logger.LogInfo("                                     ");
+            base.Logger.LogInfo("              Welcome to             ");
+            base.Logger.LogInfo("       Magnificus' Magickal Mod!     ");
+            base.Logger.LogInfo("=====================================");
         }
         public static bool specialBossSequence = false;
 

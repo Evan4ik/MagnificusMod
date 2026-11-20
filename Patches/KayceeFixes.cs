@@ -327,6 +327,24 @@ namespace MagnificusMod
 
             public static AscensionChallenge PaintedSigils { get; private set; }
 
+	    private static AscensionChallengeInfo CreateChallengeInfo(
+		AscensionChallenge challengeType,
+		string title,
+		string description,
+		Sprite iconSprite,
+		Sprite activatedSprite,
+		int pointValue)
+	    {
+		var info = ScriptableObject.CreateInstance<AscensionChallengeInfo>();
+		info.challengeType = challengeType;
+		info.title = title;
+		info.description = description;
+		info.iconSprite = iconSprite;
+		info.activatedSprite = activatedSprite;
+		info.pointValue = pointValue;
+		return info;
+	    }
+
             [HarmonyPatch(typeof(AscensionIconInteractable), "AssignInfo")]
             [HarmonyPostfix]
             private static void ColorsPlease(ref AscensionIconInteractable __instance, AscensionChallengeInfo info)
@@ -356,123 +374,110 @@ namespace MagnificusMod
                 ChallengeManagement.MasterMagnus = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "MasterMagnus");
                 ChallengeManagement.MasterBosses = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "MasterBosses");
                 ChallengeManagement.PatchedChallengesReference = new Dictionary<AscensionChallenge, AscensionChallengeInfo>();
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.NoHook, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.RandomSidedeck,
-                    title = "Blank Mox",
-                    description = "Your sidedeck's mox is completely random.",
-                    iconSprite = Tools.getSprite("challenge_randommox.png"),
-                    activatedSprite = Tools.getSprite("challenge_base_active.png"),
-                    pointValue = 15
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.LessConsumables, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.WeakBleach,
-                    title = "Weaker Bleach",
-                    description = "The Bleaching Event can no longer remove negative sigils.",
-                    iconSprite = Tools.getSprite("challenge_bleach.png"),
-                    activatedSprite = Tools.getSprite("challenge_base_active.png"),
-                    pointValue = 10
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.StartingDamage, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.TurnWipeout,
-                    title = "Turn Wipeout",
-                    description = "When you ring the bell past turn 6 (12 on bosses) you take 1 damage.",
-                    iconSprite = Tools.getSprite("challenge_turnwipeout.png"),
-                    activatedSprite = Tools.getSprite("challenge_morehpopponent_active.png"),
-                    pointValue = 20
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.BossTotems, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.MoreHpOpponent,
-                    title = "Stronger Opponent",
-                    description = "Your battle opponent starts with 5 extra health points.",
-                    iconSprite = Tools.getSprite("challenge_morehpopponent.png"),
-                    activatedSprite = Tools.getSprite("challenge_morehpopponent_active.png"),
-                    pointValue = 15
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.NoClover, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.ItemSpells,
-                    title = "Tiny Spellbook",
-                    description = "Your spellbook can only hold 4 spells instead of 8.",
-                    iconSprite = Tools.getSprite("challenge_itemspells.png"),
-                    activatedSprite = Tools.getSprite("challenge_base_active.png"),
-                    pointValue = 10
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.ExpensivePelts, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.DyingBreath,
-                    title = "Displeased Spirits",
-                    description = "The enchanted grounds will always be displeased.",
-                    iconSprite = Tools.getSprite("challenge_dyingbreath.png"),
-                    activatedSprite = Tools.getSprite("challenge_base_active.png"),
-                    pointValue = 15
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.AllTotems, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.ShieldedMox,
-                    title = "Armored Shell",
-                    description = "Your opponent cant take more than 4 damage per turn.",
-                    iconSprite = Tools.getSprite("challenge_shieldedmox.png"),
-                    activatedSprite = Tools.getSprite("challenge_base_active.png"),
-                    pointValue = 20
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.WeakStarterDeck, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.IronMaiden,
-                    title = "Iron Maiden",
-                    description = "Your Side Deck gems have 2 health, but they take 1 damage every turn.",
-                    iconSprite = Tools.getSprite("challenge_ironmaiden.png"),
-                    activatedSprite = Tools.getSprite("challenge_base_active.png"),
-                    pointValue = 30
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.LessLives, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.PaintedSigils,
-                    title = "Magickal Paint",
-                    description = "Queued cards will occasionally get additional sigils painted on them.",
-                    iconSprite = Tools.getSprite("challenge_paintedsigils.png"),
-                    activatedSprite = Tools.getSprite("challenge_paintedsigils_active.png"),
-                    pointValue = 25
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.SubmergeSquirrels, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.FadingMox,
-                    title = "Fleeting Life",
-                    description = "You have 75 health, but it does not replenish inbetween battles.",
-                    iconSprite = Tools.getSprite("challenge_fadingmox.png"),
-                    activatedSprite = Tools.getSprite("challenge_fadingmox_active.png"),
-                    pointValue = 30
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.GrizzlyMode, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.MasterMagnus,
-                    title = "Intrusive Presence",
-                    description = "An unwelcome prescence will follow you into card battles.",
-                    iconSprite = Tools.getSprite("challenge_2lives.png"),
-                    activatedSprite = Tools.getSprite("challenge_2lives_active.png"),
-                    pointValue = 40
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.FinalBoss, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.MasterBosses,
-                    title = "Master Bosses",
-                    description = "Every bossfight is replaced with one of the Mox Masters.",
-                    iconSprite = Tools.getSprite("challenge_masterbosses.png"),
-                    activatedSprite = Tools.getSprite("challenge_base_active.png"),
-                    pointValue = 50
-                });
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.NoBossRares, new AscensionChallengeInfo
-                {
-                    challengeType = ChallengeManagement.GemDependantDeck,
-                    title = "Gem Dependant Starters",
-                    description = "Cards in your starting deck have the gem dependant sigil.",
-                    iconSprite = Tools.getSprite("challenge_gemdependant.png"),
-                    activatedSprite = Tools.getSprite("challenge_base_active.png"),
-                    pointValue = 20
-                });
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.NoHook, CreateChallengeInfo(
+								       ChallengeManagement.RandomSidedeck,
+								       "Blank Mox",
+								       "Your sidedeck's mox is completely random.",
+								       Tools.getSprite("challenge_randommox.png"),
+								       Tools.getSprite("challenge_base_active.png"),
+								       15
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.LessConsumables, CreateChallengeInfo(
+								       ChallengeManagement.WeakBleach,
+								       "Weaker Bleach",
+								       "The Bleaching Event can no longer remove negative sigils.",
+								       Tools.getSprite("challenge_bleach.png"),
+								       Tools.getSprite("challenge_base_active.png"),
+								       10
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.StartingDamage, CreateChallengeInfo(
+								       ChallengeManagement.TurnWipeout,
+								       "Turn Wipeout",
+								       "When you ring the bell past turn 6 (12 on bosses) you take 1 damage.",
+								       Tools.getSprite("challenge_turnwipeout.png"),
+								       Tools.getSprite("challenge_morehpopponent_active.png"),
+								       20
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.BossTotems, CreateChallengeInfo(
+								       ChallengeManagement.MoreHpOpponent,
+								       "Stronger Opponent",
+								       "Your battle opponent starts with 5 extra health points.",
+								       Tools.getSprite("challenge_morehpopponent.png"),
+								       Tools.getSprite("challenge_morehpopponent_active.png"),
+								       15
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.NoClover, CreateChallengeInfo(
+								       ChallengeManagement.ItemSpells,
+								       "Tiny Spellbook",
+								       "Your spellbook can only hold 4 spells instead of 8.",
+								       Tools.getSprite("challenge_itemspells.png"),
+								       Tools.getSprite("challenge_base_active.png"),
+								       10
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.ExpensivePelts, CreateChallengeInfo(
+								       ChallengeManagement.DyingBreath,
+								       "Displeased Spirits",
+								       "The enchanted grounds will always be displeased.",
+								       Tools.getSprite("challenge_dyingbreath.png"),
+								       Tools.getSprite("challenge_base_active.png"),
+								       15
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.AllTotems, CreateChallengeInfo(
+								       ChallengeManagement.ShieldedMox,
+								       "Armored Shell",
+								       "Your opponent cant take more than 4 damage per turn.",
+								       Tools.getSprite("challenge_shieldedmox.png"),
+								       Tools.getSprite("challenge_base_active.png"),
+								       20
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.WeakStarterDeck, CreateChallengeInfo(
+								       ChallengeManagement.IronMaiden,
+								       "Iron Maiden",
+								       "Your Side Deck gems have 2 health, but they take 1 damage every turn.",
+								       Tools.getSprite("challenge_ironmaiden.png"),
+								       Tools.getSprite("challenge_base_active.png"),
+								       30
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.LessLives, CreateChallengeInfo(
+								       ChallengeManagement.PaintedSigils,
+								       "Magickal Paint",
+								       "Queued cards will occasionally get additional sigils painted on them.",
+								       Tools.getSprite("challenge_paintedsigils.png"),
+								       Tools.getSprite("challenge_paintedsigils_active.png"),
+								       25
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.SubmergeSquirrels, CreateChallengeInfo(
+								       ChallengeManagement.FadingMox,
+								       "Fleeting Life",
+								       "You have 75 health, but it does not replenish inbetween battles.",
+								       Tools.getSprite("challenge_fadingmox.png"),
+								       Tools.getSprite("challenge_fadingmox_active.png"),
+								       30
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.GrizzlyMode, CreateChallengeInfo(
+								       ChallengeManagement.MasterMagnus,
+								       "Intrusive Presence",
+								       "An unwelcome prescence will follow you into card battles.",
+								       Tools.getSprite("challenge_2lives.png"),
+								       Tools.getSprite("challenge_2lives_active.png"),
+								       40
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.FinalBoss, CreateChallengeInfo(
+								       ChallengeManagement.MasterBosses,
+								       "Master Bosses",
+								       "Every bossfight is replaced with one of the Mox Masters.",
+								       Tools.getSprite("challenge_masterbosses.png"),
+								       Tools.getSprite("challenge_base_active.png"),
+								       50
+                ));
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.NoBossRares, CreateChallengeInfo(
+								       ChallengeManagement.GemDependantDeck,
+								       "Gem Dependant Starters",
+								       "Cards in your starting deck have the gem dependant sigil.",
+								       Tools.getSprite("challenge_gemdependant.png"),
+								       Tools.getSprite("challenge_base_active.png"),
+								       20
+                ));
                 ChallengeManagement.ValidChallenges = new List<AscensionChallenge>
                 {
                     ChallengeManagement.RandomSidedeck,

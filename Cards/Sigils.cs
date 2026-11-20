@@ -81,7 +81,7 @@ namespace MagnificusMod
 
         public static void BoneMarrows()
         {
-            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Bone Marrow", "When one of your cards perishes, a card bearing this sigil gains 1 power, maxing out at 5.", typeof(SigilCode.BoneMarrow), Tools.getImage("bonemarrow.png"))
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Bone Marrow", "When one of your non-gem cards perishes, a card bearing this sigil gains 1 power, maxing out at 5.", typeof(SigilCode.BoneMarrow), Tools.getImage("bonemarrow.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("bonemarrow.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
@@ -112,7 +112,7 @@ namespace MagnificusMod
 
         public static void Bleene()
         {
-            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Dead Draw", "When a non-gem card dies, draw a card from your deck.", typeof(SigilCode.BleeneDraw), Tools.getImage("mag_bleeneability.png"))
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Dead Draw", "When one of your non-gem cards dies, draw a card from your deck.", typeof(SigilCode.BleeneDraw), Tools.getImage("mag_bleeneability.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("mag_bleeneability.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
@@ -369,7 +369,7 @@ namespace MagnificusMod
 
         public static void Fading()
         {
-            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Fading", "A card bearing this sigil will perish at the end of the turn.", typeof(SigilCode.FadingA), Tools.getImage("fading.png"))
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Fading", "A card bearing this sigil will lose 1 health at the end of each turn.", typeof(SigilCode.FadingA), Tools.getImage("fading.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("fading.png"));
             newAbility.powerLevel = -4;

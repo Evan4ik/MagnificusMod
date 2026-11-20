@@ -605,12 +605,12 @@ namespace MagnificusMod
             myCard.temple = CardTemple.Wizard;
         }
 
-        public static void AddSeniorSage()
-        {
+        public static void AddGemifyMage()
+        { // TODO gemify mechanic
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.Rare };
             List<GemType> gemCost = new List<GemType> { GemType.Green, GemType.Green };
 
-            CardInfo myCard = CardManager.New("mag", "mag_srsage", "Senior Sage", 2, 1, "A Junior Sage that has mastered the art of Magicks.")
+            CardInfo myCard = CardManager.New("mag", "mag_gemificator", "Gemificator", 1, 2, "TODO")
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
                     .SetPortrait(Tools.getImage("two wiz.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
@@ -1259,12 +1259,12 @@ namespace MagnificusMod
             myCard.temple = CardTemple.Wizard;
         }
 
-        public static void AddBellMage() // TODO refactor this mess
+        public static void AddBellMage() 
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
             list.Add(CardMetaCategory.Rare);
 
-            CardInfo myCard = CardManager.New("mag", "mag_BellMage", "Chime Mage", 0, 1, "Its chime can prove to be quite annoying..")
+            CardInfo myCard = CardManager.New("mag", "mag_bellmage", "Bell Mage", 1, 2, "An instrumentalist so proficient in its bells, they act almost as an extension of itself.")
 		.SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Orange} )
 		.SetPortrait(Tools.getImage("mag_chimemage.png"))
 		.AddSpecialAbilities(SpecialTriggeredAbility.Daus)
@@ -1277,6 +1277,18 @@ namespace MagnificusMod
             CardInfo customCard = InscryptionAPI.Card.CardManager.BaseGameCards.CardByName("DausBell");
             customCard.SetAffectedByTidalLock(true);
             customCard.appearanceBehaviour = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainBackground };
+        }
+
+        public static void AddBell()
+        {
+            List<CardMetaCategory> list = new List<CardMetaCategory>();
+
+            CardInfo myCard = CardManager.New("mag", "mag_bell", "Bell", 0, 2, "memphis bells")
+		.SetCost(bloodCost: 0)
+		.SetPortrait(Tools.getImage("bell.png"))
+		.AddAbilities(SigilCode.FamiliarA.ability);
+            myCard.temple = CardTemple.Wizard;
+            myCard.metaCategories = new List<CardMetaCategory>();
         }
 
         public static void AddAlmondCookie()
@@ -1320,7 +1332,7 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory>();
             list.Add(CardMetaCategory.ChoiceNode);
 
-            CardInfo myCard = CardManager.New("mag", "mag_spellsquid", "~~--~~--~~", 0, 3, "I foresaw its arrival.")
+            CardInfo myCard = CardManager.New("mag", "mag_spellsquid", "~~--~~--~~", 0, 1, "I foresaw its arrival.")
                                 .SetGemsCost(new List<GemType> { GemType.Blue })
                                 .SetPortrait(Tools.getImage("spelltentacle.png"))
                                 .AddSpecialAbilities(SigilCode.SpellPower.FullSpecial.Id)
@@ -1334,7 +1346,7 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory>();
             list.Add(CardMetaCategory.ChoiceNode);
 
-            CardInfo myCard = CardManager.New("mag", "mag_counterbatterysquid", "~-~-~-~-~-~", 0, 1, "At last, it is here.")
+            CardInfo myCard = CardManager.New("mag", "mag_counterbatterysquid", "~-~-~-~-~-~", 0, 3, "At last, it is here.")
                                 .SetGemsCost(new List<GemType> { GemType.Green })
                                 .SetPortrait(Tools.getImage("squid_counterbattery.png"))
                                 .AddSpecialAbilities(SigilCode.CounterBatteryPower.FullSpecial.Id)
@@ -1373,10 +1385,10 @@ namespace MagnificusMod
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
 
-            CardInfo myCard = CardManager.New("mag", "mag_orluflame", "Flame", 0, 1, "This is the last call, for alcohol.")
-                                .SetCost(bloodCost: 0)
-                                .SetPortrait(Tools.getImage("orluflame.png"))
-                                .AddAbilities(Ability.BuffEnemy);
+            CardInfo myCard = CardManager.New("mag", "mag_orluflame", "Flame", 0, 3, "This is the last call, for alcohol.")
+		.SetCost(bloodCost: 0)
+		.SetPortrait(Tools.getImage("orluflame.png"))
+		.AddAbilities(Ability.BuffEnemy, SigilCode.FadingA.ability);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
         }
@@ -1426,11 +1438,8 @@ namespace MagnificusMod
             myCard.metaCategories = new List<CardMetaCategory>();
         }
 
-
-
-
         public static void AddMasterGO()
-        {
+        { // TODO daus effect for gems
             List<CardMetaCategory> metaCategories = new List<CardMetaCategory> { CardMetaCategory.Rare };
 
             CardInfo myCard = CardManager.BaseGameCards.CardByName("MasterGoranj")// CardManager.New("mag", "MasterGoranj", "Master Goranj", 2, 6, "The towering Master Goranj. Not only a caster of fearsome Magicks, but possessed of a sturdy poise as well.")
@@ -1532,7 +1541,7 @@ namespace MagnificusMod
             CardInfo myCard = CardManager.New("mag", "mag_pheonix", "Phoenix", 1, 2, "Majestic avian, rumoured to have been an accomplice to Master Orlu...")
 
                     .SetPortrait(Tools.getImage("orlu pheonix.png"))
-                    .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Blue, GemType.Blue })
+                    .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Orange, GemType.Orange })
                     .AddAppearances(list3[0])
                     .AddAbilities(SigilCode.Ignite.ability, Ability.Flying);
 
@@ -1542,15 +1551,11 @@ namespace MagnificusMod
 
         public static void AddBleenehound()
         {
-            List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.Rare };
+            List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
 
-            List<CardAppearanceBehaviour.Appearance> list3 = new List<CardAppearanceBehaviour.Appearance>();
-            list3.Add(CardAppearanceBehaviour.Appearance.RareCardBackground);
-            CardInfo myCard = CardManager.New("mag", "mag_bleenehound", "Bleenehound", 3, 2, "Loyalist canine, rumoured to have been Master Bleene's loyal companion.")
-
+            CardInfo myCard = CardManager.New("mag", "mag_bleenehound", "Bleenehound", 2, 3, "Loyalist canine, rumoured to have been Master Bleene's loyal companion.")
                     .SetPortrait(Tools.getImage("bleenehound.png"))
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Green, GemType.Blue })
-                    .AddAppearances(list3[0])
                     .AddAbilities(Ability.GuardDog);
 
             myCard.metaCategories = list;

@@ -56,6 +56,7 @@
     <None Remove="Resources\battlestuff\1atkslot_select.png" />
     <None Remove="Resources\battlestuff\2hpslot_select.png" />
     <None Remove="Resources\battlestuff\unselectedslot.png" />
+    <None Remove="Resources\bell.png" />
     <None Remove="Resources\bigpausemenu.png" />
     <None Remove="Resources\blackbrush.png" />
     <None Remove="Resources\bleenebook_alchemy.png" />
@@ -889,6 +890,7 @@
     <EmbeddedResource Include="Resources\cards\orlu pheonix.png" />
     <EmbeddedResource Include="Resources\battlestuff\orluboss.png" />
     <EmbeddedResource Include="Resources\cards\orluflame.png" />
+    <EmbeddedResource Include="Resources\cards\bell.png" />
     <EmbeddedResource Include="Resources\misc\paint splotches.png" />
     <EmbeddedResource Include="Resources\nodeassets\paint.png" />
     <EmbeddedResource Include="Resources\misc\paintingback.png" />
@@ -1115,7 +1117,7 @@
 
   <ItemGroup>
     <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
-    <PackageReference Include="BepInEx.Core" Version="5.*" />
+    <PackageReference Include="BepInEx.Core" Version="5.4.19" />
     <PackageReference Include="BepInEx.PluginInfoProps" Version="1.*" />
     <PackageReference Include="Inscryption.GameLibs" Version="1.9.0-r.0" />
     <PackageReference Include="UnityEngine.Modules" Version="2019.4.24" IncludeAssets="compile" />
