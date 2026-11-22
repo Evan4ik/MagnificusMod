@@ -699,13 +699,13 @@ namespace MagnificusMod
 								Vector3 originPos = portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").position;
 								Vector3 upPos = new Vector3(originPos.x, originPos.y, originPos.z);
 								upPos.y += 1f;
-								Tween.Position(portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame"), upPos, 0.5f, 0f);
+								Tween.Position(portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame"), upPos, 0.2f, 0f);
 								GameObject quad = portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").gameObject.GetComponentInChildren<CanvasRenderStatsLayer>().gameObject.transform.Find("Quad").gameObject;
 								quad.gameObject.SetActive(true);
 								quad.GetComponent<MeshRenderer>().material.color = new Color(0.9333f, 0.9569f, 0.7765f, 0);
-								for (int i = 0; i < 25; i++)
+								for (int i = 0; i < 5; i++)
 								{
-									float modify = i * 4;
+									float modify = i * 20;
 									modify /= 100;
 									quad.GetComponent<MeshRenderer>().material.color = new Color(0.9333f, 0.9569f, 0.7765f, modify);
 									yield return new WaitForSeconds(0.01f);
@@ -992,7 +992,7 @@ namespace MagnificusMod
 
 
 		[HarmonyPatch(typeof(WizardBattlePortraitSlot), "ManagedUpdate")]
-		public class FinaleRenderFix
+		public class FinaleRenderFix // VERY chonky function. Handle with care.
 		{
 			public static bool Prefix(ref WizardBattlePortraitSlot __instance)
 			{
@@ -1021,10 +1021,12 @@ namespace MagnificusMod
 				{
 					MeshRenderer queuedCardRender = __instance.transform.Find("QueuedCardFrame").gameObject.GetComponentInChildren<CanvasRenderStatsLayer>().gameObject.GetComponent<MeshRenderer>();
 					int dex = Singleton<WizardPortraitSlotManager>.Instance.opponentSlots.IndexOf(__instance);
+					
+					Transform OpponentSlots = Singleton<MagnificusBoardManager>.Instance.transform.Find("OpponentSlots");
 
-					if (Singleton<MagnificusBoardManager>.Instance.transform.Find("OpponentSlots").GetChild(dex + 4).childCount <= 0) return false;
+					if (OpponentSlots.GetChild(dex + 4).childCount <= 0) return false;
 
-					PlayableCard cardLol = (Singleton<MagnificusBoardManager>.Instance.transform.Find("OpponentSlots").GetChild(dex + 4).childCount > 1) ? Singleton<MagnificusBoardManager>.Instance.transform.Find("OpponentSlots").GetChild(dex + 4).GetChild(1).gameObject.GetComponent<PlayableCard>() : Singleton<MagnificusBoardManager>.Instance.transform.Find("OpponentSlots").GetChild(dex).gameObject.GetComponentInChildren<PlayableCard>();
+					PlayableCard cardLol = (OpponentSlots.GetChild(dex + 4).childCount > 1) ? OpponentSlots.GetChild(dex + 4).GetChild(1).gameObject.GetComponent<PlayableCard>() : OpponentSlots.GetChild(dex).gameObject.GetComponentInChildren<PlayableCard>();
 
 
 					renderCardTexture(cardLol, queuedCardRender);
@@ -1036,18 +1038,21 @@ namespace MagnificusMod
 		public static void renderCardTexture(PlayableCard cardLol, MeshRenderer cardRender, bool reRenderAbilityIcons = false)
 		{
 			if (cardLol == null) return;
+			
+			Card cardComponent = cardRender.transform.parent.gameObject.GetComponent<Card>();
 
-			if (cardRender.transform.parent.gameObject.GetComponent<Card>().renderInfo.temporaryMods.FindAll((CardModificationInfo x) => cardLol.renderInfo.temporaryMods.Contains(x)).Count != cardLol.renderInfo.temporaryMods.Count)
+			if (cardComponent.renderInfo.temporaryMods.FindAll((CardModificationInfo x) => cardLol.renderInfo.temporaryMods.Contains(x)).Count != cardLol.renderInfo.temporaryMods.Count)
 			{
-				cardRender.transform.parent.gameObject.GetComponent<Card>().renderInfo.temporaryMods = new List<CardModificationInfo>(cardLol.renderInfo.temporaryMods);
-				cardRender.transform.parent.gameObject.GetComponent<Card>().RenderCard();
+				cardComponent.renderInfo.temporaryMods = new List<CardModificationInfo>(cardLol.renderInfo.temporaryMods);
+				cardComponent.RenderCard();
 
 				if (reRenderAbilityIcons) { renderAbilityIcons(cardLol, cardRender.gameObject); }
 			}
 
 			SkinnedMeshRenderer cardTex = cardLol.GetComponentInChildren<SkinnedMeshRenderer>();
-			if (cardLol != null && cardTex != null && cardTex.material != null && cardTex.material.mainTexture != null && cardTex.material.mainTexture.width == cardRender.material.mainTexture.width && cardTex.material.mainTexture != cardRender.material.mainTexture)
-				Graphics.CopyTexture_Full(cardTex.material.mainTexture, cardRender.material.mainTexture);
+			if (cardLol != null && cardTex != null && cardTex.material != null && cardTex.material.mainTexture != null && cardTex.material.mainTexture.width == cardRender.material.mainTexture.width && cardTex.material.mainTexture != cardRender.material.mainTexture) {
+			    Graphics.CopyTexture_Full(cardTex.material.mainTexture, cardRender.material.mainTexture);
+			}
 		}
 
 		public static void renderAbilityIcons(PlayableCard cardLol, GameObject cardRender)
@@ -1109,28 +1114,28 @@ namespace MagnificusMod
 			public static bool Prefix(ref ResourcesManager __instance)
 			{
 				if (SceneLoader.ActiveSceneName != "finale_magnificus") { return true; }
-                __instance.gems.Clear();
-                foreach (CardSlot cardSlot in Singleton<BoardManager>.Instance.GetSlots(true))
-                {
-					if (cardSlot.Card == null || cardSlot.Card.Dead) continue;
+				__instance.gems.Clear();
+				foreach (CardSlot cardSlot in Singleton<BoardManager>.Instance.GetSlots(true))
+				{
+				    if (cardSlot.Card == null || cardSlot.Card.Dead) continue;
 
                     
-                    foreach (Ability ability in cardSlot.Card.Info.Abilities)
-                    {
-						if (ability == Ability.GainGemBlue || ability == Ability.GainGemTriple || ability == SigilCode.MagGainGemTriple.ability) { __instance.gems.Add(GemType.Blue); }
-                        if (ability == Ability.GainGemGreen || ability == Ability.GainGemTriple || ability == SigilCode.MagGainGemTriple.ability) { __instance.gems.Add(GemType.Green); }
-                        if (ability == Ability.GainGemOrange || ability == Ability.GainGemTriple || ability == SigilCode.MagGainGemTriple.ability) { __instance.gems.Add(GemType.Orange); }
-                    }
+				    foreach (Ability ability in cardSlot.Card.Info.Abilities)
+				    {
+					if (ability == Ability.GainGemBlue || ability == Ability.GainGemTriple || ability == SigilCode.MagGainGemTriple.ability) { __instance.gems.Add(GemType.Blue); }
+					if (ability == Ability.GainGemGreen || ability == Ability.GainGemTriple || ability == SigilCode.MagGainGemTriple.ability) { __instance.gems.Add(GemType.Green); }
+					if (ability == Ability.GainGemOrange || ability == Ability.GainGemTriple || ability == SigilCode.MagGainGemTriple.ability) { __instance.gems.Add(GemType.Orange); }
+				    }
                     
-                }
-                for (int j = 0; j < 3; j++)
-                {
-                    __instance.SetGemOnImmediate((GemType)j, __instance.gems.Contains((GemType)j));
-                }
+				}
+				for (int j = 0; j < 3; j++)
+				{
+				    __instance.SetGemOnImmediate((GemType)j, __instance.gems.Contains((GemType)j));
+				}
 
-                Generation.updateDuelDiskGems();
+				Generation.updateDuelDiskGems();
 				return false;
-            }
+			}
 		}
 	}
 }

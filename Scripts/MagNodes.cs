@@ -3742,7 +3742,6 @@ namespace MagnificusMod
 
                 if (firstComponent.Info.name == "BlueMage" && component.Info.name == "BlueMage") { newCard = CardLoader.GetCardByName("BlueMage_Fused"); }
                 else if (firstComponent.Info.name == "RubyGolem" && component.Info.name == "RubyGolem") { newCard = CardLoader.GetCardByName("mag_rubymenace"); }
-                else if (firstComponent.Info.name == "JuniorSage" && component.Info.name == "JuniorSage") { newCard = CardLoader.GetCardByName("mag_srsage"); }
                 if (newCard.name != "mag_mushroommage") { merger.attackAdjustment = 0; merger.healthAdjustment = 0; merger.addGemCost = new List<GemType>(); merger.bloodCostAdjustment = 0; }
 
                 newCard.mods.Add(merger);

@@ -313,6 +313,7 @@
     <None Remove="Resources\mercury.png" />
     <None Remove="Resources\mergenode.png" />
     <None Remove="Resources\midas touch.png" />
+    <None Remove="Resources\gemify.png" />
     <None Remove="Resources\minimap.png" />
     <None Remove="Resources\minimap\boss hat_icon.png" />
     <None Remove="Resources\mirror.png" />
@@ -427,6 +428,7 @@
     <None Remove="Resources\snipesage.png" />
     <None Remove="Resources\sodermage.png" />
     <None Remove="Resources\spawnrunes.png" />
+    <None Remove="Resources\spawnbells.png" />
     <None Remove="Resources\spell of flame.png" />
     <None Remove="Resources\spell of flame_ability.png" />
     <None Remove="Resources\spell of gold.png" />
@@ -871,6 +873,7 @@
     <EmbeddedResource Include="Resources\cards\mercury.png" />
     <EmbeddedResource Include="Resources\nodeassets\mergenode.png" />
     <EmbeddedResource Include="Resources\sigils\midas touch.png" />
+    <EmbeddedResource Include="Resources\sigils\gemify.png" />
     <EmbeddedResource Include="Resources\cards\minimap.png" />
     <EmbeddedResource Include="Resources\environment\mirror.png" />
     <EmbeddedResource Include="Resources\cards\mismagius.png" />
@@ -955,6 +958,7 @@
     <EmbeddedResource Include="Resources\sigils\scholarsigil.png" />
     <EmbeddedResource Include="Resources\sigils\runic.png" />
     <EmbeddedResource Include="Resources\sigils\spawnrunes.png" />
+    <EmbeddedResource Include="Resources\sigils\spawnbells.png" />
     <EmbeddedResource Include="Resources\cards\spell of flame.png" />
     <EmbeddedResource Include="Resources\sigils\spell of flame_ability.png" />
     <EmbeddedResource Include="Resources\cards\spell of gold.png" />
@@ -1137,7 +1141,6 @@
 	<Reference Include="CommunityPatch">
       <HintPath>lib\API.dll</HintPath>
     </Reference>
-    <PackageReference Include="Inscryption.GameLibs" Version="1.9.0-r.0" />
     <Reference Include="InscryptionAPI">
       <HintPath>lib\InscryptionAPI.dll</HintPath>
     </Reference>

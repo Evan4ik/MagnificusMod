@@ -2580,7 +2580,7 @@ namespace MagnificusMod
 			{
 				new EncounterBlueprintData.CardBlueprint
 				{
-					card = CardLoader.GetCardByName("mag_BellMage")
+					card = CardLoader.GetCardByName("mag_bellmage")
 				}
 			});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
@@ -3200,7 +3200,7 @@ namespace MagnificusMod
 			{
 				new EncounterBlueprintData.CardBlueprint
 				{
-					card = CardLoader.GetCardByName("mag_stimmachine")
+					card = CardLoader.GetCardByName("mag_BOSSstimmage")
 				}
 			});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
@@ -3824,7 +3824,7 @@ namespace MagnificusMod
 			{
 				new EncounterBlueprintData.CardBlueprint
 				{
-					card = CardLoader.GetCardByName("mag_srsage")
+					card = CardLoader.GetCardByName("mag_duncemage")
 				}
 			});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>

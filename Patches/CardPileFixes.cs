@@ -51,16 +51,16 @@ namespace MagnificusMod
 
                     Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
                     SelectableCard selectedCard = null;
-                    cardSelector.transform.localPosition = new Vector3(-0.72f, 6.685f, 4.059f);
-                    Tween.LocalPosition(cardSelector.transform, new Vector3(-0.72f, 2.5f, 4.059f), 1.75f, (0.1f * __state.CardsInDeck));
-                    Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(290, 0, 0), 0.5f, (0.1f * __state.CardsInDeck));
+                    cardSelector.transform.localPosition = new Vector3(-0.72f, 3.5f, 4.059f);
+                    Tween.LocalPosition(cardSelector.transform, new Vector3(-0.72f, 2.5f, 4.059f), 0.65f, (0.112f * __state.CardsInDeck), Tween.EaseOut);
+                    Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(290, 0, 0), 0.45f, (0.112f * __state.CardsInDeck), Tween.EaseOut);
                     Singleton<BoardManager>.Instance.cardSelector = cardSelector.GetComponent<SelectableCardArray>();
 
                     yield return cardSelector.GetComponent<SelectableCardArray>().SelectCardFrom(__state.cards, (Singleton<CardDrawPiles>.Instance as CardDrawPiles3D).Pile, delegate (SelectableCard x)
                     {
                         selectedCard = x;
                     });
-                    Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(0, 0, 0), 0.5f, 0f);
+                    Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(0, 0, 0), 0.35f, 0f);
                     Tween.Position(selectedCard.transform, selectedCard.transform.position + Vector3.back * 4f, 0.1f, 0f, Tween.EaseIn, Tween.LoopType.None, null, null, true);
                     UnityEngine.Object.Destroy(selectedCard.gameObject, 0.1f);
                     cardSelectedCallback(selectedCard.Info);

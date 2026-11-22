@@ -45,6 +45,7 @@ namespace MagnificusMod
 
         private void Awake()
         {
+            base.Logger.LogInfo("Started loading Magnificus Mod..");
             //Achievements.addAchievements();
             WallTextures.getImages();
 
@@ -85,7 +86,9 @@ namespace MagnificusMod
             Sigils.Purity();
             Sigils.Brewery();
             Sigils.FecundityCycleAbility();
+            Sigils.Gemification();
             Sigils.SummonRunes();
+            Sigils.SummonBells();
             Sigils.RuneSigil();
             Sigils.Ignition();
             Sigils.MoxStrf();
@@ -383,63 +386,6 @@ namespace MagnificusMod
             incrediPack.ValidFor.Add(PackInfo.PackMetacategory.MagnificusPack);
 
         }
-        private void Update()
-        {
-            try
-            {
-                if (SceneLoader.ActiveSceneName != "finale_magnificus") { return; }
-                if (Generation.allcardssummoned) { return; }
-
-                List<Ability> bannedAbilites = new List<Ability> { Ability.QuadrupleBones, Ability.BeesOnHit, Ability.Sentry, Ability.PermaDeath, Ability.CellTriStrike, Ability.CellDrawRandomCardOnDeath, Ability.CellBuffSelf, Ability.ConduitSpawnGems, SigilCode.GemGuardianFix.ability, Ability.Transformer, Ability.DeleteFile, Ability.LatchBrittle, Ability.LatchDeathShield, Ability.LatchExplodeOnDeath, Ability.FileSizeDamage, Ability.GainBattery, Ability.ConduitNull, Ability.ConduitBuffAttack, Ability.GemsDraw, Ability.DropRubyOnDeath };
-
-                foreach (AbilityInfo ability in ScriptableObjectLoader<AbilityInfo>.AllData)
-                {
-                    if (ability.ability != Ability.GainGemBlue && ability.ability != Ability.GainGemGreen && ability.ability != Ability.GainGemOrange) { continue; }
-                    ability.canStack = true;
-                }
-
-
-                Generation.allcardssummoned = true;
-                List<RuleBookPageInfo> list = new List<RuleBookPageInfo>();
-                try
-                {
-                    foreach (PageRangeInfo pageRangeInfo in Singleton<RuleBookController>.Instance.bookInfo.pageRanges.FindAll((PageRangeInfo info) => info.type == PageRangeType.Abilities))
-                    {
-                        List<int> customAbilities = (from x in ScriptableObjectLoader<AbilityInfo>.AllData
-                                                     select (int)x.ability).ToList<int>();
-                        int startIndex = customAbilities.AsQueryable<int>().Min<int>();
-                        int num = customAbilities.AsQueryable<int>().Max<int>();
-                        PageRangeInfo pageRangeInfo2 = pageRangeInfo;
-                        pageRangeInfo2.type = PageRangeType.Abilities;
-                        Func<int, bool> doAddPageFunc = (int index) => (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && !AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.MagnificusRulebook) && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part1Rulebook)) || (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part3Rulebook)) || (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part1Modular)) || (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part3Modular));
-
-                        list.AddRange(Singleton<RuleBookController>.Instance.bookInfo.ConstructPages(pageRangeInfo2, num + 1, startIndex, doAddPageFunc, new Action<RuleBookPageInfo, PageRangeInfo, int>(Singleton<RuleBookController>.Instance.bookInfo.FillAbilityPage), Localization.Translate("l")));
-                    }
-                    Singleton<RuleBookController>.Instance.PageData.AddRange(list);
-                }
-                finally
-                {
-                }
-            }
-            catch (NullReferenceException)
-            {
-            }
-            /*if (SceneLoader.ActiveSceneName == "finale_magnificus")
-			{
-				int b = 0;
-				b++;
-				bool flag5 = b != 0;
-				if (flag5)
-				{
-					foreach (Light light in GameObject.FindObjectsOfType<Light>())
-					{
-						light.color = new Color(0.9137255f, 0.9137255f, 0.9137255f, 1f);
-					}
-					b = 0;
-				}
-			}*/
-        }
-
 
         public static void unlockMost()
         {

@@ -240,6 +240,31 @@ namespace MagnificusMod
 		    }
 		}
 
+                [HarmonyPatch(typeof(PlayableCard), "OnStatsChanged")]
+		public class GemifyColors
+		{
+		    public static bool Prefix(ref PlayableCard __instance)
+		    {
+			if (SceneLoader.ActiveSceneName != "finale_magnificus")
+			    return true;
+			__instance.UpdateStatsText();
+			__instance.RenderInfo.attackTextColor = ((__instance.GetPassiveAttackBuffs() + __instance.GetStatIconAttackBuffs() != 0) ? GameColors.Instance.darkBlue : Color.black);
+			__instance.RenderInfo.temporaryMods = __instance.temporaryMods;
+			if (__instance.HasAbility(SigilCode.Gemification.ability)) {
+			    CardModificationInfo mod = __instance.temporaryMods.Find(x => x.singletonId == "gemification");
+			    if (mod != null) {
+				__instance.RenderInfo.healthTextColor = mod.healthAdjustment > 0 ? GameColors.Instance.limeGreen : GameColors.Instance.black;
+				if (mod.attackAdjustment > 0)
+				    __instance.RenderInfo.attackTextColor = GameColors.Instance.gold;
+			    }
+			}
+
+			__instance.RenderCard();
+			if (__instance.OnBoard)
+			    __instance.UpdateFaceUpOnBoardEffects();
+			return false;
+		    }
+		}
 
 		[HarmonyPatch(typeof(Submerge), "OnTurnEnd")]
 		public class submergefix

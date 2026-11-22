@@ -99,7 +99,6 @@ namespace MagnificusMod
 
             CardInfo myCard = CardManager.BaseGameCards.CardByName("JuniorSage")
                     .SetPortrait(Tools.getImage("juniorsage.png"))
-                    .SetEvolve("mag_srsage", 1)
                     .AddMetaCategories(metaCategories[0]);
             myCard.description = "Although simple, it can prove itself to be useful.";
             myCard.temple = CardTemple.Wizard;
@@ -610,11 +609,11 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.Rare };
             List<GemType> gemCost = new List<GemType> { GemType.Green, GemType.Green };
 
-            CardInfo myCard = CardManager.New("mag", "mag_gemificator", "Gemificator", 1, 2, "TODO")
+            CardInfo myCard = CardManager.New("mag", "mag_gemificator", "Gemologist", 1, 2, "TODO")
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
                     .SetPortrait(Tools.getImage("two wiz.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(Ability.DoubleStrike);
+                    .AddAbilities(SigilCode.Gemification.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -1267,16 +1266,11 @@ namespace MagnificusMod
             CardInfo myCard = CardManager.New("mag", "mag_bellmage", "Bell Mage", 1, 2, "An instrumentalist so proficient in its bells, they act almost as an extension of itself.")
 		.SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Orange} )
 		.SetPortrait(Tools.getImage("mag_chimemage.png"))
-		.AddSpecialAbilities(SpecialTriggeredAbility.Daus)
-		.AddAbilities(Ability.CreateBells, Ability.BuffNeighbours)
+		.AddAbilities(SigilCode.SummonBells.ability, Ability.BuffNeighbours)
 		.AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
 		.AddMetaCategories(CardMetaCategory.Rare);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
-
-            CardInfo customCard = InscryptionAPI.Card.CardManager.BaseGameCards.CardByName("DausBell");
-            customCard.SetAffectedByTidalLock(true);
-            customCard.appearanceBehaviour = new List<CardAppearanceBehaviour.Appearance> { CardAppearanceBehaviour.Appearance.TerrainBackground };
         }
 
         public static void AddBell()
@@ -1286,6 +1280,8 @@ namespace MagnificusMod
             CardInfo myCard = CardManager.New("mag", "mag_bell", "Bell", 0, 2, "memphis bells")
 		.SetCost(bloodCost: 0)
 		.SetPortrait(Tools.getImage("bell.png"))
+		.SetAffectedByTidalLock(true)
+		.AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
 		.AddAbilities(SigilCode.FamiliarA.ability);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
@@ -1388,6 +1384,7 @@ namespace MagnificusMod
             CardInfo myCard = CardManager.New("mag", "mag_orluflame", "Flame", 0, 3, "This is the last call, for alcohol.")
 		.SetCost(bloodCost: 0)
 		.SetPortrait(Tools.getImage("orluflame.png"))
+		.AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
 		.AddAbilities(Ability.BuffEnemy, SigilCode.FadingA.ability);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
@@ -1941,7 +1938,7 @@ namespace MagnificusMod
                     .AddMetaCategories();
             myCard2.metaCategories = new List<CardMetaCategory>();
 
-            CardInfo myCard3 = CardManager.New("mag", "mag_BOSSspear", "Spear", 0, 1, "")
+            CardInfo myCard3 = CardManager.New("mag", "mag_spear", "Spear", 0, 1, "")
                     .SetCost()
                     .SetPortrait(Tools.getImage("mag_spear.png"))
                     .AddAbilities(Ability.Sharp)
@@ -1968,17 +1965,17 @@ namespace MagnificusMod
                     .SetCost()
                     .SetPortrait(Tools.getImage("mag_enchspear.png"))
                     .SetTraits(Trait.Terrain)
-                    .AddAbilities(Ability.Sharp)
+		.AddAbilities(Ability.Sharp) // Todo add special sigil for this
                     .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainBackground)
                     .AddMetaCategories();
             myCard8.metaCategories = new List<CardMetaCategory>();
         }
 
-        public static void AddSpearCard() // for the sigil
+        public static void AddSpearCard()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
 
-            CardInfo myCard = CardManager.New("mag", "mag_spear", "Spear", 0, 3, "ayo")
+            CardInfo myCard = CardManager.New("mag", "mag_BOSSspear", "Spear", 0, 3, "ayo")
                     .SetCost(bloodCost: 0)
                     .SetPortrait(Tools.getImage("mag_spear.png"))
                     .AddAbilities(Ability.Sharp);

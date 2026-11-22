@@ -22,7 +22,7 @@ using KayceeStorage = MagnificusMod.KayceeStorage;
 
 namespace MagnificusMod
 {
-	public class SacrificeAndCostFixes
+	public static class SacrificeAndCostFixes
 	{
 		[HarmonyPatch(typeof(PlayableCard), "CanPlay")]
 		public class fixSacrificesHeHe
@@ -620,237 +620,224 @@ namespace MagnificusMod
 			}
 		}
 
+	        public static List<GemType> GetPlayableCardGemsCost(this PlayableCard card) {
+		    if (card == null || card.Info == null) {
+			return new();
+		    }
+		    List<GemType> gemsCost = new(card.Info.gemsCost);
+
+		    foreach (CardModificationInfo mod in card.temporaryMods) {
+			if (mod.nullifyGemsCost)
+			    gemsCost = new List<GemType>();
+
+			if (mod.addGemCost != null)
+			    gemsCost.AddRange(mod.addGemCost);
+		    }
+		    return gemsCost;
+		}
+
 		[HarmonyPatch(typeof(PlayableCard), "GemsCostRequirementMet")]
 		public class addDoubleMoxCost
 		{
 			public static bool Prefix(ref PlayableCard __instance, ref bool __result)
 			{
-				bool hasDoubleCost = false;
-				GemType doubleCost = GemType.Blue;
-				List<GemType> gems = new List<GemType>();
-				if (__instance.Info.gemsCost.Count > 1)
-				{
-					if (__instance.Info.gemsCost[0] == __instance.Info.gemsCost[1])
-					{
-						doubleCost = __instance.Info.gemsCost[0];
-						hasDoubleCost = true;
-					}
-				}
-				if (hasDoubleCost)
-				{
-					int gemsOfSame = 0;
-					foreach (GemType gem in Singleton<ResourcesManager>.Instance.gems)
-					{
-						if (gem == doubleCost)
-						{
-							gemsOfSame++;
-						}
-					}
-					if (gemsOfSame < __instance.Info.gemsCost.Count)
-					{
-						__result = false;
-						return false;
-					}
-				}
-				else
-				{
-					foreach (GemType gem in __instance.Info.GemsCost)
-					{
-						if (!Singleton<ResourcesManager>.Instance.HasGem(gem))
-						{
-							__result = false;
-							return false;
-						}
-					}
-				}
+			    if (__instance.Info == null || __instance.Info.GemsCost.Count <= 0) {
 				__result = true;
 				return false;
+			    }
+			    bool hasDoubleCost = false;
+			    GemType doubleCost = GemType.Blue;
+			    List<GemType> gems = new List<GemType>();
+			    List<GemType> gemsCost = GetPlayableCardGemsCost(__instance);
+			    if (gemsCost.Count > 1)
+			    {
+				if (gemsCost[0] == gemsCost[1])
+				{
+				    doubleCost = gemsCost[0];
+				    hasDoubleCost = true;
+				}
+			    }
+			    if (hasDoubleCost)
+			    {
+				int gemsOfSame = 0;
+				foreach (GemType gem in Singleton<ResourcesManager>.Instance.gems)
+				{
+				    if (gem == doubleCost)
+				    {
+					gemsOfSame++;
+				    }
+				}
+				if (gemsOfSame < gemsCost.Count)
+				{
+				    __result = false;
+				    return false;
+				}
+			    }
+			    else
+			    {
+				foreach (GemType gem in gemsCost)
+				{
+				    if (!Singleton<ResourcesManager>.Instance.HasGem(gem))
+				    {
+					__result = false;
+					return false;
+				    }
+				}
+			    }
+			    __result = true;
+			    return false;
 			}
 		}
-
-		public static List<float> getSplashData(CardInfo info)
-		{
-			List<float> data = new List<float> { 1f, 1f, 1f };
-			if (info.BloodCost > 0 && info.GetExtendedProperty("ManaCost") != null)
-			{
-				data[1] -= 0.5f;
-			}
-			else if (info.BloodCost > 0)
-			{
-				data[1] -= 1f;
-				data[2] -= 1f;
-			}
-			if (info.GemsCost.Contains(GemType.Blue) && info.GemsCost.Contains(GemType.Orange) || info.HasAbility(Ability.GainGemBlue) && info.HasAbility(Ability.GainGemOrange))
-			{
-				data = new List<float> { 0.45f, 0f, 1f };
-			}
-			else if (info.GemsCost.Contains(GemType.Green) && info.GemsCost.Contains(GemType.Orange) || info.HasAbility(Ability.GainGemOrange) && info.HasAbility(Ability.GainGemGreen))
-			{
-				data = new List<float> { 0.58f, 0.28f, 0 };
-			}
-			else if (info.GemsCost.Contains(GemType.Green) && info.GemsCost.Contains(GemType.Blue) || info.HasAbility(Ability.GainGemBlue) && info.HasAbility(Ability.GainGemGreen))
-			{
-				data = new List<float> { 0f, 1f, 1f };
-			}
-			else if (info.GemsCost.Contains(GemType.Green) || info.HasAbility(Ability.GainGemGreen))
-			{
-				data = new List<float> { 0.5f, 1f, 0f };
-			}
-			else if (info.GemsCost.Contains(GemType.Orange) || info.HasAbility(Ability.GainGemOrange))
-			{
-				data = new List<float> { 1f, 0.4f, 0f };
-			}
-			else if (info.GemsCost.Contains(GemType.Blue) || info.HasAbility(Ability.GainGemBlue))
-			{
-				data = new List<float> { 0f, 0.5f, 1f };
-			}
-			float rot = UnityEngine.Random.RandomRangeInt(-14, 14);
-			data.Add(rot);
-			float flipX = UnityEngine.Random.RandomRangeInt(0, 100) > 50 ? 1 : 0;
-			float flipY = UnityEngine.Random.RandomRangeInt(0, 100) > 50 ? 1 : 0;
-			data.Add(flipX);
-			data.Add(flipY);
-			return data;
-		}
-
-		[HarmonyPatch(typeof(CardDisplayer), "GetCostSpriteForCard")]
-		[HarmonyAfter(new string[] { "community.inscryption.patch" })]
-		public class displayCustomCosts
-		{
-			public static bool Prefix(ref CardDisplayer __instance, ref Sprite __result, CardInfo card)
-			{
-				if (SceneLoader.ActiveSceneName == "finale_magnificus" && config.paintSplashes)
-				{
-					List<float> data = getSplashData(card);
-					__instance.gameObject.transform.Find("PaintSplashes").gameObject.GetComponent<SpriteRenderer>().color = new Color(data[0], data[1], data[2], 1);
-					__instance.gameObject.transform.Find("PaintSplashes").rotation = Quaternion.Euler(0, 0, data[3]);
-					__instance.gameObject.transform.Find("PaintSplashes").gameObject.GetComponent<SpriteRenderer>().flipX = data[4] > 0 ? true : false;
-					__instance.gameObject.transform.Find("PaintSplashes").gameObject.GetComponent<SpriteRenderer>().flipY = data[5] > 0 ? true : false;
-
-				}
-
-				if (__instance.gameObject.transform.Find("AdditionalManaCost") != null)
-				{
-
-					if (card.BloodCost > 0 && (card.BonesCost > 0 || card.energyCost > 0 || card.gemsCost.Count > 0) && SceneLoader.ActiveSceneName == "finale_magnificus")
-					{
-						if (card.GetExtendedProperty("ManaCost") != null)
-						{
-							__instance.gameObject.transform.Find("AdditionalManaCost").gameObject.GetComponent<SpriteRenderer>().sprite = Generation.manaCostTextures[card.BloodCost];
-						}
-						else
-						{
-							__instance.gameObject.transform.Find("AdditionalManaCost").gameObject.GetComponent<SpriteRenderer>().sprite = __instance.costTextures[card.BloodCost];
-						}
-
-					}
-					else if (card.BonesCost > 0 && (card.BloodCost > 0 || card.energyCost > 0 || card.gemsCost.Count > 0) && SceneLoader.ActiveSceneName == "finale_magnificus")
-					{
-						__instance.gameObject.transform.Find("AdditionalManaCost").gameObject.GetComponent<SpriteRenderer>().sprite = __instance.boneCostTextures[card.BonesCost - 1];
-
-					}
-					else if (card.energyCost > 0 && (card.BloodCost > 0 || card.bonesCost > 0 || card.gemsCost.Count > 0) && SceneLoader.ActiveSceneName == "finale_magnificus")
-					{
-						__instance.gameObject.transform.Find("AdditionalManaCost").gameObject.GetComponent<SpriteRenderer>().sprite = __instance.energyCostTextures[card.EnergyCost - 1];
-
-					}
-					else if (SceneLoader.ActiveSceneName == "finale_magnificus")
-					{
-						__instance.gameObject.transform.Find("AdditionalManaCost").gameObject.GetComponent<SpriteRenderer>().sprite = null;
-					}
-				}
-
-
-				if (card.BonesCost > 0)
-				{
-					__result = __instance.boneCostTextures[card.BonesCost - 1];
-					return false;
-				}
-				if (card.GemsCost.Count > 0 && __instance.gemCostTextures != null && __instance.gemCostTextures.Length != 0)
-				{
-					int num = 0;
-					if (card.GemsCost.Count == 1)
-					{
-						num = (int)card.GemsCost[0];
-					}
-					else if (card.GemsCost.Count == 2)
-					{
-						if (card.GemsCost.Contains(GemType.Green) && card.GemsCost.Contains(GemType.Orange))
-						{
-							num = 3;
-						}
-						else if (card.GemsCost.Contains(GemType.Orange) && card.GemsCost.Contains(GemType.Blue))
-						{
-							num = 4;
-						}
-						else if (card.GemsCost.Contains(GemType.Green) && card.GemsCost.Contains(GemType.Blue))
-						{
-							num = 5;
-						}
-						else
-						{
-							bool hasDoubleCost = false;
-							GemType doubleCost = GemType.Blue;
-							if (card.gemsCost[0] == card.gemsCost[1])
-							{
-								hasDoubleCost = true;
-								doubleCost = card.gemsCost[0];
-							}
-
-							if (hasDoubleCost)
-							{
-								if (doubleCost == GemType.Green)
-								{
-									num = 6;
-								}
-								else if (doubleCost == GemType.Orange)
-								{
-									num = 7;
-								}
-								else
-								{
-									num = 8;
-								}
-							}
-						}
-					}
-					else
-					{
-						num = 9;
-					}
-					__result = __instance.gemCostTextures[num];
-					return false;
-				}
-				if (card.EnergyCost > 0 && __instance.energyCostTextures != null && __instance.energyCostTextures.Length != 0)
-				{
-					__result = __instance.energyCostTextures[card.EnergyCost - 1];
-					return false;
-				}
-				if (card.GetExtendedProperty("ManaCost") != null)
-				{
-					__result = Generation.manaCostTextures[card.BloodCost];
-					if (SceneLoader.ActiveSceneName.Contains("Ascension") || SceneLoader.ActiveSceneName.Contains("GBC")) 
-						__result = Plugin.GBCmanaCostTextures[card.BloodCost];
-					return false;
-				}
-				__result = __instance.costTextures[card.BloodCost];
-				return false;
-			}
-		}
-
 
 		[HarmonyPatch(typeof(CardDisplayer), "DisplayInfo")]
 		[HarmonyAfter(new string[] { "community.inscryption.patch" })]
-		public class gbcManaFix
+		public class displayCustomCosts
 		{
 			public static void Postfix(ref CardDisplayer __instance, CardRenderInfo renderInfo, PlayableCard playableCard)
 			{
-				if (!SceneLoader.ActiveSceneName.Contains("Ascension") && !SceneLoader.ActiveSceneName.Contains("GBC") || __instance.costRenderer == null || __instance.info == null || __instance.info.GetExtendedProperty("ManaCost") == null) return;
+			    if ( (SceneLoader.ActiveSceneName.Contains("Ascension") || SceneLoader.ActiveSceneName.Contains("GBC")) && __instance.costRenderer != null && __instance.info != null && __instance.info.GetExtendedProperty("ManaCost") != null)  {
 				__instance.costRenderer.sprite = Plugin.GBCmanaCostTextures[__instance.info.BloodCost];
-			}
+				return;
+			    }
 
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus")
+				return;
+
+			    if (config.paintSplashes)
+			    {
+				List<float> data = getSplashData(__instance.info);
+				__instance.gameObject.transform.Find("PaintSplashes").gameObject.GetComponent<SpriteRenderer>().color = new Color(data[0], data[1], data[2], 1);
+				__instance.gameObject.transform.Find("PaintSplashes").rotation = Quaternion.Euler(0, 0, data[3]);
+				__instance.gameObject.transform.Find("PaintSplashes").gameObject.GetComponent<SpriteRenderer>().flipX = data[4] > 0 ? true : false;
+				__instance.gameObject.transform.Find("PaintSplashes").gameObject.GetComponent<SpriteRenderer>().flipY = data[5] > 0 ? true : false;
+			    }
+
+			    if (__instance.costRenderer == null)
+				return;
+
+			    __instance.costRenderer.sprite = GetCostSpriteForCard(__instance, playableCard, __instance.info);
+
+			    if (__instance.gameObject.transform.Find("AdditionalManaCost") == null)
+				return;
+			    // Aditional Cost Displayer Stuff (For mods)
+			    GameObject additionalManaCost = __instance.gameObject.transform.Find("AdditionalManaCost").gameObject;
+
+			    if (__instance.info.BloodCost > 0 && (__instance.info.BonesCost > 0 || __instance.info.energyCost > 0 || __instance.info.GemsCost.Count > 0))
+			    {
+				if (__instance.info.GetExtendedProperty("ManaCost") != null)
+				{
+				    additionalManaCost.GetComponent<SpriteRenderer>().sprite = Generation.manaCostTextures[__instance.info.BloodCost];
+				}
+				else
+				{
+				    additionalManaCost.GetComponent<SpriteRenderer>().sprite = __instance.costTextures[__instance.info.BloodCost];
+				}
+
+			    }
+			    else if (__instance.info.BonesCost > 0 && (__instance.info.BloodCost > 0 || __instance.info.energyCost > 0 || __instance.info.GemsCost.Count > 0))
+			    {
+				additionalManaCost.GetComponent<SpriteRenderer>().sprite = __instance.boneCostTextures[__instance.info.BonesCost - 1];
+
+			    }
+			    else if (__instance.info.energyCost > 0 && (__instance.info.BloodCost > 0 || __instance.info.bonesCost > 0 || __instance.info.GemsCost.Count > 0))
+			    {
+				additionalManaCost.GetComponent<SpriteRenderer>().sprite = __instance.energyCostTextures[__instance.info.EnergyCost - 1];
+
+			    }
+			    else
+			    {
+				additionalManaCost.GetComponent<SpriteRenderer>().sprite = null;
+			    }
+
+			}
 		}
 
+	    public static Sprite GetCostSpriteForCard(CardDisplayer displayer, PlayableCard card, CardInfo info) {
+		List<GemType> gemsCost = card == null ? info.GemsCost : GetPlayableCardGemsCost(card);
+		if (gemsCost.Count > 0 && displayer.gemCostTextures != null && displayer.gemCostTextures.Length != 0)
+		{
+		    if (gemsCost.Count == 1)
+			return displayer.gemCostTextures[(int)gemsCost[0]];
+
+		    if (gemsCost.Count == 2)
+		    {
+			if (gemsCost.Contains(GemType.Green) && gemsCost.Contains(GemType.Orange))
+			    return displayer.gemCostTextures[3];
+			if (gemsCost.Contains(GemType.Orange) && gemsCost.Contains(GemType.Blue))
+			    return displayer.gemCostTextures[4];
+			if (gemsCost.Contains(GemType.Green) && gemsCost.Contains(GemType.Blue))
+			    return displayer.gemCostTextures[5];
+			if (gemsCost[0] != gemsCost[1])
+			    return null; // How did we get here
+			GemType doubleCost = gemsCost[0];
+
+			if (doubleCost == GemType.Green) {
+			    return displayer.gemCostTextures[6];
+			} else if (doubleCost == GemType.Orange) {
+			    return displayer.gemCostTextures[7];
+			} else {
+			    return displayer.gemCostTextures[8];
+			}
+		    }
+		    return displayer.gemCostTextures[9];
+		}
+		if (info.GetExtendedProperty("ManaCost") != null)
+		{
+		    if (SceneLoader.ActiveSceneName.Contains("Ascension") || SceneLoader.ActiveSceneName.Contains("GBC")) 
+			return Plugin.GBCmanaCostTextures[info.BloodCost];
+		    return Generation.manaCostTextures[info.BloodCost];
+		}
+		if (info.BonesCost > 0)
+		    return displayer.boneCostTextures[info.BonesCost - 1];
+		if (info.EnergyCost > 0 && displayer.energyCostTextures != null && displayer.energyCostTextures.Length != 0)
+		    return displayer.energyCostTextures[info.EnergyCost - 1];
+		return displayer.costTextures[info.BloodCost]; // bloodcost 0 is null texture anyway
+	    }
+
+	    public static List<float> getSplashData(CardInfo info)
+	    {
+		List<float> data = new List<float> { 1f, 1f, 1f };
+		if (info.BloodCost > 0 && info.GetExtendedProperty("ManaCost") != null)
+		{
+		    data[1] -= 0.5f;
+		}
+		else if (info.BloodCost > 0)
+		{
+		    data[1] -= 1f;
+		    data[2] -= 1f;
+		}
+		if (info.GemsCost.Contains(GemType.Blue) && info.GemsCost.Contains(GemType.Orange) || info.HasAbility(Ability.GainGemBlue) && info.HasAbility(Ability.GainGemOrange))
+		{
+		    data = new List<float> { 0.45f, 0f, 1f };
+		}
+		else if (info.GemsCost.Contains(GemType.Green) && info.GemsCost.Contains(GemType.Orange) || info.HasAbility(Ability.GainGemOrange) && info.HasAbility(Ability.GainGemGreen))
+		{
+		    data = new List<float> { 0.58f, 0.28f, 0 };
+		}
+		else if (info.GemsCost.Contains(GemType.Green) && info.GemsCost.Contains(GemType.Blue) || info.HasAbility(Ability.GainGemBlue) && info.HasAbility(Ability.GainGemGreen))
+		{
+		    data = new List<float> { 0f, 1f, 1f };
+		}
+		else if (info.GemsCost.Contains(GemType.Green) || info.HasAbility(Ability.GainGemGreen))
+		{
+		    data = new List<float> { 0.5f, 1f, 0f };
+		}
+		else if (info.GemsCost.Contains(GemType.Orange) || info.HasAbility(Ability.GainGemOrange))
+		{
+		    data = new List<float> { 1f, 0.4f, 0f };
+		}
+		else if (info.GemsCost.Contains(GemType.Blue) || info.HasAbility(Ability.GainGemBlue))
+		{
+		    data = new List<float> { 0f, 0.5f, 1f };
+		}
+		float rot = UnityEngine.Random.RandomRangeInt(-14, 14);
+		data.Add(rot);
+		float flipX = UnityEngine.Random.RandomRangeInt(0, 100) > 50 ? 1 : 0;
+		float flipY = UnityEngine.Random.RandomRangeInt(0, 100) > 50 ? 1 : 0;
+		data.Add(flipX);
+		data.Add(flipY);
+		return data;
+	    }
 
 	}
 }

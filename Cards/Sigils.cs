@@ -441,7 +441,7 @@ namespace MagnificusMod
         }
         public static void Ignition()
         {
-            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Ignite", "When a card bearing this sigil is played, every empty opposing slot will be filled with flames. A flame is defined as a 0/1, Annoying.", typeof(SigilCode.Ignite), Tools.getImage("igniteability.png"))
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Ignite", "When a card bearing this sigil is played, every empty opposing slot will be filled with flames. A flame is defined as: 0/3, Annoying, Fading.", typeof(SigilCode.Ignite), Tools.getImage("igniteability.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("igniteability.png"));
             newAbility.powerLevel = 3;
@@ -490,6 +490,16 @@ namespace MagnificusMod
             SigilCode.MidasTouchA.ability = newAbility.ability;
         }
 
+        public static void Gemification()
+        {
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Gemification", "For every <color=#90ee90>Green Gem</color> on the board, gain +2 Health. For every <color=#FFD700>Orange Gem</color> on the board, gain +1 Attack. For every <color=#0000FF>Blue Gem</color> on the board, reduce this card's cost by one gem.", typeof(SigilCode.Gemification), Tools.getImage("gemify.png"))
+                .SetDefaultPart1Ability()
+                .SetIcon(Tools.getImage("gemify.png"));
+            newAbility.powerLevel = 5;
+            newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
+            SigilCode.Gemification.ability = newAbility.ability;
+        }
+
         public static void MadeOfGold()
         {
             AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Made of Gold", "When a card bearing this sigil perishes, the killer will gain 2 crystals.", typeof(SigilCode.DropMana), Tools.getImage("goldenA.png"))
@@ -498,6 +508,16 @@ namespace MagnificusMod
             newAbility.powerLevel = 1;
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
             SigilCode.DropMana.ability = newAbility.ability;
+        }
+
+        public static void SummonBells()
+        {
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Symphony", "When a card bearing this sigil is played, it will summon two bells beside it. A bell is defined as 0 power, 2 health, Familiar.", typeof(SigilCode.SummonBells), Tools.getImage("spawnbells.png"))
+                .SetDefaultPart1Ability()
+                .SetIcon(Tools.getImage("spawnbells.png"));
+            newAbility.powerLevel = 1;
+            newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
+            SigilCode.SummonBells.ability = newAbility.ability;
         }
 
         public static void SummonRunes()

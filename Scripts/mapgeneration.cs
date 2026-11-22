@@ -849,7 +849,7 @@ namespace MagnificusMod
                                 wallcover.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.dungeon;
                                 wallcover.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
                                 wallcover.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().lightmapIndex = 1;
-                                GameObject.Destroy(wallcover.transform.GetChild(3).gameObject);
+                                GameObject.Destroy(wallcover.transform.GetChild(1).gameObject);
 
 
                                 GameObject ceiling = GameObject.Instantiate(GameObject.Find("DungeonFloor"));
@@ -2127,9 +2127,9 @@ namespace MagnificusMod
 			yOffset = UnityEngine.Random.Range(0, 10);
 			yOffset /= 100;
 			cover2.transform.position = wallcover.transform.position + new Vector3(20, 0, 0);
-			if (cover2.transform.childCount >= 4)
+			if (cover2.transform.childCount >= 2)
 			{
-			    GameObject.Destroy(cover2.transform.GetChild(3).gameObject);
+			    GameObject.Destroy(cover2.transform.GetChild(1).gameObject);
 			}
 		    }
 		}
@@ -2268,13 +2268,39 @@ namespace MagnificusMod
         public class cabinZonething0
         {
             public static void Prefix(ref Part1GameFlowManager __instance)
-            {
-                WeightUtil.part1Prefab = GameObject.Find("CurrencyBowl").transform.Find("Weights").Find("Weight").gameObject;
-                Singleton<CombatPhaseManager3D>.Instance.weightPrefab = GameObject.Find("CurrencyBowl").transform.Find("Weights").Find("Weight").gameObject;
+	    {
+		WeightUtil.part1Prefab = GameObject.Find("CurrencyBowl").transform.Find("Weights").Find("Weight").gameObject;
+		Singleton<CombatPhaseManager3D>.Instance.weightPrefab = GameObject.Find("CurrencyBowl").transform.Find("Weights").Find("Weight").gameObject;
 
 
-            }
-        }
+		if (Generation.allcardssummoned) { return; }
+
+                List<Ability> bannedAbilites = new List<Ability> { Ability.QuadrupleBones, Ability.BeesOnHit, Ability.Sentry, Ability.PermaDeath, Ability.CellTriStrike, Ability.CellDrawRandomCardOnDeath, Ability.CellBuffSelf, Ability.ConduitSpawnGems, SigilCode.GemGuardianFix.ability, Ability.Transformer, Ability.DeleteFile, Ability.LatchBrittle, Ability.LatchDeathShield, Ability.LatchExplodeOnDeath, Ability.FileSizeDamage, Ability.GainBattery, Ability.ConduitNull, Ability.ConduitBuffAttack, Ability.GemsDraw, Ability.DropRubyOnDeath };
+
+                foreach (AbilityInfo ability in ScriptableObjectLoader<AbilityInfo>.AllData)
+                {
+                    if (ability.ability != Ability.GainGemBlue && ability.ability != Ability.GainGemGreen && ability.ability != Ability.GainGemOrange) { continue; }
+                    ability.canStack = true;
+                }
+
+
+                Generation.allcardssummoned = true;
+                List<RuleBookPageInfo> list = new List<RuleBookPageInfo>();
+		foreach (PageRangeInfo pageRangeInfo in Singleton<RuleBookController>.Instance.bookInfo.pageRanges.FindAll((PageRangeInfo info) => info.type == PageRangeType.Abilities))
+		{
+		    List<int> customAbilities = (from x in ScriptableObjectLoader<AbilityInfo>.AllData
+						 select (int)x.ability).ToList<int>();
+		    int startIndex = customAbilities.AsQueryable<int>().Min<int>();
+		    int num = customAbilities.AsQueryable<int>().Max<int>();
+		    PageRangeInfo pageRangeInfo2 = pageRangeInfo;
+		    pageRangeInfo2.type = PageRangeType.Abilities;
+		    Func<int, bool> doAddPageFunc = (int index) => (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && !AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.MagnificusRulebook) && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part1Rulebook)) || (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part3Rulebook)) || (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part1Modular)) || (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part3Modular));
+
+		    list.AddRange(Singleton<RuleBookController>.Instance.bookInfo.ConstructPages(pageRangeInfo2, num + 1, startIndex, doAddPageFunc, new Action<RuleBookPageInfo, PageRangeInfo, int>(Singleton<RuleBookController>.Instance.bookInfo.FillAbilityPage), Localization.Translate("l")));
+		}
+		Singleton<RuleBookController>.Instance.PageData.AddRange(list);
+	    }
+	}
 
 
 
@@ -4254,7 +4280,7 @@ namespace MagnificusMod
 		    
 		    GameObject battleRoomLight = GameObject.Instantiate(LightSource);
 		    battleRoomLight.transform.parent = GameObject.Find("battleRoom").transform;
-		    battleRoomLight.transform.localPosition = new Vector3(60f, 50f, 80f);
+		    battleRoomLight.transform.localPosition = new Vector3(60f, 50f, -80f);
                     battleRoomLight.GetComponent<Light>().intensity = 1f;
                     battleRoomLight.GetComponent<Light>().range = 125;
                     GameObject.Find("battleRoom").SetActive(false);
@@ -4329,7 +4355,6 @@ namespace MagnificusMod
                     environment = GameObject.Instantiate(new GameObject());
                     environment.name = "GameEnvironment";
                     GameObject.Find("battleRoom").transform.parent = environment.transform;
-                    GameObject.Find("battleRoom").SetActive(false);
 
                     walls = GameObject.Instantiate(new GameObject()); walls.name = "walls";
                     walls.transform.parent = environment.transform;
@@ -4383,6 +4408,12 @@ namespace MagnificusMod
                     lantern.transform.Find("Light").gameObject.GetComponent<Light>().range = 185;
                     lantern.transform.Find("Light").gameObject.GetComponent<Light>().renderMode = LightRenderMode.ForcePixel;
                     lantern.transform.localPosition = new Vector3(-90, -90, 0);
+
+		    GameObject battleRoomLantern = GameObject.Instantiate(lantern);
+		    battleRoomLantern.transform.parent = GameObject.Find("battleRoom").transform;
+		    battleRoomLantern.transform.localPosition = new Vector3(60f, 22, -75);
+                    battleRoomLantern.transform.Find("Light").gameObject.GetComponent<Light>().intensity = 1.5f;
+                    GameObject.Find("battleRoom").SetActive(false);
 
                     GameObject.Find("Directional Light").GetComponent<Light>().intensity = 0f;
                     Singleton<FirstPersonController>.Instance.GetComponentInChildren<Camera>().farClipPlane = 325 - getClippingPlaneQualityAdjustment();

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using APIPlugin;
 using InscryptionAPI.Card;
+using InscryptionAPI.Triggers;
 using InscryptionCommunityPatch.Card;
 using BepInEx;
 using DiskCardGame;
@@ -869,7 +870,7 @@ namespace MagnificusMod
                 yield return base.PreSuccessfulTriggerSequence();
                 yield return new WaitForSeconds(0.1f);
                 string cardDrop = "mag_spear";
-                if (card.Info.name.Contains("scarecrow")) cardDrop = "mag_BOSSspear";
+                if (card.Info.name.Contains("triplescarecrow")) cardDrop = "mag_BOSSspear";
                 yield return Singleton<BoardManager>.Instance.CreateCardInSlot(CardLoader.GetCardByName(cardDrop), base.Card.Slot, 0.1f, true);
                 yield return base.LearnAbility(0.5f);
                 yield break;
@@ -1402,6 +1403,56 @@ namespace MagnificusMod
 
             public static Ability ability;
         }
+	
+        public class SummonBells : CreateCardsAdjacent
+        {
+            public override Ability Ability
+            {
+                get
+                {
+                    return SummonBells.ability;
+                }
+            }
+
+            public override string SpawnedCardId
+            {
+                get
+                {
+                    return "mag_bell";
+                }
+            }
+
+	    public override IEnumerator OnResolveOnBoard()
+	    {
+		Singleton<ViewManager>.Instance.SwitchToView(View.Board);
+		CardSlot toLeft = Singleton<BoardManager>.Instance.GetAdjacent(Card.Slot, adjacentOnLeft: true);
+		CardSlot toRight = Singleton<BoardManager>.Instance.GetAdjacent(Card.Slot, adjacentOnLeft: false);
+		bool toLeftValid = toLeft != null && toLeft.Card == null;
+		bool toRightValid = toRight != null && toRight.Card == null;
+		yield return PreSuccessfulTriggerSequence();
+		CardInfo cardByName = CardLoader.GetCardByName(SpawnedCardId);
+		if (toLeftValid)
+		{
+		    yield return new WaitForSeconds(0.1f);
+		    yield return Singleton<BoardManager>.Instance.CreateCardInSlot(cardByName, toLeft, 0.15f);
+		}
+		if (toRightValid)
+		{
+		    yield return new WaitForSeconds(0.1f);
+		    yield return Singleton<BoardManager>.Instance.CreateCardInSlot(cardByName, toRight, 0.15f);
+		}
+	    }
+
+            public override string CannotSpawnDialogue
+            {
+                get
+                {
+                    return "";
+                }
+            }
+
+            public static Ability ability;
+        }
 
         public class SummonRunes : CreateCardsAdjacent
         {
@@ -1551,6 +1602,128 @@ namespace MagnificusMod
                 yield return base.LearnAbility(0f);
                 yield break;
             }
+
+            public static Ability ability;
+        }
+	
+        public class Gemification : ExtendedAbilityBehaviour, IOnOtherCardResolveInHand, IOnOtherCardDieInHand
+        {
+            public override Ability Ability
+            {
+                get
+                {
+                    return Gemification.ability;
+                }
+            }
+
+            public override bool RespondsToDrawn()
+            {
+                return true;
+            }
+
+            public override IEnumerator OnDrawn()
+            {
+		CardModificationInfo cardModificationInfo = new CardModificationInfo();
+		cardModificationInfo.nonCopyable = false;
+		cardModificationInfo.attackAdjustment = 0;
+		cardModificationInfo.healthAdjustment = 0;
+		cardModificationInfo.nullifyGemsCost = true;
+		cardModificationInfo.addGemCost = new List<GemType> { GemType.Green, GemType.Green };
+		cardModificationInfo.singletonId = "gemification";
+		base.Card.AddTemporaryMod(cardModificationInfo);
+
+		CheckGemsOnBoard();
+		yield break;
+	    }
+
+	    public void CheckGemsOnBoard()
+	    {
+		int attackBonus = 0;
+		int healthBonus = 0;
+		int costBonus   = 0;
+		foreach (CardSlot slot in Singleton<BoardManager>.Instance.GetSlots(!base.Card.OpponentCard).FindAll((CardSlot x) => x.Card != null && !x.Card.Dead)) {
+		    foreach (Ability sigil in slot.Card.Info.Abilities) {
+                        switch (sigil) {
+			    case Ability.GainGemGreen:
+				healthBonus += 2;
+				break;
+			    case Ability.GainGemOrange:
+				attackBonus++;
+				break;
+			    case Ability.GainGemBlue:
+				costBonus++;
+				break;
+			}
+		    }
+		}
+
+                foreach (CardModificationInfo mod in base.Card.temporaryMods)
+                {
+                    if (mod.singletonId != "gemification")
+			continue;
+		    mod.attackAdjustment = attackBonus;
+		    mod.healthAdjustment = healthBonus;// Todo add death check here
+		    mod.addGemCost = new List<GemType>();
+		    for (int i = costBonus; i < 2; ++i) {
+			mod.addGemCost.Add(GemType.Green);
+		    }
+		    break;
+                }
+	        base.Card.RenderCard();
+	    }
+
+            public override bool RespondsToResolveOnBoard()
+            {
+                return true;
+            }
+
+            public override IEnumerator OnResolveOnBoard()
+            {
+		CheckGemsOnBoard();
+                yield break;
+            }
+
+	    public bool RespondsToOtherCardResolveInHand(PlayableCard resolvingCard) {
+		return true;
+	    }
+
+            public IEnumerator OnOtherCardResolveInHand(PlayableCard resolvingCard)
+            {
+		CheckGemsOnBoard();
+                yield break;
+            }
+
+
+	    public bool RespondsToOtherCardDieInHand(PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer) {
+		return true;
+	    }
+
+            public IEnumerator OnOtherCardDieInHand(PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer)
+            {
+		CheckGemsOnBoard();
+                yield break;
+            }
+
+            public override bool RespondsToOtherCardResolve(PlayableCard otherCard)
+            {
+                return true;
+            }
+
+            public override IEnumerator OnOtherCardResolve(PlayableCard otherCard)
+            {
+		CheckGemsOnBoard();
+                yield break;
+            }
+
+            public override bool RespondsToOtherCardDie(PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer)
+            {
+                return true;
+            }
+            public override IEnumerator OnOtherCardDie(PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer)
+            {
+		CheckGemsOnBoard();
+		yield break;
+	    }
 
             public static Ability ability;
         }
@@ -2412,7 +2585,7 @@ namespace MagnificusMod
 		else
 		{
 		    base.Card.AddTemporaryMod(mod);
-		}
+		}// TODO test this and get an animation for it
                 yield break;
             }
 
