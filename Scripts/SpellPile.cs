@@ -103,7 +103,6 @@ namespace MagnificusMod
 			CardInfo card = CardLoader.GetCardByName("JuniorSage");//Singleton<SelectableCardArray>.Instance.TweenInCard(component.transform, new Vector3(-1.5f + a, 5.03f, -1.5f), 0, true);
 			for (int i = 0; i < (!makeSmall ? 8 : 4); i++)
 			{
-				float a = 1.25f;
 				GameObject gameObject = GameObject.Instantiate<GameObject>(Singleton<SelectableCardArray>.Instance.selectableCardPrefab);
 				gameObject.transform.SetParent(selectableSpells.transform);
 				SelectableCard component = gameObject.GetComponent<SelectableCard>();

@@ -307,5 +307,40 @@ namespace MagnificusMod
 				splotches.transform.localRotation = Quaternion.Euler(270, 0, 0);
 			}
 		}
+
+		public class CounterAttackGems : SpecialCardBehaviour
+		{
+		    public override bool RespondsToOtherCardDealtDamage(PlayableCard attacker, int amount, PlayableCard target)
+		    {
+			if (!attacker.Dead && attacker.OpponentCard != PlayableCard.OpponentCard)
+			{
+			    return target.Info.HasTrait(Trait.Gem);
+			}
+			return false;
+		    }
+
+		    public override IEnumerator OnOtherCardDealtDamage(PlayableCard attacker, int amount, PlayableCard target)
+		    {
+			Debug.Log(attacker.Info.name);
+			PlayableCard.Anim.StrongNegationEffect();
+			yield return new WaitForSeconds(0.25f);
+			CardModificationInfo removeFlyingMod = null;
+			if (PlayableCard.HasAbility(Ability.Flying))
+			{
+			    removeFlyingMod = new CardModificationInfo
+			    {
+				negateAbilities = { Ability.Flying }
+			    };
+			    PlayableCard.AddTemporaryMod(removeFlyingMod);
+			}
+			yield return Singleton<TurnManager>.Instance.CombatPhaseManager.SlotAttackSlot(PlayableCard.Slot, attacker.Slot);
+			if (removeFlyingMod != null)
+			{
+			    PlayableCard.RemoveTemporaryMod(removeFlyingMod);
+			}
+			yield return new WaitForSeconds(0.25f);
+		    }
+		}
+
 	}
 }

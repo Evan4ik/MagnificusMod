@@ -1628,15 +1628,14 @@ namespace MagnificusMod
 		cardModificationInfo.attackAdjustment = 0;
 		cardModificationInfo.healthAdjustment = 0;
 		cardModificationInfo.nullifyGemsCost = true;
-		cardModificationInfo.addGemCost = new List<GemType> { GemType.Green, GemType.Green };
 		cardModificationInfo.singletonId = "gemification";
 		base.Card.AddTemporaryMod(cardModificationInfo);
 
-		CheckGemsOnBoard();
+		yield return CheckGemsOnBoard();
 		yield break;
 	    }
 
-	    public void CheckGemsOnBoard()
+	    public IEnumerator CheckGemsOnBoard()
 	    {
 		int attackBonus = 0;
 		int healthBonus = 0;
@@ -1662,14 +1661,22 @@ namespace MagnificusMod
                     if (mod.singletonId != "gemification")
 			continue;
 		    mod.attackAdjustment = attackBonus;
-		    mod.healthAdjustment = healthBonus;// Todo add death check here
+		    mod.healthAdjustment = healthBonus;
+		    List<GemType> baseGemCost = base.Card.Info.GemsCost;
 		    mod.addGemCost = new List<GemType>();
-		    for (int i = costBonus; i < 2; ++i) {
-			mod.addGemCost.Add(GemType.Green);
+		    for (int i = costBonus; i < baseGemCost.Count; ++i) {
+			mod.addGemCost.Add(baseGemCost[i]);
 		    }
 		    break;
                 }
 	        base.Card.RenderCard();
+		
+		int predict = base.Card.Health + healthBonus;
+		if (predict <= 0)
+		{
+		    yield return base.Card.Die(false);
+		}
+		yield break;
 	    }
 
             public override bool RespondsToResolveOnBoard()
@@ -1679,7 +1686,16 @@ namespace MagnificusMod
 
             public override IEnumerator OnResolveOnBoard()
             {
-		CheckGemsOnBoard();
+		if (base.Card.OriginatedFromQueue) {
+		    CardModificationInfo cardModificationInfo = new CardModificationInfo();
+		    cardModificationInfo.nonCopyable = false;
+		    cardModificationInfo.attackAdjustment = 0;
+		    cardModificationInfo.healthAdjustment = 0;
+		    cardModificationInfo.nullifyGemsCost = true;
+		    cardModificationInfo.singletonId = "gemification";
+		    base.Card.AddTemporaryMod(cardModificationInfo);
+		}
+		yield return CheckGemsOnBoard();
                 yield break;
             }
 
@@ -1689,7 +1705,7 @@ namespace MagnificusMod
 
             public IEnumerator OnOtherCardResolveInHand(PlayableCard resolvingCard)
             {
-		CheckGemsOnBoard();
+		yield return CheckGemsOnBoard();
                 yield break;
             }
 
@@ -1700,7 +1716,7 @@ namespace MagnificusMod
 
             public IEnumerator OnOtherCardDieInHand(PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer)
             {
-		CheckGemsOnBoard();
+		yield return CheckGemsOnBoard();
                 yield break;
             }
 
@@ -1711,7 +1727,7 @@ namespace MagnificusMod
 
             public override IEnumerator OnOtherCardResolve(PlayableCard otherCard)
             {
-		CheckGemsOnBoard();
+		yield return CheckGemsOnBoard();
                 yield break;
             }
 
@@ -1721,7 +1737,7 @@ namespace MagnificusMod
             }
             public override IEnumerator OnOtherCardDie(PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer)
             {
-		CheckGemsOnBoard();
+		yield return CheckGemsOnBoard();
 		yield break;
 	    }
 
@@ -2572,20 +2588,10 @@ namespace MagnificusMod
             public override IEnumerator OnUpkeep(bool playerUpkeep)
             {
                 yield return base.PreSuccessfulTriggerSequence();
+                base.Card.Anim.StrongNegationEffect();
                 yield return new WaitForSeconds(0.1f);
                 yield return base.LearnAbility(0.5f);
-		CardModificationInfo mod = new CardModificationInfo();
-		mod.healthAdjustment = -1;
-		int predict = base.Card.Health - 1;
-		if (predict <= 0)
-		{
-		    yield return base.Card.Die(false);
-
-		}
-		else
-		{
-		    base.Card.AddTemporaryMod(mod);
-		}// TODO test this and get an animation for it
+		yield return base.Card.TakeDamage(1, null);
                 yield break;
             }
 

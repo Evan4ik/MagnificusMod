@@ -69,5 +69,34 @@ namespace MagnificusMod
 				yield break;
 			}
 		}
+
+
+        [HarmonyAfter(InscryptionAPI.InscryptionAPIPlugin.ModGUID)]
+        [HarmonyPatch(typeof(RuleBookInfo), "ConstructPageData")]
+        public class AddMissingAbilities
+        {
+            public static void Postfix(ref RuleBookInfo __instance, ref List<RuleBookPageInfo> __result, AbilityMetaCategory metaCategory)
+	    {
+		if (SceneLoader.ActiveSceneName != "finale_magnificus")
+		    return;
+
+		__result = new List<RuleBookPageInfo>();
+
+		List<Ability> bannedAbilities = new List<Ability> { Ability.QuadrupleBones, Ability.BeesOnHit, Ability.PermaDeath, Ability.CellTriStrike, Ability.CellDrawRandomCardOnDeath, Ability.CellBuffSelf, Ability.ConduitSpawnGems, SigilCode.GemGuardianFix.ability, Ability.Transformer, Ability.DeleteFile, Ability.LatchBrittle, Ability.LatchDeathShield, Ability.LatchExplodeOnDeath, Ability.FileSizeDamage, Ability.GainBattery, Ability.ConduitNull, Ability.ConduitBuffAttack, Ability.GemsDraw, Ability.DropRubyOnDeath, Ability.ShieldGems, Ability.CreateBells };
+
+		List<int> allAbilities = new List<int>();
+
+		allAbilities.AddRange(AbilityManager.AllAbilityInfos.Where(info => info.LocalizedRulebookDescription != "" && !bannedAbilities.Contains(info.ability)).Select(x => (int)x.ability));
+
+		PageRangeInfo pageRangeAbilities = __instance.pageRanges.Find(i => i.type == PageRangeType.Abilities);
+		int min = allAbilities.AsQueryable().Min();
+		int max = allAbilities.AsQueryable().Max() + 1;
+
+		List<RuleBookPageInfo> list = __instance.ConstructPages(pageRangeAbilities, max, min, idx => allAbilities.Contains(idx), __instance.FillAbilityPage, Localization.Translate("APPENDIX XII, SUBSECTION VI - ABILITIES {0}"));
+
+		__result.AddRange(list);
+	    }
+	}
+
 	}
 }

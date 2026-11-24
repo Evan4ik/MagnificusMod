@@ -1066,7 +1066,6 @@ namespace MagnificusMod
                     __result = (__instance.GetActiveChallengePoints() >= AscensionSaveData.GetChallengePointsForLevel(__instance.challengeLevel));
                     return false;
                 }
-                return true;
             }
         }
 

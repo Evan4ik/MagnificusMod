@@ -605,11 +605,11 @@ namespace MagnificusMod
         }
 
         public static void AddGemifyMage()
-        { // TODO gemify mechanic
+        { 
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.Rare };
             List<GemType> gemCost = new List<GemType> { GemType.Green, GemType.Green };
 
-            CardInfo myCard = CardManager.New("mag", "mag_gemificator", "Gemologist", 1, 2, "TODO")
+            CardInfo myCard = CardManager.New("mag", "mag_gemificator", "Gemologist", 1, 2, "It dedicated its whole life to the study of gems, almost reaching the brink of insanity.")
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
                     .SetPortrait(Tools.getImage("two wiz.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
@@ -1436,12 +1436,13 @@ namespace MagnificusMod
         }
 
         public static void AddMasterGO()
-        { // TODO daus effect for gems
+        {
             List<CardMetaCategory> metaCategories = new List<CardMetaCategory> { CardMetaCategory.Rare };
 
             CardInfo myCard = CardManager.BaseGameCards.CardByName("MasterGoranj")// CardManager.New("mag", "MasterGoranj", "Master Goranj", 2, 6, "The towering Master Goranj. Not only a caster of fearsome Magicks, but possessed of a sturdy poise as well.")
                     .SetPortrait(Tools.getImage("MasterGO.png"))
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
+                    .AddSpecialAbilities(MagMod.CounterAttackGems)
                     .AddMetaCategories(metaCategories[0]);
             myCard.description = "The towering Master Goranj. Not only a caster of fearsome Magicks, but possessed of a sturdy poise as well.";
             myCard.temple = CardTemple.Wizard;

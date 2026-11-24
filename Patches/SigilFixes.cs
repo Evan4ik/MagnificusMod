@@ -253,7 +253,7 @@ namespace MagnificusMod
 			if (__instance.HasAbility(SigilCode.Gemification.ability)) {
 			    CardModificationInfo mod = __instance.temporaryMods.Find(x => x.singletonId == "gemification");
 			    if (mod != null) {
-				__instance.RenderInfo.healthTextColor = mod.healthAdjustment > 0 ? GameColors.Instance.limeGreen : GameColors.Instance.black;
+				__instance.RenderInfo.healthTextColor = mod.healthAdjustment > 0 ? GameColors.Instance.darkLimeGreen : Color.black;
 				if (mod.attackAdjustment > 0)
 				    __instance.RenderInfo.attackTextColor = GameColors.Instance.gold;
 			    }

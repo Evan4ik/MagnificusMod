@@ -2272,37 +2272,8 @@ namespace MagnificusMod
 		WeightUtil.part1Prefab = GameObject.Find("CurrencyBowl").transform.Find("Weights").Find("Weight").gameObject;
 		Singleton<CombatPhaseManager3D>.Instance.weightPrefab = GameObject.Find("CurrencyBowl").transform.Find("Weights").Find("Weight").gameObject;
 
-
-		if (Generation.allcardssummoned) { return; }
-
-                List<Ability> bannedAbilites = new List<Ability> { Ability.QuadrupleBones, Ability.BeesOnHit, Ability.Sentry, Ability.PermaDeath, Ability.CellTriStrike, Ability.CellDrawRandomCardOnDeath, Ability.CellBuffSelf, Ability.ConduitSpawnGems, SigilCode.GemGuardianFix.ability, Ability.Transformer, Ability.DeleteFile, Ability.LatchBrittle, Ability.LatchDeathShield, Ability.LatchExplodeOnDeath, Ability.FileSizeDamage, Ability.GainBattery, Ability.ConduitNull, Ability.ConduitBuffAttack, Ability.GemsDraw, Ability.DropRubyOnDeath };
-
-                foreach (AbilityInfo ability in ScriptableObjectLoader<AbilityInfo>.AllData)
-                {
-                    if (ability.ability != Ability.GainGemBlue && ability.ability != Ability.GainGemGreen && ability.ability != Ability.GainGemOrange) { continue; }
-                    ability.canStack = true;
-                }
-
-
-                Generation.allcardssummoned = true;
-                List<RuleBookPageInfo> list = new List<RuleBookPageInfo>();
-		foreach (PageRangeInfo pageRangeInfo in Singleton<RuleBookController>.Instance.bookInfo.pageRanges.FindAll((PageRangeInfo info) => info.type == PageRangeType.Abilities))
-		{
-		    List<int> customAbilities = (from x in ScriptableObjectLoader<AbilityInfo>.AllData
-						 select (int)x.ability).ToList<int>();
-		    int startIndex = customAbilities.AsQueryable<int>().Min<int>();
-		    int num = customAbilities.AsQueryable<int>().Max<int>();
-		    PageRangeInfo pageRangeInfo2 = pageRangeInfo;
-		    pageRangeInfo2.type = PageRangeType.Abilities;
-		    Func<int, bool> doAddPageFunc = (int index) => (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && !AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.MagnificusRulebook) && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part1Rulebook)) || (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part3Rulebook)) || (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part1Modular)) || (customAbilities.Contains(index) && bannedAbilites.IndexOf(AbilitiesUtil.GetInfo((Ability)index).ability) < 0 && AbilitiesUtil.GetInfo((Ability)index).metaCategories.Contains(AbilityMetaCategory.Part3Modular));
-
-		    list.AddRange(Singleton<RuleBookController>.Instance.bookInfo.ConstructPages(pageRangeInfo2, num + 1, startIndex, doAddPageFunc, new Action<RuleBookPageInfo, PageRangeInfo, int>(Singleton<RuleBookController>.Instance.bookInfo.FillAbilityPage), Localization.Translate("l")));
-		}
-		Singleton<RuleBookController>.Instance.PageData.AddRange(list);
 	    }
 	}
-
-
 
         [HarmonyAfter(new string[] { "cyantist.inscryption.api" })]
         [HarmonyPatch(typeof(MagnificusGameFlowManager), "Awake")]
@@ -2318,6 +2289,7 @@ namespace MagnificusMod
                 {"mag_bluemage", "BlueMage"}, {"mag_sporebluemage", "BlueMage_Fused"}, {"mag_musclemage", "MuscleMage"}, {"mag_greenmage", "GreenMage"}, {"mag_forcemage", "ForceMage"}, {"mag_gemfiend", "GemFiend"}, {"mag_knightmage", "MageKnight"}, {"mag_orangemage", "OrangeMage"}, {"mag_practicemage", "PracticeMage"}, {"mag_stimmage", "StimMage"},
                     {"mag_mastergo", "MasterGoranj"}, {"mag_masterbg", "MasterBleene"}, {"mag_masterob", "MasterOrlu"}, {"mag_bleenemox", "DualMoxBG"}, {"mag_goranjmox", "DualMoxGO"}, {"mag_gemfrog", "mag_moxmage"}, {"mag_orlumox", "DualMoxOB"}, { "mag_rascal", "mag_astralprojector" }, { "mag_drake", "MasterGoranj" } };
 
+		//Fix corrupted deck sometimes
                 for (int i = 0; i < RunState.Run.playerDeck.cardIds.Count; i++)
                 {
                     if (autocorrect.ContainsKey(RunState.Run.playerDeck.cardIds[i]))
@@ -2345,6 +2317,12 @@ namespace MagnificusMod
                     }
 
                 }
+
+		foreach (AbilityInfo ability in ScriptableObjectLoader<AbilityInfo>.AllData)
+		{
+		    if (ability.ability != Ability.GainGemBlue && ability.ability != Ability.GainGemGreen && ability.ability != Ability.GainGemOrange) { continue; }
+		    ability.canStack = true;
+		}
 
                 IsometricStuff.moveDisabled = false;
                 CardPileFixes.setUpSacrificeMarker = false;
@@ -2393,7 +2371,6 @@ namespace MagnificusMod
                 environment.name = "MagnificusEnvironment";//this goes above everything
                 Generation.nodes = new List<GameObject>();
 
-
                 //setup battle
                 setup.setupBattleStuff();
 
@@ -2408,16 +2385,6 @@ namespace MagnificusMod
 
                 //setup cardrenderer
                 setup.setupCardDisplayers();
-
-
-                //setup spell card pile
-                /*
-				GameObject spellCardDrawPile = GameObject.Instantiate(__instance.duelDiskParent.transform.Find("CardDrawPiles").gameObject);
-				spellCardDrawPile.name = "SpellCardDrawPiles";
-				spellCardDrawPile.transform.parent = __instance.duelDiskParent.transform;
-				GameObject.Destroy(spellCardDrawPile.GetComponent<MagnificusCardDrawPiles>());
-				spellCardDrawPile.AddComponent<SpellCardDrawPiles>();
-				*/
 
                 GameObject.Destroy(GameObject.Find("DeckReviewCardArray"));
                 GameObject.Instantiate(Resources.Load("prefabs/cards/DeckReviewCardArray_Part1")).name = "DeckReviewCardArray";

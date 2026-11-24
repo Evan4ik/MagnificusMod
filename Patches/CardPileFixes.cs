@@ -28,6 +28,32 @@ namespace MagnificusMod
 
         public static bool setUpSacrificeMarker = false;
 
+        [HarmonyPatch(typeof(SelectableCardArray), "TweenInCard")]
+        public class tutorCardPlacementFix
+        {
+            public static bool Prefix(ref SelectableCardArray __instance, Transform cardTransform, Vector3 cardPos, float zRot, bool tiltCard = false)
+	    {
+		if (SceneLoader.ActiveSceneName != "finale_magnificus")
+		    return true;
+		cardTransform.localPosition = cardPos;
+		if (tiltCard && __instance.cardsTilt > 0f)
+		{
+		    cardTransform.eulerAngles = new Vector3(90f + __instance.cardsTilt, 90f, 90f);
+		    if (__instance.cardsTilt >= 270f) 
+			cardTransform.eulerAngles = new Vector3(90f + __instance.cardsTilt, zRot / -1.15f, zRot);
+		}
+		else
+		{
+		    cardTransform.eulerAngles = new Vector3(90f, 0f, zRot);
+		}
+		Vector3 position = cardTransform.position;
+		Vector3 position2 = position + __instance.offscreenPositionOffset;
+		cardTransform.position = position2;
+		Tween.Position(cardTransform, position, 0.15f, 0f, Tween.EaseOut);
+		return false;
+	    }
+	}
+
         [HarmonyPatch(typeof(Deck), "ChooseCard")]
         public class tutorfix
         {
@@ -51,15 +77,24 @@ namespace MagnificusMod
 
                     Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
                     SelectableCard selectedCard = null;
-                    cardSelector.transform.localPosition = new Vector3(-0.72f, 3.5f, 4.059f);
-                    Tween.LocalPosition(cardSelector.transform, new Vector3(-0.72f, 2.5f, 4.059f), 0.65f, (0.112f * __state.CardsInDeck), Tween.EaseOut);
-                    Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(290, 0, 0), 0.45f, (0.112f * __state.CardsInDeck), Tween.EaseOut);
+                    cardSelector.transform.localPosition = new Vector3(-0.72f, 2.5f, 4.059f);
+                    //Tween.LocalPosition(cardSelector.transform, new Vector3(-0.72f, 2.5f, 4.059f), 0.65f, (0.112f * __state.CardsInDeck), Tween.EaseOut);
+                    //Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(290, 0, 0), 0.45f, (0.112f * __state.CardsInDeck), Tween.EaseOut);
                     Singleton<BoardManager>.Instance.cardSelector = cardSelector.GetComponent<SelectableCardArray>();
+
+		    cardSelector.GetComponent<SelectableCardArray>().minCardsForTilt = 0;
+		    cardSelector.GetComponent<SelectableCardArray>().cardsTilt = 278f;
+		    cardSelector.GetComponent<SelectableCardArray>().curveFactor = 1.05f;
 
                     yield return cardSelector.GetComponent<SelectableCardArray>().SelectCardFrom(__state.cards, (Singleton<CardDrawPiles>.Instance as CardDrawPiles3D).Pile, delegate (SelectableCard x)
                     {
                         selectedCard = x;
                     });
+
+		    cardSelector.GetComponent<SelectableCardArray>().minCardsForTilt = 6;
+		    cardSelector.GetComponent<SelectableCardArray>().cardsTilt = 0;
+		    cardSelector.GetComponent<SelectableCardArray>().curveFactor = 1f;
+
                     Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(0, 0, 0), 0.35f, 0f);
                     Tween.Position(selectedCard.transform, selectedCard.transform.position + Vector3.back * 4f, 0.1f, 0f, Tween.EaseIn, Tween.LoopType.None, null, null, true);
                     UnityEngine.Object.Destroy(selectedCard.gameObject, 0.1f);
