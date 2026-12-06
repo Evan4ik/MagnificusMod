@@ -38,10 +38,6 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, WizardBattlePortraitSlot __state, PlayableCard otherCard)
 			{
-				if (otherCard.HasTrait(Trait.EatsWarrens))
-				{
-					MagnificusMod.Plugin.spellsPlayed++;
-				}
 				if (otherCard.Dead || otherCard.HasTrait(Trait.EatsWarrens) && otherCard.Info.GetExtendedPropertyAsBool("PhysicalSpell") == null)
 				{
 					AudioController.Instance.PlaySound2D("card_death", MixerGroup.None, 0.6f, 0f, null, null, null, null, false);
@@ -797,39 +793,64 @@ namespace MagnificusMod
 		{
 			public static void Prefix(ref WizardBattlePortraitSlot __instance, PlayableCard card)
 			{
-				if (card != null && (!card.HasTrait(Trait.EatsWarrens) || card.Info.GetExtendedPropertyAsBool("PhysicalSpell") != null) && !card.Dead)
+			    if (card != null && (!card.HasTrait(Trait.EatsWarrens) || card.Info.GetExtendedPropertyAsBool("PhysicalSpell") != null) && !card.Dead)
+			    {
+				__instance.glitched = true;
+				GameObject cardModel = __instance.queueCard.gameObject;
+				bool queuedCardSummon = card.OpponentCard && card.OriginatedFromQueue;
+				GameObject cardModel2;
+				cardModel2 = GameObject.Instantiate(GameObject.Find("OpponentSlots").transform.Find("3DPortraitSlot").Find("QueuedCardFrame").Find("Anim").Find("SineWaveMovement").GetChild(0).gameObject); // Kind of janky but the other solution is worse 
+
+
+				if (!config.oldCardDesigns)
 				{
-					__instance.glitched = true;
-					GameObject cardModel = __instance.queueCard.gameObject;
-					bool queuedCardSummon = card.OpponentCard && card.OriginatedFromQueue;
-					GameObject cardModel2;
-					cardModel2 = GameObject.Instantiate(GameObject.Find("OpponentSlots").transform.Find("3DPortraitSlot").Find("QueuedCardFrame").Find("Anim").Find("SineWaveMovement").GetChild(0).gameObject);
+				    GameObject goodCardFrame = GameObject.Instantiate(card.gameObject.GetComponentInChildren<MagCardFrame>().gameObject);
+				    goodCardFrame.name = "cardFrame";
+				    goodCardFrame.transform.parent = cardModel2.transform.Find("RenderStatsLayer");
+				    goodCardFrame.transform.localRotation = Quaternion.Euler(0, 180, 0);
+				    goodCardFrame.transform.localScale = new Vector3(0.1785f, 0.105f, 0.05f);
+				    goodCardFrame.transform.localPosition = new Vector3(-0.01f, 0.0125f, 0);
+				}
 
+				GameObject abilityIcons = cardModel2.transform.Find("CardAbilityIcons_Invisible").gameObject;
+				GameObject.DestroyImmediate(abilityIcons.transform.Find("DefaultIcons_3Abilities").gameObject);
+				GameObject ability3 = GameObject.Instantiate(card.transform.Find("Quad").Find("CardBase").Find("CardAbilityIcons_Invisible").Find("DefaultIcons_3Abilities").gameObject);
+				ability3.transform.parent = abilityIcons.transform;
+				ability3.name = "DefaultIcons_3Abilities";
+				ability3.transform.localPosition = Vector3.zero;
+				ability3.transform.localRotation = Quaternion.Euler(Vector3.zero);
+				ability3.transform.localScale = Vector3.one;
+				GameObject ability4 = GameObject.Instantiate(card.transform.Find("Quad").Find("CardBase").Find("CardAbilityIcons_Invisible").Find("DefaultIcons_4Abilities").gameObject);
+				ability4.transform.parent = abilityIcons.transform;
+				ability4.name = "DefaultIcons_4Abilities";
+				ability4.transform.localPosition = Vector3.zero;
+				ability4.transform.localRotation = Quaternion.Euler(Vector3.zero);
+				ability4.transform.localScale = Vector3.one;
+				for (int i = 0; i < 4; i++) {
+				    Vector3 pos = ability4.transform.GetChild(i).localPosition;
+				    pos.y = pos.z;
+				    pos.z = 0f;
+				    ability4.transform.GetChild(i).localPosition = pos;
+				}
 
-					if (!config.oldCardDesigns)
-					{
-						GameObject goodCardFrame = GameObject.Instantiate(card.gameObject.GetComponentInChildren<MagCardFrame>().gameObject);
-						goodCardFrame.name = "cardFrame";
-						goodCardFrame.transform.parent = cardModel2.transform.Find("RenderStatsLayer");
-						goodCardFrame.transform.localRotation = Quaternion.Euler(0, 180, 0);
-						goodCardFrame.transform.localScale = new Vector3(0.1785f, 0.105f, 0.05f);
-						goodCardFrame.transform.localPosition = new Vector3(-0.01f, 0.0125f, 0);
-					}
+				abilityIcons.gameObject.GetComponent<CardAbilityIcons>().defaultIconGroups.RemoveAt(2);
+				abilityIcons.gameObject.GetComponent<CardAbilityIcons>().defaultIconGroups.Add(ability3);
+				abilityIcons.gameObject.GetComponent<CardAbilityIcons>().defaultIconGroups.Add(ability4);
 
-					cardModel2.SetActive(true);
-					cardModel2.GetComponent<Card>().Info = card.Info;
-					cardModel2.GetComponent<Card>().renderInfo = new CardRenderInfo();
-					cardModel2.GetComponent<Card>().renderInfo.baseInfo = card.Info;
-					cardModel2.GetComponent<Card>().renderInfo.attack = card.Attack;
-					cardModel2.GetComponent<Card>().renderInfo.health = card.Health;
-					cardModel2.GetComponent<Card>().renderInfo.baseInfo = card.renderInfo.baseInfo;
-					cardModel2.GetComponent<Card>().renderInfo.temporaryMods = new List<CardModificationInfo>();
-					cardModel2.GetComponent<Card>().RenderCard();
-					cardModel2.transform.Find("RenderStatsLayer").Find("Quad").gameObject.SetActive(false);
-					cardModel2.transform.Find("RenderStatsLayer").gameObject.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
-					cardModel2.transform.parent = __instance.queueCardParent.parent;
+				cardModel2.SetActive(true);
+				cardModel2.GetComponent<Card>().Info = card.Info;
+				cardModel2.GetComponent<Card>().renderInfo = new CardRenderInfo();
+				cardModel2.GetComponent<Card>().renderInfo.baseInfo = card.Info;
+				cardModel2.GetComponent<Card>().renderInfo.attack = card.Attack;
+				cardModel2.GetComponent<Card>().renderInfo.health = card.Health;
+				cardModel2.GetComponent<Card>().renderInfo.baseInfo = card.renderInfo.baseInfo;
+				cardModel2.GetComponent<Card>().renderInfo.temporaryMods = new List<CardModificationInfo>();
+				cardModel2.GetComponent<Card>().RenderCard();
+				cardModel2.transform.Find("RenderStatsLayer").Find("Quad").gameObject.SetActive(false);
+				cardModel2.transform.Find("RenderStatsLayer").gameObject.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+				cardModel2.transform.parent = __instance.queueCardParent.parent;
 
-					Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.SummonGoodCard(__instance, card, cardModel2, queuedCardSummon));
+				Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.SummonGoodCard(__instance, card, cardModel2, queuedCardSummon));
 				}
 			}
 		}
@@ -839,17 +860,22 @@ namespace MagnificusMod
 		{
 			public static bool Prefix(ref WizardBattlePortraitSlot __instance, ref bool __result, PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer)
 			{
-				bool isReal;
-				if (!card.Slot.IsPlayerSlot)
-				{
-					isReal = GameObject.Find("3DPortraitSlots").transform.Find("OpponentSlots").transform.GetChild(card.Slot.Index).childCount > 5;
-				}
-				else
-				{
-					isReal = GameObject.Find("3DPortraitSlots").transform.Find("PlayerSlots").transform.GetChild(card.Slot.Index).childCount > 5;
-				}
-				__result = card.Slot == __instance.cardSlot && isReal && card != null;
-				return false;
+			    //if (card == null || __instance == null || deathSlot == null || killer == null || card.Slot == null || __instance.cardSlot == null) {
+			    //__result = true;
+			    //return false;
+			    //}
+			    //TODO more detailed frozen away fixing
+			    bool isReal;
+			    if (!card.Slot.IsPlayerSlot)
+			    {
+				isReal = GameObject.Find("3DPortraitSlots").transform.Find("OpponentSlots").transform.GetChild(card.Slot.Index).childCount > 5;
+			    }
+			    else
+			    {
+				isReal = GameObject.Find("3DPortraitSlots").transform.Find("PlayerSlots").transform.GetChild(card.Slot.Index).childCount > 5;
+			    }
+			    __result = card.Slot == __instance.cardSlot && isReal && card != null;
+			    return false;
 			}
 		}
 

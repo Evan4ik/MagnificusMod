@@ -79,6 +79,38 @@ namespace MagnificusMod
                 abilities4.GetChild(i).localScale = new Vector3(0.235f, 0.235f, 1);
             }
 
+	    //hitboxes
+
+	    for (int j = 0; j < 2; j++) {
+		Transform abilityIcons = j == 0 ? Singleton<SelectableCardArray>.Instance.selectableCardPrefab.transform.Find("Quad").Find("CardBase").Find("CardAbilityIcons_Invisible") : (Resources.Load("prefabs/cards/PlayableCard_Magnificus") as GameObject).transform.Find("Quad").Find("CardBase").Find("CardAbilityIcons_Invisible");
+
+		abilityIcons.Find("DefaultIcons_3Abilities").GetChild(0).localPosition = new Vector3(-0.2f, -0.1f , 0f);
+		abilityIcons.Find("DefaultIcons_3Abilities").GetChild(1).localPosition = new Vector3(0.0f,   0.07f, 0f);
+		abilityIcons.Find("DefaultIcons_3Abilities").GetChild(2).localPosition = new Vector3(0.2f,  -0.1f , 0f);
+
+		GameObject defaultIcons4Abilities = new GameObject("DefaultIcons_4Abilities");
+		defaultIcons4Abilities.transform.parent = abilityIcons;
+		defaultIcons4Abilities.transform.localPosition = Vector3.zero;
+		GameObject abilityIcon = abilityIcons.Find("DefaultIcons_3Abilities").GetChild(0).gameObject;
+		for (int i = 0; i < 4; i++) {
+		    GameObject instance = GameObject.Instantiate(abilityIcon);
+		    instance.transform.parent = defaultIcons4Abilities.transform;
+		    instance.name = "AbilityIcon";
+		    Vector3 pos = new Vector3(i < 2 ? -0.145f : 0.145f, 0f, i % 2 != 0 ? -0.15f : 0.1f);
+		    instance.GetComponent<AbilityIconInteractable>().OriginalLocalPosition = pos;
+		    instance.transform.localPosition = pos;
+		}
+		defaultIcons4Abilities.SetActive(false);
+		if (abilityIcons.gameObject.GetComponent<CardAbilityIcons>().defaultIconGroups.Count >= 4)
+		    abilityIcons.gameObject.GetComponent<CardAbilityIcons>().defaultIconGroups.RemoveAt(3);
+		abilityIcons.gameObject.GetComponent<CardAbilityIcons>().defaultIconGroups.Add(defaultIcons4Abilities);
+	    }
+
+	    //abilityIcons.Find("DefaultIcons_4Abilities").GetChild(0).localPosition = new Vector3(-0.2f, -0.1f, 0f);
+	    //abilityIcons.Find("DefaultIcons_4Abilities").GetChild(1).localPosition = new Vector3(0.0f, 0.07f, 0f);
+	    //abilityIcons.Find("DefaultIcons_4Abilities").GetChild(2).localPosition = new Vector3(0.2f, -0.1f, 0f);
+	    //abilityIcons.Find("DefaultIcons_4Abilities").GetChild(2).localPosition = new Vector3(0.2f, -0.1f, 0f);
+
             GameObject.Find("CardElements").transform.Find("Cost").gameObject.GetComponent<SpriteRenderer>().sortingOrder = 2;
             GameObject.Find("CardElements").transform.Find("Portrait").gameObject.GetComponent<SpriteRenderer>().sortingOrder = 1;
             GameObject manaCostSprite = GameObject.Instantiate(GameObject.Find("CardElements").transform.Find("Cost").gameObject);
@@ -313,6 +345,7 @@ namespace MagnificusMod
                 playableCardFrame.transform.localScale = new Vector3(0.1785f, 0.1045f, 0.035f);
                 playableCardFrame.transform.localPosition = new Vector3(0f, 0.0141f, 0);
             }
+
             //talking card renderer
 
 

@@ -245,7 +245,7 @@ namespace MagnificusMod
 		{
 		    public static bool Prefix(ref PlayableCard __instance)
 		    {
-			if (SceneLoader.ActiveSceneName != "finale_magnificus")
+			if (SceneLoader.ActiveSceneName != "finale_magnificus" || __instance == null)
 			    return true;
 			__instance.UpdateStatsText();
 			__instance.RenderInfo.attackTextColor = ((__instance.GetPassiveAttackBuffs() + __instance.GetStatIconAttackBuffs() != 0) ? GameColors.Instance.darkBlue : Color.black);

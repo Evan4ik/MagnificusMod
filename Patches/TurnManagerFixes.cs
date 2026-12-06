@@ -389,15 +389,18 @@ namespace MagnificusMod
                 }
                 Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
                 bool boss = (GameObject.Find("GameTable").transform.Find("Goober").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("Espeara").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("LonelyMage").gameObject.activeSelf || RunState.Run.regionTier == 4 || GameObject.Find("goranjPainting") != null || GameObject.Find("orluPainting") != null || GameObject.Find("bleenePainting") != null);
-                if (!boss && SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MasterMagnus") && __instance.TurnNumber == 2 && RunState.Run.regionTier >= 1 && RunState.Run.regionTier <= 3)
+                if (!boss && SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MasterMagnus") && __instance.TurnNumber >= 2 && RunState.Run.regionTier >= 1 && RunState.Run.regionTier <= 3 && !Plugin.summonedMagnus)
                 {
-                    __instance.StartCoroutine(SpawnMagnus());
+		    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed) > 100 - ((__instance.TurnNumber -1) * 25))
+			__instance.StartCoroutine(SpawnMagnus());
+		    SaveManager.saveFile.randomSeed++;
                 }
             }
         }
 
         public static IEnumerator SpawnMagnus()
         {
+	    Plugin.summonedMagnus = true;
             while (Singleton<TurnManager>.Instance.PlayerPhase != TurnManager.PlayerTurnPhase.Main)
             {
                 yield return new WaitForSeconds(0.25f);

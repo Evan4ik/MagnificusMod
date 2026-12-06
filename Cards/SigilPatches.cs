@@ -735,10 +735,6 @@ namespace MagnificusMod
 					Singleton<BoardManager>.Instance.ShowCardNearBoard(card, false);
 					Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
 				}
-				else
-				{
-					Plugin.spellsPlayed++;
-				}
 
 				Singleton<PlayerHand>.Instance.choosingSlotCard = null;
 

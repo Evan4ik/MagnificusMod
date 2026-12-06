@@ -259,10 +259,10 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
 
             CardInfo myCard = CardManager.New("mag", "mag_wolf", "Wolf Familiar", 2, 1, "It rips into its enemies with little to no remorse.")
-                    .SetPixelPortrait(Tools.getImage("mag_wizwolf_pixel.png"))
-                    .SetPortrait(Tools.getImage("mag_wizwolf.png"))
-                    .SetCost(bloodCost: 1)
-                    .AddAbilities(SigilCode.FamiliarA.ability);
+		.SetPixelPortrait(Tools.getImage("mag_wizwolf_pixel.png"))
+		.SetPortrait(Tools.getImage("mag_wizwolf.png"))
+		.SetCost(bloodCost: 1)
+		.AddAbilities(SigilCode.FamiliarA.ability);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = list;
@@ -2146,7 +2146,7 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
 
             CardInfo myCard = CardManager.New("mag", "mag_gnomespell", "Gnomification", 0, 1, "Conjure a plain old garden gnome on the board..")
-
+                    .SetPortrait(Tools.getImage("trasmogification spell.png"))
                     .SetPixelPortrait(Tools.getSprite("pixelportrait_gnome.png"))
                     .AddAbilities(SigilCode.GnomeSpell.ability)
                     .AddTraits(Trait.EatsWarrens)
