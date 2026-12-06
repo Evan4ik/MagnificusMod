@@ -563,7 +563,7 @@ namespace MagnificusMod
                         GameObject.Find("Player").GetComponentInChildren<ViewManager>().SwitchToView(View.Choices, false, false);
                         List<CardInfo> list = new List<CardInfo>(RunState.DeckList);
                         list.RemoveAll((CardInfo x) => x.SpecialAbilities.Contains(SpecialTriggeredAbility.RandomCard) || x.traits.Contains(Trait.Pelt) || x.traits.Contains(Trait.EatsWarrens) || x.name.Contains("edaxio"));
-                        list.RemoveAll((CardInfo x) => x.abilities.Count < 1 || x.Abilities.Count < 1);
+                        list.RemoveAll((CardInfo x) => x.Abilities.Count < 1);
                         GameObject theDeck = Singleton<DeckReviewSequencer>.Instance.gameObject;
                         theDeck.transform.parent = GameObject.Find("GameTable").transform;
                         theDeck.transform.localScale = new Vector3(1, 1, 1);
@@ -710,7 +710,7 @@ namespace MagnificusMod
                     yield return new WaitForSeconds(1f);
                     List<CardInfo> listOfCards = new List<CardInfo>(RunState.DeckList);
                     listOfCards.RemoveAll((CardInfo x) => x.SpecialAbilities.Contains(SpecialTriggeredAbility.RandomCard) || x.traits.Contains(Trait.Pelt) || x.traits.Contains(Trait.EatsWarrens) || x.name.Contains("edaxio"));
-                    listOfCards.RemoveAll((CardInfo x) => x.abilities.Count < 1 && x.Abilities.Count < 1);
+                    listOfCards.RemoveAll((CardInfo x) => x.abilities.Count < 1 || x.Abilities.Count < 1);
                     GameObject pot = Instantiate(Resources.Load("prefabs/items/BleachPotItem") as GameObject);
                     pot.name = "pottery";
                     pot.GetComponent<Animator>().enabled = false;

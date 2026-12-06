@@ -38,6 +38,7 @@ namespace MagnificusMod
 				__state.playerLifeCounter.gameObject.SetActive(true);
 				__state.opponentLifeCounter.gameObject.SetActive(true);
 				__state.playerLife = 10;
+				Plugin.lastHealth = new int[2] { 10, 10 };
 				__state.opponentLife = 10;
 				__state.playerLifeCounter.ShowValue(10);
 				__state.opponentLifeCounter.ShowValue(10);

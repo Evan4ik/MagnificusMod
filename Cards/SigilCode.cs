@@ -1137,8 +1137,6 @@ namespace MagnificusMod
                 info.appliesToHealth = false;
                 info.rulebookName = "Counter Power";
                 info.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook };
-                info.rulebookDescription =
-                    "The value represented with this sigil will be equal to half the total amount of power on your board.";
                 info.gbcDescription = KillSquide.ability.ToString();
 
                 info.iconGraphic = Tools.getImage("killsquid_icon.png");
@@ -1204,19 +1202,15 @@ namespace MagnificusMod
             public override int[] GetStatValues()
             { // TODO implement per turn
                 int[] array = new int[2];
-                int hp = base.PlayableCard.slot.IsPlayerSlot ? Singleton<MagnificusLifeManager>.Instance.playerLife : Singleton<MagnificusLifeManager>.Instance.opponentLife;
-                float damage = 10 - hp;
-                if (KayceeStorage.IsKaycee && MagnificusMod.Generation.challenges.Contains("FadingMox") && base.PlayableCard.slot.IsPlayerSlot)
-                {
-                    damage = KayceeStorage.FleetingLife - hp;
-                }
-                array[0] = Convert.ToInt32(Math.Floor(damage / 2));
+		bool isPlayer = base.PlayableCard.slot.IsPlayerSlot;
+                int hp = isPlayer ? Singleton<MagnificusLifeManager>.Instance.playerLife : Singleton<MagnificusLifeManager>.Instance.opponentLife;
+                array[0] = MagnificusMod.Plugin.lastHealth[isPlayer ? 0 : 1] - hp;
                 return array;
             }
 
             public static StatIconManager.FullStatIcon InitStatIconAndAbility()
             {
-                AbilityInfo BPowere = AbilityManager.New(Plugin.PluginGuid, "Retaliation Power", "The value represented with this sigil will be equal to the amount of damage taken by you this turn.", typeof(SigilCode.CounterBatteryPower), Tools.getImage("spellpower.png"))
+                AbilityInfo BPowere = AbilityManager.New(Plugin.PluginGuid, "Retaliation Power", "The value represented with this sigil will be equal to the amount of damage taken by this card's owner last turn.", typeof(SigilCode.CounterBatteryPower), Tools.getImage("spellpower.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("batterypower.png"));
                 BPowere.powerLevel = 10;
@@ -1228,7 +1222,7 @@ namespace MagnificusMod
                 info.rulebookName = "Retaliation Power";
                 info.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook };
                 info.rulebookDescription =
-                    "The value represented with this sigil will be equal to the amount of damage taken by you this turn.";
+                    "The value represented with this sigil will be equal to the amount of damage taken by this card's owner last turn.";
                 info.gbcDescription = BPowere.ability.ToString();
 
                 info.iconGraphic = Tools.getImage("batterypower.png");

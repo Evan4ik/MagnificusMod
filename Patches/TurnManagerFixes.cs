@@ -342,6 +342,7 @@ namespace MagnificusMod
                 {
                     return;
                 }
+		Plugin.lastHealth[0] = Singleton<MagnificusLifeManager>.Instance.playerLife;
                 bool boss = (GameObject.Find("GameTable").transform.Find("Goober").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("Espeara").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("LonelyMage").gameObject.activeSelf || RunState.Run.regionTier == 4 || GameObject.Find("goranjPainting") != null || GameObject.Find("orluPainting") != null || GameObject.Find("bleenePainting") != null);
                 int turns = boss ? 12 : 6;
                 if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("TurnWipeout") && __instance.TurnNumber > turns)
@@ -586,6 +587,7 @@ namespace MagnificusMod
                             Singleton<ViewManager>.Instance.SwitchToView(View.Scales);
                         }
                         int excessDamage = 0;
+			Plugin.lastHealth[1] = Singleton<MagnificusLifeManager>.Instance.opponentLife;
                         if (playerIsAttacker)
                         {
                             //5 - 2 = 3 - 2 = 1 - 2
@@ -596,7 +598,7 @@ namespace MagnificusMod
                                 excessDamage = -excessDamage;
                                 if (MagnificusMod.Generation.damageDoneThisTurn >= 10 && SaveManager.saveFile.ascensionActive)
                                 {
-                                    //	AchievementManager.Unlock(MagnificusMod.Achievements.BlueEyesWhiteDragon);
+                                    AchievementManager.Unlock(MagnificusMod.Achievements.BlueEyesWhiteDragon);
                                 }
                             }
                             else
