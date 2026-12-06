@@ -409,7 +409,7 @@ namespace MagnificusMod
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.NoClover, CreateChallengeInfo(
 								       ChallengeManagement.ItemSpells,
 								       "Tiny Spellbook",
-								       "Your spellbook can only hold 4 spells instead of 8.",
+								       "Your spellbook can only hold 2 spells instead of 4.",
 								       Tools.getSprite("challenge_itemspells.png"),
 								       Tools.getSprite("challenge_base_active.png"),
 								       10

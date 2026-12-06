@@ -342,7 +342,6 @@ namespace MagnificusMod
                 {
                     return;
                 }
-		Plugin.lastHealth[0] = Singleton<MagnificusLifeManager>.Instance.playerLife;
                 bool boss = (GameObject.Find("GameTable").transform.Find("Goober").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("Espeara").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("LonelyMage").gameObject.activeSelf || RunState.Run.regionTier == 4 || GameObject.Find("goranjPainting") != null || GameObject.Find("orluPainting") != null || GameObject.Find("bleenePainting") != null);
                 int turns = boss ? 12 : 6;
                 if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("TurnWipeout") && __instance.TurnNumber > turns)
@@ -369,11 +368,21 @@ namespace MagnificusMod
             }
         }
 
+        [HarmonyPatch(typeof(TurnManager), "OpponentTurn")]
+        public class CounterBatteryPatch
+        {
+            public static void Prefix()
+            {
+		Plugin.lastHealth[0] = Singleton<MagnificusLifeManager>.Instance.playerLife;
+	    }
+	}
+
         [HarmonyPatch(typeof(TurnManager), "PlayerTurn")]
         public class MasterMagnusPatch
         {
             public static void Prefix(ref TurnManager __instance)
             {
+		Plugin.lastHealth[1] = Singleton<MagnificusLifeManager>.Instance.opponentLife;
                 if (SceneLoader.ActiveSceneName != "finale_magnificus")
                 {
                     return;
@@ -402,7 +411,7 @@ namespace MagnificusMod
                 yield return randomSlot.Card.Die(false, null, true);
                 yield return new WaitForSeconds(0.65f);
             }
-            CardModificationInfo mod = new CardModificationInfo(0, Convert.ToInt32(Math.Floor(MagSave.clearedNode.Count / (3.5f))));
+            CardModificationInfo mod = new CardModificationInfo(0, Convert.ToInt32(Math.Floor(RunState.Run.playerDeck.cardIds.Count / 3f)));
             cardInfo.mods.Add(mod);
             yield return Singleton<BoardManager>.Instance.CreateCardInSlot(cardInfo, moonCardSlot, 0.1f);
             ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.MasterMagnus);
@@ -587,7 +596,6 @@ namespace MagnificusMod
                             Singleton<ViewManager>.Instance.SwitchToView(View.Scales);
                         }
                         int excessDamage = 0;
-			Plugin.lastHealth[1] = Singleton<MagnificusLifeManager>.Instance.opponentLife;
                         if (playerIsAttacker)
                         {
                             //5 - 2 = 3 - 2 = 1 - 2

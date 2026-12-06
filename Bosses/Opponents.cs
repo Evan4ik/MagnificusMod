@@ -3516,7 +3516,7 @@ namespace MagnificusMod
                 Ability.WhackAMole,
                 Ability.GuardDog,
                 Ability.Sniper,
-                Ability.CreateBells,
+		SigilCode.Animator.ability,
                 SigilCode.SummonRunes.ability,
                 Ability.ExplodeOnDeath,
                 SigilCode.LifeUpOmega.ability

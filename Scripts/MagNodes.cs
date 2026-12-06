@@ -1146,7 +1146,7 @@ namespace MagnificusMod
                     }
                     else if (component.Info.name == "mag_magnusspell")
                     {
-                        if (RunState.Run.playerDeck.Cards.FindAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens)).Count >= ((SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("SmallSpellbook")) ? 4 : 8))
+                        if (RunState.Run.playerDeck.Cards.FindAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens)).Count >= ((SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("SmallSpellbook")) ? 2 : 4))
                         {
                             base.StartCoroutine(fullSpellBook());
                             return;
@@ -4782,7 +4782,7 @@ namespace MagnificusMod
                     component.coll.enabled = false;
                     cardpickedfromdeck.Remove(component);
 
-                    if (RunState.Run.playerDeck.Cards.FindAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens)).Count >= ((SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("SmallSpellbook")) ? 4 : 8))
+                    if (RunState.Run.playerDeck.Cards.FindAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens)).Count >= ((SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("SmallSpellbook")) ? 2 : 4))
                     {
                         base.StartCoroutine(tradeSequence(component));
                         return;

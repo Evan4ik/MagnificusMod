@@ -108,7 +108,6 @@ namespace MagnificusMod
             SigilCode.CounterBatteryPower.InitStatIconAndAbility();
             SigilCode.SpellPower.InitStatIconAndAbility();
             SigilCode.KillSquid.InitStatIconAndAbility();
-            SigilCode.CandleSquid.InitStatIconAndAbility();
             SigilCode.HealthForAnts.InitStatIconAndAbility();
             SigilCode.MoxHp.InitStatIconAndAbility();
 

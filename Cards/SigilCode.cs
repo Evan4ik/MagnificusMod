@@ -549,7 +549,7 @@ namespace MagnificusMod
 
             public override bool RespondsToDie(bool wasSacrifice, PlayableCard killer)
             {
-                return base.Card.OnBoard;
+                return base.Card.OnBoard && !base.Card.OpponentCard;
             }
 
             public override IEnumerator OnDie(bool wasSacrifice, PlayableCard killer)
@@ -1160,13 +1160,15 @@ namespace MagnificusMod
             public override int[] GetStatValues()
             {
                 int[] array = new int[2];
-                array[0] = Convert.ToInt32(MagnificusMod.Plugin.spellsPlayed);
+		int maxSpells = SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("SmallSpellbook") ? 2 : 4;
+		int spellCount = RunState.Run.playerDeck.Cards.FindAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens)).Count;
+                array[0] = Convert.ToInt32(maxSpells - spellCount);
                 return array;
             }
 
             public static StatIconManager.FullStatIcon InitStatIconAndAbility()
-            {// TODO make base spellbook smaller
-                AbilityInfo SpellPowere = AbilityManager.New(Plugin.PluginGuid, "Spell Power", "The value represented with this sigil will be equal to total amount of spells played during this current dungeon.", typeof(SigilCode.SpellPower), Tools.getImage("spellpower.png"))
+            {
+                AbilityInfo SpellPowere = AbilityManager.New(Plugin.PluginGuid, "Spell Power", "The value represented with this sigil will be equal to the amount of empty slots in your spellbook.", typeof(SigilCode.SpellPower), Tools.getImage("spellpower.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("spellpower.png"));
                 SpellPowere.powerLevel = 10;
@@ -1176,8 +1178,6 @@ namespace MagnificusMod
                 info.appliesToHealth = false;
                 info.rulebookName = "Spell Power";
                 info.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook };
-                info.rulebookDescription =
-                    "The value represented with this sigil will be equal to total amount of spells played during the battle.";
                 info.gbcDescription = SpellPowere.ability.ToString();
 
                 info.iconGraphic = Tools.getImage("spellpower.png");
@@ -1200,7 +1200,7 @@ namespace MagnificusMod
             public override SpecialStatIcon IconType => FullStatIcon.Id;
 
             public override int[] GetStatValues()
-            { // TODO implement per turn
+            { 
                 int[] array = new int[2];
 		bool isPlayer = base.PlayableCard.slot.IsPlayerSlot;
                 int hp = isPlayer ? Singleton<MagnificusLifeManager>.Instance.playerLife : Singleton<MagnificusLifeManager>.Instance.opponentLife;
@@ -2625,9 +2625,10 @@ namespace MagnificusMod
                 yield return new WaitForSeconds(0.15f);
                 int dex;
                 dex = target.slot.Index;
-                if (GameObject.Find("OpponentSlots").transform.GetChild(dex).childCount > 5)
+                string slotName = !base.Card.OpponentCard ? "OpponentSlots" : "PlayerSlots";
+                if (GameObject.Find(slotName).transform.GetChild(dex).childCount > 5)
                 {
-                    GameObject model = GameObject.Find("OpponentSlots").transform.GetChild(dex).GetChild(5).gameObject;
+                    GameObject model = GameObject.Find(slotName).transform.GetChild(dex).GetChild(5).gameObject;
                     for (int i = 5; i < model.transform.parent.childCount; i++)
                     {
                         if (model.transform.parent.GetChild(i).gameObject.GetComponent<Card>() != null)

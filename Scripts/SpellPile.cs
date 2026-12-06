@@ -56,7 +56,7 @@ namespace MagnificusMod
 			spellBook.name = "spellBook";
 			spellBook.transform.Find("Interactable").gameObject.SetActive(false);
 			spellBook.transform.localPosition = Vector3.zero;
-			spellBook.transform.localScale = !makeSmall ? new Vector3(1.8f, 1.5f, 1.8f) : new Vector3(1.8f, 0.75f, 0.9f);
+			spellBook.transform.localScale = !makeSmall ? new Vector3(1.8f, 0.75f, 0.9f) : new Vector3(1.0f, 0.75f, 0.9f);
 			spellBook.transform.localRotation = Quaternion.Euler(300f, 5f, 180f);
 
 			GameObject bookClosed = new GameObject("bookClosed");
@@ -92,6 +92,8 @@ namespace MagnificusMod
 
 
 			bookClosed.transform.Find("BookCover01").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("spellbook.png");
+			if (!makeSmall)
+			    bookClosed.transform.localScale = new Vector3(0.95f, 1.55f, 1.52f);
 			spellBook.SetActive(true);
 
 			GameObject selectableSpells = new GameObject("selectableSpells");
@@ -101,7 +103,7 @@ namespace MagnificusMod
 
 
 			CardInfo card = CardLoader.GetCardByName("JuniorSage");//Singleton<SelectableCardArray>.Instance.TweenInCard(component.transform, new Vector3(-1.5f + a, 5.03f, -1.5f), 0, true);
-			for (int i = 0; i < (!makeSmall ? 8 : 4); i++)
+			for (int i = 0; i < (!makeSmall ? 4 : 2); i++)
 			{
 				GameObject gameObject = GameObject.Instantiate<GameObject>(Singleton<SelectableCardArray>.Instance.selectableCardPrefab);
 				gameObject.transform.SetParent(selectableSpells.transform);
@@ -158,7 +160,7 @@ namespace MagnificusMod
 
 			for (int i = 0; i < spellCards.transform.childCount; i++)
 			{
-				float a = 1f;
+				float a = 1.05f;
 				a *= (i % 2);
 				if (spells.Count <= i) { spellCards.transform.GetChild(i).gameObject.SetActive(false); continue; }
 				spellCards.transform.GetChild(i).gameObject.SetActive(true);
@@ -170,26 +172,18 @@ namespace MagnificusMod
 				component.RenderCard();
 				component.gameObject.transform.localRotation = Quaternion.Euler(30, 5, 0);
 
-				bool side2 = (i > 1 && i < 4) || (i > 5 && i < 8);
-
-				float initX = (i >= 4) ? 0.8f : -1.4f;
-				float initZ = (i >= 4) ? 0.3f : 0.4f;
+				float initX = (i >= 2) ? 0.65f : -1.5f;
 
 				component.transform.localScale = new Vector3(0.75f, 0.75f, 0.75f);
-
-				
-
 				component.transform.localScale = new Vector3(0.75f, 0.75f, 0.75f);
 
-				if (!makeSmall) component.transform.localPosition = new Vector3(initX + (a), (!side2) ? 0.5f : -0.75f, initZ - (!side2 ? 0 : 1));
+				if (!makeSmall) { 
+				    component.transform.localPosition = new Vector3(initX + (a), -0.15f, (i < 2 ? 0 : -0.15f));
+				}
 				else
-                {
-
-					a = 1.05f;
-					a *= (i % 2);
-
-					initX = (i >= 2) ? 0.65f : -1.5f;
-					component.transform.localPosition = new Vector3(initX + (a), -0.15f, (i < 2 ? 0 : -0.15f));
+				{
+				    initX = (i < 1) ? -0.5f : 0.67f;
+				    component.transform.localPosition = new Vector3(initX, -0.2f, 0f);
 				}
 
 				if (makeSmall) ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.ItemSpells);
