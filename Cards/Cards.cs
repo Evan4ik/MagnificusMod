@@ -122,8 +122,8 @@ namespace MagnificusMod
             CardInfo myCard = CardManager.BaseGameCards.CardByName("GreenMage")
                     .SetPortrait(Tools.getImage("green mage.png"))
                     .AddMetaCategories(list[0]);
-            myCard.specialAbilities = new List<SpecialTriggeredAbility> { SigilCode.HealthForAnts.FullSpecial.Id };
-            myCard.specialStatIcon = SigilCode.HealthForAnts.FullStatIcon.Id;
+            myCard.specialAbilities = new List<SpecialTriggeredAbility> { StatIcons.MoxPower.FullSpecial.Id };
+            myCard.specialStatIcon = StatIcons.MoxPower.FullStatIcon.Id;
             myCard.description = "It draws its power from the mana of the mox on the board.";
             myCard.temple = CardTemple.Wizard;
         }
@@ -873,10 +873,10 @@ namespace MagnificusMod
             CardInfo myCard = CardManager.New("mag", "mag_emeraldfiend", "Emerald Maniac", 2, 0, "A crazed maniac.. Drawing out health from the mox..")
                     .SetPixelPortrait(Tools.getImage("emeraldfiend_pixel.png"))
                     .SetPortrait(Tools.getImage("emeraldfiend.png"))
-                    .SetSpecialAbilities(SigilCode.MoxHp.FullSpecial.Id)
+                    .SetSpecialAbilities(StatIcons.MoxHp.FullSpecial.Id)
                     .SetCost(bloodCost: 0, gemsCost: gemCost);
             myCard.metaCategories = list;
-            myCard.specialStatIcon = SigilCode.MoxHp.FullStatIcon.Id;
+            myCard.specialStatIcon = StatIcons.MoxHp.FullStatIcon.Id;
             myCard.temple = CardTemple.Wizard;
         }
 
@@ -1317,9 +1317,9 @@ namespace MagnificusMod
             CardInfo myCard = CardManager.New("mag", "mag_killsquid", "--~~--~~--", 0, 2, "So it arrives.")
                                 .SetGemsCost(new List<GemType> { GemType.Orange })
                                 .SetPortrait(Tools.getImage("squid_kill.png"))
-                                .AddSpecialAbilities(SigilCode.KillSquid.FullSpecial.Id)
+                                .AddSpecialAbilities(StatIcons.KillSquid.FullSpecial.Id)
                                 .AddMetaCategories(list[0]);
-            myCard.specialStatIcon = SigilCode.KillSquid.FullStatIcon.Id;
+            myCard.specialStatIcon = StatIcons.KillSquid.FullStatIcon.Id;
             myCard.temple = CardTemple.Wizard;
         }
 
@@ -1331,9 +1331,9 @@ namespace MagnificusMod
             CardInfo myCard = CardManager.New("mag", "mag_spellsquid", "~~--~~--~~", 0, 1, "I foresaw its arrival.")
                                 .SetGemsCost(new List<GemType> { GemType.Blue })
                                 .SetPortrait(Tools.getImage("spelltentacle.png"))
-                                .AddSpecialAbilities(SigilCode.SpellPower.FullSpecial.Id)
+                                .AddSpecialAbilities(StatIcons.SpellPower.FullSpecial.Id)
                                 .AddMetaCategories(list[0]);
-            myCard.specialStatIcon = SigilCode.SpellPower.FullStatIcon.Id;
+            myCard.specialStatIcon = StatIcons.SpellPower.FullStatIcon.Id;
             myCard.temple = CardTemple.Wizard;
         }
 
@@ -1345,9 +1345,9 @@ namespace MagnificusMod
             CardInfo myCard = CardManager.New("mag", "mag_counterbatterysquid", "~-~-~-~-~-~", 0, 3, "At last, it is here.")
                                 .SetGemsCost(new List<GemType> { GemType.Green })
                                 .SetPortrait(Tools.getImage("squid_counterbattery.png"))
-                                .AddSpecialAbilities(SigilCode.CounterBatteryPower.FullSpecial.Id)
+                                .AddSpecialAbilities(StatIcons.CounterBatteryPower.FullSpecial.Id)
                                 .AddMetaCategories(list[0]);
-            myCard.specialStatIcon = SigilCode.CounterBatteryPower.FullStatIcon.Id;
+            myCard.specialStatIcon = StatIcons.CounterBatteryPower.FullStatIcon.Id;
             myCard.temple = CardTemple.Wizard;
         }
 

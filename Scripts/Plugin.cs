@@ -105,11 +105,11 @@ namespace MagnificusMod
             Sigils.DrawWisp();
             Sigils.FrostyAbility();
 
-            SigilCode.CounterBatteryPower.InitStatIconAndAbility();
-            SigilCode.SpellPower.InitStatIconAndAbility();
-            SigilCode.KillSquid.InitStatIconAndAbility();
-            SigilCode.HealthForAnts.InitStatIconAndAbility();
-            SigilCode.MoxHp.InitStatIconAndAbility();
+            StatIcons.CounterBatteryPower.InitStatIconAndAbility();
+            StatIcons.SpellPower.InitStatIconAndAbility();
+            StatIcons.KillSquid.InitStatIconAndAbility();
+            StatIcons.MoxPower.InitStatIconAndAbility();
+            StatIcons.MoxHp.InitStatIconAndAbility();
 
             //this.RemoveAll();
             Cards.ChangeSquirrel();
