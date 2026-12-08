@@ -585,7 +585,6 @@ namespace MagnificusMod
                             yield return __state.SlotAttackSequence(attackingSlots[i]);
                         }
                     }
-                    List<CardSlot>.Enumerator enumerator2 = default(List<CardSlot>.Enumerator);
                     if (specialSequencer != null && playerIsAttacker)
                     {
                         yield return specialSequencer.PlayerCombatPostAttacks();
@@ -691,7 +690,6 @@ namespace MagnificusMod
                             yield return cardSlot3.Card.TriggerHandler.OnTrigger(Trigger.AttackEnded, Array.Empty<object>());
                         }
                     }
-                    enumerator2 = default(List<CardSlot>.Enumerator);
                 }
                 if (specialSequencer != null)
                 {

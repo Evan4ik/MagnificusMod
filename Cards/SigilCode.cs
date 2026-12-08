@@ -628,8 +628,6 @@ namespace MagnificusMod
             }
 
             public static Ability ability;
-
-            private CardModificationInfo mod;
         }
 
         public class OrluHit : AbilityBehaviour
@@ -1032,8 +1030,6 @@ namespace MagnificusMod
             }
 
             public static Ability ability;
-
-            private CardModificationInfo mod;
         }
 
         public class ImprovedSteelTrap : AbilityBehaviour

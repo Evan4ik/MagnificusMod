@@ -3167,8 +3167,6 @@ namespace MagnificusMod
                 yield break;
             }
 
-            public SelectableCard mainComponent;
-            public SelectableCard copiedCard;
             public int cardsChosen = 0;
 
             public int card = 0;

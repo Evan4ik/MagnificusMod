@@ -366,7 +366,6 @@ namespace MagnificusMod
 								Singleton<ViewManager>.Instance.SwitchToView(__state.BoardView, false, false);
 							}
 						}
-						List<CardSlot>.Enumerator enumerator2 = default(List<CardSlot>.Enumerator);
 					}
 					__state.SetQueueSlotsEnabled(true);
 					foreach (CardSlot cardSlot6 in __state.AllSlots)
@@ -457,7 +456,6 @@ namespace MagnificusMod
 							Singleton<ViewManager>.Instance.SwitchToView(__state.BoardView, false, false);
 						}
 					}
-					List<CardSlot>.Enumerator enumerator2 = default(List<CardSlot>.Enumerator);
 				}
 				__state.SetQueueSlotsEnabled(true);
 				foreach (CardSlot cardSlot6 in __state.AllSlots)

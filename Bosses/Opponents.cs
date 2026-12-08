@@ -246,8 +246,6 @@ namespace MagnificusMod
                 }
                 yield break;
             }
-
-            private CardModificationInfo mod;
         }
 
         public class EspeararaOpponnent : Part1BossOpponent
@@ -1033,7 +1031,6 @@ namespace MagnificusMod
 
 
             public bool outOfCardsLine = false;
-            private CardModificationInfo mod;
         }
 
         public class GoranjOpponent : Part1BossOpponent
@@ -1169,8 +1166,6 @@ namespace MagnificusMod
                 CustomTextDisplayerStuff.switchToSpeakerStyle(3);
                 yield return base.OutroSequence(wasDefeated);
             }
-
-            private CardModificationInfo mod;
         }
 
         public class OrluOpponent : Part1BossOpponent
@@ -1385,8 +1380,6 @@ namespace MagnificusMod
                 yield return new WaitForSeconds(0.25f);
                 spell.SetActive(false);
             }
-
-            private CardModificationInfo mod;
         }
 
         public class BleeneOpponent : Part1BossOpponent
@@ -1578,9 +1571,6 @@ namespace MagnificusMod
                 CustomTextDisplayerStuff.switchToSpeakerStyle(5);
                 yield return base.OutroSequence(wasDefeated);
             }
-
-
-            private CardModificationInfo mod;
         }
 
         public class MagnusOpponent : Part1BossOpponent

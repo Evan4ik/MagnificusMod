@@ -60,8 +60,6 @@ namespace MagnificusMod
                 FullSpecial = SpecialTriggeredAbilityManager.Add(Plugin.PluginGuid, info.rulebookName, typeof(MoxPower));
                 return FullStatIcon;
             }
-
-            private static SpecialStatIcon specialStatIcon;
         }
 
         public class MoxHp : VariableStatBehaviour
@@ -117,8 +115,6 @@ namespace MagnificusMod
                 FullSpecial = SpecialTriggeredAbilityManager.Add(Plugin.PluginGuid, info.rulebookName, typeof(MoxHp));
                 return FullStatIcon;
             }
-
-            private static SpecialStatIcon specialStatIcon;
         }
 
         public class KillSquid : VariableStatBehaviour
@@ -166,8 +162,6 @@ namespace MagnificusMod
                 FullSpecial = SpecialTriggeredAbilityManager.Add(Plugin.PluginGuid, info.rulebookName, typeof(KillSquid));
                 return FullStatIcon;
             }
-
-            private static SpecialStatIcon specialStatIcon;
         }
 
         public class SpellPower : VariableStatBehaviour
@@ -208,8 +202,6 @@ namespace MagnificusMod
 
                 return FullStatIcon;
             }
-
-            private static SpecialStatIcon specialStatIcon;
         }
 
         public class CounterBatteryPower : VariableStatBehaviour
@@ -253,8 +245,6 @@ namespace MagnificusMod
 
                 return FullStatIcon;
             }
-
-            private static SpecialStatIcon specialStatIcon;
         }
     }
 }

@@ -602,8 +602,6 @@ namespace MagnificusMod
             public static Dictionary<AscensionChallenge, AscensionChallengeInfo> PatchedChallengesReference;
 
             public static List<AscensionChallenge> ValidChallenges;
-
-            public static List<AscensionChallenge> AntiChallenges;
         }
 
         [HarmonyPatch(typeof(AscensionSaveData), "Initialize")]
