@@ -34,6 +34,11 @@ namespace MagnificusMod
 			}
 			public static IEnumerator Postfix(IEnumerator enumerator, Part1BossOpponent __state)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				//yield return __state.ReducePlayerLivesSequence();
 				if (SceneLoader.ActiveSceneName == "finale_magnificus")
 				{
@@ -106,6 +111,11 @@ namespace MagnificusMod
 			}
 			public static IEnumerator Postfix(IEnumerator enumerator, Part1BossOpponent __state, bool wasDefeated)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				if (!wasDefeated)
 				{
 					RunState.Run.currentNodeId = 100;
@@ -142,6 +152,11 @@ namespace MagnificusMod
 			}
 			public static IEnumerator Postfix(IEnumerator enumerator, Part1BossOpponent __state)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				if (SceneLoader.ActiveSceneName == "finale_magnificus")
 				{
 					Singleton<InteractionCursor>.Instance.InteractionDisabled = true;
@@ -266,6 +281,11 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, Part1BossOpponent __state)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				if (SceneLoader.ActiveSceneName != "finale_magnificus")
                 {
 					LeshyAnimationController.Instance.SetMaskShown(false);
@@ -607,6 +627,11 @@ namespace MagnificusMod
 			}
 			public static IEnumerator Postfix(IEnumerator enumerator, Part1BossOpponent __state)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				foreach (PlayableCard playableCard in __state.Queue)
 				{
 					playableCard.ExitBoard(0.4f, Vector3.zero);
@@ -633,6 +658,11 @@ namespace MagnificusMod
 			}
 			public static IEnumerator Postfix(IEnumerator enumerator, RareCardChoicesSequencer __state)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				if (SceneLoader.ActiveSceneName!= "finale_magnificus")
                 {
 					Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;

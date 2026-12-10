@@ -532,10 +532,10 @@ namespace MagnificusMod
             {
 
                 GameObject gameObject = GameObject.Find("Screens").transform.Find("ChallengesScreen").transform.Find("Icons").Find("ChallengeIconGrid").gameObject;
-                gameObject.transform.Find("BottomRow").Find("Icon_15").localPosition = new Vector3(1.8f, 0.24f, 0);
-                gameObject.transform.Find("BottomRow").Find("Icon_15").gameObject.SetActive(true);
                 if (KayceeFixes.currentState == CardTemple.Wizard)
                 {
+		    gameObject.transform.Find("BottomRow").Find("Icon_15").localPosition = new Vector3(1.8f, 0.24f, 0);
+		    gameObject.transform.Find("BottomRow").Find("Icon_15").gameObject.SetActive(true);
                     gameObject.transform.Find("TopRow").Find("Icon_5").gameObject.SetActive(true);
                     gameObject.transform.Find("TopRow").Find("Icon_6").gameObject.SetActive(true);
                     gameObject.transform.Find("BottomRow").Find("Icon_12").gameObject.SetActive(true);

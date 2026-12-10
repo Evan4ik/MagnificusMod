@@ -37,7 +37,6 @@ namespace MagnificusMod
                     __result = Singleton<MagnificusLifeManager>.Instance.opponentLife < 1;
                     return false;
                 }
-                __result = Singleton<LifeManager>.Instance.Balance >= 5;
                 return true;
             }
         }
@@ -55,7 +54,6 @@ namespace MagnificusMod
                     }
                     return false;
                 }
-                __result = __instance.PlayerIsWinner() || Singleton<LifeManager>.Instance.Balance <= -5 || __instance.opponent.Surrendered || __instance.PlayerSurrendered;
                 return true;
             }
         }
@@ -66,26 +64,27 @@ namespace MagnificusMod
         {
             public static void Prefix()
             {
-                if (SceneLoader.ActiveSceneName == "finale_magnificus")
+                if (SceneLoader.ActiveSceneName != "finale_magnificus")
                 {
-                    setLifeColor(new Color(0, 0, 0, 1), new Color(0, 0, 0, 1));
-                    turnEffects = new List<int[]>();
-                    frozenHp = false;
-                    GameObject portraitSlots = GameObject.Find("OpponentSlots");
-                    GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("CombatBell_Magnificus").transform.Find("Anim").localPosition = new Vector3(0, 0, 0);
-                    for (int i = 0; i < portraitSlots.transform.childCount; i++)
-                    {
-                        if (portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").gameObject.activeSelf)
-                        {
-                            Vector3 originPos = portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").position;
-                            Vector3 upPos = originPos;
-                            upPos.y += 15;
-                            Tween.Position(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame"), upPos, 0.75f, 0f);
-                            Tween.Position(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame"), originPos, 0.001f, 0.751f);
-                            Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.WaitThenDisable(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").gameObject, 0.752f));
-                        }
-                    }
-                }
+		    return;
+		}
+		setLifeColor(new Color(0, 0, 0, 1), new Color(0, 0, 0, 1));
+		turnEffects = new List<int[]>();
+		frozenHp = false;
+		GameObject portraitSlots = GameObject.Find("OpponentSlots");
+		GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("CombatBell_Magnificus").transform.Find("Anim").localPosition = new Vector3(0, 0, 0);
+		for (int i = 0; i < portraitSlots.transform.childCount; i++)
+		{
+		    if (portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").gameObject.activeSelf)
+		    {
+			Vector3 originPos = portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").position;
+			Vector3 upPos = originPos;
+			upPos.y += 15;
+			Tween.Position(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame"), upPos, 0.75f, 0f);
+			Tween.Position(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame"), originPos, 0.001f, 0.751f);
+			Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.WaitThenDisable(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").gameObject, 0.752f));
+		    }
+		}
             }
         }
 
@@ -299,6 +298,10 @@ namespace MagnificusMod
 
             public static IEnumerator Postfix(IEnumerator enumerator, CombatPhaseManager3D __state, CardSlot attackingSlot, CardSlot targetSlot, int damage)
             {
+		if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+		    yield return enumerator;
+		    yield break;
+		}
                 List<Transform> newWeights = new List<Transform>();
                 for (int i = 0; i < Mathf.Min(20, damage); i++)
                 {
@@ -373,7 +376,8 @@ namespace MagnificusMod
         {
             public static void Prefix()
             {
-		Plugin.lastHealth[0] = Singleton<MagnificusLifeManager>.Instance.playerLife;
+		if (SceneLoader.ActiveSceneName == "finale_magnificus")
+		    Plugin.lastHealth[0] = Singleton<MagnificusLifeManager>.Instance.playerLife;
 	    }
 	}
 
@@ -382,11 +386,11 @@ namespace MagnificusMod
         {
             public static void Prefix(ref TurnManager __instance)
             {
-		Plugin.lastHealth[1] = Singleton<MagnificusLifeManager>.Instance.opponentLife;
                 if (SceneLoader.ActiveSceneName != "finale_magnificus")
                 {
                     return;
                 }
+		Plugin.lastHealth[1] = Singleton<MagnificusLifeManager>.Instance.opponentLife;
                 Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
                 bool boss = (GameObject.Find("GameTable").transform.Find("Goober").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("Espeara").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("LonelyMage").gameObject.activeSelf || RunState.Run.regionTier == 4 || GameObject.Find("goranjPainting") != null || GameObject.Find("orluPainting") != null || GameObject.Find("bleenePainting") != null);
                 if (!boss && SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MasterMagnus") && __instance.TurnNumber >= 2 && RunState.Run.regionTier >= 1 && RunState.Run.regionTier <= 3 && !Plugin.summonedMagnus)
@@ -550,6 +554,10 @@ namespace MagnificusMod
 
             public static IEnumerator Postfix(IEnumerator enumerator, CombatPhaseManager __state, bool playerIsAttacker, SpecialBattleSequencer specialSequencer)
             {
+		if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+		    yield return enumerator;
+		    yield break;
+		}
                 MagnificusMod.Generation.damageDoneThisTurn = 0;
                 List<CardSlot> attackingSlots = playerIsAttacker ? Singleton<BoardManager>.Instance.PlayerSlotsCopy : Singleton<BoardManager>.Instance.OpponentSlotsCopy;
                 attackingSlots.RemoveAll((CardSlot x) => x.Card == null || x.Card.Attack == 0);

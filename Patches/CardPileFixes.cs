@@ -64,6 +64,11 @@ namespace MagnificusMod
 
             public static IEnumerator Postfix(IEnumerator enumerator, Deck __state, Action<CardInfo> cardSelectedCallback)
             {
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
                 if (SceneLoader.ActiveSceneName == "finale_magnificus")
                 {
 
@@ -126,6 +131,11 @@ namespace MagnificusMod
 
             public static IEnumerator Postfix(IEnumerator enumerator, CardDrawPiles __state)
             {
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
                 Singleton<ViewManager>.Instance.SwitchToView(View.CardPiles, false, true);
                 yield return new WaitForSeconds(1f);
                 if (Singleton<SpellPile>.Instance != null && SceneLoader.ActiveSceneName == "finale_magnificus")
@@ -458,6 +468,11 @@ namespace MagnificusMod
 
             public static IEnumerator Postfix(IEnumerator enumerator, CardDrawPiles3D __state, int numDrawnThisPhase)
             {
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
                 CardPile selectedPile = null;
 
                 if (SceneLoader.ActiveSceneName == "finale_magnificus")

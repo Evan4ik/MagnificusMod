@@ -39,7 +39,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, TableRuleBook __state)
 			{
-				if (SceneLoader.ActiveSceneName == "finale_magnificus") { yield break; }
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				__state.transform.position = __state.defaultPosition + __state.OFF_TABLE_OFFSET;
 				__state.transform.eulerAngles = __state.defaultRotation + __state.ROTATION_OFFSET;
 				Tween.Position(__state.transform, __state.defaultPosition, 0.25f, 0f, null, Tween.LoopType.None, null, new Action(__state.PlayPlacedSound), true);
@@ -60,7 +63,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, TableRuleBook __state)
 			{
-				if (SceneLoader.ActiveSceneName == "finale_magnificus") { yield break; }
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				Tween.Position(__state.transform, __state.defaultPosition + __state.OFF_TABLE_OFFSET, 0.2f, 0f, Tween.EaseIn, Tween.LoopType.None, null, null, true);
 				Tween.Rotation(__state.transform, __state.defaultRotation + __state.ROTATION_OFFSET, 0.2f, 0f, Tween.EaseInOut, Tween.LoopType.None, null, null, true);
 				__state.openRulebookInteractable.SetEnabled(false);

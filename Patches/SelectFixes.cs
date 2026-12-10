@@ -37,6 +37,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, CardChoicesSequencer __state, SpecialNodeData choicesData)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				if (__state.gamepadGrid != null)
 				{
 					__state.gamepadGrid.enabled = true;
@@ -113,6 +117,11 @@ namespace MagnificusMod
 			// Token: 0x06000104 RID: 260 RVA: 0x00019368 File Offset: 0x00017568
 			public static IEnumerator Postfix(IEnumerator enumerator, SelectableCard card, CardSingleChoicesSequencer __state)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
+
 				bool flag = !string.IsNullOrEmpty(card.Info.description) && !ProgressionData.IntroducedCard(card.Info);
 				if (flag)
 				{
@@ -166,6 +175,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, SpecialNodeData nodeData, CardSingleChoicesSequencer __state)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				yield return new WaitForSeconds(0.6f);
 				CardChoicesNodeData choicesData = nodeData as CardChoicesNodeData;
 				bool flag = !SavedVars.LearnedMechanics.Contains("cardchoice;");

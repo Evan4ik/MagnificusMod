@@ -24,38 +24,37 @@ namespace MagnificusMod
 {
     class RipIdle
     {
-		//rotate the nodes
-
-
 		[HarmonyPatch(typeof(SpiderIdleEvent), "EventSequence")]
 		public class spiderlol
 		{
-			// Token: 0x060000CA RID: 202 RVA: 0x0000D9E5 File Offset: 0x0000BBE5
 			public static IEnumerator Postfix(IEnumerator enumerator)
 			{
-				yield break;
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus")
+				yield return enumerator;
+			    yield break;
 			}
 		}
 
-		// Token: 0x0200003D RID: 61
 		[HarmonyPatch(typeof(LookOffIdleEvent), "EventSequence")]
 		public class spiderlol2
 		{
-			// Token: 0x060000CC RID: 204 RVA: 0x0000D9FD File Offset: 0x0000BBFD
 			public static IEnumerator Postfix(IEnumerator enumerator)
 			{
-				yield break;
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus")
+				yield return enumerator;
+			    yield break;
 			}
 		}
 
-		// Token: 0x0200003E RID: 62
 		[HarmonyPatch(typeof(FingerTappingIdleEvent), "EventSequence")]
 		public class spiderlol3
 		{
-			// Token: 0x060000CE RID: 206 RVA: 0x0000DA15 File Offset: 0x0000BC15
 			public static IEnumerator Postfix(IEnumerator enumerator)
 			{
-				yield break;
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus")
+				yield return enumerator;
+			    yield break;
 			}
 		}
 	}

@@ -27,7 +27,7 @@ namespace MagnificusMod
 		//rotate the nodes
 
 
-		[HarmonyPatch(typeof(OilPaintingPuzzle), "RespondsToOtherCardAssignedToSlot")]
+		/*[HarmonyPatch(typeof(OilPaintingPuzzle), "RespondsToOtherCardAssignedToSlot")]
 		public class oilPainting
 		{
 			public static bool Prefix(ref bool __result, PlayableCard otherCard)
@@ -36,6 +36,7 @@ namespace MagnificusMod
 				return false;
 			}
 		}
+		*/
 
 		[HarmonyPatch(typeof(OilPaintingPuzzle), "ManagedUpdate")]
 		public class oilPainting2

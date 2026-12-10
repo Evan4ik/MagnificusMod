@@ -34,6 +34,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, DrawCopyOnDeath __state, bool wasSacrifice, PlayableCard killer)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				if (__state.Card.Info.name == "Ouroboros")
 				{
 					List<GemType> baseCost = __state.Card.Info.gemsCost;
@@ -78,6 +82,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, PlayerHand __state, PlayableCard card, Vector3 spawnOffset, float onDrawnTriggerDelay)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				if (card.Info.name == "Ouroboros")
 				{
 					switch (card.Info.gemsCost[0])
@@ -123,6 +131,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, HammerItem __state, CardSlot targetSlot, GameObject firstPersonItem)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				firstPersonItem.GetComponentInChildren<Animator>().SetTrigger("hit");
 				yield return new WaitForSeconds(0.166f);
 				Tween.Position(firstPersonItem.transform, firstPersonItem.transform.position + Vector3.back * 4f, 0.15f, 0.2f, Tween.EaseOut, Tween.LoopType.None, null, delegate ()
@@ -276,6 +288,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, Submerge __state, bool playerTurnEnd)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, true);
 				yield return new WaitForSeconds(0.15f);
 				if (SceneLoader.ActiveSceneName == "finale_magnificus")
@@ -308,6 +324,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, Submerge __state, bool playerUpkeep)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, true);
 				yield return new WaitForSeconds(0.15f);
 				yield return __state.PreSuccessfulTriggerSequence();
@@ -339,6 +359,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, GuardDog __state, PlayableCard otherCard)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				if (SceneLoader.ActiveSceneName != "finale_magnificus")
 				{
 					Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, false);
@@ -373,6 +397,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, WhackAMole __state, CardSlot slot, PlayableCard attacker)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, false);
 				yield return new WaitForSeconds(0.05f);
 				yield return __state.PreSuccessfulTriggerSequence();

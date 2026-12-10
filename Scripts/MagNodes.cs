@@ -88,6 +88,10 @@ namespace MagnificusMod
         {
             public static IEnumerator Postfix(IEnumerator enumerator, SelectableCard card)
             {
+		if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+		    yield return enumerator;
+		    yield break;
+		}
                 CardInfo cardInfo;
                 if (SceneLoader.ActiveSceneName == "finale_magnificus")
                 {

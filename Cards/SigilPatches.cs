@@ -133,6 +133,11 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, ExplodeOnDeath __state, PlayableCard target, PlayableCard attacker)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				GameObject bomb = SceneLoader.ActiveSceneName == "finale_magnificus" ? GameObject.Instantiate(GameObject.Find("sapphireMoxPref")) : GameObject.Instantiate(__state.bombPrefab);
 				if (SceneLoader.ActiveSceneName != "finale_magnificus")
 				{
@@ -167,6 +172,11 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, TailOnHit __state)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				CardSlot slot = __state.Card.Slot;
 				CardSlot toLeft = Singleton<BoardManager>.Instance.GetAdjacent(__state.Card.Slot, true);
 				CardSlot toRight = Singleton<BoardManager>.Instance.GetAdjacent(__state.Card.Slot, false);
@@ -224,6 +234,11 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, BoardManager __state, PlayableCard card, CardSlot slot, float transitionDuration = 0.1f, Action tweenCompleteCallback = null, bool resolveTriggers = true)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				CardSlot slot2 = card.slot;
                 bool doMovementAnim = slot2 != slot;
 				if (transitionDuration == 0.051f) {
@@ -328,7 +343,13 @@ namespace MagnificusMod
 			}
 
 			public static IEnumerator Postfix(IEnumerator enumerator, Strafe __state, CardSlot destination, bool destinationValid)
+
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				__state.Card.RenderInfo.SetAbilityFlipped(__state.Ability, __state.movingLeft);
 				__state.Card.RenderInfo.flippedPortrait = (__state.movingLeft && __state.Card.Info.flipPortraitForStrafe);
 				__state.Card.RenderCard();
@@ -359,6 +380,11 @@ namespace MagnificusMod
 
             public static IEnumerator Postfix(IEnumerator enumerator, Strafe __state, CardSlot toLeft, CardSlot toRight)
             {
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
                 bool flag = toLeft != null;
                 bool flag2 = toRight != null;
                 if (__state.movingLeft && !flag)
@@ -419,6 +445,11 @@ namespace MagnificusMod
 			}
 			public static IEnumerator Postfix(IEnumerator enumerator, GemDependant __state)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				yield return __state.PreSuccessfulTriggerSequence();
 				if (!__state.Card.slot.IsPlayerSlot && __state.Card.OriginatedFromQueue)
 				{
@@ -439,6 +470,11 @@ namespace MagnificusMod
 			}
 			public static IEnumerator Postfix(IEnumerator enumerator, DrawCreatedCard __state)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				List<CardModificationInfo> tempMods = __state.CardToDrawTempMods;
 				if (Singleton<ViewManager>.Instance.CurrentView != __state.DrawCardView)
 				{
@@ -560,6 +596,11 @@ namespace MagnificusMod
 		{
 			public static IEnumerator Postfix(IEnumerator sequenceResult, PlayableCard card)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return sequenceResult;
+				yield break;
+			    }
 				if (card != null && card.Info.GetExtendedPropertyAsBool("TargetedSpell") == null)
 				{
 					while (sequenceResult.MoveNext())
@@ -779,6 +820,11 @@ namespace MagnificusMod
 			}
 			public static IEnumerator Postfix(IEnumerator sequenceResult, BoardManager __state, List<CardSlot> validSlots, bool canCancel)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return sequenceResult;
+				yield break;
+			    }
 				__state.ChoosingSlot = true;
 				Singleton<InteractionCursor>.Instance.ForceCursorType(CursorType.Place);
 				if (!canCancel)

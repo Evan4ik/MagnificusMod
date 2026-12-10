@@ -177,8 +177,12 @@ namespace MagnificusMod
 		[HarmonyPatch(typeof(ViewManager), "GetViewInfo")]
 		public class BattleViewFixes
 		{
-			public static void Postfix(ref ViewInfo __result, View view)
-            {
+		    public static void Postfix(ref ViewInfo __result, View view)
+		    {
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				return;
+			    }
+
 				ViewInfo viewInfo = __result;//0 7.65 -4
 				switch (view) {
 					case View.WizardBattleUnits:

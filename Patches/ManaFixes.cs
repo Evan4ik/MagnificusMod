@@ -63,6 +63,11 @@ namespace MagnificusMod
 		{
 			public static IEnumerator Postfix(IEnumerator enumerator, GameObject weight)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				weight.GetComponent<Rigidbody>().useGravity = false;
 				yield return new WaitForSeconds(0.12f);
 				weight.GetComponent<Rigidbody>().useGravity = true;

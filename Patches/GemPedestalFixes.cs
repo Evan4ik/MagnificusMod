@@ -39,6 +39,11 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, GemPedestal3D __state)
 			{
+
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				Singleton<FirstPersonController>.Instance.MoveLocked = (Singleton<FirstPersonController>.Instance.LookLocked = true);
 				Singleton<InteractionCursor>.Instance.InteractionDisabled = true;
 				__state.zoomInteractable.enabled = false;

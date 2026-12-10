@@ -217,6 +217,10 @@ namespace MagnificusMod
 			}
 			public static IEnumerator Postfix(IEnumerator enumerator, CombatPhaseManager __state, CardSlot slot)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				List<CardSlot> opposingSlots = slot.Card.GetOpposingSlots();
 				if (!slot.Card.HasAbility(Ability.Sniper) && SceneLoader.ActiveSceneName == "finale_magnificus" || SceneLoader.ActiveSceneName != "finale_magnificus")
 					Singleton<ViewManager>.Instance.SwitchToView(Singleton<BoardManager>.Instance.CombatView, false, false);
@@ -481,6 +485,11 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, CombatPhaseManager __state, CardSlot attackingSlot, CardSlot opposingSlot, float waitAfter = 0f)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
+
 				if (SceneLoader.ActiveSceneName == "finale_magnificus")
 				{
 
@@ -723,8 +732,10 @@ namespace MagnificusMod
 		{
 			public static bool Prefix(ref PlayableCard __instance, ref bool __result, CardSlot opposingSlot)
 			{
-				__result = opposingSlot.Card == null || (__instance.HasAbility(Ability.Flying) && !opposingSlot.Card.HasAbility(Ability.Reach)) || opposingSlot.Card.HasAbility(Ability.Submerge) || opposingSlot.Card.HasAbility(MagnificusMod.SigilCode.submergekraken.ability);
-				return false;
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus")
+				return true;
+			    __result = opposingSlot.Card == null || (__instance.HasAbility(Ability.Flying) && !opposingSlot.Card.HasAbility(Ability.Reach)) || opposingSlot.Card.HasAbility(Ability.Submerge) || opposingSlot.Card.HasAbility(MagnificusMod.SigilCode.submergekraken.ability);
+			    return false;
 			}
 		}
 
@@ -931,6 +942,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, TurnManager __state, EncounterData encounterData)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				__state.IsSetupPhase = true;
 				Singleton<PlayerHand>.Instance.PlayingLocked = true;
 				if (__state.SpecialSequencer != null)
@@ -1104,6 +1119,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, Opponent __state, CardInfo cardInfo, CardSlot slot, bool doTween = true, bool changeView = true, bool setStartPosition = true)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumerator;
+				yield break;
+			    }
 				if (changeView) Singleton<ViewManager>.Instance.SwitchToView(Singleton<BoardManager>.Instance.QueueView);
 				yield return new WaitForSeconds(0.05f);
 				PlayableCard playableCard = __state.CreateCard(cardInfo);

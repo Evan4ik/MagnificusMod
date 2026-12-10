@@ -2216,54 +2216,6 @@ namespace MagnificusMod
         }
 
 
-        [HarmonyPatch(typeof(Scales3D), "AddDamage")]
-        public class fixDamage
-        {
-            public static bool Prefix(ref int damage, int numWeights, bool toPlayer, GameObject alternatePrefab)
-            {
-                if (SceneLoader.ActiveSceneName == "finale_magnificus")
-                {
-                    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(LifeManagerStuff(damage, toPlayer));
-                    return false;
-                }
-                if (toPlayer)
-                {
-                    Singleton<LifeManager>.Instance.PlayerDamage += damage;
-                }
-                else
-                {
-                    Singleton<LifeManager>.Instance.OpponentDamage += damage;
-                }
-                return true;
-            }
-        }
-
-        public static IEnumerator LifeManagerStuff(int damage, bool toPlayer)
-        {
-            Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
-            if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("ShieldedMox") && !toPlayer && damage > 4)
-            {
-                ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.ShieldedMox);
-                damage = 4;
-            }
-            for (int i = 0; i < damage; i++)
-            {
-                if (toPlayer)
-                {
-                    Singleton<MagnificusLifeManager>.Instance.playerLife--;
-                }
-                else
-                {
-                    Singleton<MagnificusLifeManager>.Instance.opponentLife--;
-                }
-                (toPlayer ? Singleton<MagnificusLifeManager>.Instance.playerLifeCounter : Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter).ShowValue(toPlayer ? Singleton<MagnificusLifeManager>.Instance.playerLife : Singleton<MagnificusLifeManager>.Instance.opponentLife, false);
-                float wait = 0.12f;
-                if (damage >= 4) { wait = 0.08f; }
-                yield return new WaitForSeconds(wait);
-            }
-            yield break;
-        }
-
         [HarmonyPatch(typeof(Part1GameFlowManager), "Awake")]
         public class cabinZonething0
         {
@@ -5496,10 +5448,6 @@ namespace MagnificusMod
             tableclothObj.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = color;
             tableclothObj.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().materials[1].color = color;
         }
-
-
-        //OTHER PATCHES
-
 
 
 

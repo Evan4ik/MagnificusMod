@@ -288,6 +288,10 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumeratr, BoardManager __state, List<CardSlot> validSlots, PlayableCard card)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumeratr;
+				yield break;
+			    }
 				if (SceneLoader.ActiveSceneName != "finale_magnificus")
 				{
 					Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
@@ -480,6 +484,11 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumeratr, PlayableCard __state)
 			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+				yield return enumeratr;
+				yield break;
+			    }
+
 				AscensionStatsData.TryIncrementStat(AscensionStat.Type.SacrificesMade);
 				__state.Anim.PlaySacrificeSound();
 				if (__state.HasAbility(Ability.Sacrificial))
