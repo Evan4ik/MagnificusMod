@@ -112,6 +112,7 @@ namespace MagnificusMod
 
         public static List<GameObject> nodes = new List<GameObject>();
         public static bool minimap = false;
+	public static string exploredRooms = "";
 
         public static AssetBundle assetBundle;
 
@@ -122,6 +123,8 @@ namespace MagnificusMod
         public static string[] challenges { get; set; }
 
         public static Sprite[] manaCostTextures = new Sprite[5];
+
+	public static Sprite[] upgradedSpells = new Sprite[2];
 
         public static Texture2D[] slotTextures = new Texture2D[6];
 
@@ -2709,8 +2712,39 @@ namespace MagnificusMod
             }
         }
 
-        public static void CreateMiniMap(bool wIcons = false, bool doAnimation = false)
+	public static int GetRoomAdjacency(int x, int y) { // 0 -> not, 1 -> horizontally left, 3-> vertically down, 4-> both directions, but not explored, 5-> explored
+	    if (exploredRooms.Contains("all") || exploredRooms.Contains(";" + x + "," + y + ";"))
+		return 5;
+	    string[] rooms = exploredRooms.Split(';');
+	    int best = 0;
+
+	    foreach (string room in rooms) {
+		if (room == "")
+		    continue;
+		int roomX = int.Parse(room.Split(',')[0]);
+		int roomY = int.Parse(room.Split(',')[1]);
+
+		int current = 0;
+		if (roomY == y && x + 1 == roomX)
+		    current = 1;
+		if (roomY == y && x - 1 == roomX)
+		    current = current = 2;
+		if (roomX == x && y + 1 == roomY) 
+		    current = 3;
+		if (roomX == x && y - 1 == roomY) 
+		    current = 4;
+		if (best == current || current == 0)
+		    continue;
+		if (best > 0 && current > 0)
+		    return 6;
+		best = current;
+	    }
+	    return best;
+	}
+
+	public static void CreateMiniMap(bool wIcons = false, bool doAnimation = false) 
         {
+	    exploredRooms = SavedVars.ExploredRooms;
             SavedVars.HasMap = true;
             minimap = true;
             if (wIcons)
@@ -2726,249 +2760,38 @@ namespace MagnificusMod
             mapParent.transform.SetParent(GameObject.Find("PerspectiveUICamera").transform);
             GameObject.Destroy(mapParent.GetComponentByName("DiskCardGame.ChallengeActivationUI"));
             mapParent.name = "MapParent";
+	    mapParent.transform.position = new Vector3(0, 0, 1.001f);
             GameObject mapNode = GameObject.Find("MapParent").transform.Find("VisibleParent").gameObject;
             mapNode.SetActive(true);
-            mapNode.transform.Find("Footer").gameObject.SetActive(false);
+            mapNode.transform.Find("Header").gameObject.layer = 5;
+            mapNode.transform.Find("Header").Find("IconSprite").gameObject.layer = 5;
             mapNode.transform.Find("Header").Find("IconSprite").Find("Back").gameObject.SetActive(false);
             mapNode.transform.Find("Header").Find("IconSprite").Find("Activated").gameObject.SetActive(false);
-            GameObject.Destroy(mapNode.transform.Find("Header").Find("IconSprite").gameObject.GetComponentByName("DiskCardGame.AscensionIconBlinkEffect"));
             mapNode.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.5f);
             mapNode.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = WallTextures.minimapNode;
-            mapNode.transform.Find("Header").Find("IconSprite").localScale = new Vector3(0.1f, 0.1f, 0.1f);
-            mapNode.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(-0.15f, 0.15f, 0);
+            mapNode.transform.Find("Header").Find("IconSprite").localScale = new Vector3(0.0215f, 0.0215f, 0.1f);
+            mapNode.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(1.66f, -0.835f, 0);
+            mapNode.AddComponent<UnityEngine.UI.CanvasScaler>();
+            mapNode.GetComponent<UnityEngine.Canvas>().worldCamera = GameObject.Find("PerspectiveUICamera").GetComponent<Camera>();
+            GameObject.DestroyImmediate(mapNode.transform.Find("Header").Find("IconSprite").gameObject.GetComponentByName("DiskCardGame.AscensionIconBlinkEffect"));
             mapNode.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<PixelSnapSprite>().enabled = false;
             mapNode.transform.position = new Vector3(0, 0, 0);
+            GameObject.DestroyImmediate(mapNode.transform.Find("Footer").gameObject);
             mapNode.name = "mapNodeBase";
 
-            string[] allNodes = new string[0];
-            allNodes = SavedVars.GeneratedEvents.Split(';');
-            string text = File.ReadAllText(SaveManager.SaveFolderPath + "MagnificusModSave.gwsave");
-            string proto = text.Split('C')[1];
-            string proto2 = proto.Split('R')[0];
-            string[] cleared = proto2.Split(',');
             List<List<string>> map = RoomGen.DecompileLayout(MagSave.layout);
+	    int nodeAmt = 0;
             for (int y = 0; y < map.Count; y++)
             {
-                float yPos = 0.15f * y;
                 for (int x = 0; x < map[y].Count; x++)
                 {
-                    float xPos = 0.15f * x;
-                    if (map[y][x] != "-" && !Utility.IsNullOrWhiteSpace(map[y][x]) && map[y][x] != " ")
-                    {
-                        GameObject node = GameObject.Instantiate(mapNode);
-                        node.transform.SetParent(GameObject.Find("MapParent").transform);
-                        node.transform.position = new Vector3(0, 0, 1);
-                        node.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(-0.15f + xPos, 0.15f - yPos, 0);
-                        node.name = "mapnode x" + x + " y" + y;
-                        if (x != map[y].Count - 1)
-                        {
-                            if (map[y][x + 1] != "-" && !Utility.IsNullOrWhiteSpace(map[y][x + 1]) && map[y][x + 1] != " " && map[y][x] != "e")
-                            {
-                                GameObject xBridge = GameObject.Instantiate(node.transform.Find("Header").gameObject);
-                                xBridge.name = "xBridge";
-                                xBridge.transform.parent = node.transform;
-                                xBridge.transform.Find("IconSprite").localScale = new Vector3(0.015f, 0.025f, 0.1f);
-                                xBridge.transform.Find("IconSprite").position = new Vector3(node.transform.Find("Header").Find("IconSprite").transform.position.x + 0.15f, node.transform.Find("Header").Find("IconSprite").transform.position.y, 1);
-                                if (map[y][x + 1].Contains("bl") && (SavedVars.HasMapIcons || wIcons) || map[y][x].Contains("bl") && (SavedVars.HasMapIcons || wIcons))
-                                {
-                                    xBridge.transform.Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.5f, 0f, 0f, 1);
-                                }
-                            }
-                        }
-                        if (y != map.Count - 1)
-                        {
-                            if (x < map[y + 1].Count)
-                            {
-                                if (map[y + 1][x] != "-" && !Utility.IsNullOrWhiteSpace(map[y + 1][x]) && map[y + 1][x] != " " && map[y][x] != "e" && map[y + 1][x] != "e" && map[y + 1][x] != "p0")
-                                {
-                                    GameObject yBridge = GameObject.Instantiate(node.transform.Find("Header").gameObject);
-                                    yBridge.name = "yBridge";
-                                    yBridge.transform.parent = node.transform;
-                                    yBridge.transform.Find("IconSprite").localScale = new Vector3(0.025f, 0.015f, 0.1f);
-                                    yBridge.transform.Find("IconSprite").position = new Vector3(node.transform.Find("Header").Find("IconSprite").transform.position.x, node.transform.Find("Header").Find("IconSprite").transform.position.y - 0.15f, 1);
-                                    if (map[y + 1][x].Contains("bl") && (SavedVars.HasMapIcons || wIcons) || map[y][x].Contains("bl") && (SavedVars.HasMapIcons || wIcons))
-                                    {
-                                        yBridge.transform.Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.5f, 0f, 0f, 1);
-                                    }
-                                }
-                            }
-                        }
-                        if (map[y][x] == "0")
-                        {
-                            node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.75f, 0.75f, 1f, 1);
-                        }
-                        else if (map[y][x] == "s")
-                        {
-                            node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 0.65f, 0, 1);
-                            GameObject mapIcon = GameObject.Instantiate(mapNode);
-                            mapIcon.name = "shopIcon";
-                            mapIcon.transform.SetParent(GameObject.Find("MapParent").transform);
-                            mapIcon.transform.position = new Vector3(0, 0, 1);
-                            mapIcon.transform.localScale = (doAnimation) ? Vector3.zero : new Vector3(1, 1, 1);
-                            mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("shop_icon.png");
-                            mapIcon.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(-0.15f + xPos, 0.15f - yPos, 0);
-                            mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
-                            if (doAnimation)
-                                Tween.LocalScale(mapIcon.transform, new Vector3(1f, 1f, 1f), 0.75f, 1f, Tween.EaseIn);
-                        }
-                        else if (map[y][x] == "e")
-                        {
-                            node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0, 0f, 0, 1);
-                        }
-                        else if (map[y][x] == "p0" && RunState.Run.eyeState == EyeballState.Wizard)
-                        {
-                            GameObject mapIcon = GameObject.Instantiate(mapNode);
-                            mapIcon.name = "gemPillarRoom";
-                            mapIcon.transform.SetParent(GameObject.Find("MapParent").transform);
-                            mapIcon.transform.position = new Vector3(0, 0, 1);
-                            mapIcon.transform.localScale = (doAnimation) ? Vector3.zero : new Vector3(1, 1, 1);
-                            mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("puzzleicon0.png");
-                            mapIcon.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(-0.15f + xPos, 0.15f - yPos, 0);
-                            mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
-
-                            if (doAnimation)
-                                Tween.LocalScale(mapIcon.transform, new Vector3(1f, 1f, 1f), 0.75f, 1f, Tween.EaseIn);
-                        }
-                        else if (map[y][x].Contains("p") && RunState.Run.eyeState == EyeballState.Wizard)
-                        {
-                            GameObject mapIcon = GameObject.Instantiate(mapNode);
-                            mapIcon.name = "gemSigilRoom";
-                            mapIcon.transform.SetParent(GameObject.Find("MapParent").transform);
-                            mapIcon.transform.position = new Vector3(0, 0, 1);
-                            mapIcon.transform.localScale = (doAnimation) ? Vector3.zero : new Vector3(1, 1, 1);
-                            mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("puzzleicon1.png");
-                            mapIcon.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(-0.15f + xPos, 0.15f - yPos, 0);
-                            mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
-
-                            if (doAnimation)
-                                Tween.LocalScale(mapIcon.transform, new Vector3(1f, 1f, 1f), 0.75f, 1f, Tween.EaseIn);
-                        }
-                        else if (map[y][x] == "b")
-                        {
-                            GameObject mapIcon = GameObject.Instantiate(mapNode);
-                            mapIcon.name = "gooBossIcon";
-                            mapIcon.transform.SetParent(GameObject.Find("MapParent").transform);
-                            mapIcon.transform.position = new Vector3(0, 0, 1);
-                            mapIcon.transform.localScale = (doAnimation) ? Vector3.zero : new Vector3(1, 1, 1);
-                            mapIcon.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(-0.15f + xPos, 0.15f - yPos, 0);
-                            mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
-                            if (RunState.Run.regionTier == 1)
-                            {
-                                node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0, 1f, 0, 1);
-                                mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("boss goo_icon.png");
-                            }
-                            else if (RunState.Run.regionTier == 2)
-                            {
-                                node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 0, 0, 1);
-                                mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("boss pike_icon.png");
-                            }
-                            else if (RunState.Run.regionTier == 3)
-                            {
-                                node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0, 0.5f, 1f, 1);
-                                mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("boss stim_icon.png");
-                            }
-
-                            if (doAnimation)
-                                Tween.LocalScale(mapIcon.transform, new Vector3(1f, 1f, 1f), 0.75f, 1f, Tween.EaseIn);
-
-                        }
-                        else if (SavedVars.HasMapIcons == true || wIcons)
-                        {
-                            string mapId = map[y][x];
-                            if (mapId.Contains("bl"))
-                            {
-                                mapId = mapId.Split('b')[0];
-                            }
-                            bool puzzle = false;
-                            if (mapId.Contains('p'))
-                            {
-                                puzzle = true;
-                                mapId = mapId.Split('p')[1];
-                            }
-                            int roomId = int.Parse(mapId);
-                            List<List<List<string>>> rooms = RoomGen.GooRooms;
-                            if (RunState.Run.regionTier == 2)
-                            {
-                                rooms = RoomGen.LavaRooms;
-                                if (puzzle) { rooms = RoomGen.LavaPuzzleRooms; }
-                            }
-                            else if (RunState.Run.regionTier == 3)
-                            {
-                                rooms = RoomGen.VoidRooms;
-                                if (puzzle) { rooms = RoomGen.VoidPuzzleRooms; }
-                            }
-                            List<NavigationEvent> cevent = new List<NavigationEvent>();
-                            for (int rY = 0; rY < rooms[roomId].Count; rY++)
-                            {
-                                for (int rX = 0; rX < rooms[roomId][rY].Count; rX++)
-                                {
-                                    int trueX = x * 7 + rX;
-                                    int trueY = y * 7 + rY;
-                                    if ((rooms[roomId][rY][rX] == "EVN" || rooms[roomId][rY][rX] == "EN" || rooms[roomId][rY][rX] == "E" || rooms[roomId][rY][rX] == "CR" || rooms[roomId][rY][rX] == "C" || rooms[roomId][rY][rX] == "CC" || rooms[roomId][rY][rX] == "CS") && !cleared.Contains("x" + trueX + " y" + trueY) && cevent.Count < 1)
-                                    {
-                                        cevent = GameObject.Find("x" + trueX + " y" + trueY).GetComponent<NavigationZone3D>().events;
-                                    }
-                                }
-                            }
-                            if (cevent.Count > 0)
-                            {
-                                GameObject mapIcon = GameObject.Instantiate(mapNode);
-                                mapIcon.name = "nodeIcon";
-                                mapIcon.transform.SetParent(GameObject.Find("MapParent").transform);
-                                mapIcon.transform.position = new Vector3(0, 0, 1);
-                                mapIcon.transform.Find("Header").Find("IconSprite").localScale = new Vector3(0.275f, 0.25f, 1);
-                                mapIcon.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(-0.15f + xPos, 0.15f - yPos, 0);
-                                mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
-                                if (cevent.Contains(enchant))
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_enchant.png");
-                                }
-                                else if (cevent.Contains(bleach))
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_bleach.png");
-                                }
-                                else if (cevent.Contains(costChange))
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_costchange.png");
-                                }
-                                else if (cevent.Contains(copyCard))
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_copycard.png");
-                                }
-                                else if (cevent.Contains(spellUpgrade))
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_spellupgrade.png");
-                                }
-                                else if (cevent.Contains(cauldronEvent))
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_potion.png");
-                                }
-                                else if (cevent.Contains(mergeCard))
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_merge.png");
-                                }
-                                else if (cevent.Contains(cardPainting))
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_painting.png");
-                                }
-                                else if (cevent.Contains(spellSelect))
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_spellchoice.png");
-                                }
-                                else if (cevent.Contains(costSelect))
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_costchoice.png");
-                                }
-                                else
-                                {
-                                    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("map_cardchoice.png");
-                                }
-                            }
-                        }
-                        node.transform.localScale = doAnimation ? new Vector3(0, 0, 1) : new Vector3(1, 1, 1);
-                        if (doAnimation)
-                            Tween.LocalScale(node.transform, new Vector3(1, 1, 1), 0.75f, y * 0.15f, Tween.EaseIn);
-                    }
+                    if (map[y][x] == "-" || Utility.IsNullOrWhiteSpace(map[y][x]) || map[y][x] == " ")
+			continue;
+		    int adjacency = GetRoomAdjacency(x, y);
+		    ++nodeAmt;
+		    if (adjacency == 0 && map[y][x] != "0")
+			continue;
+		    CreateMapNode(y, x, map, adjacency, mapNode, wIcons, doAnimation);
                 }
             }
             string nodeName = Singleton<FirstPersonController>.Instance.currentZone.gameObject.name;
@@ -2979,21 +2802,242 @@ namespace MagnificusMod
             int yP = int.Parse(y2[1]);
             xP /= 7;
             yP /= 7;
-            float yPos2 = 0.15f * yP;
-            float xPos2 = 0.15f * xP;
+	    float yPos2 = 0.0305f * yP;
+	    float xPos2 = 0.032f  * xP;
             GameObject playerIcon = GameObject.Instantiate(mapNode);
             playerIcon.name = "playerMapNode";
             playerIcon.transform.SetParent(GameObject.Find("MapParent").transform);
             playerIcon.transform.position = new Vector3(0, 0, 1);
             playerIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("mapplayer.png");
-            playerIcon.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(-0.15f + xPos2, 0.15f - yPos2, 0);
+            playerIcon.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(1.66f + xPos2, -0.835f - yPos2, 0);
             playerIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
+            playerIcon.transform.localScale = new Vector3(1, 1, 1);
 
-            playerIcon.transform.localScale = doAnimation ? new Vector3(0, 0, 1) : new Vector3(1, 1, 1);
-            if (doAnimation)
-                Tween.LocalScale(playerIcon.transform, new Vector3(1, 1, 1), 0.75f, 1f, Tween.EaseIn);
+	    Debug.Log("Got: " + nodeAmt + " nodes.");
+	    if (nodeAmt > 11) {
+		mapParent.transform.position = new Vector3(0, 0, 1.201f);
+		mapParent.transform.localScale = new Vector3(0.925f, 0.925f, 1f);
+		playerIcon.transform.position = new Vector3(0, 0, 1.199f);
+	    }
         }
 
+	public static void UpdateMiniMap(bool doAnimation = false) 
+        {
+	    if (GameObject.Find("MapParent") == null) {return;}
+            GameObject mapNode = GameObject.Find("MapParent").transform.Find("mapNodeBase").gameObject;
+
+            List<List<string>> map = RoomGen.DecompileLayout(MagSave.layout);
+            for (int y = 0; y < map.Count; y++)
+            {
+                for (int x = 0; x < map[y].Count; x++)
+                {
+                    if (map[y][x] == "-" || Utility.IsNullOrWhiteSpace(map[y][x]) || map[y][x] == " ")
+			continue;
+		    int adjacency = GetRoomAdjacency(x, y);
+		    if (adjacency == 0 && map[y][x] != "0")
+			continue;
+		    CreateMapNode(y, x, map, adjacency, mapNode, false, doAnimation);
+                }
+            }
+        }
+
+	private static void CreateMapNode(int y, int x, List<List<string>> map, int adjacency, GameObject mapNode, bool wIcons, bool doAnimation = false)
+	{
+	    float yPos = 0.0305f * y;
+	    float xPos = 0.032f * x;
+	    GameObject node = null;
+	    bool wasNull = true;
+	    string node_name = "mapnode x" + x + " y" + y;
+	    if (GameObject.Find(node_name) == null)  {
+		node = GameObject.Instantiate(mapNode);
+		node.transform.SetParent(GameObject.Find("MapParent").transform);
+		node.transform.position = new Vector3(0, 0, 1);
+		node.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(1.66f + xPos, -0.835f - yPos, 0);
+		node.name = node_name;
+	    } else {
+		node = GameObject.Find(node_name);
+		if (adjacency == 5)
+		    node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.5f);
+		wasNull = false;
+	    }
+	    if (x != map[y].Count - 1 && node.transform.Find("xBridge") == null)
+	    {
+		if (map[y][x + 1] != "-" && !Utility.IsNullOrWhiteSpace(map[y][x + 1]) && map[y][x + 1] != " " && map[y][x] != "e" && (adjacency == 1 || adjacency >= 5))
+		{
+		    GameObject xBridge = GameObject.Instantiate(node.transform.Find("Header").gameObject);
+		    xBridge.name = "xBridge";
+		    xBridge.transform.parent = node.transform;
+		    xBridge.transform.Find("IconSprite").localScale = new Vector3(0.0035f, 0.005f, 0.1f);
+		    xBridge.transform.Find("IconSprite").position = new Vector3(node.transform.Find("Header").Find("IconSprite").transform.position.x + 0.032f, node.transform.Find("Header").Find("IconSprite").transform.position.y, 1);
+		    xBridge.transform.Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.5f);
+		    if (map[y][x + 1].Contains("bl") && (SavedVars.HasMapIcons || wIcons) || map[y][x].Contains("bl") && (SavedVars.HasMapIcons || wIcons))
+		    {
+			xBridge.transform.Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.5f, 0f, 0f, 1);
+		    }
+		}
+	    }
+	    if (y != map.Count - 1 && x < map[y + 1].Count && node.transform.Find("yBridge") == null)
+	    {
+		if (map[y + 1][x] != "-" && !Utility.IsNullOrWhiteSpace(map[y + 1][x]) && map[y + 1][x] != " " && map[y][x] != "e" && map[y + 1][x] != "e" && map[y + 1][x] != "p0" && (adjacency == 3 || adjacency >= 5))
+		{
+		    GameObject yBridge = GameObject.Instantiate(node.transform.Find("Header").gameObject);
+		    yBridge.name = "yBridge";
+		    yBridge.transform.parent = node.transform;
+		    yBridge.transform.Find("IconSprite").localScale = new Vector3(0.008f, 0.0025f, 0.1f);
+		    yBridge.transform.Find("IconSprite").position = new Vector3(node.transform.Find("Header").Find("IconSprite").transform.position.x - 0.001f, node.transform.Find("Header").Find("IconSprite").transform.position.y - 0.0304f, 1);
+		    yBridge.transform.Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.5f);
+		    if (map[y + 1][x].Contains("bl") && (SavedVars.HasMapIcons || wIcons) || map[y][x].Contains("bl") && (SavedVars.HasMapIcons || wIcons))
+		    {
+			yBridge.transform.Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.5f, 0f, 0f, 1);
+		    }
+		}
+	    }
+	    if (adjacency != 5 && !wasNull)
+		return;
+	    GameObject mapIcon = null;
+	    if (map[y][x] == "0")
+	    {
+		node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.75f, 0.75f, 1f, 0.75f);
+	    }
+	    else if (map[y][x] == "s")
+	    {
+		node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 0.65f, 0, 0.75f);
+		if (!wasNull)
+		    return;
+		SetUpMapIcon(node, mapIcon, "shopIcon", "shop_icon", doAnimation);
+	    }
+	    else if (map[y][x] == "e")
+	    {
+		node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0, 0f, 0, 1);
+	    }
+	    else if (map[y][x] == "p0" && RunState.Run.eyeState == EyeballState.Wizard && wasNull)
+	    {
+		SetUpMapIcon(node, mapIcon, "gemPillarRoom", "puzzleicon0", doAnimation);
+	    }
+	    else if (map[y][x].Contains("p") && RunState.Run.eyeState == EyeballState.Wizard && wasNull)
+	    {
+		SetUpMapIcon(node, mapIcon, "gemSigilRoom", "puzzleicon1", doAnimation);
+
+	    }
+	    else if (map[y][x] == "b")
+	    {
+		string icon_sprite = "boss goo_icon";
+		if (RunState.Run.regionTier == 1)
+		{
+		    node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0, 1f, 0, 0.75f);
+		}
+		else if (RunState.Run.regionTier == 2)
+		{
+		    node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 0, 0, 0.75f);
+		    icon_sprite = "boss pike_icon";
+		}
+		else if (RunState.Run.regionTier == 3)
+		{
+		    node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0, 0.5f, 1f, 0.75f);
+		    icon_sprite = "boss stim_icon";
+		}
+		if (!wasNull)
+		    return;
+		SetUpMapIcon(node, mapIcon, "bossIcon", icon_sprite, doAnimation);
+	    }
+	    else if (SavedVars.HasMapIcons == true || wIcons)
+	    {
+		if (!wasNull)
+		    return;
+		string mapId = map[y][x];
+		if (mapId.Contains("bl"))
+		{
+		    mapId = mapId.Split('b')[0];
+		}
+		bool puzzle = false;
+		if (mapId.Contains('p'))
+		{
+		    puzzle = true;
+		    mapId = mapId.Split('p')[1];
+		}
+		int roomId = int.Parse(mapId);
+		List<List<List<string>>> rooms = RoomGen.GooRooms;
+		if (RunState.Run.regionTier == 2)
+		{
+		    rooms = RoomGen.LavaRooms;
+		    if (puzzle) { rooms = RoomGen.LavaPuzzleRooms; }
+		}
+		else if (RunState.Run.regionTier == 3)
+		{
+		    rooms = RoomGen.VoidRooms;
+		    if (puzzle) { rooms = RoomGen.VoidPuzzleRooms; }
+		}
+		List<NavigationEvent> cevent = new List<NavigationEvent>();
+
+		string text = File.ReadAllText(SaveManager.SaveFolderPath + "MagnificusModSave.gwsave");
+		string proto = text.Split('C')[1];
+		string proto2 = proto.Split('R')[0];
+		string[] cleared = proto2.Split(',');
+		for (int rY = 0; rY < rooms[roomId].Count; rY++)
+		{
+		    for (int rX = 0; rX < rooms[roomId][rY].Count; rX++)
+		    {
+			int trueX = x * 7 + rX;
+			int trueY = y * 7 + rY;
+			if ((rooms[roomId][rY][rX] == "EVN" || rooms[roomId][rY][rX] == "EN" || rooms[roomId][rY][rX] == "E" || rooms[roomId][rY][rX] == "CR" || rooms[roomId][rY][rX] == "C" || rooms[roomId][rY][rX] == "CC" || rooms[roomId][rY][rX] == "CS") && !cleared.Contains("x" + trueX + " y" + trueY) && cevent.Count < 1)
+			{
+			    cevent = GameObject.Find("x" + trueX + " y" + trueY).GetComponent<NavigationZone3D>().events;
+			}
+		    }
+		}
+		if (cevent.Count > 0)
+		{
+		    string icon_sprite = "";
+		    if (cevent.Contains(enchant))
+			icon_sprite = "map_enchant";
+		    else if (cevent.Contains(bleach))
+			icon_sprite = "map_bleach";
+		    else if (cevent.Contains(costChange))
+			icon_sprite = "map_costchange";
+		    else if (cevent.Contains(copyCard))
+			icon_sprite = "map_copycard";
+		    else if (cevent.Contains(spellUpgrade))
+			icon_sprite = "map_spellupgrade";
+		    else if (cevent.Contains(cauldronEvent))
+			icon_sprite = "map_potion";
+		    else if (cevent.Contains(mergeCard))
+			icon_sprite = "map_merge";
+		    else if (cevent.Contains(cardPainting))
+			icon_sprite = "map_painting";
+		    else if (cevent.Contains(spellSelect))
+			icon_sprite = "map_spellchoice";
+		    else if (cevent.Contains(costSelect))
+			icon_sprite = "map_costchoice";
+		    else
+			icon_sprite = "map_cardchoice";
+		    SetUpMapIcon(node, mapIcon, "nodeIcon", icon_sprite, doAnimation);
+		}
+	    }
+	    if (adjacency < 5)
+		node.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(0.25f, 0.25f, 0.25f, 0.5f);
+	    if (!wasNull)
+		return;
+	    node.transform.Find("Header").Find("IconSprite").localScale = doAnimation ? new Vector3(0, 0, 0.1f) : new Vector3(0.0215f, 0.0215f, 0.1f);
+	    if (doAnimation) {
+		Tween.LocalScale(node.transform.Find("Header").Find("IconSprite"), new Vector3(0.0215f, 0.0215f, 0.1f), 0.5f, y * 0.15f, Tween.EaseIn);
+	    }
+	}
+
+	private static void SetUpMapIcon(GameObject node, GameObject mapIcon, string icon_name, string sprite, bool doAnimation) {
+	    mapIcon = GameObject.Instantiate(GameObject.Find("MapParent").transform.Find("mapNodeBase").gameObject);
+	    mapIcon.name = icon_name;
+
+	    mapIcon.transform.SetParent(GameObject.Find("MapParent").transform);
+	    mapIcon.transform.position = new Vector3(0, 0, 1);
+	    mapIcon.transform.localScale = new Vector3(1, 1, 1);
+	    mapIcon.transform.Find("Header").Find("IconSprite").localScale = doAnimation ? new Vector3(0, 0, 0.1f) : new Vector3(0.0215f, 0.0215f, 0.1f);
+	    mapIcon.transform.Find("Header").Find("IconSprite").localPosition = node.transform.Find("Header").Find("IconSprite").localPosition;
+
+	    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite(sprite + ".png");
+	    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
+	    if (doAnimation)
+		Tween.LocalScale(mapIcon.transform.Find("Header").Find("IconSprite"), new Vector3(0.0215f, 0.0215f, 0.1f), 0.5f, 1f, Tween.EaseIn);
+	}
 
         //coroutines
         private static IEnumerator WAKEUP()
@@ -3045,6 +3089,7 @@ namespace MagnificusMod
                 SavedVars.KilledCards = "";
                 SavedVars.HasMap = true;
                 SavedVars.HasMapIcons = false;
+                SavedVars.ExploredRooms = "";
                 Singleton<FirstPersonController>.Instance.enabled = false;
                 SavedVars.KilledCards = "";
                 if (!SavedVars.LearnedMechanics.Contains("introdialogue"))
@@ -3100,6 +3145,7 @@ namespace MagnificusMod
                 SavedVars.AscensionStats = new int[] { 0, 0, 0, 0, 0 };
                 SavedVars.HasMap = true;
                 SavedVars.HasMapIcons = false;
+                SavedVars.ExploredRooms = "";
                 if (SaveManager.saveFile.ascensionActive && challenges.Contains("FadingMox"))
                     RunState.Run.playerLives = 1;
                 SaveManager.saveFile.grimoraData.deck.cardIdModInfos = new Dictionary<string, List<CardModificationInfo>>();
@@ -3210,6 +3256,7 @@ namespace MagnificusMod
                 MagnificusMod.Generation.minimap = true;
                 SavedVars.HasMap = true;
                 SavedVars.HasMapIcons = false;
+		SavedVars.ExploredRooms = "";
                 GameObject.Destroy(GameObject.Find("MapParent"));
             }
 
@@ -3412,6 +3459,7 @@ namespace MagnificusMod
             minimap = true;
             SavedVars.HasMap = true;
             SavedVars.HasMapIcons = false;
+	    SavedVars.ExploredRooms = "";
 
             KayceeStorage.IsKaycee = false;
             AscensionSaveData.Data.currentRun = null;
@@ -3502,7 +3550,7 @@ namespace MagnificusMod
             yield return new WaitForSeconds(2.5f);
             yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Welcome back.", -1.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null);
 
-            MagNodes.DeathCardEvent triggeringNodeData2 = new MagNodes.DeathCardEvent();
+            PaintDeathCard.DeathCardEvent triggeringNodeData2 = new PaintDeathCard.DeathCardEvent();
             GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.South, false);
             GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().enabled = false;
             GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.South, false);
@@ -4614,6 +4662,7 @@ namespace MagnificusMod
             }
             yield return new WaitForSeconds(0.2f);
             minimap = false;
+	    exploredRooms = "";
 
             switch (transition)
             {
@@ -5702,6 +5751,7 @@ namespace MagnificusMod
 
 
 
+
         public class StartGameMagnificus
         {
             public static IEnumerator GetIn()
@@ -5755,6 +5805,33 @@ namespace MagnificusMod
             }
             yield break;
         }
+
+        public static IEnumerator LifeManagerStuff(int damage, bool toPlayer)
+        {
+            Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
+            if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("ShieldedMox") && !toPlayer && damage > 4)
+            {
+                ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.ShieldedMox);
+                damage = 4;
+            }
+            for (int i = 0; i < damage; i++)
+            {
+                if (toPlayer)
+                {
+                    Singleton<MagnificusLifeManager>.Instance.playerLife--;
+                }
+                else
+                {
+                    Singleton<MagnificusLifeManager>.Instance.opponentLife--;
+                }
+                (toPlayer ? Singleton<MagnificusLifeManager>.Instance.playerLifeCounter : Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter).ShowValue(toPlayer ? Singleton<MagnificusLifeManager>.Instance.playerLife : Singleton<MagnificusLifeManager>.Instance.opponentLife, false);
+                float wait = 0.12f;
+                if (damage >= 4) { wait = 0.08f; }
+                yield return new WaitForSeconds(wait);
+            }
+            yield break;
+        }
+
 
         public static IEnumerator FlashCard(GameObject card, float wait, GemType color = GemType.Orange, bool mana = true)
         {

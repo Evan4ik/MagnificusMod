@@ -80,7 +80,7 @@ namespace MagnificusMod
 			Vector3 originPos = portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").position;
 			Vector3 upPos = originPos;
 			upPos.y += 15;
-			Tween.Position(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame"), upPos, 0.75f, 0f);
+			Tween.Position(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame"), upPos, 0.75f, 0f, Tween.EaseOutStrong);
 			Tween.Position(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame"), originPos, 0.001f, 0.751f);
 			Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.WaitThenDisable(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").gameObject, 0.752f));
 		    }
@@ -147,7 +147,7 @@ namespace MagnificusMod
                 Vector3 pos = lifeCounter.transform.position;
                 Vector3 tPos = pos;
                 tPos.y -= 10;
-                Tween.Position(lifeCounter.transform, tPos, 1.5f, 0);
+                Tween.Position(lifeCounter.transform, tPos, 1.5f, 0, Tween.EaseIn);
                 Singleton<TextDisplayer>.Instance.Clear();
                 Singleton<ViewManager>.Instance.SwitchToView(View.Candles);
                 yield return new WaitForSeconds(1.49f);
@@ -161,8 +161,8 @@ namespace MagnificusMod
                     yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("This portrait will act as your life counter.", 0f, 0f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                     yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Once all the [c:g1]m[c:][c:g2]o[c:][c:g3]x[c:] [c:g1]g[c:][c:g2]e[c:][c:g3]m[c:][c:g1]s[c:] go out.. You lose the game.", 0f, 0f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                     yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Since you lost.. I will have to remove one gem.", -0.5f, 0f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                    Tween.Rotation(lifeCounter.transform, Quaternion.Euler(0, 225, 0), 0.8f, 0);
-                    Tween.Rotation(lifeCounter.transform, Quaternion.Euler(0, 45, 0), 1.2f, 0.88f);
+                    Tween.Rotation(lifeCounter.transform, Quaternion.Euler(0, 225, 0), 0.8f, 0, Tween.EaseIn);
+                    Tween.Rotation(lifeCounter.transform, Quaternion.Euler(0, 45, 0), 1.2f, 0.88f, Tween.EaseOut);
                     yield return new WaitForSeconds(0.8f);
                     displayedLives -= 1;
                     AudioController.Instance.PlaySound2D("magnificus_brush_splatter_bleach", MixerGroup.None, 0.5f, 0f, null, null, null, null, false);
@@ -213,8 +213,8 @@ namespace MagnificusMod
                         yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("It seems the show shall end… for now..", -1.5f, 0f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                     }
                     yield return new WaitForSeconds(0.5f);
-                    Tween.Rotation(lifeCounter.transform, Quaternion.Euler(0, 225, 0), 0.8f, 0);
-                    Tween.Rotation(lifeCounter.transform, Quaternion.Euler(0, 45, 0), 1.2f, 0.88f);
+                    Tween.Rotation(lifeCounter.transform, Quaternion.Euler(0, 225, 0), 0.8f, 0, Tween.EaseIn);
+                    Tween.Rotation(lifeCounter.transform, Quaternion.Euler(0, 45, 0), 1.2f, 0.88f, Tween.EaseOut);
                     yield return new WaitForSeconds(0.8f);
                     displayedLives -= 1;
                     AudioController.Instance.PlaySound2D("magnificus_brush_splatter_bleach", MixerGroup.None, 0.5f, 0f, null, null, null, null, false);
@@ -224,7 +224,7 @@ namespace MagnificusMod
                 Vector3 tpos2 = lifeCounter.transform.localPosition;
                 tpos2.y = 16.72f;
                 lifeCounter.GetComponent<SineWaveMovement>().enabled = false;
-                Tween.LocalPosition(lifeCounter.transform, tpos2, 1.5f, 0);
+                Tween.LocalPosition(lifeCounter.transform, tpos2, 1.5f, 0, Tween.EaseOut);
                 lifeCounter.GetComponent<SineWaveMovement>().originalPosition = tpos2;
                 yield return new WaitForSeconds(1.51f);
                 lifeCounter.SetActive(false);
@@ -306,11 +306,6 @@ namespace MagnificusMod
                 for (int i = 0; i < Mathf.Min(20, damage); i++)
                 {
                     GameObject gameObject = UnityEngine.Object.Instantiate<GameObject>(__state.weightPrefab);
-                    if (SceneLoader.ActiveSceneName == "Part1_Cabin")
-                    {
-                        gameObject = GameObject.Instantiate(GameObject.Find("CurrencyBowl").transform.Find("Weights").Find("Weight").gameObject);
-                        WeightUtil.part1Prefab = GameObject.Find("CurrencyBowl").transform.Find("Weights").Find("Weight").gameObject;
-                    }
                     Vector3 b = new Vector3(0f, 0f, attackingSlot.IsPlayerSlot ? 0.75f : -0.75f);
                     gameObject.transform.position = targetSlot.transform.position + b + new Vector3((float)i * 0.1f, 0f, (float)i * 0.1f);
                     gameObject.transform.eulerAngles = UnityEngine.Random.insideUnitSphere;
@@ -319,10 +314,6 @@ namespace MagnificusMod
                 __state.damageWeights.AddRange(newWeights);
                 attackingSlot.Card.Anim.PlayAttackAnimation(true, targetSlot, delegate ()
                 {
-                    if (Singleton<TableVisualEffectsManager>.Instance != null)
-                    {
-                        Singleton<TableVisualEffectsManager>.Instance.ThumpTable(0.075f * (float)Mathf.Min(10, damage));
-                    }
                     foreach (Transform transform in newWeights)
                     {
                         if (transform != null)
@@ -417,9 +408,10 @@ namespace MagnificusMod
                 CardSlot randomSlot = Singleton<BoardManager>.Instance.OpponentSlotsCopy[UnityEngine.Random.Range(0, Singleton<BoardManager>.Instance.OpponentSlotsCopy.Count)];
                 yield return randomSlot.Card.Die(false, null, true);
                 yield return new WaitForSeconds(0.65f);
+		moonCardSlot = randomSlot;
             }
             CardModificationInfo mod = new CardModificationInfo(0, Convert.ToInt32(Math.Floor(RunState.Run.playerDeck.cardIds.Count / 3f)));
-            cardInfo.mods.Add(mod);
+            cardInfo.Mods.Add(mod);
             yield return Singleton<BoardManager>.Instance.CreateCardInSlot(cardInfo, moonCardSlot, 0.1f);
             ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.MasterMagnus);
             if (!SavedVars.LearnedMechanics.Contains("mastermagnus;"))
@@ -520,10 +512,10 @@ namespace MagnificusMod
                 }
                 frozenHp = false;
 
-                if (turnEffects.Count > 0) { TurnManagerStuff.setLifeColor(new Color(0.45f, 0, 0, 1), new Color(0f, 0.55f, 0, 1)); }
+                if (turnEffects.Count > 0) { TurnManagerStuff.setLifeColor(new Color(0.45f, 0, 0, 1), new Color(0f, 0.15f, 0, 1)); }
 		else { setLifeColor(new Color(0, 0, 0, 1), new Color(0, 0, 0, 1)); }
 
-                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("IronMaiden") && __instance.TurnNumber > 1)
+                /*if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("IronMaiden") && __instance.TurnNumber > 1)
                 {
                     bool didKill = false;
 
@@ -538,14 +530,13 @@ namespace MagnificusMod
                     }
 
                     if (didKill) ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.IronMaiden);
-                }
+		    }*/
+	    }
+	}
 
 
-            }
-        }
-
-        [HarmonyPatch(typeof(CombatPhaseManager), "DoCombatPhase")]
-        public class hopefullyFinalPatch
+[HarmonyPatch(typeof(CombatPhaseManager), "DoCombatPhase")] 
+public class CombatPhasePatch
         {
             public static void Prefix(out CombatPhaseManager __state, ref CombatPhaseManager __instance)
             {
@@ -576,14 +567,9 @@ namespace MagnificusMod
                 }
                 if (atLeastOneAttacker)
                 {
-                    bool attackedWithSquirrel = false;
                     foreach (CardSlot cardSlot in attackingSlots)
                     {
                         cardSlot.Card.AttackedThisTurn = false;
-                        if (cardSlot.Card.Info.IsOfTribe(Tribe.Squirrel))
-                        {
-                            attackedWithSquirrel = true;
-                        }
                     }
                     for (int i = 0; i < attackingSlots.Count; i++)
                     {
@@ -601,33 +587,17 @@ namespace MagnificusMod
                     {
                         yield return new WaitForSeconds(0.1f);
                         yield return __state.VisualizeDamageMovingToScales(playerIsAttacker);
-                        if (SceneLoader.ActiveSceneName != "finale_magnificus")
-                        {
-                            Singleton<ViewManager>.Instance.SwitchToView(View.Scales);
-                        }
                         int excessDamage = 0;
                         if (playerIsAttacker)
                         {
                             //5 - 2 = 3 - 2 = 1 - 2
                             //5 - 2 = -3
-                            if (SceneLoader.ActiveSceneName == "finale_magnificus")
-                            {
-                                excessDamage = Singleton<MagnificusLifeManager>.Instance.opponentLife - MagnificusMod.Generation.damageDoneThisTurn;
-                                excessDamage = -excessDamage;
-                                if (MagnificusMod.Generation.damageDoneThisTurn >= 10 && SaveManager.saveFile.ascensionActive)
-                                {
-                                    AchievementManager.Unlock(MagnificusMod.Achievements.BlueEyesWhiteDragon);
-                                }
-                            }
-                            else
-
-                            {
-                                excessDamage = Singleton<LifeManager>.Instance.Balance + MagnificusMod.Generation.damageDoneThisTurn - 5;
-                            }
-                            if (attackedWithSquirrel && excessDamage >= 0)
-                            {
-                                AchievementManager.Unlock(Achievement.PART1_SPECIAL1);
-                            }
+			    excessDamage = Singleton<MagnificusLifeManager>.Instance.opponentLife - MagnificusMod.Generation.damageDoneThisTurn;
+			    excessDamage = -excessDamage;
+			    if (MagnificusMod.Generation.damageDoneThisTurn >= 10 && SaveManager.saveFile.ascensionActive)
+			    {
+				AchievementManager.Unlock(MagnificusMod.Achievements.BlueEyesWhiteDragon);
+			    }
                             excessDamage = Mathf.Max(0, excessDamage);
                         }
                         int damage = MagnificusMod.Generation.damageDoneThisTurn - excessDamage;
@@ -640,10 +610,6 @@ namespace MagnificusMod
                             ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.ShieldedMox);
                             damage = 4;
                         }
-                        if (MagnificusMod.Generation.damageDoneThisTurn >= 666)
-                        {
-                            AchievementManager.Unlock(Achievement.PART2_SPECIAL2);
-                        }
                         if (!(specialSequencer != null) || !specialSequencer.PreventDamageAddedToScales)
                         {
                             yield return Singleton<Scales3D>.Instance.AddDamage(damage, damage, !playerIsAttacker, null);
@@ -655,39 +621,27 @@ namespace MagnificusMod
 
                         if ((!(specialSequencer != null) || !specialSequencer.PreventDamageAddedToScales) && excessDamage > 0 && Singleton<TurnManager>.Instance.Opponent.NumLives == 1 && Singleton<TurnManager>.Instance.Opponent.GiveCurrencyOnDefeat)
                         {
-                            if (SceneLoader.ActiveSceneName == "finale_magnificus")
-                            {
-                                yield return Singleton<TurnManager>.Instance.Opponent.TryRevokeSurrender();
-                                RunState.Run.currency += excessDamage;//-12.7205 10.815 -7.0875
-                                                                      //yield return __state.VisualizeExcessLethalDamage(excessDamage, specialSequencer);
-                                List<GameObject> summonedWeights = new List<GameObject>();
-                                yield return new WaitForSeconds(0.5f);
-                                List<GameObject> manaTypes = new List<GameObject> { GameObject.Find("mana"), GameObject.Find("mana1"), GameObject.Find("mana2") };
-                                for (int i = 0; i < excessDamage; i++)
-                                {
-                                    GameObject weightLol = GameObject.Instantiate(manaTypes[UnityEngine.Random.RandomRangeInt(0, manaTypes.Count)]);
-                                    summonedWeights.Add(weightLol);
-                                    weightLol.transform.parent = GameObject.Find("GameTable").transform;
-                                    weightLol.transform.localPosition = new Vector3(0 + UnityEngine.Random.Range(-3.00f, 3.00f), 9.76f + UnityEngine.Random.Range(0.00f, 1.70f), 5.08f + UnityEngine.Random.Range(-3.00f, 3.00f));
-                                    weightLol.AddComponent<BoxCollider>();
-                                    weightLol.GetComponent<BoxCollider>().size = new Vector3(0.3f, 0.3f, 0.3f);
-                                    weightLol.AddComponent<Rigidbody>().mass = 0.25f;
-                                    AudioController.Instance.PlaySound3D("metal_drop", MixerGroup.TableObjectsSFX, weightLol.transform.position, 1f, 0f, new AudioParams.Pitch(0.7f), null, new AudioParams.Randomization(true), null, false);
-                                    yield return new WaitForSeconds(0.1f);
-                                }
-                                yield return new WaitForSeconds(0.75f);
-                                __state.StartCoroutine(removeOverkill(summonedWeights));
-                                yield return MagnificusMod.Generation.currencyTutorial();
-                            }
-                            else
-                            {
-                                if (SceneLoader.ActiveSceneName != "finale_grimora")
-                                {
-                                    yield return Singleton<TurnManager>.Instance.Opponent.TryRevokeSurrender();
-                                    RunState.Run.currency += excessDamage;
-                                    yield return __state.VisualizeExcessLethalDamage(excessDamage, specialSequencer);
-                                }
-                            }
+			    yield return Singleton<TurnManager>.Instance.Opponent.TryRevokeSurrender();
+			    RunState.Run.currency += excessDamage;//-12.7205 10.815 -7.0875
+			    //yield return __state.VisualizeExcessLethalDamage(excessDamage, specialSequencer);
+			    List<GameObject> summonedWeights = new List<GameObject>();
+			    yield return new WaitForSeconds(0.5f);
+			    List<GameObject> manaTypes = new List<GameObject> { GameObject.Find("mana"), GameObject.Find("mana1"), GameObject.Find("mana2") };
+			    for (int i = 0; i < excessDamage; i++)
+			    {
+				GameObject weightLol = GameObject.Instantiate(manaTypes[UnityEngine.Random.RandomRangeInt(0, manaTypes.Count)]);
+				summonedWeights.Add(weightLol);
+				weightLol.transform.parent = GameObject.Find("GameTable").transform;
+				weightLol.transform.localPosition = new Vector3(0 + UnityEngine.Random.Range(-3.00f, 3.00f), 9.76f + UnityEngine.Random.Range(0.00f, 1.70f), 5.08f + UnityEngine.Random.Range(-3.00f, 3.00f));
+				weightLol.AddComponent<BoxCollider>();
+				weightLol.GetComponent<BoxCollider>().size = new Vector3(0.3f, 0.3f, 0.3f);
+				weightLol.AddComponent<Rigidbody>().mass = 0.25f;
+				AudioController.Instance.PlaySound3D("metal_drop", MixerGroup.TableObjectsSFX, weightLol.transform.position, 1f, 0f, new AudioParams.Pitch(0.7f), null, new AudioParams.Randomization(true), null, false);
+				yield return new WaitForSeconds(0.1f);
+			    }
+			    yield return new WaitForSeconds(0.75f);
+			    __state.StartCoroutine(removeOverkill(summonedWeights));
+			    yield return MagnificusMod.Generation.currencyTutorial();
                         }
                     }
                     yield return new WaitForSeconds(0.15f);

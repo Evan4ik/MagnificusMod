@@ -288,99 +288,11 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumeratr, BoardManager __state, List<CardSlot> validSlots, PlayableCard card)
 			{
-			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus")
+			    {
 				yield return enumeratr;
 				yield break;
 			    }
-				if (SceneLoader.ActiveSceneName != "finale_magnificus")
-				{
-					Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
-					Singleton<ViewManager>.Instance.SwitchToView(__state.BoardView, false, false);
-					Singleton<InteractionCursor>.Instance.ForceCursorType(CursorType.Sacrifice);
-					__state.cancelledPlacementWithInput = false;
-					__state.currentValidSlots = validSlots;
-					__state.currentSacrificeDemandingCard = card;
-					__state.CancelledSacrifice = false;
-					__state.LastSacrificesInfo.Clear();
-					__state.SetQueueSlotsEnabled(false);
-					foreach (CardSlot cardSlot in __state.AllSlots)
-					{
-						if (!cardSlot.IsPlayerSlot || cardSlot.Card == null)
-						{
-							cardSlot.SetEnabled(false);
-							cardSlot.ShowState(HighlightedInteractable.State.NonInteractable, false, 0.15f);
-						}
-						if (cardSlot.IsPlayerSlot && cardSlot.Card != null && cardSlot.Card.CanBeSacrificed)
-						{
-							cardSlot.Card.Anim.SetShaking(true);
-						}
-					}
-					yield return __state.SetSacrificeMarkersShown(card.Info.BloodCost);
-					while (__state.GetValueOfSacrifices(__state.currentSacrifices) < card.Info.BloodCost && !__state.cancelledPlacementWithInput)
-					{
-						__state.SetSacrificeMarkersValue(__state.currentSacrifices.Count);
-						yield return new WaitForEndOfFrame();
-					}
-					foreach (CardSlot cardSlot2 in __state.AllSlots)
-					{
-						cardSlot2.SetEnabled(false);
-						if (cardSlot2.IsPlayerSlot && cardSlot2.Card != null)
-						{
-							cardSlot2.Card.Anim.SetShaking(false);
-						}
-					}
-					foreach (CardSlot cardSlot3 in __state.currentSacrifices)
-					{
-						__state.LastSacrificesInfo.Add(cardSlot3.Card.Info);
-					}
-					if (__state.cancelledPlacementWithInput || !__state.SacrificesCreateRoomForCard(card, __state.currentSacrifices))
-					{
-						__state.HideSacrificeMarkers();
-						if (!__state.SacrificesCreateRoomForCard(card, __state.currentSacrifices))
-						{
-							yield return new WaitForSeconds(0.25f);
-						}
-						foreach (CardSlot cardSlot4 in __state.GetSlots(true))
-						{
-							if (cardSlot4.Card != null)
-							{
-								cardSlot4.Card.Anim.SetSacrificeHoverMarkerShown(false);
-								if (__state.currentSacrifices.Contains(cardSlot4))
-								{
-									cardSlot4.Card.Anim.SetMarkedForSacrifice(false);
-								}
-							}
-						}
-						Singleton<ViewManager>.Instance.SwitchToView(__state.defaultView, false, false);
-						Singleton<InteractionCursor>.Instance.ClearForcedCursorType();
-						__state.CancelledSacrifice = true;
-					}
-					else
-					{
-						__state.SetSacrificeMarkersValue(__state.GetValueOfSacrifices(__state.currentSacrifices));
-						yield return new WaitForSeconds(0.2f);
-						__state.HideSacrificeMarkers();
-						foreach (CardSlot cardSlot5 in __state.currentSacrifices)
-						{
-							if (cardSlot5.Card != null && !cardSlot5.Card.Dead)
-							{
-								int sacrificesMade__stateTurn = __state.SacrificesMadeThisTurn;
-								__state.SacrificesMadeThisTurn = __state.SacrificesMadeThisTurn + 1;
-								yield return cardSlot5.Card.Sacrifice();
-								Singleton<ViewManager>.Instance.SwitchToView(__state.BoardView, false, false);
-							}
-						}
-					}
-					__state.SetQueueSlotsEnabled(true);
-					foreach (CardSlot cardSlot6 in __state.AllSlots)
-					{
-						cardSlot6.SetEnabled(true);
-						cardSlot6.ShowState(HighlightedInteractable.State.Interactable, false, 0.15f);
-					}
-					__state.currentSacrificeDemandingCard = null;
-					__state.currentSacrifices.Clear();
-					yield break;
-				}
 				bool isMana = card.Info.GetExtendedPropertyAsBool("ManaCost") == true;
 				Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
 				Singleton<ViewManager>.Instance.SwitchToView(__state.BoardView, false, false);
@@ -488,24 +400,13 @@ namespace MagnificusMod
 				yield return enumeratr;
 				yield break;
 			    }
-
 				AscensionStatsData.TryIncrementStat(AscensionStat.Type.SacrificesMade);
 				__state.Anim.PlaySacrificeSound();
 				if (__state.HasAbility(Ability.Sacrificial))
 				{
-					if (SceneLoader.ActiveSceneName != "finale_magnificus")
-					{
-						__state.Anim.SetSacrificeHoverMarkerShown(false);
-						__state.Anim.SetMarkedForSacrifice(false);
-						__state.Anim.PlaySacrificeParticles();
-						ProgressionData.SetAbilityLearned(Ability.Sacrificial);
-					}
-					else
-					{
-						__state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").GetChild(1).gameObject.SetActive(true);
-						__state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").gameObject.GetComponent<LerpAlpha>().intendedAlpha = 0;
-						__state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").GetChild(0).gameObject.SetActive(false);
-					}
+				    __state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").GetChild(1).gameObject.SetActive(true);
+				    __state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").gameObject.GetComponent<LerpAlpha>().intendedAlpha = 0;
+				    __state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").GetChild(0).gameObject.SetActive(false);
 					if (__state.TriggerHandler.RespondsToTrigger(Trigger.Sacrifice, Array.Empty<object>()))
 					{
 						yield return __state.TriggerHandler.OnTrigger(Trigger.Sacrifice, Array.Empty<object>());
@@ -513,22 +414,15 @@ namespace MagnificusMod
 				}
 				else
 				{
-					if (SceneLoader.ActiveSceneName == "finale_magnificus")
-					{
-						__state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").GetChild(1).gameObject.SetActive(true);
-						__state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").GetChild(0).gameObject.SetActive(false);
-						__state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").gameObject.GetComponent<LerpAlpha>().intendedAlpha = 0;
-						__state.StartCoroutine(MagnificusMod.Generation.WaitThenDisable(__state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").gameObject, 2f));
-					}
-					else
-					{
-						__state.Anim.DeactivateSacrificeHoverMarker();
-					}
-					if (__state.TriggerHandler.RespondsToTrigger(Trigger.Sacrifice, Array.Empty<object>()))
-					{
-						yield return __state.TriggerHandler.OnTrigger(Trigger.Sacrifice, Array.Empty<object>());
-					}
-					yield return __state.Die(true, null, true);
+				    __state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").GetChild(1).gameObject.SetActive(true);
+				    __state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").GetChild(0).gameObject.SetActive(false);
+				    __state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").gameObject.GetComponent<LerpAlpha>().intendedAlpha = 0;
+				    __state.StartCoroutine(MagnificusMod.Generation.WaitThenDisable(__state.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").gameObject, 2f));
+				    if (__state.TriggerHandler.RespondsToTrigger(Trigger.Sacrifice, Array.Empty<object>()))
+				    {
+					yield return __state.TriggerHandler.OnTrigger(Trigger.Sacrifice, Array.Empty<object>());
+				    }
+				    yield return __state.Die(true, null, true);
 				}
 				yield break;
 			}
@@ -655,7 +549,7 @@ namespace MagnificusMod
 			    bool hasDoubleCost = false;
 			    GemType doubleCost = GemType.Blue;
 			    List<GemType> gems = new List<GemType>();
-			    List<GemType> gemsCost = GetPlayableCardGemsCost(__instance);
+			    List<GemType> gemsCost = __instance.GetPlayableCardGemsCost();
 			    if (gemsCost.Count > 1)
 			    {
 				if (gemsCost[0] == gemsCost[1])
@@ -717,6 +611,12 @@ namespace MagnificusMod
 				__instance.gameObject.transform.Find("PaintSplashes").rotation = Quaternion.Euler(0, 0, data[3]);
 				__instance.gameObject.transform.Find("PaintSplashes").gameObject.GetComponent<SpriteRenderer>().flipX = data[4] > 0 ? true : false;
 				__instance.gameObject.transform.Find("PaintSplashes").gameObject.GetComponent<SpriteRenderer>().flipY = data[5] > 0 ? true : false;
+			    }
+
+			    if (__instance.info.HasTrait(Trait.EatsWarrens) && (__instance.info.Attack > 0 || __instance.info.Health > 1)) {
+				__instance.gameObject.transform.Find("upgradeDecal").gameObject.GetComponent<SpriteRenderer>().sprite = Generation.upgradedSpells[(__instance.info.Attack > 0) ? 0 : 1];
+			    } else {
+				__instance.gameObject.transform.Find("upgradeDecal").gameObject.GetComponent<SpriteRenderer>().sprite = null;
 			    }
 
 			    if (__instance.costRenderer == null)
@@ -808,6 +708,10 @@ namespace MagnificusMod
 		{
 		    data[1] -= 0.5f;
 		}
+		else if (info.HasTrait(Trait.EatsWarrens))
+		{
+		    data = new List<float> { 1f, 0f, 0.5f };
+		}
 		else if (info.BloodCost > 0)
 		{
 		    data[1] -= 1f;
@@ -837,10 +741,11 @@ namespace MagnificusMod
 		{
 		    data = new List<float> { 0f, 0.5f, 1f };
 		}
-		float rot = UnityEngine.Random.RandomRangeInt(-14, 14);
+		int seed = info.name.GetHashCode();
+		float rot = SeededRandom.Range(-14, 14, seed);
 		data.Add(rot);
-		float flipX = UnityEngine.Random.RandomRangeInt(0, 100) > 50 ? 1 : 0;
-		float flipY = UnityEngine.Random.RandomRangeInt(0, 100) > 50 ? 1 : 0;
+		float flipX = SeededRandom.Range(0, 100, seed) > 50 ? 1 : 0;
+		float flipY = SeededRandom.Range(0, 100, seed) > 50 ? 1 : 0;
 		data.Add(flipX);
 		data.Add(flipY);
 		return data;

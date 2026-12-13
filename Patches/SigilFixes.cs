@@ -24,103 +24,6 @@ namespace MagnificusMod
 {
     class SigilFixes
     {
-		[HarmonyPatch(typeof(DrawCopyOnDeath), "OnDie")]
-		public class ourofix
-		{
-			public static void Prefix(out DrawCopyOnDeath __state, ref DrawCopyOnDeath __instance)
-			{
-				__state = __instance;
-			}
-
-			public static IEnumerator Postfix(IEnumerator enumerator, DrawCopyOnDeath __state, bool wasSacrifice, PlayableCard killer)
-			{
-			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
-				yield return enumerator;
-				yield break;
-			    }
-				if (__state.Card.Info.name == "Ouroboros")
-				{
-					List<GemType> baseCost = __state.Card.Info.gemsCost;
-					CardModificationInfo mod = new CardModificationInfo();
-					List<GemType> newGem = new List<GemType>();
-					mod.nullifyGemsCost = true;
-					switch (baseCost[0])
-					{
-						case GemType.Blue:
-							newGem = new List<GemType> { GemType.Orange };
-							break;
-						case GemType.Orange:
-							newGem = new List<GemType> { GemType.Green };
-							break;
-						case GemType.Green:
-							newGem = new List<GemType> { GemType.Blue };
-							break;
-					}
-					CardInfo info = __state.Card.Info;
-					mod.addGemCost = newGem;
-
-					List<CardModificationInfo> modList = new List<CardModificationInfo> { mod };
-					info.mods.Add(mod);
-
-					yield return Singleton<CardSpawner>.Instance.SpawnCardToHand(info, modList, 0.25f, null);
-				}
-				else
-				{
-					yield return __state.CreateDrawnCard();
-				}
-				yield break;
-			}
-		}
-
-		[HarmonyPatch(typeof(PlayerHand), "AddCardToHand")]
-		public class ourofix2
-		{
-			public static void Prefix(out PlayerHand __state, ref PlayerHand __instance)
-			{
-				__state = __instance;
-			}
-
-			public static IEnumerator Postfix(IEnumerator enumerator, PlayerHand __state, PlayableCard card, Vector3 spawnOffset, float onDrawnTriggerDelay)
-			{
-			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
-				yield return enumerator;
-				yield break;
-			    }
-				if (card.Info.name == "Ouroboros")
-				{
-					switch (card.Info.gemsCost[0])
-					{
-						case GemType.Blue:
-							card.renderInfo.portraitOverride = Tools.getPortraitSprite("mag_oroborous2.png");
-							break;
-						case GemType.Orange:
-							card.renderInfo.portraitOverride = Tools.getPortraitSprite("mag_oroborous1.png");
-							break;
-						case GemType.Green:
-							card.renderInfo.portraitOverride = Tools.getPortraitSprite("mag_oroborous.png");
-							break;
-					}
-				}
-				int cardsDrawnThisTurn = __state.CardsDrawnThisTurn;
-				__state.CardsDrawnThisTurn = cardsDrawnThisTurn + 1;
-				__state.ParentCardToHand(card, spawnOffset);
-				yield return new WaitForSeconds(onDrawnTriggerDelay);
-				if (card.TriggerHandler.RespondsToTrigger(Trigger.Drawn, Array.Empty<object>()))
-				{
-					yield return card.TriggerHandler.OnTrigger(Trigger.Drawn, Array.Empty<object>());
-				}
-				yield return Singleton<GlobalTriggerHandler>.Instance.TriggerAll(Trigger.OtherCardDrawn, false, new object[]
-				{
-				card
-				});
-				__state.cardsInHand.Add(card);
-				__state.OnCardInspected(card);
-				__state.SetCardPositions();
-				__state.PlayCardAddedToHandSound(card);
-				yield break;
-			}
-		}
-
 		[HarmonyPatch(typeof(HammerItem), "OnValidTargetSelected")]
 		public class ourofix3
 		{
@@ -176,27 +79,13 @@ namespace MagnificusMod
 		{
 			public static bool Prefix(ref DrawRandomCardOnDeath __instance, ref CardInfo __result)
 			{
-				__instance.wasGoodFish = false;
-				if (!__instance.IsAngler)
-				{
-					List<CardInfo> list = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.metaCategories.Contains(CardMetaCategory.ChoiceNode) && x.temple == CardTemple.Wizard);
-					__result = list[SeededRandom.Range(0, list.Count, __instance.GetRandomSeed())];
-					return false;
-				}
-				int num = SeededRandom.Range(0, 4, __instance.GetRandomSeed());
-				if (num == 0)
-				{
-					__result = CardLoader.GetCardByName("Angler_Fish_More");
-					return false;
-				}
-				if (num != 1)
-				{
-					__result = CardLoader.GetCardByName("Angler_Fish_Bad");
-					return false;
-				}
-				__instance.wasGoodFish = true;
-				__result = CardLoader.GetCardByName("Angler_Fish_Good");
+			    if (SceneLoader.ActiveSceneName == "finale_magnificus" && !__instance.IsAngler) {
+
+				List<CardInfo> list = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.metaCategories.Contains(CardMetaCategory.ChoiceNode) && x.temple == CardTemple.Wizard);
+				__result = list[SeededRandom.Range(0, list.Count, __instance.GetRandomSeed())];
 				return false;
+			    }
+			    return true;
 			}
 		}
 
@@ -210,14 +99,7 @@ namespace MagnificusMod
 			    __result = CardLoader.GetCardByName("mag_defaultastralprojection");
 			    return false;
 			}
-			CardInfo cardByName = CardLoader.GetCardByName("DefaultTail");
-			CardModificationInfo item = new CardModificationInfo
-			{
-			    nameReplacement = string.Format(Localization.Translate("{0} Tail"), info.DisplayedNameLocalized)
-			};
-			cardByName.Mods.Add(item);
-			__result = cardByName;
-			return false;
+			return true;
 		    }
 		}
 
@@ -292,25 +174,18 @@ namespace MagnificusMod
 				yield return enumerator;
 				yield break;
 			    }
-				Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, true);
-				yield return new WaitForSeconds(0.15f);
-				if (SceneLoader.ActiveSceneName == "finale_magnificus")
-				{
-					__state.Card.SetCardback(Tools.getImage("magsubmergecard.png"));
-					string slotName = __state.Card.slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots";
-					Tween.LocalPosition(GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5), new Vector3(GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).localPosition.x, -5.65f, GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).localPosition.z), 0.75f, 0);
-					if (__state.Card.HasAbility(Ability.Flying))
-						GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).gameObject.GetComponent<SineWaveMovement>().enabled = false;
-				}
-				else
-				{
-					__state.Card.SetCardbackSubmerged();
-				}
-				__state.Card.SetFaceDown(true, false);
-				yield return new WaitForSeconds(0.3f);
-				yield return __state.LearnAbility(0f);
-				__state.triggerPriority = int.MaxValue;
-				yield break;
+			    Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, true);
+			    yield return new WaitForSeconds(0.15f);
+			    __state.Card.SetCardback(Tools.getImage("magsubmergecard.png"));
+			    string slotName = __state.Card.slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots";
+			    Tween.LocalPosition(GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5), new Vector3(GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).localPosition.x, -5.65f, GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).localPosition.z), 0.75f, 0, Tween.EaseIn);
+			    if (__state.Card.HasAbility(Ability.Flying))
+				GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).gameObject.GetComponent<SineWaveMovement>().enabled = false;
+			    __state.Card.SetFaceDown(true, false);
+			    yield return new WaitForSeconds(0.3f);
+			    yield return __state.LearnAbility(0f);
+			    __state.triggerPriority = int.MaxValue;
+			    yield break;
 			}
 		}
 
@@ -328,24 +203,21 @@ namespace MagnificusMod
 				yield return enumerator;
 				yield break;
 			    }
-				Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, true);
-				yield return new WaitForSeconds(0.15f);
-				yield return __state.PreSuccessfulTriggerSequence();
-				__state.Card.SetFaceDown(false, false);
-				if (SceneLoader.ActiveSceneName == "finale_magnificus")
-				{
-					string slotName = __state.Card.slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots";
-					float why = __state.Card.slot.IsPlayerSlot ? 1.435f : 4.435f;
-					Tween.LocalPosition(GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5), new Vector3(GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).localPosition.x, why, GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).localPosition.z), 0.75f, 0, null, Tween.LoopType.None, new Action(delegate {
-						if (__state.Card.HasAbility(Ability.Flying))
-							GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).gameObject.GetComponent<SineWaveMovement>().enabled = true;
-					}));
-				}
-				__state.Card.UpdateFaceUpOnBoardEffects();
-				__state.OnResurface();
-				yield return new WaitForSeconds(0.3f);
-				__state.triggerPriority = int.MinValue;
-				yield break;
+			    Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, true);
+			    yield return new WaitForSeconds(0.15f);
+			    yield return __state.PreSuccessfulTriggerSequence();
+			    __state.Card.SetFaceDown(false, false);
+			    string slotName = __state.Card.slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots";
+			    float why = __state.Card.slot.IsPlayerSlot ? 1.435f : 4.435f;
+			    Tween.LocalPosition(GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5), new Vector3(GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).localPosition.x, why, GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).localPosition.z), 0.75f, 0, null, Tween.LoopType.None, new Action(delegate {
+					if (__state.Card.HasAbility(Ability.Flying))
+					    GameObject.Find(slotName).transform.GetChild(__state.Card.slot.Index).GetChild(5).gameObject.GetComponent<SineWaveMovement>().enabled = true;
+				    }));
+			    __state.Card.UpdateFaceUpOnBoardEffects();
+			    __state.OnResurface();
+			    yield return new WaitForSeconds(0.3f);
+			    __state.triggerPriority = int.MinValue;
+			    yield break;
 			}
 		}
 
@@ -363,27 +235,22 @@ namespace MagnificusMod
 				yield return enumerator;
 				yield break;
 			    }
-				if (SceneLoader.ActiveSceneName != "finale_magnificus")
-				{
-					Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, false);
-					yield return new WaitForSeconds(0.15f);
-				}
-				CardSlot targetSlot = otherCard.Slot.opposingSlot;
-				if (targetSlot.Card != null)
-				{
-					__state.Card.Anim.StrongNegationEffect();
-					yield return new WaitForSeconds(0.3f);
-				}
-				else
-				{
-					yield return __state.PreSuccessfulTriggerSequence();
-					Vector3 a = (__state.Card.Slot.transform.position + targetSlot.transform.position) / 2f;
-					Tween.Position(__state.Card.transform, a + Vector3.up * 0.5f, 0.1f, 0f, Tween.EaseIn, Tween.LoopType.None, null, null, true);
-					yield return Singleton<BoardManager>.Instance.AssignCardToSlot(__state.Card, targetSlot, 0.2f, null, true);
-					yield return new WaitForSeconds(0.3f);
-					yield return __state.LearnAbility(0.1f);
-				}
-				yield break;
+			    CardSlot targetSlot = otherCard.Slot.opposingSlot;
+			    if (targetSlot.Card != null)
+			    {
+				__state.Card.Anim.StrongNegationEffect();
+				yield return new WaitForSeconds(0.3f);
+			    }
+			    else
+			    {
+				yield return __state.PreSuccessfulTriggerSequence();
+				Vector3 a = (__state.Card.Slot.transform.position + targetSlot.transform.position) / 2f;
+				Tween.Position(__state.Card.transform, a + Vector3.up * 0.5f, 0.1f, 0f, Tween.EaseIn, Tween.LoopType.None, null, null, true);
+				yield return Singleton<BoardManager>.Instance.AssignCardToSlot(__state.Card, targetSlot, 0.2f, null, true);
+				yield return new WaitForSeconds(0.3f);
+				yield return __state.LearnAbility(0.1f);
+			    }
+			    yield break;
 			}
 		}
 
@@ -401,18 +268,18 @@ namespace MagnificusMod
 				yield return enumerator;
 				yield break;
 			    }
-				Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, false);
-				yield return new WaitForSeconds(0.05f);
-				yield return __state.PreSuccessfulTriggerSequence();
-				Vector3 a = __state.Card.Slot.IsPlayerSlot ? Vector3.back : Vector3.forward;
-				Tween.Position(__state.Card.transform, __state.Card.transform.position + a * 2f + Vector3.up * 0.25f, 0.15f, 0f, Tween.EaseOut, Tween.LoopType.None, null, null, true);
-				yield return new WaitForSeconds(0.15f);
-				Tween.Position(__state.Card.transform, new Vector3(slot.transform.position.x, __state.Card.transform.position.y, __state.Card.transform.position.z), 0.1f, 0f, null, Tween.LoopType.None, null, null, true);
-				yield return new WaitForSeconds(0.1f);
-				yield return Singleton<BoardManager>.Instance.AssignCardToSlot(__state.Card, slot, 0.2f, null, true);
-				yield return new WaitForSeconds(0.05f);
-				yield return __state.LearnAbility(0f);
-				yield break;
+			    Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, false);
+			    yield return new WaitForSeconds(0.05f);
+			    yield return __state.PreSuccessfulTriggerSequence();
+			    Vector3 a = __state.Card.Slot.IsPlayerSlot ? Vector3.back : Vector3.forward;
+			    Tween.Position(__state.Card.transform, __state.Card.transform.position + a * 2f + Vector3.up * 0.25f, 0.15f, 0f, Tween.EaseOut, Tween.LoopType.None, null, null, true);
+			    yield return new WaitForSeconds(0.15f);
+			    Tween.Position(__state.Card.transform, new Vector3(slot.transform.position.x, __state.Card.transform.position.y, __state.Card.transform.position.z), 0.1f, 0f, null, Tween.LoopType.None, null, null, true);
+			    yield return new WaitForSeconds(0.1f);
+			    yield return Singleton<BoardManager>.Instance.AssignCardToSlot(__state.Card, slot, 0.2f, null, true);
+			    yield return new WaitForSeconds(0.05f);
+			    yield return __state.LearnAbility(0f);
+			    yield break;
 			}
 		}
 	}

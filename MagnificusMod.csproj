@@ -436,7 +436,7 @@
     <None Remove="Resources\spell of magnus mox.png" />
     <None Remove="Resources\spell of water.png" />
     <None Remove="Resources\spell of water_ability.png" />
-    <None Remove="Resources\spell of whirlwind.png" />
+    <None Remove="Resources\spell_of_whirlwind.png" />
     <None Remove="Resources\spell of wind.png" />
     <None Remove="Resources\spell of wind_ability.png" />
     <None Remove="Resources\spellbook.png" />
@@ -658,11 +658,13 @@
     <EmbeddedResource Include="Resources\kayceestuff\challenge_2lives_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_base_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_bleach.png" />
+    <EmbeddedResource Include="Resources\kayceestuff\challenge_bleach_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_dyingbreath.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_fadingmox.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_fadingmox_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_gemdependant.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_itemspells.png" />
+    <EmbeddedResource Include="Resources\kayceestuff\challenge_itemspells_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_lesshealth.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_masterbosses.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_morehpopponent.png" />
@@ -671,16 +673,12 @@
     <EmbeddedResource Include="Resources\kayceestuff\challenge_nocostchange_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_randommox.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_shieldedmox.png" />
+    <EmbeddedResource Include="Resources\kayceestuff\challenge_shieldedmox_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_turnwipeout.png" />
     <EmbeddedResource Include="Resources\environment\cloudfloor.png" />
     <EmbeddedResource Include="Resources\environment\cloudfloornormal.png" />
     <EmbeddedResource Include="Resources\nodeassets\copycardnode.png" />
   </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\minimap\boss pike_icon.png" />
-  </ItemGroup>
-
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\sigils\1up.png" />
@@ -708,6 +706,7 @@
     <EmbeddedResource Include="Resources\cards\wispG.png" />
     <EmbeddedResource Include="Resources\cards\wispO.png" />
     <EmbeddedResource Include="Resources\cards\wispB.png" />
+    <EmbeddedResource Include="Resources\sigils\wispbearer.png" />
     <EmbeddedResource Include="Resources\misc\BM_bluemox.png" />
     <EmbeddedResource Include="Resources\misc\BM_greenmox.png" />
     <EmbeddedResource Include="Resources\misc\BM_orangemox.png" />
@@ -715,6 +714,7 @@
     <EmbeddedResource Include="Resources\sigils\bones_stat_icon.png" />
     <EmbeddedResource Include="Resources\nodeassets\boss goo.png" />
     <EmbeddedResource Include="Resources\minimap\boss goo_icon.png" />
+    <EmbeddedResource Include="Resources\minimap\boss pike_icon.png" />
     <EmbeddedResource Include="Resources\nodeassets\boss pike.png" />
     <EmbeddedResource Include="Resources\cards\boss stimmage.png" />
     <EmbeddedResource Include="Resources\battlestuff\bossdefeated.png" />
@@ -966,7 +966,7 @@
     <EmbeddedResource Include="Resources\cards\spell of magnus mox.png" />
     <EmbeddedResource Include="Resources\cards\spell of water.png" />
     <EmbeddedResource Include="Resources\sigils\spell of water_ability.png" />
-    <EmbeddedResource Include="Resources\cards\spell of whirlwind.png" />
+    <EmbeddedResource Include="Resources\sigils\spell_of_whirlwind.png" />
     <EmbeddedResource Include="Resources\cards\spell of wind.png" />
     <EmbeddedResource Include="Resources\sigils\spell of wind_ability.png" />
     <EmbeddedResource Include="Resources\battlestuff\spellbook.png" />

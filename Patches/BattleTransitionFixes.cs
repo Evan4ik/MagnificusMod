@@ -176,6 +176,7 @@ namespace MagnificusMod
                         }
                     }
                     GameObject.Find("Player").transform.Find("Directional Light").gameObject.SetActive(true);
+		    SavedVars.ExploredRooms = Generation.exploredRooms;
                     MagSave.SaveNode(name);
                     File.WriteAllText(SaveManager.SaveFolderPath + "MagnificusModSave.gwsave", SaveManager.ToJSON(MagSave.GetNodeStuff(false, false)));
                     SaveManager.SaveToFile();

@@ -176,7 +176,11 @@ namespace MagnificusMod
             {
                 int[] array = new int[2];
 		int maxSpells = SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("SmallSpellbook") ? 2 : 4;
-		int spellCount = RunState.Run.playerDeck.Cards.FindAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens)).Count;
+		Transform spells = Singleton<SpellPile>.Instance.transform.Find("selectableSpells");
+		int spellCount = 0;
+		foreach (Transform child in spells)
+		    if (child.gameObject.activeSelf)
+			spellCount++;
                 array[0] = Convert.ToInt32(maxSpells - spellCount);
                 return array;
             }

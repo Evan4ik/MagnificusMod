@@ -51,7 +51,7 @@ namespace MagnificusMod
         {
             AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Spirit Bearer", "When a card bearing this sigil is struck, draw a random Spirit card.", typeof(SigilCode.WispOnHit), Tools.getImage("random mox icon.png"))
                 .SetDefaultPart1Ability()
-                .SetIcon(Tools.getImage("random mox icon.png"));
+                .SetIcon(Tools.getImage("wispbearer.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
             newAbility.powerLevel = 3;
             SigilCode.WispOnHit.ability = newAbility.ability;
@@ -580,11 +580,21 @@ namespace MagnificusMod
             SigilCode.WindSpell.ability = newAbility.ability;
         }
 
+        public static void ChaosAbility()
+        {
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Chaos", "When a card bearing this sigil is played, both halves of the board will move clockwise.", typeof(SigilCode.Chaos), Tools.getImage("spell_of_whirlwind.png"))
+                .SetDefaultPart1Ability()
+                .SetIcon(Tools.getImage("spell_of_whirlwind.png"));
+            newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
+            newAbility.powerLevel = 3;
+            SigilCode.Chaos.ability = newAbility.ability;
+        }
+
         public static void WhirlwindSpellAbility()
         {
-            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Ruckus", "When a card bearing this sigil is played, all cards on the board will move clockwise.", typeof(SigilCode.WhirlwindSpell), Tools.getImage("spell of whirlwind.png"))
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Ruckus", "When a card bearing this sigil is played, all cards on the board will move clockwise.", typeof(SigilCode.WhirlwindSpell), Tools.getImage("spell_of_whirlwind.png"))
                 .SetDefaultPart1Ability()
-                .SetIcon(Tools.getImage("spell of whirlwind.png"));
+                .SetIcon(Tools.getImage("spell_of_whirlwind.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
             newAbility.powerLevel = 3;
             SigilCode.WhirlwindSpell.ability = newAbility.ability;

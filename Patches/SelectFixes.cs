@@ -41,54 +41,32 @@ namespace MagnificusMod
 				yield return enumerator;
 				yield break;
 			    }
-				if (__state.gamepadGrid != null)
-				{
-					__state.gamepadGrid.enabled = true;
-				}
-				if (SceneLoader.ActiveSceneName == "finale_magnificus")
-				{
-					Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(__state.deckPile.SpawnCards(RunState.Run.playerDeck.Cards.Count, 1f));
-					Singleton<ViewManager>.Instance.SwitchToView(__state.choicesView, false, true);
-					float pauseTime = CardPile.GetPauseBetweenCardTime(RunState.Run.playerDeck.Cards.Count) * 1;
-					yield return new WaitForSeconds(pauseTime + 0.015f);
-					for (int i = 2; i < RunState.Run.playerDeck.Cards.Count + 2; i++)
-					{
-						__state.deckPile.transform.GetChild(i).Find("BendableCard").Find("Mesh").gameObject.GetComponent<SkinnedMeshRenderer>().materials[1].mainTexture = Tools.getImage("magcardback.png");
-						yield return new WaitForSeconds(pauseTime + 0.015f);
-					}
-					yield return __state.CardSelectionSequence(choicesData);
-					if (__state.gamepadGrid != null)
-					{
-						__state.gamepadGrid.enabled = false;
-					}
-					yield return new WaitForSeconds(0.75f);
-					yield return __state.deckPile.DestroyCards(0.5f);
-					Singleton<TextDisplayer>.Instance.Clear();
-					if (Singleton<GameFlowManager>.Instance != null)
-					{
-						Singleton<GameFlowManager>.Instance.TransitionToGameState(GameState.Map, null);
-					}
-				}
-				else
-				{
-					Singleton<TableRuleBook>.Instance.SetOnBoard(true);
-					__state.StartCoroutine(__state.deckPile.SpawnCards(RunState.Run.playerDeck.Cards.Count, 1f));
-					Singleton<ViewManager>.Instance.SwitchToView(__state.choicesView, false, true);
-					yield return __state.CardSelectionSequence(choicesData);
-					if (__state.gamepadGrid != null)
-					{
-						__state.gamepadGrid.enabled = false;
-					}
-					yield return new WaitForSeconds(0.75f);
-					yield return __state.deckPile.DestroyCards(0.5f);
-					Singleton<TextDisplayer>.Instance.Clear();
-					if (Singleton<GameFlowManager>.Instance != null)
-					{
-						Singleton<GameFlowManager>.Instance.TransitionToGameState(GameState.Map, null);
-					}
-					yield break;
-				}
-				yield break;
+			    if (__state.gamepadGrid != null)
+			    {
+				__state.gamepadGrid.enabled = true;
+			    }
+			    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(__state.deckPile.SpawnCards(RunState.Run.playerDeck.Cards.Count, 1f));
+			    Singleton<ViewManager>.Instance.SwitchToView(__state.choicesView, false, true);
+			    float pauseTime = CardPile.GetPauseBetweenCardTime(RunState.Run.playerDeck.Cards.Count) * 1;
+			    yield return new WaitForSeconds(pauseTime + 0.015f);
+			    for (int i = 2; i < RunState.Run.playerDeck.Cards.Count + 2; i++)
+			    {
+				__state.deckPile.transform.GetChild(i).Find("BendableCard").Find("Mesh").gameObject.GetComponent<SkinnedMeshRenderer>().materials[1].mainTexture = Tools.getImage("magcardback.png");
+				yield return new WaitForSeconds(pauseTime + 0.015f);
+			    }
+			    yield return __state.CardSelectionSequence(choicesData);
+			    if (__state.gamepadGrid != null)
+			    {
+				__state.gamepadGrid.enabled = false;
+			    }
+			    yield return new WaitForSeconds(0.75f);
+			    yield return __state.deckPile.DestroyCards(0.5f);
+			    Singleton<TextDisplayer>.Instance.Clear();
+			    if (Singleton<GameFlowManager>.Instance != null)
+			    {
+				Singleton<GameFlowManager>.Instance.TransitionToGameState(GameState.Map, null);
+			    }
+			    yield break;
 			}
 		}
 
@@ -121,47 +99,38 @@ namespace MagnificusMod
 				yield return enumerator;
 				yield break;
 			    }
-
-				bool flag = !string.IsNullOrEmpty(card.Info.description) && !ProgressionData.IntroducedCard(card.Info);
-				if (flag)
+			    if (!string.IsNullOrEmpty(card.Info.description) && !ProgressionData.IntroducedCard(card.Info))
+			    {
+					
+				List<string> intros = new List<string>
 				{
-					
-					List<string> intros = new List<string>
-					{
-						"You glance at a " + card.Info.displayedName + ". ",
-						"A " + card.Info.displayedName + " appears from within the portrait. ",
-						"You gaze at a " + card.Info.displayedName + ". "
-					};
-					string introDialogue = intros[UnityEngine.Random.Range(0, intros.Count)];
-					if (card.Info.displayedName == "--~~--~~--" || card.Info.displayedName == "~-~-~-~-~-~" || card.Info.displayedName == "~~--~~--~~" || card.Info.name == "MasterGoranj" || card.Info.name == "MasterBleene" || card.Info.name == "MasterOrlu" || card.Info.name == "mag_masterkraken" || card.Info.name == "mag_goobert" || card.Info.name == "mag_espearara" || card.Info.name == "mag_lonelymage" || card.Info.HasTrait(Trait.EatsWarrens))
-					{
-						introDialogue = "";
-					}
-					else if (card.Info.displayedName.ToLower()[0] == 'a' || card.Info.displayedName.ToLower()[0] == 'e' || card.Info.displayedName.ToLower()[0] == 'o' || card.Info.displayedName.ToLower()[0] == 'i' || card.Info.displayedName.ToLower()[0] == 'u')
-					{
-							intros = new List<string>
-							{
-								"You glance at an " + card.Info.displayedName + ". ",
-								"An " + card.Info.displayedName + " appears from within the portrait. ",
-								"You gaze at an " + card.Info.displayedName + ". "
-							};
-							introDialogue = intros[UnityEngine.Random.Range(0, intros.Count)];
-
-					}
-					
-					if (SceneLoader.ActiveSceneName == "finale_magnificus")
-					{
-						yield return __state.ExamineCardWithDialogue(card, introDialogue + card.Info.description);
-					}
-					else
-					{
-						yield return __state.ExamineCardWithDialogue(card, card.Info.description);
-					}
-					ProgressionData.SetCardIntroduced(card.Info);
-					intros = null;
-					introDialogue = null;
+				    "You glance at a " + card.Info.displayedName + ". ",
+				    "A " + card.Info.displayedName + " appears from within the portrait. ",
+				    "You gaze at a " + card.Info.displayedName + ". "
+				};
+				string introDialogue = intros[UnityEngine.Random.Range(0, intros.Count)];
+				if (card.Info.displayedName == "--~~--~~--" || card.Info.displayedName == "~-~-~-~-~-~" || card.Info.displayedName == "~~--~~--~~" || card.Info.name == "MasterGoranj" || card.Info.name == "MasterBleene" || card.Info.name == "MasterOrlu" || card.Info.name == "mag_masterkraken" || card.Info.name == "mag_goobert" || card.Info.name == "mag_espearara" || card.Info.name == "mag_lonelymage" || card.Info.HasTrait(Trait.EatsWarrens))
+				{
+				    introDialogue = "";
 				}
-				yield break;
+				else if (card.Info.displayedName.ToLower()[0] == 'a' || card.Info.displayedName.ToLower()[0] == 'e' || card.Info.displayedName.ToLower()[0] == 'o' || card.Info.displayedName.ToLower()[0] == 'i' || card.Info.displayedName.ToLower()[0] == 'u')
+				{
+				    intros = new List<string>
+				    {
+					"You glance at an " + card.Info.displayedName + ". ",
+					"An " + card.Info.displayedName + " appears from within the portrait. ",
+					"You gaze at an " + card.Info.displayedName + ". "
+				    };
+				    introDialogue = intros[UnityEngine.Random.Range(0, intros.Count)];
+
+				}
+					
+				yield return __state.ExamineCardWithDialogue(card, introDialogue + card.Info.description);
+				ProgressionData.SetCardIntroduced(card.Info);
+				intros = null;
+				introDialogue = null;
+			    }
+			    yield break;
 			}
 		}
 

@@ -444,7 +444,7 @@ namespace MagnificusMod
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
                     .SetPortrait(Tools.getImage("ChaosMage.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(SigilCode.WhirlwindSpell.ability);
+                    .AddAbilities(SigilCode.Chaos.ability);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = list;
 
@@ -1024,15 +1024,13 @@ namespace MagnificusMod
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
             CardInfo myCard = CardManager.New("mag", "mag_gemboundripper", "Gembound Ripper", 3, 2, "It is unstable, but such is the price for unending power.")
-
-                        .SetCost(bloodCost: 2)
-                        .SetPixelPortrait(Tools.getSprite("pixelportrait_gemboundripper.png"))
-                        .SetPortrait(Tools.getImage("gemboundripper.png"))
-                        .AddAbilities(Ability.GemDependant);
-            myCard.SetExtendedProperty("ManaCost", true);
-            myCard.metaCategories = list;
-            myCard.temple = CardTemple.Wizard;
-        }
+		.SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Blue, GemType.Blue })
+		.SetPixelPortrait(Tools.getSprite("pixelportrait_gemboundripper.png"))
+		.SetPortrait(Tools.getImage("gemboundripper.png"))
+		.AddAbilities(Ability.GemDependant);
+	    myCard.metaCategories = list;
+	    myCard.temple = CardTemple.Wizard;
+	}
 
 
         public static void AddGemAbsorber()

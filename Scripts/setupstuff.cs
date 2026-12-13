@@ -143,7 +143,19 @@ namespace MagnificusMod
             newHealthRenderer.GetComponent<MeshRenderer>().material.mainTexture = null;
             newHealthRenderer.layer = 13;
 
+	    // upgrade spell
 
+	    Generation.upgradedSpells[0] = Tools.getPortraitSprite("spellupgrade.png");
+	    Generation.upgradedSpells[1] = Tools.getPortraitSprite("permanentspell.png");
+
+            GameObject upgradeTex = GameObject.Instantiate(GameObject.Find("CardElements").transform.Find("Cost").gameObject);
+	    upgradeTex.name = "upgradeDecal";
+            upgradeTex.transform.parent = GameObject.Find("CardElements").transform;
+	    upgradeTex.transform.localPosition = new Vector3(0f, 0.085f, 0.12f);
+	    upgradeTex.transform.localScale = new Vector3(0.75f, 0.5f, 1f);
+	    upgradeTex.transform.localRotation = Quaternion.Euler(0, 0, 0);
+	    upgradeTex.GetComponent<SpriteRenderer>().sprite = null;//(__instance.Card.Info.Attack > 0) ? 0 : 1];*/
+            upgradeTex.GetComponent<SpriteRenderer>().sortingOrder = 2;
 
             //cost sprites
 
@@ -838,7 +850,7 @@ namespace MagnificusMod
             edaxioNode.triggerOnEnter = true;
             edaxioNode.eventToTrigger = delegate ()
             {
-                MagNodes.EdaxioNode triggeringNodeData2 = new MagNodes.EdaxioNode();
+                EdaxioNode.EdaxioEvent triggeringNodeData2 = new EdaxioNode.EdaxioEvent();
                 Singleton<FirstPersonController>.Instance.LookAtDirection(LookDirection.North, true);
                 Singleton<FirstPersonController>.Instance.enabled = false;
                 Singleton<FirstPersonController>.Instance.LookAtDirection(LookDirection.North, true);
@@ -860,7 +872,7 @@ namespace MagnificusMod
             shop.triggerOnLook = false;
             shop.eventToTrigger = delegate ()
             {
-                MagNodes.CustomNode2 triggeringNodeData2 = new MagNodes.CustomNode2();
+                ShopNode.ShopEvent triggeringNodeData2 = new ShopNode.ShopEvent();
                 Generation.lastView = GameObject.Find("Player").GetComponent<FirstPersonController>().LookDirection;
                 if (!config.isometricMode) { Singleton<FirstPersonController>.Instance.LookAtDirection(LookDirection.North); }
                 Singleton<FirstPersonController>.Instance.enabled = false;
@@ -905,17 +917,8 @@ namespace MagnificusMod
             {
                 setupNodeStuff(instance);
 
-                MagNodes.SpellCardChoice triggeringData = new MagNodes.SpellCardChoice();
+                SpellChoiceNode.SpellCardChoice triggeringData = new SpellChoiceNode.SpellCardChoice();
                 instance.StartCoroutine(instance.TransitionTo(GameState.SpecialCardSequence, triggeringData, true, true));
-            };
-
-            Generation.drafting.triggerOnEnter = true;
-            Generation.drafting.eventToTrigger = delegate ()
-            {
-                setupNodeStuff(instance);
-
-                TradePeltsNodeData triggeringNodeData2 = new TradePeltsNodeData();
-                instance.StartCoroutine(instance.TransitionTo(GameState.SpecialCardSequence, triggeringNodeData2, true, true));
             };
 
             Generation.bleach.triggerOnEnter = true;
@@ -923,7 +926,7 @@ namespace MagnificusMod
             {
                 setupNodeStuff(instance);
 
-                MagNodes.CustomNode3 triggeringNodeData2 = new MagNodes.CustomNode3();
+                BleachNode.BleachEvent triggeringNodeData2 = new BleachNode.BleachEvent();
                 instance.StartCoroutine(instance.TransitionTo(GameState.SpecialCardSequence, triggeringNodeData2, true, true));
             };
 
@@ -932,7 +935,7 @@ namespace MagnificusMod
             {
                 setupNodeStuff(instance);
 
-                MagNodes.CustomNode1 triggeringNodeData2 = new MagNodes.CustomNode1();
+                ChangeCostNode.CostChangeEvent triggeringNodeData2 = new ChangeCostNode.CostChangeEvent();
                 instance.StartCoroutine(instance.TransitionTo(GameState.SpecialCardSequence, triggeringNodeData2, true, true));
             };
 
@@ -942,7 +945,7 @@ namespace MagnificusMod
             {
                 setupNodeStuff(instance);
 
-                MagNodes.CustomNode14 triggeringNodeData2 = new MagNodes.CustomNode14();
+                EnchantNode.EnchantEvent triggeringNodeData2 = new EnchantNode.EnchantEvent();
                 instance.StartCoroutine(instance.TransitionTo(GameState.SpecialCardSequence, triggeringNodeData2, true, true));
             };
 
@@ -951,7 +954,7 @@ namespace MagnificusMod
             {
                 setupNodeStuff(instance);
 
-                MagNodes.MergeNode triggeringNodeData2 = new MagNodes.MergeNode();
+                MergeNode.MergeEvent triggeringNodeData2 = new MergeNode.MergeEvent();
                 instance.StartCoroutine(instance.TransitionTo(GameState.SpecialCardSequence, triggeringNodeData2, true, true));
             };
 
@@ -960,7 +963,7 @@ namespace MagnificusMod
             {
                 setupNodeStuff(instance, true);
 
-                MagNodes.CopyNode triggeringNodeData2 = new MagNodes.CopyNode();
+                CopyCardNode.CopyEvent triggeringNodeData2 = new CopyCardNode.CopyEvent();
                 instance.StartCoroutine(instance.TransitionTo(GameState.SpecialCardSequence, triggeringNodeData2, true, true));
             };
 
@@ -969,7 +972,7 @@ namespace MagnificusMod
             {
                 setupNodeStuff(instance, true);
 
-                MagNodes.PaintingEvent triggeringNodeData2 = new MagNodes.PaintingEvent();
+                PaintingNode.PaintingEvent triggeringNodeData2 = new PaintingNode.PaintingEvent();
                 instance.StartCoroutine(instance.TransitionTo(GameState.SpecialCardSequence, triggeringNodeData2, true, true));
             };
 
@@ -978,7 +981,7 @@ namespace MagnificusMod
             {
                 setupNodeStuff(instance, true);
 
-                MagNodes.UpgradeSpellNode triggeringNodeData2 = new MagNodes.UpgradeSpellNode();
+                UpgradeSpellNode.UpgradeSpellEvent triggeringNodeData2 = new UpgradeSpellNode.UpgradeSpellEvent();
                 instance.StartCoroutine(instance.TransitionTo(GameState.SpecialCardSequence, triggeringNodeData2, true, true));
             };
 
@@ -987,7 +990,7 @@ namespace MagnificusMod
             {
                 setupNodeStuff(instance, true);
 
-                MagNodes.Cauldron triggeringNodeData2 = new MagNodes.Cauldron();
+                CauldronNode.CauldronEvent triggeringNodeData2 = new CauldronNode.CauldronEvent();
                 instance.StartCoroutine(instance.TransitionTo(GameState.SpecialCardSequence, triggeringNodeData2, true, true));
             };
 

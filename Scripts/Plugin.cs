@@ -24,7 +24,7 @@ namespace MagnificusMod
 {
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
     [BepInDependency("cyantist.inscryption.api", BepInDependency.DependencyFlags.HardDependency)]
-    //[BepInDependency("zorro.inscryption.infiniscryption.achievements")]
+    [BepInDependency("zorro.inscryption.infiniscryption.achievements")]
     public class Plugin : BaseUnityPlugin
     {
 
@@ -48,8 +48,6 @@ namespace MagnificusMod
         private void Awake()
         {
             base.Logger.LogInfo("Started loading Magnificus Mod..");
-            //Achievements.addAchievements();
-            WallTextures.getImages();
 
             Plugin.Directory = base.Info.Location.Replace("MagnificusMod.dll", "");
             Harmony harmony = new Harmony("silenceman.inscryption.magnificusmod");
@@ -242,6 +240,7 @@ namespace MagnificusMod
             Sigils.FrostSpellAbility();
             Sigils.WindSpellAbility();
             Sigils.WhirlwindSpellAbility();
+            Sigils.ChaosAbility();
             Sigils.WaterSpellAbility();
             Sigils.MagnusSpellAbility();
             Sigils.VaseofGreedAbility();
@@ -331,6 +330,9 @@ namespace MagnificusMod
             {
             }
 
+            Achievements.addAchievements();
+            WallTextures.getImages();
+	    
             KayceeFixes.ChallengeManagement.UpdateMagnificusChallenges();
             KayceeFixes.StarterDecks.RegisterStarterDecks();
             Generation.GetResources();

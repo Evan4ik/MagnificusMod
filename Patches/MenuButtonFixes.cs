@@ -141,6 +141,7 @@ namespace MagnificusMod
                                 Plugin.unlockMost();
 
                                 MagnificusMod.Generation.minimap = true;
+				MagnificusMod.Generation.exploredRooms = "";
                                 SavedVars.HasMap = true;
                                 SavedVars.HasMapIcons = false;
                                 SaveManager.saveFile.ouroborosDeaths = 0;
@@ -228,7 +229,7 @@ namespace MagnificusMod
                 Singleton<ViewManager>.Instance.SwitchToView(View.MapDeckReview);
                 MagnificusMod.Generation.lastView = GameObject.Find("Player").GetComponent<FirstPersonController>().LookDirection;
                 SaveManager.saveFile.randomSeed += 5;
-                MagnificusMod.MagNodes.CustomNodeDeck triggeringNodeData2 = new MagnificusMod.MagNodes.CustomNodeDeck();
+                MagDeck.CustomNodeDeck triggeringNodeData2 = new MagDeck.CustomNodeDeck();
                 GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.North, true);
                 GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().enabled = false;
                 GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.North, true);

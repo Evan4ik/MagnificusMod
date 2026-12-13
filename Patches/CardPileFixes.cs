@@ -64,59 +64,42 @@ namespace MagnificusMod
 
             public static IEnumerator Postfix(IEnumerator enumerator, Deck __state, Action<CardInfo> cardSelectedCallback)
             {
+		if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+		    yield return enumerator;
+		    yield break;
+		}
+		GameObject cardSelector = Singleton<BoardManager>.Instance.cardSelector.gameObject;
 
-			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
-				yield return enumerator;
-				yield break;
-			    }
-                if (SceneLoader.ActiveSceneName == "finale_magnificus")
-                {
+		if (cardSelector.GetComponent<SelectableCardPairArray>() != null)
+		{
+		    GameObject.DestroyImmediate(cardSelector.GetComponent<SelectableCardPairArray>());
+		    cardSelector.AddComponent<SelectableCardArray>().selectableCardPrefab = Singleton<SelectableCardArray>.Instance.selectableCardPrefab;
+		}
 
-                    GameObject cardSelector = Singleton<BoardManager>.Instance.cardSelector.gameObject;
+		Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
+		SelectableCard selectedCard = null;
+		cardSelector.transform.localPosition = new Vector3(-0.72f, 2.5f, 4.059f);
+		//Tween.LocalPosition(cardSelector.transform, new Vector3(-0.72f, 2.5f, 4.059f), 0.65f, (0.112f * __state.CardsInDeck), Tween.EaseOut);
+		//Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(290, 0, 0), 0.45f, (0.112f * __state.CardsInDeck), Tween.EaseOut);
+		Singleton<BoardManager>.Instance.cardSelector = cardSelector.GetComponent<SelectableCardArray>();
 
-                    if (cardSelector.GetComponent<SelectableCardPairArray>() != null)
-                    {
-                        GameObject.DestroyImmediate(cardSelector.GetComponent<SelectableCardPairArray>());
-                        cardSelector.AddComponent<SelectableCardArray>().selectableCardPrefab = Singleton<SelectableCardArray>.Instance.selectableCardPrefab;
-                    }
+		cardSelector.GetComponent<SelectableCardArray>().minCardsForTilt = 0;
+		cardSelector.GetComponent<SelectableCardArray>().cardsTilt = 278f;
+		cardSelector.GetComponent<SelectableCardArray>().curveFactor = 1.05f;
 
-                    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
-                    SelectableCard selectedCard = null;
-                    cardSelector.transform.localPosition = new Vector3(-0.72f, 2.5f, 4.059f);
-                    //Tween.LocalPosition(cardSelector.transform, new Vector3(-0.72f, 2.5f, 4.059f), 0.65f, (0.112f * __state.CardsInDeck), Tween.EaseOut);
-                    //Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(290, 0, 0), 0.45f, (0.112f * __state.CardsInDeck), Tween.EaseOut);
-                    Singleton<BoardManager>.Instance.cardSelector = cardSelector.GetComponent<SelectableCardArray>();
+		yield return cardSelector.GetComponent<SelectableCardArray>().SelectCardFrom(__state.cards, (Singleton<CardDrawPiles>.Instance as CardDrawPiles3D).Pile, delegate (SelectableCard x)
+											     {
+												 selectedCard = x;
+											     });
 
-		    cardSelector.GetComponent<SelectableCardArray>().minCardsForTilt = 0;
-		    cardSelector.GetComponent<SelectableCardArray>().cardsTilt = 278f;
-		    cardSelector.GetComponent<SelectableCardArray>().curveFactor = 1.05f;
+		cardSelector.GetComponent<SelectableCardArray>().minCardsForTilt = 6;
+		cardSelector.GetComponent<SelectableCardArray>().cardsTilt = 0;
+		cardSelector.GetComponent<SelectableCardArray>().curveFactor = 1f;
 
-                    yield return cardSelector.GetComponent<SelectableCardArray>().SelectCardFrom(__state.cards, (Singleton<CardDrawPiles>.Instance as CardDrawPiles3D).Pile, delegate (SelectableCard x)
-                    {
-                        selectedCard = x;
-                    });
-
-		    cardSelector.GetComponent<SelectableCardArray>().minCardsForTilt = 6;
-		    cardSelector.GetComponent<SelectableCardArray>().cardsTilt = 0;
-		    cardSelector.GetComponent<SelectableCardArray>().curveFactor = 1f;
-
-                    Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(0, 0, 0), 0.35f, 0f);
-                    Tween.Position(selectedCard.transform, selectedCard.transform.position + Vector3.back * 4f, 0.1f, 0f, Tween.EaseIn, Tween.LoopType.None, null, null, true);
-                    UnityEngine.Object.Destroy(selectedCard.gameObject, 0.1f);
-                    cardSelectedCallback(selectedCard.Info);
-                }
-                else
-                {
-                    Singleton<ViewManager>.Instance.SwitchToView(View.DeckSelection, false, true);
-                    SelectableCard selectedCard = null;
-                    yield return Singleton<BoardManager>.Instance.CardSelector.SelectCardFrom(__state.cards, (Singleton<CardDrawPiles>.Instance as CardDrawPiles3D).Pile, delegate (SelectableCard x)
-                    {
-                        selectedCard = x;
-                    }, null, true);
-                    Tween.Position(selectedCard.transform, selectedCard.transform.position + Vector3.back * 4f, 0.1f, 0f, Tween.EaseIn, Tween.LoopType.None, null, null, true);
-                    UnityEngine.Object.Destroy(selectedCard.gameObject, 0.1f);
-                    cardSelectedCallback(selectedCard.Info);
-                }
+		Tween.LocalRotation(cardSelector.transform, Quaternion.Euler(0, 0, 0), 0.35f, 0f);
+		Tween.Position(selectedCard.transform, selectedCard.transform.position + Vector3.back * 4f, 0.1f, 0f, Tween.EaseIn, Tween.LoopType.None, null, null, true);
+		UnityEngine.Object.Destroy(selectedCard.gameObject, 0.1f);
+		cardSelectedCallback(selectedCard.Info);
                 yield break;
             }
         }
@@ -132,10 +115,10 @@ namespace MagnificusMod
             public static IEnumerator Postfix(IEnumerator enumerator, CardDrawPiles __state)
             {
 
-			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
-				yield return enumerator;
-				yield break;
-			    }
+		if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+		    yield return enumerator;
+		    yield break;
+		}
                 Singleton<ViewManager>.Instance.SwitchToView(View.CardPiles, false, true);
                 yield return new WaitForSeconds(1f);
                 if (Singleton<SpellPile>.Instance != null && SceneLoader.ActiveSceneName == "finale_magnificus")
@@ -214,6 +197,7 @@ namespace MagnificusMod
         {
             public static bool Prefix(ref DeckReviewSequencer __instance, List<CardInfo> cards, Action<SelectableCard> selectedCallback = null, bool lockView = false)
             {
+		if (SceneLoader.ActiveSceneName != "finale_magnificus") return true;
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
                 __instance.StartCoroutine(__instance.cardArray.DisplayUntilCancelled(cards, null, () => Singleton<ViewManager>.Instance.CurrentView != View.MapDeckReview && Singleton<ViewManager>.Instance.CurrentView != View.Candles, delegate
                 {
@@ -302,7 +286,7 @@ namespace MagnificusMod
                     if (card.name == "MoxEmerald") { idx = 1; }
                     else if (card.name == "MoxSapphire") { idx = 2; }
 
-                    if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("IronMaiden")) { card.mods.Add(new CardModificationInfo(0, 1)); }
+                    //if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("IronMaiden")) { card.mods.Add(new CardModificationInfo(0, 1)); }
                     if (!SaveManager.saveFile.grimoraData.deck.cardIdModInfos.ContainsKey(card.name + "#" + amts[idx])) { continue; }
 
                     card.mods.AddRange(SaveManager.saveFile.grimoraData.deck.cardIdModInfos[card.name + "#" + amts[idx]]);
@@ -469,81 +453,11 @@ namespace MagnificusMod
             public static IEnumerator Postfix(IEnumerator enumerator, CardDrawPiles3D __state, int numDrawnThisPhase)
             {
 
-			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
-				yield return enumerator;
-				yield break;
-			    }
-                CardPile selectedPile = null;
-
-                if (SceneLoader.ActiveSceneName == "finale_magnificus")
-                {
-                    fixCardPileRender(__state);
-                }
-                else
-                {
-                    Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
-                    Singleton<ViewManager>.Instance.Controller.SwitchToControlMode(__state.viewMode, false);
-                    Singleton<ViewManager>.Instance.SwitchToView(__state.pilesView, false, false);
-                    __state.ClearPileDelegates();
-                    if (__state.Deck.CardsInDeck > 0)
-                    {
-                        __state.pile.CanDrawFromPile = true;
-                        CardPile cardPile = __state.pile;
-                        cardPile.CursorSelectEnded = (Action<MainInputInteractable>)Delegate.Combine(cardPile.CursorSelectEnded, new Action<MainInputInteractable>(delegate (MainInputInteractable i)
-                        {
-                            selectedPile = __state.pile;
-                        }));
-                    }
-                    if (__state.SideDeck.CardsInDeck > 0)
-                    {
-                        __state.sidePile.CanDrawFromPile = true;
-                        CardPile cardPile2 = __state.sidePile;
-                        cardPile2.CursorSelectEnded = (Action<MainInputInteractable>)Delegate.Combine(cardPile2.CursorSelectEnded, new Action<MainInputInteractable>(delegate (MainInputInteractable i)
-                        {
-                            selectedPile = __state.sidePile;
-                        }));
-                    }
-                    if (numDrawnThisPhase == 1 && Singleton<BoonsHandler>.Instance.HasBoonOfType(BoonData.Type.DoubleDraw))
-                    {
-                        yield return Singleton<BoonsHandler>.Instance.PlayBoonAnimation(BoonData.Type.DoubleDraw);
-                    }
-                    yield return new WaitUntil(() => selectedPile != null);
-                    __state.ClearPileDelegates();
-                    __state.pile.CanDrawFromPile = (__state.sidePile.CanDrawFromPile = false);
-                    if (selectedPile == __state.sidePile)
-                    {
-                        __state.sidePile.Draw();
-                        yield return new WaitForSeconds(0.1f);
-                    }
-                    else if (!Singleton<BoonsHandler>.Instance.HasBoonOfType(BoonData.Type.TutorDraw))
-                    {
-                        __state.pile.Draw();
-                        yield return new WaitForSeconds(0.1f);
-                    }
-                    if (numDrawnThisPhase + 1 == __state.NumDrawPhaseDraws)
-                    {
-                        __state.AssignHintActionToPiles();
-                        Singleton<ViewManager>.Instance.Controller.SwitchToControlMode(Singleton<BoardManager>.Instance.DefaultViewMode, false);
-                    }
-                    if (selectedPile == __state.sidePile)
-                    {
-                        yield return __state.DrawFromSidePile();
-                    }
-                    else if (Singleton<BoonsHandler>.Instance.HasBoonOfType(BoonData.Type.TutorDraw))
-                    {
-                        __state.StartCoroutine(Singleton<BoonsHandler>.Instance.PlayBoonAnimation(BoonData.Type.TutorDraw));
-                        yield return __state.Deck.Tutor();
-                    }
-                    else
-                    {
-                        yield return __state.DrawCardFromDeck(null, null);
-                    }
-                    if (__state.Exhausted)
-                    {
-                        __state.ClearPileDelegates();
-                    }
-                    yield break;
-                }
+		if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+		    yield return enumerator;
+		    yield break;
+		}
+		CardPile selectedPile = null;
 
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
                 Singleton<ViewManager>.Instance.Controller.SwitchToControlMode(__state.viewMode, false);
@@ -568,10 +482,8 @@ namespace MagnificusMod
                     }));
                 }
 
-                if (numDrawnThisPhase == 1 && Singleton<BoonsHandler>.Instance.HasBoonOfType(BoonData.Type.DoubleDraw))
-                {
-                    yield return Singleton<BoonsHandler>.Instance.PlayBoonAnimation(BoonData.Type.DoubleDraw);
-                }
+		fixCardPileRender(__state);
+
                 yield return new WaitUntil(() => selectedPile != null);
 
                 if (Singleton<SpellPile>.Instance != null && SceneLoader.ActiveSceneName == "finale_magnificus")
@@ -630,9 +542,13 @@ namespace MagnificusMod
         {
             public static bool Prefix(ref CardPile __instance)
             {
+		if (SceneLoader.ActiveSceneName != "finale_magnficus")
+		    return true;
                 if (__instance.cards.Count > 0)
                 {
                     Transform transform = __instance.cards[__instance.cards.Count - 1];
+		    if (transform == null)
+			return true;
                     if (transform.childCount > 0)
                     {
                         transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1);
@@ -702,12 +618,12 @@ namespace MagnificusMod
 
 
                 List<CardInfo> monoCost = new List<CardInfo>(list);
-                monoCost.RemoveAll((CardInfo x) => x.gemsCost.Count != 1 && x.BloodCost < 1);
+                monoCost.RemoveAll((CardInfo x) => x.GemsCost.Count != 1 && x.BloodCost < 1);
 
                 if (monoCost.Count > 0)
                 {
                     List<CardInfo> gemCost = new List<CardInfo>(monoCost);
-                    gemCost.RemoveAll((CardInfo x) => x.gemsCost.Count < 1 || x.gemsCost[0] != drawnGem || x.HasSpecialAbility(Plugin.OuroChange));
+                    gemCost.RemoveAll((CardInfo x) => x.GemsCost.Count < 1 || x.GemsCost[0] != drawnGem || x.HasSpecialAbility(Plugin.OuroChange));
 
                     if (gemCost.Count > 0)
                     {
@@ -736,8 +652,8 @@ namespace MagnificusMod
                 {
                     List<CardInfo> list3 = list.FindAll((CardInfo x) => instance.CardCanBePlayedByTurn2WithHand(x, hand) && x.CostTier > 0 && !x.HasTrait(Trait.Pelt));
 
-                    if (list3.FindAll((CardInfo x) => x.gemsCost.Count == 1 && x.gemsCost[0] != drawnGem).Count > 0)
-                        list3.RemoveAll((CardInfo x) => x.gemsCost.Count == 1 && x.gemsCost[0] == drawnGem);//to not arouse suspicion
+                    if (list3.FindAll((CardInfo x) => x.GemsCost.Count == 1 && x.GemsCost[0] != drawnGem).Count > 0)
+                        list3.RemoveAll((CardInfo x) => x.GemsCost.Count == 1 && x.GemsCost[0] == drawnGem);//to not arouse suspicion
 
                     if (list3.Count > 0)
                     {
@@ -764,6 +680,7 @@ namespace MagnificusMod
         {
             public static bool Prefix(ref bool __result, CardInfo card, List<CardInfo> hand)
             {
+		if (SceneLoader.ActiveSceneName != "finale_magnificus") return true;
                 List<CardInfo> list = hand.FindAll((CardInfo x) => x.CostTier == 0 && x.Sacrificable);
                 int count = hand.FindAll((CardInfo x) => x.CostTier == 0 && x.HasAbility(Ability.Brittle)).Count;
                 bool bone = card.BonesCost == 0 || count >= card.BonesCost;

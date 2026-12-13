@@ -2774,6 +2774,137 @@ namespace MagnificusMod
 
         }
 
+        public class Chaos : AbilityBehaviour
+        {
+            public static Ability ability;
+            public override Ability Ability
+            {
+                get
+                {
+                    return ability;
+                }
+            }
+
+            public override bool RespondsToResolveOnBoard()
+            {
+                return true;
+            }
+
+            public override IEnumerator OnResolveOnBoard()
+            {
+                Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, true);
+                yield return new WaitForSeconds(0.15f);
+
+                List<List<GameObject>> cards = new List<List<GameObject>> { new List<GameObject>(), new List<GameObject>() };
+                if (Singleton<BoardManager>.Instance.OpponentSlotsCopy[0].Card != null && Singleton<BoardManager>.Instance.OpponentSlotsCopy[0].Card.HasTrait(Trait.Giant)) { yield break; }
+                foreach (CardSlot slot in Singleton<BoardManager>.Instance.PlayerSlotsCopy)
+                {
+                    if (slot.Card == null || slot.Card.Info.HasTrait(Trait.EatsWarrens) && slot.Card.Info.GetExtendedPropertyAsBool("PhysicalSpell") == null || slot.Card.Info == Card.Info) { cards[0].Add(null); continue; }
+                    GameObject WizardCardBoy = GameObject.Find("PlayerSlots").transform.GetChild(slot.Index).GetChild(5).gameObject;
+                    cards[0].Add(WizardCardBoy);
+                }
+
+                foreach (CardSlot slot in Singleton<BoardManager>.Instance.OpponentSlotsCopy)
+                {
+                    if (slot.Card == null || slot.Card.Info.HasTrait(Trait.EatsWarrens) && slot.Card.Info.GetExtendedPropertyAsBool("PhysicalSpell") == null || slot.Card.Info == Card.Info) { cards[1].Add(null); continue; }
+                    GameObject WizardCardBoy = GameObject.Find("OpponentSlots").transform.GetChild(slot.Index).GetChild(5).gameObject;
+                    cards[1].Add(WizardCardBoy);
+                }
+
+                List<CardSlot> playerSlots = Singleton<BoardManager>.Instance.PlayerSlotsCopy;
+                for (int i = 0; i < cards[0].Count; i++)
+                {
+                    if (cards[0][i] == null) { continue; }
+
+                    GameObject cardObj = cards[0][i];
+                    Vector3 safePos = cardObj.transform.position;
+
+                    if (i == 1 || i == 3)
+                    {
+                        cardObj.transform.parent = GameObject.Find("PlayerSlots").transform.GetChild(i - 1);
+                        GameObject.Find("PlayerSlots").transform.GetChild(i).transform.GetChild(5).transform.parent = GameObject.Find("PlayerSlots").transform.GetChild(i - 1);
+                        cardObj.transform.position = safePos;
+                        Tween.LocalPosition(cardObj.transform, new Vector3(0, 1.435f, -0.2076f), 0.45f, 0);
+                    }
+                    else if (i == 0 || i == 2)
+                    {
+                        cardObj.transform.parent = GameObject.Find("OpponentSlots").transform.GetChild(i);
+                        GameObject.Find("PlayerSlots").transform.GetChild(i).transform.GetChild(5).transform.parent = GameObject.Find("OpponentSlots").transform.GetChild(i);
+                        cardObj.transform.position = safePos;
+                        Tween.LocalPosition(cardObj.transform, new Vector3(0f, 4.435f, -0.9f), 0.45f, 0);
+                        Tween.LocalRotation(cardObj.transform, new Vector3(61, 0, 0), 0.45f, 0.5f);
+                    }
+                }
+                List<CardSlot> opponentSlots = Singleton<BoardManager>.Instance.OpponentSlotsCopy;
+                for (int i = 0; i < cards[1].Count; i++)
+                {
+                    if (cards[1][i] == null) { continue; }
+
+                    GameObject cardObj = cards[1][i];
+                    Vector3 safePos = cardObj.transform.position;
+                    if (i == 0 || i == 2)
+                    {
+                        cardObj.transform.parent = GameObject.Find("OpponentSlots").transform.GetChild(i + 1);
+                        GameObject.Find("OpponentSlots").transform.GetChild(i).transform.GetChild(5).transform.parent = GameObject.Find("OpponentSlots").transform.GetChild(i + 1);
+                        cardObj.transform.position = safePos;
+                        Tween.LocalPosition(cardObj.transform, new Vector3(0f, 4.435f, -0.9f), 0.45f, 0);
+                    }
+                    else if (i == 3 || i == 1)
+                    {
+                        cardObj.transform.parent = GameObject.Find("PlayerSlots").transform.GetChild(i);
+                        GameObject.Find("OpponentSlots").transform.GetChild(i).transform.GetChild(5).transform.parent = GameObject.Find("PlayerSlots").transform.GetChild(i);
+                        cardObj.transform.position = safePos;
+                        Tween.LocalPosition(cardObj.transform, new Vector3(0, 1.435f, -0.2076f), 0.45f, 0);
+                        Tween.LocalRotation(cardObj.transform, new Vector3(71f, 180f, 0), 0.45f, 0.25f);
+                    }
+                }
+		//Ilspied code
+		Dictionary<PlayableCard, CardSlot> dictionary = new Dictionary<PlayableCard, CardSlot>();
+		List<CardSlot> oppSlots = Singleton<BoardManager>.Instance.GetSlots(getPlayerSlots: false);
+		for (int num = 0; num < playerSlots.Count; num++)
+		{
+		    if (playerSlots[num].Card != null)
+		    {
+			dictionary.Add(value: (num != 0 && num != 2) ? playerSlots[num - 1] : oppSlots[num], key: playerSlots[num].Card);
+		    }
+		}
+		for (int num = oppSlots.Count - 1; num >= 0; num--)
+		{
+		    if (oppSlots[num].Card != null)
+		    {
+			dictionary.Add(value: (num != oppSlots.Count - 1 && num != oppSlots.Count - 3) ? oppSlots[num + 1] : playerSlots[num], key: oppSlots[num].Card);
+		    }
+		}
+		foreach (CardSlot allSlot in Singleton<BoardManager>.Instance.AllSlots)
+		{
+		    if (allSlot.Card != null)
+		    {
+			allSlot.Card.Slot = null;
+			allSlot.Card = null;
+		    }
+		}
+		foreach (KeyValuePair<PlayableCard, CardSlot> assignment in dictionary)
+		{
+		    PlayableCard card = assignment.Key;
+		    assignment.Key.SetIsOpponentCard(!assignment.Value.IsPlayerSlot);
+		    yield return Singleton<BoardManager>.Instance.AssignCardToSlot(card, assignment.Value);
+		    if (card.FaceDown)
+		    {
+			bool playerOppCheck = (assignment.Value.Index == 0 || assignment.Value.Index == 2) && !assignment.Value.IsPlayerSlot;
+			bool oppPlayerCheck = (assignment.Value.Index == oppSlots.Count - 1 || assignment.Value.Index == oppSlots.Count - 3) && assignment.Value.IsPlayerSlot;
+			if (playerOppCheck || oppPlayerCheck)
+			{
+			    card.SetFaceDown(faceDown: false);
+			    card.UpdateFaceUpOnBoardEffects();
+			}
+		    }
+		}
+                Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
+                yield break;
+            }
+
+        }
+
         public class WhirlwindSpell : AbilityBehaviour
         {
             public static Ability ability;
@@ -3004,7 +3135,7 @@ namespace MagnificusMod
             {
                 AudioController.Instance.PlaySound2D("wizard_opponent_summon", MixerGroup.TableObjectsSFX, 1f, 0f, null, null, null, null, false);
                 TurnManagerStuff.turnEffects.Add(new int[] { 1, 3 });
-                if (!TurnManagerStuff.frozenHp) { TurnManagerStuff.setLifeColor(new Color(0.45f, 0, 0, 1), new Color(0f, 0.55f, 0, 1)); }
+                if (!TurnManagerStuff.frozenHp) { TurnManagerStuff.setLifeColor(new Color(0.45f, 0, 0, 1), new Color(0f, 0.15f, 0, 1)); }
                 yield break;
             }
         }

@@ -21,7 +21,7 @@ namespace MagnificusMod
 		public bool initializing = false;
 
 		public virtual IEnumerator initialize(Vector3 pos, float time = 3.3f, bool dosine = true)
-        {
+		{
 			if (initializing) { yield break; }
 			initializing = true;
 			this.gameObject.GetComponent<SineWaveMovement>().enabled = false;

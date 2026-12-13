@@ -182,14 +182,6 @@ namespace MagnificusMod
             }
         }
 
-        private const string PluginGuid = "silenceman.inscryption.magnificusmodstarterdecks";
-
-        private const string MagModGuid = "silenceman.inscryption.MagnificusMod";
-
-        private const string PluginName = "MagnificusModstarterdecks";
-
-        private const string PluginVersion = "1.0.0";
-
         [HarmonyAfter(new string[]
         {
             "arackulele.inscryption.grimoramod",
@@ -245,7 +237,7 @@ namespace MagnificusMod
                 {
                     "mag_erraticscholar",
                     "mag_gemabsorber",
-                    "mag_gemboundripper",
+                    "mag_skelemage",
                     "mag_crystalsage"
                 }), 0);
                 StarterDeckManager.FullStarterDeck spellDeck = StarterDeckManager.Add("silenceman.inscryption.magnificusmodstarterdecks", StarterDecks.CreateStarterDeckInfo("Spell;2", "starterdeck_icon_spell.png", new string[]
@@ -387,7 +379,7 @@ namespace MagnificusMod
 								       "Weaker Bleach",
 								       "The Bleaching Event can no longer remove negative sigils.",
 								       Tools.getSprite("challenge_bleach.png"),
-								       Tools.getSprite("challenge_base_active.png"),
+								       Tools.getSprite("challenge_bleach_active.png"),
 								       10
                 ));
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.StartingDamage, CreateChallengeInfo(
@@ -411,7 +403,7 @@ namespace MagnificusMod
 								       "Tiny Spellbook",
 								       "Your spellbook can only hold 2 spells instead of 4.",
 								       Tools.getSprite("challenge_itemspells.png"),
-								       Tools.getSprite("challenge_base_active.png"),
+								       Tools.getSprite("challenge_itemspells_active.png"),
 								       10
                 ));
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.ExpensivePelts, CreateChallengeInfo(
@@ -427,16 +419,16 @@ namespace MagnificusMod
 								       "Armored Shell",
 								       "Your opponent cant take more than 4 damage per turn.",
 								       Tools.getSprite("challenge_shieldedmox.png"),
-								       Tools.getSprite("challenge_base_active.png"),
+								       Tools.getSprite("challenge_shieldedmox_active.png"),
 								       20
                 ));
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.WeakStarterDeck, CreateChallengeInfo(
 								       ChallengeManagement.IronMaiden,
 								       "Iron Maiden",
-								       "Your Side Deck gems have 2 health, but they take 1 damage every turn.",
+								       "When a card with a gem cost is played, the providing gem sigil will be consumed.",
 								       Tools.getSprite("challenge_ironmaiden.png"),
 								       Tools.getSprite("challenge_base_active.png"),
-								       30
+								       40
                 ));
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.LessLives, CreateChallengeInfo(
 								       ChallengeManagement.PaintedSigils,
@@ -568,6 +560,14 @@ namespace MagnificusMod
                         return;
                     }
                     KayceeFixes.setUpMagPos = true;
+		    for (int i = 0; i < gameObject.transform.Find("TopRow").childCount; i++) {
+			SpriteRenderer render = gameObject.transform.Find("TopRow").GetChild(i).GetChild(0).GetChild(0).gameObject.GetComponent<SpriteRenderer>();
+			render.sortingOrder = 1;
+		    }
+		    for (int i = 0; i < gameObject.transform.Find("BottomRow").childCount; i++) {
+			SpriteRenderer render = gameObject.transform.Find("BottomRow").GetChild(i).GetChild(0).GetChild(0).gameObject.GetComponent<SpriteRenderer>();
+			render.sortingOrder = 1;
+		    }
                 }
                 else if (KayceeFixes.currentState != CardTemple.Wizard)
                 {
@@ -579,6 +579,18 @@ namespace MagnificusMod
                     gameObject.transform.Find("TopRow").Find("Icon_5").gameObject.SetActive(true);
                     gameObject.transform.Find("BottomRow").Find("Icon_12").gameObject.SetActive(true);
                     KayceeFixes.setUpMagPos = false;
+		    for (int i = 0; i < gameObject.transform.Find("TopRow").childCount; i++) {
+			int idx = -3 + i;
+			Vector3 pos = gameObject.transform.Find("TopRow").GetChild(i).transform.localPosition;
+			pos.x = 0.55f * idx;
+			gameObject.transform.Find("TopRow").GetChild(i).transform.localPosition = pos;
+		    }
+		    for (int i = 0; i < gameObject.transform.Find("BottomRow").childCount; i++) {
+			int idx = -3 + i;
+			Vector3 pos = gameObject.transform.Find("BottomRow").GetChild(i).transform.localPosition;
+			pos.x = 0.55f * idx;
+			gameObject.transform.Find("BottomRow").GetChild(i).transform.localPosition = pos;
+		    }
                 }
             }
 
@@ -762,66 +774,36 @@ namespace MagnificusMod
         {
             public static bool Prefix(ref AscensionSaveData __instance, List<CardInfo> starterDeck)
             {
+                if (KayceeStorage.ScreenState != CardTemple.Wizard)
+		    return true;
                 __instance.currentRunSeed = Environment.TickCount;
                 __instance.currentOuroborosDeaths = 0;
                 __instance.currentRun = new RunState();
                 __instance.currentRun.Initialize();
-                //__instance.oilPaintingState.TryAdvanceRewardIndex();
-                //__instance.oilPaintingState.puzzleSolution = OilPaintingPuzzle.GenerateSolution(true);
                 __instance.currentRun.playerDeck = new DeckInfo();
                 foreach (CardInfo cardInfo in starterDeck)
                 {
                     __instance.currentRun.playerDeck.AddCard(CardLoader.GetCardByName(cardInfo.name));
                 }
-                if (__instance.numRunsSinceReachedFirstBoss == 0 && KayceeStorage.ScreenState == CardTemple.Nature)
-                {
-                    __instance.currentRun.playerDeck.AddCard(CardLoader.GetCardByName("PeltHare"));
-                    __instance.currentRun.playerDeck.AddCard(CardLoader.GetCardByName("PeltHare"));
-                }
-                else if (__instance.numRunsSinceReachedFirstBoss == 1 && KayceeStorage.ScreenState == CardTemple.Nature)
-                {
-                    __instance.currentRun.playerDeck.AddCard(CardLoader.GetCardByName("Opossum"));
-                    __instance.currentRun.playerDeck.AddCard(CardLoader.GetCardByName("PeltHare"));
-                }
-                else if (__instance.numRunsSinceReachedFirstBoss > 1 && KayceeStorage.ScreenState == CardTemple.Nature)
-                {
-                    __instance.currentRun.playerDeck.AddCard(CardLoader.GetCardByName("Opossum"));
-                    __instance.currentRun.playerDeck.AddCard(CardLoader.GetCardByName("RingWorm"));
-                }
-                if (KayceeStorage.ScreenState != CardTemple.Wizard)
-                {
-                    __instance.currentRun.consumables.Add("SquirrelBottle");
-                    if (__instance.GetNumChallengesOfTypeActive(AscensionChallenge.LessConsumables) < 2)
-                    {
-                        __instance.currentRun.consumables.Add("Pliers");
-                    }
-                    if (!__instance.ChallengeIsActive(AscensionChallenge.NoHook))
-                    {
-                        if (__instance.currentRun.consumables.Count == __instance.currentRun.MaxConsumables)
-                        {
-                            __instance.currentRun.consumables.RemoveAt(__instance.currentRun.consumables.Count - 1);
-                        }
-                        __instance.currentRun.consumables.Add("FishHook");
-                    }
-                    if (__instance.ChallengeIsActive(AscensionChallenge.LessLives))
-                    {
-                        __instance.currentRun.maxPlayerLives = (__instance.currentRun.playerLives = 1);
-                    }
-                }
-                else
-                {
-                    SaveManager.saveFile.ascensionActive = true;
-                    __instance.currentRun.maxPlayerLives = (__instance.currentRun.playerLives = 3);
-                    if (__instance.ChallengeIsActive(ChallengeManagement.GemDependantDeck))
-                    {
-                        CardModificationInfo cardModificationInfo = new CardModificationInfo();
-                        cardModificationInfo.abilities.Add(Ability.GemDependant);
-                        for (int i = 0; i < __instance.currentRun.playerDeck.Cards.Count; i++)
-                        {
-                            __instance.currentRun.playerDeck.ModifyCard(__instance.currentRun.playerDeck.Cards[i], cardModificationInfo);
-                        }
-                    }
-                }
+		SaveManager.saveFile.ascensionActive = true;
+		__instance.currentRun.maxPlayerLives = (__instance.currentRun.playerLives = 3);
+
+		for (int i = 0; i < __instance.currentRun.playerDeck.Cards.Count; i++) {
+		    CardInfo card = __instance.currentRun.playerDeck.Cards[i];
+		    if (card.HasTrait(Trait.EatsWarrens)) {
+			CardModificationInfo upgradeSpell = new CardModificationInfo();
+			upgradeSpell.nameReplacement = "~" + card.displayedName + "~";
+			upgradeSpell.healthAdjustment = 1;
+			__instance.currentRun.playerDeck.ModifyCard(card, upgradeSpell);
+			continue;
+		    }
+		    if (__instance.ChallengeIsActive(ChallengeManagement.GemDependantDeck))
+		    {
+			CardModificationInfo cardModificationInfo = new CardModificationInfo();
+			cardModificationInfo.abilities.Add(Ability.GemDependant);
+			__instance.currentRun.playerDeck.ModifyCard(card, cardModificationInfo);
+		    }
+		}
                 return false;
             }
         }

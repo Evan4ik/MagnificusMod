@@ -169,8 +169,6 @@ namespace MagnificusMod
 			}
 		}
 
-		public static List<Sprite> upgradedSpells = new List<Sprite> { Tools.getPortraitSprite("spellupgrade.png"), Tools.getPortraitSprite("permanentspell.png") };
-
 		[HarmonyPatch(typeof(TerrainLayout), "ApplyAppearance")]
 		public class spellShit2
 		{
@@ -196,7 +194,8 @@ namespace MagnificusMod
 								break;
 						}
 					}
-					GameObject upgradeTex = GameObject.Instantiate(new GameObject());
+					// TODO -> EMBED THIS INTO SINGLETONS TO AVOID ANY MORE JANKINESS
+					/*GameObject upgradeTex = GameObject.Instantiate(new GameObject());
 					upgradeTex.name = "upgradeDecal";
 					upgradeTex.transform.parent = __instance.Card.gameObject.transform;
 					upgradeTex.transform.localPosition = new Vector3(0f, -0.01f, 0.12f);
@@ -220,7 +219,7 @@ namespace MagnificusMod
 						upgradeTex.transform.localRotation = Quaternion.Euler(0, 0, 0);
 						upgradeTex.transform.localPosition = new Vector3(0f, -0.01f, 0.12f);
 					}
-					upgradeTex.AddComponent<SpriteRenderer>().sprite = upgradedSpells[(__instance.Card.Info.Attack > 0) ? 0 : 1];
+					upgradeTex.AddComponent<SpriteRenderer>().sprite = upgradedSpells[(__instance.Card.Info.Attack > 0) ? 0 : 1];*/
 				}
 				//__instance.Card.RenderInfo.defaultAbilitiesOffset = this.ABILITIES_OFFSET;
 				//__instance.Card.AbilityIcons.OffsetDefaultIconsPosition(this.ABILITIES_OFFSET);

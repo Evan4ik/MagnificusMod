@@ -126,39 +126,32 @@ namespace MagnificusMod
 		[HarmonyPatch(typeof(ExplodeOnDeath), "BombCard")]
 		public class ExplodeFix
 		{
-			public static void Prefix(ref ExplodeOnDeath __instance, out ExplodeOnDeath __state)
-			{
-				__state = __instance;
+		    public static void Prefix(ref ExplodeOnDeath __instance, out ExplodeOnDeath __state)
+		    {
+			__state = __instance;
+		    }
+
+		    public static IEnumerator Postfix(IEnumerator enumerator, ExplodeOnDeath __state, PlayableCard target, PlayableCard attacker)
+		    {
+
+			if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+			    yield return enumerator;
+			    yield break;
 			}
+			GameObject bomb = SceneLoader.ActiveSceneName == "finale_magnificus" ? GameObject.Instantiate(GameObject.Find("sapphireMoxPref")) : GameObject.Instantiate(__state.bombPrefab);
+			bomb.transform.localScale = new Vector3(0.15f, 0.15f, 0.15f);
+			bomb.transform.Find("Gem").gameObject.GetComponent<MeshRenderer>().material = (Resources.Load("art/assets3d/gametable/robomodules/Unlit_Gems") as Material);
 
-			public static IEnumerator Postfix(IEnumerator enumerator, ExplodeOnDeath __state, PlayableCard target, PlayableCard attacker)
-			{
-
-			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
-				yield return enumerator;
-				yield break;
-			    }
-				GameObject bomb = SceneLoader.ActiveSceneName == "finale_magnificus" ? GameObject.Instantiate(GameObject.Find("sapphireMoxPref")) : GameObject.Instantiate(__state.bombPrefab);
-				if (SceneLoader.ActiveSceneName != "finale_magnificus")
-				{
-					bomb.transform.position = attacker.transform.position + Vector3.up * 0.1f;
-					Tween.Position(bomb.transform, target.transform.position + Vector3.up * 0.1f, 0.5f, 0f, Tween.EaseLinear);
-				} else
-                {
-					bomb.transform.localScale = new Vector3(0.15f, 0.15f, 0.15f);
-					bomb.transform.Find("Gem").gameObject.GetComponent<MeshRenderer>().material = (Resources.Load("art/assets3d/gametable/robomodules/Unlit_Gems") as Material);
-
-					GameObject slotCard = GameObject.Find(attacker.slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots").transform.GetChild(attacker.slot.Index).gameObject; 
-					bomb.transform.position = slotCard.transform.position + Vector3.up * 0.95f;
-					GameObject oppCard = GameObject.Find(target.slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots").transform.GetChild(target.slot.Index).gameObject;
-					Tween.Position(bomb.transform, oppCard.transform.position + Vector3.up * 0.75f, 0.5f, 0f, Tween.EaseOut);
-				}
-				yield return new WaitForSeconds(0.5f);
-				target.Anim.PlayHitAnimation();
-				GameObject.Destroy(bomb);
-				yield return target.TakeDamage((SceneLoader.ActiveSceneName != "finale_magnificus") ? 10 : 5 , attacker);
-				yield break;
-			}
+			GameObject slotCard = GameObject.Find(attacker.slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots").transform.GetChild(attacker.slot.Index).gameObject; 
+			bomb.transform.position = slotCard.transform.position + Vector3.up * 0.95f;
+			GameObject oppCard = GameObject.Find(target.slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots").transform.GetChild(target.slot.Index).gameObject;
+			Tween.Position(bomb.transform, oppCard.transform.position + Vector3.up * 0.75f, 0.5f, 0f, Tween.EaseOut);
+			yield return new WaitForSeconds(0.5f);
+			target.Anim.PlayHitAnimation();
+			GameObject.Destroy(bomb);
+			yield return target.TakeDamage((SceneLoader.ActiveSceneName != "finale_magnificus") ? 10 : 5 , attacker);
+			yield break;
+		    }
 		}
 
 
@@ -239,98 +232,97 @@ namespace MagnificusMod
 				yield return enumerator;
 				yield break;
 			    }
-				CardSlot slot2 = card.slot;
-                bool doMovementAnim = slot2 != slot;
-				if (transitionDuration == 0.051f) {
-					bool playerSlot = false;
-					int index = -1;
-					int i = 0;
-					while(i < GameObject.Find("PlayerSlots").transform.childCount)
-					{
-                         if (GameObject.Find("PlayerSlots").transform.GetChild(i).childCount <= 5 || !GameObject.Find("PlayerSlots").transform.GetChild(i).GetChild(5).name.Contains(card.Info.displayedName)) { i++;continue ; }
-						index = i;
-						playerSlot = true;
-						break;
-                    }
-					if (!playerSlot)
-					{
-                        i = 0;
-                        while (i < GameObject.Find("OpponentSlots").transform.childCount)
-                        {
-                            if (GameObject.Find("OpponentSlots").transform.GetChild(i).childCount <= 5 || !GameObject.Find("OpponentSlots").transform.GetChild(i).GetChild(5).name.Contains(card.Info.displayedName)) { i++; continue; }
-                            index = i;
-                            playerSlot = false;
-                            break;
-                        }
-                    }
-					if (index >= 0) { slot2 = Singleton<BoardManager>.Instance.GetSlots(playerSlot)[index]; }
+			    CardSlot slot2 = card.slot;
+			    bool doMovementAnim = slot2 != slot;
+			    if (transitionDuration == 0.051f) {
+				bool playerSlot = false;
+				int index = -1;
+				int i = 0;
+				while(i < GameObject.Find("PlayerSlots").transform.childCount)
+				{
+				    if (GameObject.Find("PlayerSlots").transform.GetChild(i).childCount <= 5 || !GameObject.Find("PlayerSlots").transform.GetChild(i).GetChild(5).name.Contains(card.Info.displayedName)) { i++;continue ; }
+				    index = i;
+				    playerSlot = true;
+				    break;
+				}
+				if (!playerSlot)
+				{
+				    i = 0;
+				    while (i < GameObject.Find("OpponentSlots").transform.childCount)
+				    {
+					if (GameObject.Find("OpponentSlots").transform.GetChild(i).childCount <= 5 || !GameObject.Find("OpponentSlots").transform.GetChild(i).GetChild(5).name.Contains(card.Info.displayedName)) { i++; continue; }
+					index = i;
+					playerSlot = false;
+					break;
+				    }
+				}
+				if (index >= 0) { slot2 = Singleton<BoardManager>.Instance.GetSlots(playerSlot)[index]; }
 
-                }
+			    }
 
-				if (card.Slot != null)
+			    if (card.Slot != null)
+			    {
+				card.Slot.Card = null;
+			    }
+			    if (slot.Card != null)
+			    {
+				slot.Card.Slot = null;
+			    }
+			    card.SetEnabled(false);
+			    slot.Card = card;
+			    card.Slot = slot;
+			    card.RenderCard();
+			    if (!slot.IsPlayerSlot)
+			    {
+				card.SetIsOpponentCard(true);
+			    }
+			    card.transform.parent = slot.transform;
+			    card.Anim.PlayRiffleSound();
+			    string slotName = slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots";
+			    if (SceneLoader.ActiveSceneName == "finale_magnificus" && !card.HasTrait(Trait.Giant) && doMovementAnim)
+			    {
+				try
 				{
-					card.Slot.Card = null;
+				    if (GameObject.Find(slotName).transform.GetChild(slot2.Index).childCount > 5 && GameObject.Find(slotName).transform.GetChild(slot2.Index).GetChild(5).gameObject != null)
+				    {
+					GameObject WizardCardBoy = GameObject.Find(slotName).transform.GetChild(slot2.Index).GetChild(5).gameObject;
+					Vector3 slotPos = new Vector3(GameObject.Find(slotName).transform.GetChild(slot.Index).position.x, WizardCardBoy.transform.position.y, WizardCardBoy.transform.position.z);
+					Tween.Position(WizardCardBoy.transform, slotPos, 0.25f, 0.05f, Tween.EaseOut);
+				    }
 				}
-				if (slot.Card != null)
-				{
-					slot.Card.Slot = null;
-				}
-				card.SetEnabled(false);
-				slot.Card = card;
-				card.Slot = slot;
-				card.RenderCard();
-				if (!slot.IsPlayerSlot)
-				{
-					card.SetIsOpponentCard(true);
-				}
-				card.transform.parent = slot.transform;
-				card.Anim.PlayRiffleSound();
-				string slotName = slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots";
-				if (SceneLoader.ActiveSceneName == "finale_magnificus" && !card.HasTrait(Trait.Giant) && doMovementAnim)
-				{
-					try
-					{
-						if (GameObject.Find(slotName).transform.GetChild(slot2.Index).childCount > 5 && GameObject.Find(slotName).transform.GetChild(slot2.Index).GetChild(5).gameObject != null)
+				catch { }
+			    }
+
+			    Tween.LocalPosition(card.transform, Vector3.up * (0.025f + card.SlotHeightOffset), transitionDuration, 0.05f, Tween.EaseOut, Tween.LoopType.None, null, delegate ()
 						{
-							GameObject WizardCardBoy = GameObject.Find(slotName).transform.GetChild(slot2.Index).GetChild(5).gameObject;
-							Vector3 slotPos = new Vector3(GameObject.Find(slotName).transform.GetChild(slot.Index).position.x, WizardCardBoy.transform.position.y, WizardCardBoy.transform.position.z);
-							Tween.Position(WizardCardBoy.transform, slotPos, 0.25f, 0.05f, Tween.EaseOut);
-						}
-					}
-					catch { }
-				}
-
-				Tween.LocalPosition(card.transform, Vector3.up * (0.025f + card.SlotHeightOffset), transitionDuration, 0.05f, Tween.EaseOut, Tween.LoopType.None, null, delegate ()
+						    Action tweenCompleteCallback2 = tweenCompleteCallback;
+						    if (tweenCompleteCallback2 != null)
+						    {
+							tweenCompleteCallback2();
+						    }
+						    card.Anim.PlayRiffleSound();
+						}, true);
+			    Tween.LocalRotation(card.transform, Quaternion.Euler(90, 0, 0), transitionDuration, 0f, Tween.EaseOut, Tween.LoopType.None, null, null, true);
+			    if (resolveTriggers && slot2 != slot)
+			    {
+				yield return Singleton<GlobalTriggerHandler>.Instance.TriggerCardsOnBoard(Trigger.OtherCardAssignedToSlot, false, new object[]
 				{
-					Action tweenCompleteCallback2 = tweenCompleteCallback;
-					if (tweenCompleteCallback2 != null)
-					{
-						tweenCompleteCallback2();
-					}
-					card.Anim.PlayRiffleSound();
-				}, true);
-				if (SceneLoader.ActiveSceneName != "finale_magnificus") { Tween.Rotation(card.transform, slot.transform.GetChild(0).rotation, transitionDuration, 0f, Tween.EaseOut, Tween.LoopType.None, null, null, true); }
-				else { Tween.LocalRotation(card.transform, Quaternion.Euler(90, 0, 0), transitionDuration, 0f, Tween.EaseOut, Tween.LoopType.None, null, null, true); }
-				if (resolveTriggers && slot2 != slot)
+				    card
+				});
+			    }
+			    if (SceneLoader.ActiveSceneName == "finale_magnificus" && !card.HasTrait(Trait.Giant) && doMovementAnim)
+			    {
+				try
 				{
-					yield return Singleton<GlobalTriggerHandler>.Instance.TriggerCardsOnBoard(Trigger.OtherCardAssignedToSlot, false, new object[]
-					{
-					card
-					});
+				    if (GameObject.Find(slotName).transform.GetChild(slot2.Index).childCount > 5 && GameObject.Find(slotName).transform.GetChild(slot2.Index).GetChild(5).gameObject != null)
+				    {
+					GameObject.Find(slotName).transform.GetChild(slot2.Index).GetChild(5).parent = GameObject.Find(slotName).transform.GetChild(slot.Index);
+					GameObject.Find(slotName).transform.GetChild(slot2.Index).GetChild(5).parent = GameObject.Find(slotName).transform.GetChild(slot.Index);
+				    }
 				}
-				if (SceneLoader.ActiveSceneName == "finale_magnificus" && !card.HasTrait(Trait.Giant) && doMovementAnim)
-				{
-					try
-					{
-						if (GameObject.Find(slotName).transform.GetChild(slot2.Index).childCount > 5 && GameObject.Find(slotName).transform.GetChild(slot2.Index).GetChild(5).gameObject != null)
-						{
-							GameObject.Find(slotName).transform.GetChild(slot2.Index).GetChild(5).parent = GameObject.Find(slotName).transform.GetChild(slot.Index);
-							GameObject.Find(slotName).transform.GetChild(slot2.Index).GetChild(5).parent = GameObject.Find(slotName).transform.GetChild(slot.Index);
-						}
-					}
-					catch { }
-				}
-				yield break;
+				catch { }
+			    }
+			    yield break;
 			}
 		}
 
@@ -381,10 +373,10 @@ namespace MagnificusMod
             public static IEnumerator Postfix(IEnumerator enumerator, Strafe __state, CardSlot toLeft, CardSlot toRight)
             {
 
-			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
-				yield return enumerator;
-				yield break;
-			    }
+		if (SceneLoader.ActiveSceneName != "finale_magnificus") {
+		    yield return enumerator;
+		    yield break;
+		}
                 bool flag = toLeft != null;
                 bool flag2 = toRight != null;
                 if (__state.movingLeft && !flag)
@@ -404,20 +396,17 @@ namespace MagnificusMod
                     float y = swappedCard.transform.position.y + 0.35f;
                     float z = swappedCard.transform.position.z;
                     Tween.Position(swappedCard.transform, new Vector3(x, y, z), 0.3f, 0f, Tween.EaseOut, Tween.LoopType.None, null, null, true);
-					if (SceneLoader.ActiveSceneName == "finale_magnificus")
-					{
-						string slotName = cardSlot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots";
-                        try
-                        {
-                            if (GameObject.Find(slotName).transform.GetChild(cardSlot.Index).childCount > 5 && GameObject.Find(slotName).transform.GetChild(cardSlot.Index).GetChild(5).gameObject != null)
-                            {
-                                GameObject WizardCardBoy = GameObject.Find(slotName).transform.GetChild(cardSlot.Index).GetChild(5).gameObject;
-								Vector3 slotPos = WizardCardBoy.transform.position + (Vector3.up * 0.5f);
-                                Tween.Position(WizardCardBoy.transform, slotPos, 0.3f, 0.0f, Tween.EaseOut);
-                            }
-                        }
-                        catch { }
-                    }
+		    string slotName = cardSlot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots";
+		    try
+		    {
+			if (GameObject.Find(slotName).transform.GetChild(cardSlot.Index).childCount > 5 && GameObject.Find(slotName).transform.GetChild(cardSlot.Index).GetChild(5).gameObject != null)
+			{
+			    GameObject WizardCardBoy = GameObject.Find(slotName).transform.GetChild(cardSlot.Index).GetChild(5).gameObject;
+			    Vector3 slotPos = WizardCardBoy.transform.position + (Vector3.up * 0.5f);
+			    Tween.Position(WizardCardBoy.transform, slotPos, 0.3f, 0.0f, Tween.EaseOut);
+			}
+		    }
+		    catch { }
                 }
                 CardSlot originalSlot = __state.Card.Slot;
                 yield return __state.MoveToSlot(cardSlot, true);

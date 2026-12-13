@@ -59,6 +59,12 @@ namespace MagnificusMod
             set { ModdedSaveManager.SaveData.SetValue(PluginGuid, "GeneratedEvents", value); }
         }
 
+        public static string ExploredRooms
+        {
+            get { return ModdedSaveManager.SaveData.GetValue(PluginGuid, "ExploredRooms"); }
+            set { ModdedSaveManager.SaveData.SetValue(PluginGuid, "ExploredRooms", value); }
+        }
+
         public static string LearnedMechanics
         {
             get { return ModdedSaveManager.SaveData.GetValue(PluginGuid, "LearnedMechanics"); }

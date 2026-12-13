@@ -38,63 +38,100 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, WizardBattlePortraitSlot __state, PlayableCard otherCard)
 			{
-				if (otherCard.Dead || otherCard.HasTrait(Trait.EatsWarrens) && otherCard.Info.GetExtendedPropertyAsBool("PhysicalSpell") == null)
-				{
-					AudioController.Instance.PlaySound2D("card_death", MixerGroup.None, 0.6f, 0f, null, null, null, null, false);
-					if (otherCard.HasTrait(Trait.EatsWarrens))
-					{
-						if (!otherCard.slot.IsPlayerSlot && otherCard.OriginatedFromQueue)
-						{
-							GameObject.Find("OpponentSlots").transform.GetChild(otherCard.slot.Index).transform.Find("QueuedCardFrame").gameObject.SetActive(false);
-
-							if (otherCard.Info.GetExtendedPropertyAsBool("TargetedSpell") == true)
-							{
-								object[] targetArgs = new object[] { otherCard.slot, otherCard };
-								yield return otherCard.TriggerHandler.OnTrigger(Trigger.SlotTargetedForAttack, targetArgs);
-							}
-						}
-						yield return new WaitForSeconds(0.3f);
-						if (otherCard.Info.HasTrait(Trait.EatsWarrens))
-						{
-							yield return otherCard.Die(false);
-						}
-					}
-				}
-				else
-				{
-					View oldView = View.Default;
-					if (__state.cardSlot.IsPlayerSlot)
-					{
-						Singleton<MagnificusDuelDisk>.Instance.OnCardPlayed();
-						oldView = Singleton<ViewManager>.Instance.CurrentView;
-						/*
-						if (KayceeStorage.IsKaycee && MagnificusMod.Generation.challenges.Contains("FadingMox"))
-						{
-							if (otherCard.Info.name == "mag_randommox" || otherCard.Info.name == "MoxRuby" || otherCard.Info.name == "MoxEmerald" || otherCard.Info.name == "MoxSapphire")
-							{
-								CardModificationInfo fadingMod = new CardModificationInfo();
-								fadingMod.abilities.Add(MagnificusMod.SigilCode.FadingA.ability);
-								otherCard.AddTemporaryMod(fadingMod);
-							}
-						}*/
-					}
-
-					if (!otherCard.slot.IsPlayerSlot)
-					{
-						Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, __state.cardSlot.IsPlayerSlot);
-					}
-					__state.SummonPortraitForCard(otherCard);
-					if (!otherCard.slot.IsPlayerSlot)
-					{ yield return new WaitForSeconds(0.65f); }
-					else { yield return new WaitForSeconds(0.15f); }
-					if (__state.cardSlot.IsPlayerSlot)
-					{
-						Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
-					}
-				}
+			    if (otherCard.Dead)
 				yield break;
+			    if (otherCard.HasTrait(Trait.EatsWarrens) && otherCard.Info.GetExtendedPropertyAsBool("PhysicalSpell") == null)
+			    {
+				AudioController.Instance.PlaySound3D("card_death", MixerGroup.TableObjectsSFX, otherCard.transform.position, 0.5f, 0f, new AudioParams.Pitch(AudioParams.Pitch.Variation.Small), null, new AudioParams.Randomization(noRepeating: false)).spatialBlend = 0.05f;
+				if (!otherCard.slot.IsPlayerSlot && otherCard.OriginatedFromQueue)
+				{
+				    GameObject.Find("OpponentSlots").transform.GetChild(otherCard.slot.Index).transform.Find("QueuedCardFrame").gameObject.SetActive(false);
+
+				    if (otherCard.Info.GetExtendedPropertyAsBool("TargetedSpell") == true)
+				    {
+					object[] targetArgs = new object[] { otherCard.slot, otherCard };
+					yield return otherCard.TriggerHandler.OnTrigger(Trigger.SlotTargetedForAttack, targetArgs);
+				    }
+				}
+				yield return new WaitForSeconds(0.3f);
+				yield return otherCard.Die(false);
+				yield break;
+			    }
+			    View oldView = View.Default;
+			    if (__state.cardSlot.IsPlayerSlot)
+			    {
+				Singleton<MagnificusDuelDisk>.Instance.OnCardPlayed();
+				oldView = Singleton<ViewManager>.Instance.CurrentView;
+				
+				if (KayceeStorage.IsKaycee && MagnificusMod.Generation.challenges.Contains("IronMaiden"))
+				    DoIronMaiden(otherCard);
+			    }
+
+			    if (!otherCard.slot.IsPlayerSlot)
+			    {
+				Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, __state.cardSlot.IsPlayerSlot);
+			    }
+			    __state.SummonPortraitForCard(otherCard);
+			    if (!otherCard.slot.IsPlayerSlot)
+			    { yield return new WaitForSeconds(0.65f); }
+			    else { yield return new WaitForSeconds(0.15f); }
+			    if (__state.cardSlot.IsPlayerSlot)
+			    {
+				Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
+			    }
+			    yield break;
 			}
+
+		    public static void DoIronMaiden(PlayableCard otherCard) {
+			List<GemType> gemsCost = SacrificeAndCostFixes.GetPlayableCardGemsCost(otherCard);
+			foreach (GemType gem in gemsCost) {
+			    CardModificationInfo removeMod = new CardModificationInfo();
+			    switch (gem) {
+				case GemType.Green:
+				    removeMod.negateAbilities.Add(Ability.GainGemGreen);
+				    break;
+				case GemType.Orange:
+				    removeMod.negateAbilities.Add(Ability.GainGemOrange);
+				    break;
+				case GemType.Blue:
+				    removeMod.negateAbilities.Add(Ability.GainGemBlue);
+				    break;
+			    }
+			    foreach (CardSlot slot in Singleton<BoardManager>.Instance.PlayerSlotsCopy) {
+				if (slot.Card == null)
+				    continue;
+				PlayableCard card = slot.Card;
+				if (!card.HasAbility(removeMod.negateAbilities[0]) && !card.HasAbility(SigilCode.MagGainGemTriple.ability) && !card.HasAbility(Ability.GainGemTriple)) 
+				    continue;
+				if (card.HasAbility(SigilCode.MagGainGemTriple.ability) || card.HasAbility(Ability.GainGemTriple)) {
+				    for (int g = 0; g < 3; g++) {
+					if ((GemType)g == gem)
+					    continue;
+					GemType new_gem = (GemType)g;
+					switch (new_gem) {
+					    case GemType.Green:
+						removeMod.abilities.Add(Ability.GainGemGreen);
+						break;
+					    case GemType.Orange:
+						removeMod.abilities.Add(Ability.GainGemOrange);
+						break;
+					    case GemType.Blue:
+						removeMod.abilities.Add(Ability.GainGemBlue);
+						break;
+					}
+				    }
+				    removeMod.negateAbilities = new List<Ability> { SigilCode.MagGainGemTriple.ability, Ability.GainGemTriple };
+				}
+				card.AddTemporaryMod(removeMod);
+				break;
+			    }
+			}
+			if (gemsCost.Count > 0)
+			    ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.IronMaiden);
+			Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
+		    }
 		}
+
 
 		[HarmonyPatch(typeof(HandModelChooser), "ConfigureHandModel")]
 		public class FixThumbPokingOut
@@ -222,15 +259,12 @@ namespace MagnificusMod
 				yield break;
 			    }
 				List<CardSlot> opposingSlots = slot.Card.GetOpposingSlots();
-				if (!slot.Card.HasAbility(Ability.Sniper) && SceneLoader.ActiveSceneName == "finale_magnificus" || SceneLoader.ActiveSceneName != "finale_magnificus")
+				if (!slot.Card.HasAbility(Ability.Sniper))
 					Singleton<ViewManager>.Instance.SwitchToView(Singleton<BoardManager>.Instance.CombatView, false, false);
 				Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
 				if (slot.Card.HasAbility(Ability.Sniper) && slot.IsPlayerSlot)
 				{
-					if (SceneLoader.ActiveSceneName == "finale_magnificus")
-					{
-						Generation.SetBigOpponentSlotHitboxes(true, GameObject.Find("BoardManager"));
-					}
+				    Generation.SetBigOpponentSlotHitboxes(true, GameObject.Find("BoardManager"));
 					opposingSlots.Clear();
 					int numAttacks = 1;
 					if (slot.Card.HasTriStrike())
@@ -463,20 +497,20 @@ namespace MagnificusMod
 					}*/
 					if (!realCard.GetComponent<Card>().Info.HasTrait(Trait.Giant))
 					{
-						Tween.LocalPosition(mox.transform, new Vector3(0, 5 + isEnemy, 0), 0.15f, 0);
+					    Tween.LocalPosition(mox.transform, new Vector3(0, 5 + isEnemy, 0), 0.15f, 0, Tween.EaseIn);
 					}
 					else
 					{
-						Tween.LocalPosition(mox.transform, new Vector3(12.1f, 8.5f + isEnemy, 0), 0.15f, 0);
+					    Tween.LocalPosition(mox.transform, new Vector3(12.1f, 8.5f + isEnemy, 0), 0.15f, 0, Tween.EaseIn);
 					}
 					isEnemy = attackingSlot.IsPlayerSlot ? 0 : 180f;
-					Tween.LocalRotation(mox.transform, Quaternion.Euler(270, isEnemy, 0), 0.15f, 0.2f);
+					Tween.LocalRotation(mox.transform, Quaternion.Euler(270, isEnemy, 0), 0.15f, 0.2f, Tween.EaseOutBack);
 					Vector3 flyingStuff = new Vector3(opponentSlot.transform.position.x, opponentSlot.transform.position.y, opponentSlot.transform.position.z);
 					if (flyer && !flightBlocker)
 					{
 						flyingStuff = new Vector3(opponentSlot.transform.position.x, 16.4488f, opponentSlot.transform.position.z);
 					}
-					Tween.Position(mox.transform, flyingStuff, 0.15f, 0.35f);
+					Tween.Position(mox.transform, flyingStuff, 0.15f, 0.35f, Tween.EaseOut);
 					Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.WaitThenDestroy(mox, 0.55f));
 
 				}
@@ -489,178 +523,99 @@ namespace MagnificusMod
 				yield return enumerator;
 				yield break;
 			    }
-
-				if (SceneLoader.ActiveSceneName == "finale_magnificus")
+			    yield return Singleton<GlobalTriggerHandler>.Instance.TriggerCardsOnBoard(Trigger.SlotTargetedForAttack, false, new object[]
+			    {
+				opposingSlot,
+				attackingSlot.Card
+			    });
+			    yield return new WaitForSeconds(0.025f);
+			    if (attackingSlot.Card != null)
+			    {
+				bool hasStrongPull = false;
+				int dex = 0;
+				List<CardSlot> cardSlots = attackingSlot.IsPlayerSlot ? Singleton<BoardManager>.Instance.OpponentSlotsCopy : Singleton<BoardManager>.Instance.PlayerSlotsCopy;
+				if (RunState.Run.regionTier == 4)
 				{
-
-					yield return Singleton<GlobalTriggerHandler>.Instance.TriggerCardsOnBoard(Trigger.SlotTargetedForAttack, false, new object[]
+				    foreach (CardSlot slot in cardSlots)
+				    {
+					if (slot.Card != null)
 					{
-					opposingSlot,
-					attackingSlot.Card
-					});
-					yield return new WaitForSeconds(0.025f);
-					if (attackingSlot.Card != null)
-					{
-						bool hasStrongPull = false;
-						int dex = 0;
-						List<CardSlot> cardSlots = attackingSlot.IsPlayerSlot ? Singleton<BoardManager>.Instance.OpponentSlotsCopy : Singleton<BoardManager>.Instance.PlayerSlotsCopy;
-						if (RunState.Run.regionTier == 4)
-						{
-							foreach (CardSlot slot in cardSlots)
-							{
-								if (slot.Card != null)
-								{
-									if (slot.Card.HasAbility(SigilCode.StrongPull.ability))
-									{
-										dex = slot.Index;
-										hasStrongPull = true;
-									}
-								}
-							}
-						}
-						if (attackingSlot.Card.Anim.DoingAttackAnimation)
-						{
-							yield return new WaitUntil(() => !attackingSlot.Card.Anim.DoingAttackAnimation);
-							yield return new WaitForSeconds(0.25f);
-						}
-						if (opposingSlot.Card != null && attackingSlot.Card.AttackIsBlocked(opposingSlot))
-						{
-							ProgressionData.SetAbilityLearned(Ability.PreventAttack);
-							yield return __state.ShowCardBlocked(attackingSlot.Card);
-						}
-						else if (attackingSlot.Card.CanAttackDirectly(opposingSlot) && !hasStrongPull)
-						{
-							MagnificusMod.Generation.damageDoneThisTurn += attackingSlot.Card.Attack;
-							if (attackingSlot.Card.TriggerHandler.RespondsToTrigger(Trigger.DealDamageDirectly, new object[]
-							{
-						attackingSlot.Card.Attack
-							}))
-							{
-								yield return attackingSlot.Card.TriggerHandler.OnTrigger(Trigger.DealDamageDirectly, new object[]
-								{
-							attackingSlot.Card.Attack
-								});
-							}
-						}
-						else
-						{
-							float heightOffset = (opposingSlot.Card == null) ? 0f : opposingSlot.Card.SlotHeightOffset;
-							if (heightOffset > 0f)
-							{
-								Tween.Position(attackingSlot.Card.transform, attackingSlot.Card.transform.position + Vector3.up * heightOffset, 0.05f, 0f, Tween.EaseInOut, Tween.LoopType.None, null, null, true);
-							}
-							//attackingSlot.Card.Anim.PlayAttackAnimation(attackingSlot.Card.IsFlyingAttackingReach(), opposingSlot, null);
-							yield return new WaitForSeconds(0.07f);
-							//attackingSlot.Card.Anim.SetAnimationPaused(true);
-							PlayableCard attackingCard = attackingSlot.Card;
-							yield return Singleton<GlobalTriggerHandler>.Instance.TriggerCardsOnBoard(Trigger.CardGettingAttacked, false, new object[]
-							{
-						opposingSlot.Card
-							});
-							if (attackingCard != null && attackingCard.Slot != null)
-							{
-								CardSlot opposeSlot = opposingSlot;
-								if (hasStrongPull)
-								{
-									opposeSlot = cardSlots[dex];
-								}
-								//attackingSlot = attackingCard.Slot;
-								//if (attackingSlot.Card.IsFlyingAttackingReach())
-								//{
-								//opposingSlot.Card.Anim.PlayJumpAnimation();
-								//yield return new WaitForSeconds(0.3f);
-								//attackingSlot.Card.Anim.PlayAttackInAirAnimation();
-								//}
-								//attackingSlot.Card.Anim.SetAnimationPaused(false);
-								yield return new WaitForSeconds(0.05f);
-								int overkillDamage = attackingSlot.Card.Attack - opposeSlot.Card.Health;
-								yield return opposeSlot.Card.TakeDamage(attackingSlot.Card.Attack, attackingSlot.Card);
-								yield return __state.DealOverkillDamage(overkillDamage, attackingSlot, opposeSlot);
-								if (attackingSlot.Card != null && heightOffset > 0f)
-								{
-									yield return Singleton<BoardManager>.Instance.AssignCardToSlot(attackingSlot.Card, attackingSlot.Card.Slot, 0.1f, null, false);
-								}
-							}
-							attackingCard = null;
-						}
-						yield return new WaitForSeconds(waitAfter);
+					    if (slot.Card.HasAbility(SigilCode.StrongPull.ability))
+					    {
+						dex = slot.Index;
+						hasStrongPull = true;
+					    }
 					}
+				    }
+				}
+				if (attackingSlot.Card.Anim.DoingAttackAnimation)
+				{
+				    yield return new WaitUntil(() => !attackingSlot.Card.Anim.DoingAttackAnimation);
+				    yield return new WaitForSeconds(0.25f);
+				}
+				if (opposingSlot.Card != null && attackingSlot.Card.AttackIsBlocked(opposingSlot))
+				{
+				    ProgressionData.SetAbilityLearned(Ability.PreventAttack);
+				    yield return __state.ShowCardBlocked(attackingSlot.Card);
+				}
+				else if (attackingSlot.Card.CanAttackDirectly(opposingSlot) && !hasStrongPull)
+				{
+				    MagnificusMod.Generation.damageDoneThisTurn += attackingSlot.Card.Attack;
+				    if (attackingSlot.Card.TriggerHandler.RespondsToTrigger(Trigger.DealDamageDirectly, new object[]
+				    {
+					attackingSlot.Card.Attack
+				    }))
+				    {
+					yield return attackingSlot.Card.TriggerHandler.OnTrigger(Trigger.DealDamageDirectly, new object[]
+					{
+					    attackingSlot.Card.Attack
+					});
+				    }
 				}
 				else
 				{
-					yield return Singleton<GlobalTriggerHandler>.Instance.TriggerCardsOnBoard(Trigger.SlotTargetedForAttack, false, new object[]
-	{
-		opposingSlot,
-		attackingSlot.Card
-	});
-					yield return new WaitForSeconds(0.025f);
-					if (attackingSlot.Card != null)
+				    float heightOffset = (opposingSlot.Card == null) ? 0f : opposingSlot.Card.SlotHeightOffset;
+				    if (heightOffset > 0f)
+				    {
+					Tween.Position(attackingSlot.Card.transform, attackingSlot.Card.transform.position + Vector3.up * heightOffset, 0.05f, 0f, null, Tween.LoopType.None, null, null, true);
+				    }
+				    //attackingSlot.Card.Anim.PlayAttackAnimation(attackingSlot.Card.IsFlyingAttackingReach(), opposingSlot, null);
+				    yield return new WaitForSeconds(0.07f);
+				    //attackingSlot.Card.Anim.SetAnimationPaused(true);
+				    PlayableCard attackingCard = attackingSlot.Card;
+				    yield return Singleton<GlobalTriggerHandler>.Instance.TriggerCardsOnBoard(Trigger.CardGettingAttacked, false, new object[]
+				    {
+					opposingSlot.Card
+				    });
+				    if (attackingCard != null && attackingCard.Slot != null)
+				    {
+					CardSlot opposeSlot = opposingSlot;
+					if (hasStrongPull)
 					{
-						if (attackingSlot.Card.Anim.DoingAttackAnimation)
-						{
-							yield return new WaitUntil(() => !attackingSlot.Card.Anim.DoingAttackAnimation);
-							yield return new WaitForSeconds(0.25f);
-						}
-						if (opposingSlot.Card != null && attackingSlot.Card.AttackIsBlocked(opposingSlot))
-						{
-							ProgressionData.SetAbilityLearned(Ability.PreventAttack);
-							yield return __state.ShowCardBlocked(attackingSlot.Card);
-						}
-						else if (attackingSlot.Card.CanAttackDirectly(opposingSlot))
-						{
-							MagnificusMod.Generation.damageDoneThisTurn += attackingSlot.Card.Attack;
-							yield return __state.VisualizeCardAttackingDirectly(attackingSlot, opposingSlot, attackingSlot.Card.Attack);
-							if (attackingSlot.Card.TriggerHandler.RespondsToTrigger(Trigger.DealDamageDirectly, new object[]
-							{
-				attackingSlot.Card.Attack
-							}))
-							{
-								yield return attackingSlot.Card.TriggerHandler.OnTrigger(Trigger.DealDamageDirectly, new object[]
-								{
-					attackingSlot.Card.Attack
-								});
-							}
-						}
-						else
-						{
-							float heightOffset = (opposingSlot.Card == null) ? 0f : opposingSlot.Card.SlotHeightOffset;
-							if (heightOffset > 0f)
-							{
-								Tween.Position(attackingSlot.Card.transform, attackingSlot.Card.transform.position + Vector3.up * heightOffset, 0.05f, 0f, Tween.EaseInOut, Tween.LoopType.None, null, null, true);
-							}
-							attackingSlot.Card.Anim.PlayAttackAnimation(attackingSlot.Card.IsFlyingAttackingReach(), opposingSlot, null);
-							yield return new WaitForSeconds(0.07f);
-							attackingSlot.Card.Anim.SetAnimationPaused(true);
-							PlayableCard attackingCard = attackingSlot.Card;
-							yield return Singleton<GlobalTriggerHandler>.Instance.TriggerCardsOnBoard(Trigger.CardGettingAttacked, false, new object[]
-							{
-				opposingSlot.Card
-							});
-							if (attackingCard != null && attackingCard.Slot != null)
-							{
-								attackingSlot = attackingCard.Slot;
-								if (attackingSlot.Card.IsFlyingAttackingReach())
-								{
-									opposingSlot.Card.Anim.PlayJumpAnimation();
-									yield return new WaitForSeconds(0.3f);
-									attackingSlot.Card.Anim.PlayAttackInAirAnimation();
-								}
-								attackingSlot.Card.Anim.SetAnimationPaused(false);
-								yield return new WaitForSeconds(0.05f);
-								int overkillDamage = attackingSlot.Card.Attack - opposingSlot.Card.Health;
-								yield return opposingSlot.Card.TakeDamage(attackingSlot.Card.Attack, attackingSlot.Card);
-								yield return __state.DealOverkillDamage(overkillDamage, attackingSlot, opposingSlot);
-								if (attackingSlot.Card != null && heightOffset > 0f)
-								{
-									yield return Singleton<BoardManager>.Instance.AssignCardToSlot(attackingSlot.Card, attackingSlot.Card.Slot, 0.1f, null, false);
-								}
-							}
-							attackingCard = null;
-						}
-						yield return new WaitForSeconds(waitAfter);
+					    opposeSlot = cardSlots[dex];
 					}
+					//attackingSlot = attackingCard.Slot;
+					//if (attackingSlot.Card.IsFlyingAttackingReach())
+					//{
+					//opposingSlot.Card.Anim.PlayJumpAnimation();
+					//yield return new WaitForSeconds(0.3f);
+					//attackingSlot.Card.Anim.PlayAttackInAirAnimation();
+					//}
+					//attackingSlot.Card.Anim.SetAnimationPaused(false);
+					yield return new WaitForSeconds(0.05f);
+					int overkillDamage = attackingSlot.Card.Attack - opposeSlot.Card.Health;
+					yield return opposeSlot.Card.TakeDamage(attackingSlot.Card.Attack, attackingSlot.Card);
+					yield return __state.DealOverkillDamage(overkillDamage, attackingSlot, opposeSlot);
+					if (attackingSlot.Card != null && heightOffset > 0f)
+					{
+					    yield return Singleton<BoardManager>.Instance.AssignCardToSlot(attackingSlot.Card, attackingSlot.Card.Slot, 0.1f, null, false);
+					}
+				    }
+				    attackingCard = null;
 				}
-				yield break;
+				yield return new WaitForSeconds(waitAfter);
+			    }
+			    yield break;
 			}
 
 		}
@@ -704,11 +659,11 @@ namespace MagnificusMod
 								Vector3 originPos = portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").position;
 								Vector3 upPos = new Vector3(originPos.x, originPos.y, originPos.z);
 								upPos.y += 1f;
-								Tween.Position(portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame"), upPos, 0.2f, 0f);
+								Tween.Position(portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame"), upPos, 0.2f, 0f, Tween.EaseOut);
 								GameObject quad = portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").gameObject.GetComponentInChildren<CanvasRenderStatsLayer>().gameObject.transform.Find("Quad").gameObject;
 								quad.gameObject.SetActive(true);
 								quad.GetComponent<MeshRenderer>().material.color = new Color(0.9333f, 0.9569f, 0.7765f, 0);
-								for (int i = 0; i < 5; i++)
+								for (int i = 0; i < 30; i++)
 								{
 									float modify = i * 20;
 									modify /= 100;
@@ -871,11 +826,10 @@ namespace MagnificusMod
 		{
 			public static bool Prefix(ref WizardBattlePortraitSlot __instance, ref bool __result, PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer)
 			{
-			    //if (card == null || __instance == null || deathSlot == null || killer == null || card.Slot == null || __instance.cardSlot == null) {
-			    //__result = true;
-			    //return false;
-			    //}
-			    //TODO more detailed frozen away fixing
+			    if (card.Slot == null) {
+				__result = false;
+				return false;
+			    }
 			    bool isReal;
 			    if (!card.Slot.IsPlayerSlot)
 			    {
@@ -946,49 +900,36 @@ namespace MagnificusMod
 				yield return enumerator;
 				yield break;
 			    }
-				__state.IsSetupPhase = true;
-				Singleton<PlayerHand>.Instance.PlayingLocked = true;
-				if (__state.SpecialSequencer != null)
-				{
-					yield return __state.SpecialSequencer.PreBoardSetup();
-				}
-				yield return new WaitForSeconds(0.15f);
-				if (SceneLoader.ActiveSceneName == "finale_magnificus" && SavedVars.LearnedMechanics.Contains("liferace;") || SceneLoader.ActiveSceneName == "finale_magnificus" && SaveManager.saveFile.ascensionActive) { __state.StartCoroutine(Singleton<LifeManager>.Instance.Initialize(__state.SpecialSequencer == null || __state.SpecialSequencer.ShowScalesOnStart)); }
-				else { yield return Singleton<LifeManager>.Instance.Initialize(__state.SpecialSequencer == null || __state.SpecialSequencer.ShowScalesOnStart); }
-				if (ProgressionData.LearnedMechanic(MechanicsConcept.Rulebook) && Singleton<TableRuleBook>.Instance != null)
-				{
-					Singleton<TableRuleBook>.Instance.SetOnBoard(onBoard: true);
-				}
-				__state.StartCoroutine(Singleton<BoardManager>.Instance.Initialize());
-				__state.StartCoroutine(Singleton<ResourcesManager>.Instance.Setup());
-				yield return new WaitForSeconds(0.2f);
-				yield return __state.opponent.IntroSequence(encounterData);
-				__state.StartCoroutine(__state.PlacePreSetCards(encounterData));
-				if (Singleton<BoonsHandler>.Instance != null)
-				{
-					yield return Singleton<BoonsHandler>.Instance.ActivatePreCombatBoons();
-				}
-				if (__state.SpecialSequencer != null)
-				{
-					yield return __state.SpecialSequencer.PreDeckSetup();
-				}
-				Singleton<PlayerHand>.Instance.Initialize();
-				yield return Singleton<CardDrawPiles>.Instance.Initialize();
-				if (__state.SpecialSequencer != null)
-				{
-					yield return __state.SpecialSequencer.PreHandDraw();
-				}
-				yield return Singleton<CardDrawPiles>.Instance.DrawOpeningHand(__state.GetFixedHand());
-				if (__state.opponent.QueueFirstCardBeforePlayer)
-				{
-					yield return __state.opponent.QueueNewCards(doTween: true, changeView: false);
-				}
-				if (AscensionSaveData.Data.ChallengeIsActive(AscensionChallenge.StartingDamage))
-				{
-					ChallengeActivationUI.TryShowActivation(AscensionChallenge.StartingDamage);
-					yield return Singleton<LifeManager>.Instance.ShowDamageSequence(1, 1, toPlayer: true, 0.125f, null, 0f, changeView: false);
-				}
-				__state.IsSetupPhase = false;
+			    __state.IsSetupPhase = true;
+			    Singleton<PlayerHand>.Instance.PlayingLocked = true;
+			    if (__state.SpecialSequencer != null)
+			    {
+				yield return __state.SpecialSequencer.PreBoardSetup();
+			    }
+			    yield return new WaitForSeconds(0.15f);
+			    if (SceneLoader.ActiveSceneName == "finale_magnificus" && SavedVars.LearnedMechanics.Contains("liferace;") || SceneLoader.ActiveSceneName == "finale_magnificus" && SaveManager.saveFile.ascensionActive) { __state.StartCoroutine(Singleton<LifeManager>.Instance.Initialize(__state.SpecialSequencer == null || __state.SpecialSequencer.ShowScalesOnStart)); }
+			    else { yield return Singleton<LifeManager>.Instance.Initialize(__state.SpecialSequencer == null || __state.SpecialSequencer.ShowScalesOnStart); }
+			    __state.StartCoroutine(Singleton<BoardManager>.Instance.Initialize());
+			    __state.StartCoroutine(Singleton<ResourcesManager>.Instance.Setup());
+			    yield return new WaitForSeconds(0.2f);
+			    yield return __state.opponent.IntroSequence(encounterData);
+			    __state.StartCoroutine(__state.PlacePreSetCards(encounterData));
+			    if (__state.SpecialSequencer != null)
+			    {
+				yield return __state.SpecialSequencer.PreDeckSetup();
+			    }
+			    Singleton<PlayerHand>.Instance.Initialize();
+			    yield return Singleton<CardDrawPiles>.Instance.Initialize();
+			    if (__state.SpecialSequencer != null)
+			    {
+				yield return __state.SpecialSequencer.PreHandDraw();
+			    }
+			    yield return Singleton<CardDrawPiles>.Instance.DrawOpeningHand(__state.GetFixedHand());
+			    if (__state.opponent.QueueFirstCardBeforePlayer)
+			    {
+				yield return __state.opponent.QueueNewCards(doTween: true, changeView: false);
+			    }
+			    __state.IsSetupPhase = false;
 			}
 		}
 
@@ -999,6 +940,40 @@ namespace MagnificusMod
 			{
 				CustomCoroutine.WaitThenExecute(0.7f, new Action(__instance.CleanUpAndDestroy), false);
 				return false;
+			}
+		}
+
+		[HarmonyPatch(typeof(CardAnimationController3D), "NegationEffect")]
+		public class NegationAnim
+		{
+			public static void Postfix(ref CardAnimationController3D __instance, bool strong)
+			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus" || __instance.PlayableCard.Slot == null)
+				return;
+
+			    int dex = __instance.PlayableCard.Slot.Index;
+			    string slotName = __instance.PlayableCard.OpponentCard ? "OpponentSlots" : "PlayerSlots";
+			    if (GameObject.Find(slotName).transform.GetChild(dex).childCount <= 5)
+				return;
+			    
+			    GameObject model = GameObject.Find(slotName).transform.GetChild(dex).GetChild(5).gameObject;
+			    for (int i = 5; i < model.transform.parent.childCount; i++)
+			    {
+				if (model.transform.parent.GetChild(i).gameObject.GetComponent<Card>() != null)
+				{
+				    model = model.transform.parent.GetChild(i).gameObject;
+
+				}
+			    }
+			    Vector3 rot = model.transform.localRotation.eulerAngles;
+			    Vector3 tar_rot = rot;
+			    tar_rot.z = strong ? 25 : 10;
+			    Tween.LocalRotation(model.transform, rot, tar_rot, 0.125f, 0f, Tween.EaseWobble);
+			    rot.z = strong ? -25 : -10;
+			    Tween.LocalRotation(model.transform, tar_rot, rot, 0.125f, 0.125f, Tween.EaseWobble);
+			    tar_rot.z = 0;
+			    Tween.LocalRotation(model.transform, rot, tar_rot, 0.125f, 0.25f, Tween.EaseWobble);
+			    model.transform.localRotation = Quaternion.Euler(tar_rot);
 			}
 		}
 
@@ -1037,48 +1012,43 @@ namespace MagnificusMod
 		{
 			public static bool Prefix(ref WizardBattlePortraitSlot __instance)
 			{
-				if (__instance.cardSlot.Card != null && __instance.gameObject.transform.childCount > 5)
-				{
-					//string slotName = Singleton<WizardPortraitSlotManager>.Instance.playerSlots.Contains(__instance) ? "PlayerSlots" : "OpponentSlots";
-					//int dex = slotName == "PlayerSlots" ? Singleton<WizardPortraitSlotManager>.Instance.playerSlots.IndexOf(__instance) : Singleton<WizardPortraitSlotManager>.Instance.opponentSlots.IndexOf(__instance);
-					if (__instance.gameObject.transform.GetChild(5).gameObject.name != "Wizard3DPortrait_Glitched(Clone)" && __instance.gameObject.transform.GetChild(5).gameObject.name != "ProjectileImpactEffects(Clone)")
-					{
-						string slotName = Singleton<WizardPortraitSlotManager>.Instance.playerSlots.Contains(__instance) ? "PlayerSlots" : "OpponentSlots";
-						int dex = slotName == "PlayerSlots" ? Singleton<WizardPortraitSlotManager>.Instance.playerSlots.IndexOf(__instance) : Singleton<WizardPortraitSlotManager>.Instance.opponentSlots.IndexOf(__instance);
-						PlayableCard cardLol = Singleton<MagnificusBoardManager>.Instance.transform.Find(slotName).GetChild(dex).GetChild(1).gameObject.GetComponent<PlayableCard>();
-						GameObject card = __instance.gameObject.transform.GetChild(5).gameObject;
-						if (card.name == "Wizard3DPortrait_Glitched(Clone)") { card = __instance.gameObject.transform.GetChild(6).gameObject; }
-
-						MeshRenderer cardRender = card.transform.Find("RenderStatsLayer").gameObject.GetComponent<MeshRenderer>();
-
-						renderCardTexture(cardLol, cardRender, true);
-
-					}
-
-
-				}
-
-				if (__instance.cardSlot != null && Singleton<WizardPortraitSlotManager>.Instance.opponentSlots.Contains(__instance) && __instance.transform.Find("QueuedCardFrame").gameObject.activeSelf)
-				{
-					MeshRenderer queuedCardRender = __instance.transform.Find("QueuedCardFrame").gameObject.GetComponentInChildren<CanvasRenderStatsLayer>().gameObject.GetComponent<MeshRenderer>();
-					int dex = Singleton<WizardPortraitSlotManager>.Instance.opponentSlots.IndexOf(__instance);
-					
-					Transform OpponentSlots = Singleton<MagnificusBoardManager>.Instance.transform.Find("OpponentSlots");
-
-					if (OpponentSlots.GetChild(dex + 4).childCount <= 0) return false;
-
-					PlayableCard cardLol = (OpponentSlots.GetChild(dex + 4).childCount > 1) ? OpponentSlots.GetChild(dex + 4).GetChild(1).gameObject.GetComponent<PlayableCard>() : OpponentSlots.GetChild(dex).gameObject.GetComponentInChildren<PlayableCard>();
-
-
-					renderCardTexture(cardLol, queuedCardRender);
-				}
+			    if (__instance.cardSlot == null)
 				return false;
+
+			    if (__instance.cardSlot.Card != null && __instance.gameObject.transform.childCount > 5)
+			    {
+				if (__instance.gameObject.transform.GetChild(5).gameObject.name != "Wizard3DPortrait_Glitched(Clone)" && __instance.gameObject.transform.GetChild(5).gameObject.name != "ProjectileImpactEffects(Clone)")
+				{
+				    PlayableCard cardLol = __instance.cardSlot.Card;
+				    GameObject card = __instance.gameObject.transform.GetChild(5).gameObject;
+				    if (card.name == "Wizard3DPortrait_Glitched(Clone)") { card = __instance.gameObject.transform.GetChild(6).gameObject; }
+
+				    MeshRenderer cardRender = card.transform.Find("RenderStatsLayer").gameObject.GetComponent<MeshRenderer>();
+
+				    renderCardTexture(cardLol, cardRender, true);
+
+				}
+
+
+			    }
+			    if (Singleton<WizardPortraitSlotManager>.Instance.opponentSlots.Contains(__instance) && __instance.queueCardParent.gameObject.activeSelf)
+			    {
+				MeshRenderer queuedCardRender = __instance.queueCard.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>();
+				int dex = __instance.cardSlot.Index;
+					
+				Transform OpponentSlots = Singleton<MagnificusBoardManager>.Instance.transform.Find("OpponentSlots");
+				if (OpponentSlots.GetChild(dex + 4).childCount < 2) return false;
+
+				PlayableCard cardLol = OpponentSlots.GetChild(dex + 4).GetChild(1).gameObject.GetComponent<PlayableCard>();
+				renderCardTexture(cardLol, queuedCardRender);
+			    }
+			    return false;
 			}
 		}
 
 		public static void renderCardTexture(PlayableCard cardLol, MeshRenderer cardRender, bool reRenderAbilityIcons = false)
 		{
-			if (cardLol == null) return;
+			if (cardLol == null || cardRender == null) return;
 			
 			Card cardComponent = cardRender.transform.parent.gameObject.GetComponent<Card>();
 
@@ -1128,25 +1098,22 @@ namespace MagnificusMod
 				PlayableCard playableCard = __state.CreateCard(cardInfo);
 				Singleton<BoardManager>.Instance.QueueCardForSlot(playableCard, slot, 0.25f, doTween, setStartPosition);
 				__state.Queue.Add(playableCard);
-				if (SceneLoader.ActiveSceneName == "finale_magnificus")
+				playableCard.transform.parent = Singleton<BoardManager>.Instance.transform.Find("OpponentSlots").GetChild(slot.Index + 4);
+				if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && Singleton<TurnManager>.Instance.TurnNumber % 2 == 0 && Singleton<TurnManager>.Instance.TurnNumber > 1 && Random.RandomRangeInt(0, 100) > 100 - (RunState.Run.regionTier * 10) + (SavedVars.NodesCleared * 2f) && !playableCard.Info.HasTrait(Trait.Gem)) 
 				{
-					playableCard.transform.parent = Singleton<BoardManager>.Instance.transform.Find("OpponentSlots").GetChild(slot.Index + 4);
-					if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && Singleton<TurnManager>.Instance.TurnNumber % 2 == 0 && Singleton<TurnManager>.Instance.TurnNumber > 1 && Random.RandomRangeInt(0, 100) > 100 - (RunState.Run.regionTier * 10) + (SavedVars.NodesCleared * 2f) && !playableCard.Info.HasTrait(Trait.Gem)) 
-					{
-						List<Ability> modAbilites = new List<Ability> { Ability.BuffGems, Ability.ExplodeGems, Ability.ExplodeOnDeath,Ability.Reach, Ability.BuffNeighbours, Ability.DrawRabbits, SigilCode.GemGuardianFix.ability, SigilCode.Stimulation.ability,
-						SigilCode.MoxStrafe.ability, Ability.StrafePush, Ability.MoveBeside, Ability.DrawRandomCardOnDeath, Ability.Submerge, Ability.MadeOfStone, SigilCode.MoxCycling.ability, SigilCode.LifeUpOmega.ability, SigilCode.GoobertDebuff.ability,
-						SigilCode.MagDropSpear.ability, Ability.Sharp, SigilCode.OrluHit.ability, Ability.DeathShield};
+				    List<Ability> modAbilites = new List<Ability> { Ability.BuffGems, Ability.ExplodeGems, Ability.ExplodeOnDeath,Ability.Reach, Ability.BuffNeighbours, Ability.DrawRabbits, SigilCode.GemGuardianFix.ability, SigilCode.Stimulation.ability,
+					SigilCode.MoxStrafe.ability, Ability.StrafePush, Ability.MoveBeside, Ability.DrawRandomCardOnDeath, Ability.Submerge, Ability.MadeOfStone, SigilCode.MoxCycling.ability, SigilCode.LifeUpOmega.ability, SigilCode.GoobertDebuff.ability,
+					SigilCode.MagDropSpear.ability, Ability.Sharp, SigilCode.OrluHit.ability, Ability.DeathShield};
 
-						List<Ability> attackingAbilites = new List<Ability> { Ability.Flying, SigilCode.LifeSteal.ability, SigilCode.FrostyA.ability, Ability.Deathtouch, Ability.SwapStats };
+				    List<Ability> attackingAbilites = new List<Ability> { Ability.Flying, SigilCode.LifeSteal.ability, SigilCode.FrostyA.ability, Ability.Deathtouch, Ability.SwapStats };
 
-						if (playableCard.Attack > 0) modAbilites.AddRange(attackingAbilites);
+				    if (playableCard.Attack > 0) modAbilites.AddRange(attackingAbilites);
 
-						CardModificationInfo sigilMod = new CardModificationInfo();
-						sigilMod.abilities = new List<Ability> { modAbilites[Random.RandomRangeInt(0, modAbilites.Count)] };
-						sigilMod.abilities.Add(modAbilites[Random.RandomRangeInt(0, modAbilites.Count)]);
-						playableCard.AddTemporaryMod(sigilMod);
-						ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.PaintedSigils);
-					}
+				    CardModificationInfo sigilMod = new CardModificationInfo();
+				    sigilMod.abilities = new List<Ability> { modAbilites[Random.RandomRangeInt(0, modAbilites.Count)] };
+				    sigilMod.abilities.Add(modAbilites[Random.RandomRangeInt(0, modAbilites.Count)]);
+				    playableCard.AddTemporaryMod(sigilMod);
+				    ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.PaintedSigils);
 				}
 				yield break;
 			}
@@ -1164,8 +1131,7 @@ namespace MagnificusMod
 				{
 				    if (cardSlot.Card == null || cardSlot.Card.Dead) continue;
 
-                    
-				    foreach (Ability ability in cardSlot.Card.Info.Abilities)
+				    foreach (Ability ability in cardSlot.Card.AllAbilities(true))
 				    {
 					if (ability == Ability.GainGemBlue || ability == Ability.GainGemTriple || ability == SigilCode.MagGainGemTriple.ability) { __instance.gems.Add(GemType.Blue); }
 					if (ability == Ability.GainGemGreen || ability == Ability.GainGemTriple || ability == SigilCode.MagGainGemTriple.ability) { __instance.gems.Add(GemType.Green); }

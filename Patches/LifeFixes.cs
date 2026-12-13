@@ -115,37 +115,11 @@ namespace MagnificusMod
             {
                 if (SceneLoader.ActiveSceneName == "finale_magnificus")
                 {
-                    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(LifeManagerStuff(damage, toPlayer));
+                    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Generation.LifeManagerStuff(damage, toPlayer));
                     return false;
                 }
                 return true;
             }
-        }
-
-        public static IEnumerator LifeManagerStuff(int damage, bool toPlayer)
-        {
-            Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
-            if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("ShieldedMox") && !toPlayer && damage > 4)
-            {
-                ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.ShieldedMox);
-                damage = 4;
-            }
-            for (int i = 0; i < damage; i++)
-            {
-                if (toPlayer)
-                {
-                    Singleton<MagnificusLifeManager>.Instance.playerLife--;
-                }
-                else
-                {
-                    Singleton<MagnificusLifeManager>.Instance.opponentLife--;
-                }
-                (toPlayer ? Singleton<MagnificusLifeManager>.Instance.playerLifeCounter : Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter).ShowValue(toPlayer ? Singleton<MagnificusLifeManager>.Instance.playerLife : Singleton<MagnificusLifeManager>.Instance.opponentLife, false);
-                float wait = 0.12f;
-                if (damage >= 4) { wait = 0.08f; }
-                yield return new WaitForSeconds(wait);
-            }
-            yield break;
         }
 
 
