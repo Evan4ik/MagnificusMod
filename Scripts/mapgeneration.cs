@@ -2813,8 +2813,7 @@ namespace MagnificusMod
             playerIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
             playerIcon.transform.localScale = new Vector3(1, 1, 1);
 
-	    Debug.Log("Got: " + nodeAmt + " nodes.");
-	    if (nodeAmt > 11) {
+	    if (nodeAmt > 15) { // Small Map
 		mapParent.transform.position = new Vector3(0, 0, 1.201f);
 		mapParent.transform.localScale = new Vector3(0.925f, 0.925f, 1f);
 		playerIcon.transform.position = new Vector3(0, 0, 1.199f);

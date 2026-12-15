@@ -659,18 +659,16 @@ namespace MagnificusMod
 								Vector3 originPos = portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").position;
 								Vector3 upPos = new Vector3(originPos.x, originPos.y, originPos.z);
 								upPos.y += 1f;
-								Tween.Position(portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame"), upPos, 0.2f, 0f, Tween.EaseOut);
+								Tween.Position(portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame"), upPos, 0.3f, 0f, Tween.EaseOut);
 								GameObject quad = portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").gameObject.GetComponentInChildren<CanvasRenderStatsLayer>().gameObject.transform.Find("Quad").gameObject;
 								quad.gameObject.SetActive(true);
 								quad.GetComponent<MeshRenderer>().material.color = new Color(0.9333f, 0.9569f, 0.7765f, 0);
 								for (int i = 0; i < 30; i++)
 								{
-									float modify = i * 20;
-									modify /= 100;
+									float modify = i / 30;
 									quad.GetComponent<MeshRenderer>().material.color = new Color(0.9333f, 0.9569f, 0.7765f, modify);
 									yield return new WaitForSeconds(0.01f);
 								}
-								yield return new WaitForSeconds(0.1f);
 								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").gameObject.SetActive(false);
 								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").position = originPos;
 

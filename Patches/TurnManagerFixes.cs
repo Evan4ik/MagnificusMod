@@ -383,15 +383,43 @@ namespace MagnificusMod
                 }
 		Plugin.lastHealth[1] = Singleton<MagnificusLifeManager>.Instance.opponentLife;
                 Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
+
                 bool boss = (GameObject.Find("GameTable").transform.Find("Goober").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("Espeara").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("LonelyMage").gameObject.activeSelf || RunState.Run.regionTier == 4 || GameObject.Find("goranjPainting") != null || GameObject.Find("orluPainting") != null || GameObject.Find("bleenePainting") != null);
+
                 if (!boss && SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MasterMagnus") && __instance.TurnNumber >= 2 && RunState.Run.regionTier >= 1 && RunState.Run.regionTier <= 3 && !Plugin.summonedMagnus)
                 {
 		    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed) > 100 - ((__instance.TurnNumber -1) * 25))
 			__instance.StartCoroutine(SpawnMagnus());
 		    SaveManager.saveFile.randomSeed++;
                 }
+
+                for (int i = 0; i < turnEffects.Count; i++)
+                {
+                    if (turnEffects[i][0] != 0 && !frozenHp)
+                    {
+			__instance.StartCoroutine(EngulfDamage(turnEffects[i][0]));
+                    }
+                    turnEffects[i][1]--;
+                    if (turnEffects[i][1] <= 0) { turnEffects.RemoveAt(i); i--; }
+                }
+                frozenHp = false;
+
+		if (turnEffects.Count > 0) { TurnManagerStuff.setLifeColor(new Color(0.45f, 0, 0, 1), new Color(0f, 0.15f, 0, 1)); }
+		else { setLifeColor(new Color(0, 0, 0, 1), new Color(0, 0, 0, 1)); }
             }
         }
+
+	public static IEnumerator EngulfDamage(int damage)
+	{
+            while (Singleton<TurnManager>.Instance.PlayerPhase != TurnManager.PlayerTurnPhase.Main)
+	    {
+		yield return new WaitForSeconds(0.25f);
+	    }
+	    yield return new WaitForSeconds(0.1f);
+	    Singleton<ViewManager>.Instance.SwitchToView(View.Default);
+	    Singleton<MagnificusLifeManager>.Instance.StartCoroutine(Singleton<MagnificusLifeManager>.Instance.ShowLifeLoss(true,  damage));
+	    Singleton<MagnificusLifeManager>.Instance.StartCoroutine(Singleton<MagnificusLifeManager>.Instance.ShowLifeLoss(false, damage));
+	}
 
         public static IEnumerator SpawnMagnus()
         {
@@ -400,7 +428,7 @@ namespace MagnificusMod
             {
                 yield return new WaitForSeconds(0.25f);
             }
-            yield return new WaitForSeconds(0.25f);
+            yield return new WaitForSeconds(0.35f);
             CardSlot moonCardSlot = Singleton<BoardManager>.Instance.OpponentSlotsCopy.Find((CardSlot x) => x.Card == null);
             CardInfo cardInfo = CardLoader.GetCardByName("mag_mastertriple" + RunState.Run.regionTier);
             if (moonCardSlot == null)
@@ -487,52 +515,6 @@ namespace MagnificusMod
 
         }
 
-
-
-        [HarmonyPatch(typeof(TurnManager), "PlayerTurn")]
-        public class ironMaiden
-        {
-            public static void Prefix(ref TurnManager __instance)
-            {
-                if (SceneLoader.ActiveSceneName != "finale_magnificus")
-                {
-                    return;
-                }
-
-                for (int i = 0; i < turnEffects.Count; i++)
-                {
-                    if (turnEffects[i][0] != 0 && !frozenHp)
-                    {
-                        Singleton<ViewManager>.Instance.SwitchToView(View.Default);
-                        __instance.StartCoroutine(Singleton<MagnificusLifeManager>.Instance.ShowLifeLoss(true, turnEffects[i][0]));
-                        __instance.StartCoroutine(Singleton<MagnificusLifeManager>.Instance.ShowLifeLoss(false, turnEffects[i][0]));
-                    }
-                    turnEffects[i][1]--;
-                    if (turnEffects[i][1] <= 0) { turnEffects.RemoveAt(i); i--; }
-                }
-                frozenHp = false;
-
-                if (turnEffects.Count > 0) { TurnManagerStuff.setLifeColor(new Color(0.45f, 0, 0, 1), new Color(0f, 0.15f, 0, 1)); }
-		else { setLifeColor(new Color(0, 0, 0, 1), new Color(0, 0, 0, 1)); }
-
-                /*if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("IronMaiden") && __instance.TurnNumber > 1)
-                {
-                    bool didKill = false;
-
-                    foreach (CardSlot slot in Singleton<BoardManager>.Instance.PlayerSlotsCopy)
-                    {
-                        if (slot.Card == null || !slot.Card.HasTrait(Trait.Gem)) { continue; }
-                        if (slot.Card.Info.name == "MoxRuby" || slot.Card.Info.name == "MoxEmerald" || slot.Card.Info.name == "MoxSapphire")
-                        {
-                            didKill = true;
-                            __instance.StartCoroutine(slot.Card.TakeDamage(1, null));
-                        }
-                    }
-
-                    if (didKill) ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.IronMaiden);
-		    }*/
-	    }
-	}
 
 
 [HarmonyPatch(typeof(CombatPhaseManager), "DoCombatPhase")] 

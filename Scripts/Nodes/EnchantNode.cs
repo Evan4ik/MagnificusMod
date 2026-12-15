@@ -65,6 +65,8 @@ namespace MagnificusMod
                     confirmStoneTwo.Disable();
                     Destroy(base.transform.Find("TESTSTONE").gameObject);
                     Destroy(base.transform.Find("TESTTWO").gameObject);
+		    confirmStone = null;
+		    confirmStoneTwo = null;
                     component.ExitBoard(0.3f, new Vector3(-1f, -1f, 6f));
                     Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
                     //base.StartCoroutine(LeshyAnimationController.Instance.TakeOffMask());

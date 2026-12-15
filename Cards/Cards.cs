@@ -1340,6 +1340,7 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory>();
             list.Add(CardMetaCategory.ChoiceNode);
 
+	    // TODO @Artwork Retalliation Squid. Something to do with life numbers
             CardInfo myCard = CardManager.New("mag", "mag_counterbatterysquid", "~-~-~-~-~-~", 0, 3, "At last, it is here.")
                                 .SetGemsCost(new List<GemType> { GemType.Green })
                                 .SetPortrait(Tools.getImage("squid_counterbattery.png"))
