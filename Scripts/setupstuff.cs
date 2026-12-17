@@ -999,12 +999,14 @@ namespace MagnificusMod
             {
                 if (GameObject.Find("GameTable").transform.position.y < 1)
                 {
+                    setupBattle(instance);
+		    
                     GameObject.Find("NavigationGrid").transform.position = Vector3.up * -50;
 
                     for (int i = 0; i < GameObject.Find("scenery").transform.childCount; i++)
                     {
 			GameObject child = GameObject.Find("scenery").transform.GetChild(i).gameObject;
-                        child.SetActive(child.name == "lanterns" || child.name == "lights");
+                        child.SetActive(false);
                     }
 
                     GameObject.Find("GameEnvironment").transform.Find("battleRoom").gameObject.SetActive(true);
@@ -1026,9 +1028,6 @@ namespace MagnificusMod
                         Singleton<FirstPersonController>.Instance.GetComponentInChildren<Camera>().farClipPlane = 100f;
                     }
 
-                    Generation.lastView = GameObject.Find("Player").GetComponent<FirstPersonController>().LookDirection;
-                    GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.North, true);
-
                     CardBattleNodeData cardBattleNodeData = new CardBattleNodeData();
                     //EncounterBlueprintData blueprint = list3[SeededRandom.Range(0, list3.Count, SaveManager.saveFile.GetCurrentRandomSeed())];
                     BoardManager3D boardManager3D = GameObject.FindObjectOfType<BoardManager3D>();
@@ -1047,25 +1046,7 @@ namespace MagnificusMod
                         SaveManager.saveFile.randomSeed++;
                     }
 
-                    GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.North, true);
-                    GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().enabled = false;
-                    GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.North, true);
-                    GameObject.Find("Player").GetComponentInChildren<ViewManager>().enabled = true;
-                    GameObject.Find("Player").GetComponentInChildren<ViewController>().enabled = true;
-                    GameObject.Find("Player").transform.Find("Directional Light").gameObject.SetActive(false);
-                    GameObject.Find("GameTable").transform.position = new Vector3(GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.x, 9.72f, GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.z);
-                    GameObject.Find("tbPillar").transform.position = new Vector3(GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.x, 9.72f - 6.83f, GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.z + 6.5f);
 
-                    if (!instance.cardbattleParent.activeSelf)
-                        instance.cardbattleParent.SetActive(true);
-
-                    /*
-					foreach (GameObject item in kanyeWest)
-					{
-						item.transform.position = new Vector3(GameObject.Find("tbPillar").transform.position.x, -20f, GameObject.Find("tbPillar").transform.position.z);
-					}*/
-                    //Tween.LocalPosition(GameObject.Find("Hand").transform, new Vector3(4.3555f, -11.0099f, 2.0401f), 0f, 0f);
-                    GameObject.Find("Player").GetComponentInChildren<ViewManager>().SwitchToView(View.Default, true, false);
                     Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<MagnificusGameFlowManager>.Instance.TransitionTo(GameState.CardBattle, cardBattleNodeData, true, true));
                     List<string> wizardOpponents = new List<string>
                         {
@@ -1127,54 +1108,10 @@ namespace MagnificusMod
                         }
                     }
 
-                    Singleton<ViewController>.Instance.SwitchToControlMode(ViewController.ControlMode.WizardBattleDefault);
-                    Singleton<ViewManager>.Instance.SwitchToView(View.Default);
-                    instance.duelDiskParent.SetActive(true);
-                    GameObject.Find("hammerStuff").transform.parent = instance.duelDiskParent.transform;
-                    GameObject.Find("hammerStuff").transform.localPosition = new Vector3(3.74f, 0.5f, 5.1599f);
-                    GameObject.Find("hammerStuff").SetActive(false);
-                    instance.StartCoroutine(startHammer());
-                    instance.playerHand.SetActive(true);
-                    instance.combatBell.transform.Find("Anim").localPosition = new Vector3(0, 0, 0);
-                    GameObject.Find("Hand").transform.Find("Anim").Find("HandModel_Female").localPosition = new Vector3(4.349f, -11.0045f, 2.0401f);
-                    GameObject.Find("Hand").transform.Find("Anim").Find("HandModel_Male").localPosition = new Vector3(4.349f, -11.0045f, 2.5801f);
-                    instance.combatBell.transform.localPosition = new Vector3(-7.64f, 9.75f, 6.42f);
-                    instance.combatBell.transform.Find("Anim").gameObject.SetActive(true);
-                    instance.combatBell.gameObject.SetActive(true);
-                    instance.combatBell.SetBesideBoard(false, false);
-
-                    Singleton<MagnificusDuelDisk>.Instance.basePosition = new Vector3(0.89f, 4.2424f, -2.8576f);
-                    instance.duelDiskParent.transform.localPosition = new Vector3(0.89f, 4.2424f, -2.8576f);
-                    instance.playerHand.transform.localPosition = new Vector3(1.42f, 3.12f, -5.47f);
-                    GameObject.Find("3DPortraitSlots").transform.localPosition = new Vector3(0, 3.62f, 4.14f);
-                    GameObject.Find("3DPortraitSlots").transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
-                    Singleton<ViewManager>.Instance.SwitchToView(View.WizardBattleSlots, false, false);
-                    instance.cardbattleParent.gameObject.transform.Find("Part1Scales").gameObject.SetActive(true);
-                    Singleton<MagnificusCardDrawPiles>.Instance.Awake();
-
-                    Tween.Rotation(GameObject.Find("Player").transform, Quaternion.Euler(0, 0, 0), 0.25f, 1);
                     Tween.LocalPosition(GameObject.Find("tbPillar").transform, new Vector3(0, -6.83f, 6.5f), 0.25f, 1);
 
-                    /*GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                    obj.transform.parent = GameObject.Find("GameTable").transform;
-                    obj.name = "battlebg";
-                    MeshFilter meshCollider = obj.GetComponent<MeshFilter>();
-
-                    var mesh = meshCollider.mesh;
-                    mesh.triangles = mesh.triangles.Reverse().ToArray();
-                    mesh.normals = mesh.normals.Select(n => -n).ToArray();
-
-                    obj.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("stars.png");
-                    obj.GetComponent<MeshRenderer>().material.shaderKeywords = new string[0];
-                    obj.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(4, 4);
-                    obj.gameObject.AddComponent<UVScroller>();
-                    obj.GetComponent<UVScroller>().XscrollSpeed = 0.005f;
-                    obj.GetComponent<UVScroller>().YscrollSpeed = 0.0001f;
-                    obj.transform.localPosition = new Vector3(0f, 0f, 7f);
-                    obj.transform.localScale = Vector3.one * 500;
-
-                    Tween.LocalScale(obj.transform, new Vector3(115, 100, 100), 2.5f, 0f, Tween.EaseIn);*/
                     Tween.LocalPosition(GameObject.Find("walls").transform, new Vector3(0, -45f, 9), 1f, 0f, Tween.EaseOut);
+		    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(WaitThenDisable(GameObject.Find("walls"), 1.2f));
                 }
             };
 
@@ -1558,5 +1495,6 @@ namespace MagnificusMod
             WeightUtil.part1Prefab.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
 
         }
+
     }
 }

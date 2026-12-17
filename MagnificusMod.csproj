@@ -509,6 +509,7 @@
     <EmbeddedResource Include="Resources\cards\astralsorcerer_projecting.png" />
     <EmbeddedResource Include="Resources\cards\BleeneScholar.png" />
     <EmbeddedResource Include="Resources\cards\ChaosMage.png" />
+    <EmbeddedResource Include="Resources\cards\moxmixer.png" />
     <EmbeddedResource Include="Resources\cards\CrystalSage.png" />
     <EmbeddedResource Include="Resources\cards\defaultastralprojection.png" />
     <EmbeddedResource Include="Resources\cards\gemabsorber_pixel.png" />
@@ -824,6 +825,7 @@
     <EmbeddedResource Include="Resources\cards\jupiter.png" />
     <EmbeddedResource Include="Resources\misc\LargeFrame_albedo.png" />
     <EmbeddedResource Include="Resources\environment\LavaFloor.png" />
+    <EmbeddedResource Include="Resources\environment\pikebattleaura.png" />
     <EmbeddedResource Include="Resources\environment\LavaWall.png" />
     <EmbeddedResource Include="Resources\environment\LavaWallNormal.png" />
     <EmbeddedResource Include="Resources\misc\lifepainting0.png" />

@@ -440,11 +440,27 @@ namespace MagnificusMod
 
             List<GemType> gemCost = new List<GemType> { GemType.Green };
 
-            CardInfo myCard = CardManager.New("mag", "mag_chaosmage", "Chaos Magician", 1, 2, "A scholar proficient in Chaos Theory, channeling a scramble unto the entire board.")
+            CardInfo myCard = CardManager.New("mag", "mag_chaosmage", "Chaos Magician", 1, 2, "A scholar proficient in Chaos Theory, channeling an organized scramble on the board.")
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
                     .SetPortrait(Tools.getImage("ChaosMage.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
                     .AddAbilities(SigilCode.Chaos.ability);
+            myCard.temple = CardTemple.Wizard;
+            myCard.metaCategories = list;
+
+        }
+
+        public static void AddMoxMixer()
+        {
+            List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.Rare };
+
+            List<GemType> gemCost = new List<GemType> { GemType.Blue, GemType.Blue };
+
+            CardInfo myCard = CardManager.New("mag", "mag_moxmixer", "Splicer", 0, 3, "This one was always obsessed with merging things together..")
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
+                    .SetPortrait(Tools.getImage("moxmixer.png"))
+                    .SetCost(bloodCost: 0, gemsCost: gemCost)
+                    .AddAbilities(SigilCode.MixMox.ability);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = list;
 
@@ -791,7 +807,7 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
             List<GemType> gemCost = new List<GemType> { GemType.Orange, GemType.Orange };
 
-            CardInfo myCard = CardManager.New("mag", "mag_whitesmith", "Whitesmith", 0, 4, "Their life's work was dedicated to reinforcing gems.")
+            CardInfo myCard = CardManager.New("mag", "mag_whitesmith", "Whitesmith", 0, 3, "Their life's work was dedicated to reinforcing gems.")
                     .SetPortrait(Tools.getImage("whitesmith.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
                     .AddAbilities(SigilCode.PlatingWork.ability);

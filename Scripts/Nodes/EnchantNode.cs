@@ -317,7 +317,7 @@ namespace MagnificusMod
                 }
                 component.gameObject.GetComponent<BoxCollider>().enabled = true;
                 component.Initialize(component.Info, new Action<SelectableCard>(this.cardpickingupscropt), null, false, null);
-                base.StartCoroutine(waitforsacrifice(component));
+                Coroutine otherStone = base.StartCoroutine(waitforsacrifice(component));
                 yield return confirmStoneTwo.WaitUntilConfirmation();
                 if (component == null) yield break;
 
@@ -325,6 +325,7 @@ namespace MagnificusMod
                 CardModificationInfo cardModificationInfo = new CardModificationInfo();
                 //cardModificationInfo.fromCardMerge = true;
                 this.confirmStoneTwo.Unpress();
+		StopCoroutine(otherStone);
                 Tween.LocalPosition(this.confirmStoneTwo.transform.parent.parent.parent, new Vector3(10f, 30.75f, -2.6f), 0.15f, 0.1f, null, Tween.LoopType.None, null, null, true);
                 Tween.LocalPosition(this.confirmStone.transform.parent.parent.parent, new Vector3(10f, 30.75f, -2.6f), 0.15f, 0.1f, null, Tween.LoopType.None, null, null, true);
 

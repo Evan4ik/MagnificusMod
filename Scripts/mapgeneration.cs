@@ -311,7 +311,7 @@ namespace MagnificusMod
                 {
                     if (map[y][x][0] == 'W')
                     {
-			generateWall(map, x, y, map[y][x][1], map[y][x][2]);
+			generateWall(map, x, y, map[y][x][1], map[y][x][2], GameObject.Find("walls").transform);
                         continue;
                     }
                     else if (map[y][x] == "PK")
@@ -844,7 +844,7 @@ namespace MagnificusMod
                                 wallcover.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
                                 Vector3 offset = new Vector3(10, 0, 0);
                                 float yOffset = UnityEngine.Random.Range(0.0000f, .0150f);
-                                wallcover.transform.position = new Vector3(gameObject.transform.position.x, 31f + yOffset, gameObject.transform.position.z) + offset;
+				wallcover.transform.position = new Vector3((float)(x * 20), 31f + yOffset, (float)(y * -20 + -9)) + offset;
                                 wallcover.transform.localScale = new Vector3(20, 20, 1);
                                 wallcover.transform.localRotation = Quaternion.Euler(90, 0, 0);
                                 wallcover.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(1, 1);
@@ -1577,10 +1577,15 @@ namespace MagnificusMod
                 GameObject lanterns = new GameObject("lights");
                 lanterns.transform.parent = GameObject.Find("scenery").transform;
                 lanterns.transform.localPosition = new Vector3(0, 0, 0);
-                for (int y = 0; y < size[1] / 7; y++)
-                {
-                    for (int x = 0; x < map[y].Count / 4; x++)
-                    {
+
+		List<List<string>> mapLayout = RoomGen.DecompileLayout(MagSave.layout);
+		for (int y = 0; y < mapLayout.Count; y++)
+		{
+		    for (int x = 0; x < mapLayout[y].Count; x++)
+		    {
+			if (mapLayout[y][x] == "-" || Utility.IsNullOrWhiteSpace(mapLayout[y][x]) || mapLayout[y][x] == " ")
+			    continue;
+
                         GameObject lantern = GameObject.Instantiate(GameObject.Find("LightSource"));
                         lantern.transform.parent = lanterns.transform;
                         lantern.transform.position = new Vector3(x * 140 + 60, -16f, y * -140 + -60);
@@ -1617,15 +1622,19 @@ namespace MagnificusMod
                     GameObject lanterns = new GameObject("lanterns");
                     lanterns.transform.parent = GameObject.Find("scenery").transform;
                     lanterns.transform.localPosition = new Vector3(0, 0, 0);
-                    for (int y = 0; y < size[1] / 7; y++)
-                    {
-                        for (int x = 0; x < (map[y].Count / 4) + 1; x++)
-                        {
+
+		    List<List<string>> mapLayout = RoomGen.DecompileLayout(MagSave.layout);
+		    for (int y = 0; y < mapLayout.Count; y++)
+		    {
+			for (int x = 0; x < mapLayout[y].Count; x++)
+			{
+			    if (mapLayout[y][x] == "-" || Utility.IsNullOrWhiteSpace(mapLayout[y][x]) || mapLayout[y][x] == " ")
+				continue;
+
                             GameObject lantern = GameObject.Instantiate(GameObject.Find("Lantern"));
                             lantern.transform.parent = lanterns.transform;
                             lantern.transform.position = new Vector3(x * 140 + 60, 25f, y * -140 + -60);
                             lantern.transform.localScale = new Vector3(2, 2, 2);
-
                         }
                     }
                 }
@@ -1633,40 +1642,35 @@ namespace MagnificusMod
             yield break;
         }
 
-	public static void generateWall(List<List<string>> map, int x, int y, char wallType, char wallDir, String parent = "walls") {
+	public static void generateWall(List<List<string>> map, int x, int y, char wallType, char wallDir, Transform parent) {
 	    GameObject gameObject = GameObject.Instantiate(GameObject.Find("wall"));
 	    MeshRenderer brickGround = gameObject.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>();
+	    brickGround.material = null;
 	    gameObject.name = "x" + x.ToString() + " y" + y.ToString();
-	    gameObject.transform.parent = GameObject.Find(parent).transform;
+	    gameObject.transform.parent = parent;
 	    gameObject.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
 	    gameObject.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
 	    switch (wallType)
 	    {
 		case 'n':
-		    brickGround.material.color = new Color(0f, 0f, 0f, 1);
-		    brickGround.material.mainTexture = WallTextures.none;
-		    brickGround.material.shaderKeywords = new string[0];
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[0];
 		    brickGround.lightmapIndex = 0;
 		    break;
 		case 'g':
-		    brickGround.material.color = new Color(0.51f, 1f, 0.51f, 1);
-		    brickGround.material.mainTexture = WallTextures.goo;
-		    brickGround.material.SetTexture("_BumpMap", WallTextures.gooNormal);
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[5];
 		    break;
 		case 'z':
-		    brickGround.material.mainTexture = WallTextures.lava;
-		    brickGround.material.SetTexture("_BumpMap", WallTextures.lavaNormal);
-		    brickGround.material.mainTextureOffset = new Vector2(0, 0);
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[6];
 		    break;
 		case '0':
 		    //brickGround.material.mainTexture = Tools.getImage("brickwall.png");
 		    break;
 		case '1':
-		    brickGround.material.color = new Color(1, 0.6866f, 0.1936f, 1);
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[1];
 		    brickGround.lightmapIndex = 0;
 		    break;
 		case '2':
-		    brickGround.material.color = new Color(1, 0.6866f, 0.1936f, 1);
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[1];
 		    brickGround.lightmapIndex = 0;
 		    GameObject gooWall = new GameObject("GooWall");
 		    gooWall.transform.parent = gameObject.transform;
@@ -1699,24 +1703,17 @@ namespace MagnificusMod
 		    break;
 		case '3':
 		    //1 0.7487 0.1241 1
-		    brickGround.material.color = new Color(1f, 0.7487f, 0.1241f, 1);
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[2];
 		    break;
 		case '4':
-		    brickGround.material.color = new Color(0.3f, 0.3f, 0.3f, 1);
-		    brickGround.material.mainTexture = WallTextures.dungeon;
-		    brickGround.material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[3];
 		    brickGround.lightmapIndex = 0;
 		    break;
 		case '5':
-		    brickGround.material.mainTexture = WallTextures.lava;
-		    brickGround.material.SetTexture("_BumpMap", WallTextures.lavaNormal);
-		    brickGround.material.mainTextureOffset = new Vector2(0, 0);
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[6];
 		    if (UnityEngine.Random.RandomRangeInt(0, 100) > 93 && y > 6)
 		    {
-			brickGround.material.mainTextureOffset = new Vector2(0, 0.25f);
-			brickGround.material.color = new Color(0.3f, 0.3f, 0.3f, 1);
-			brickGround.material.mainTexture = WallTextures.dungeon;
-			brickGround.material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
+			brickGround.sharedMaterial = WallTextures.WallMaterials[3];
 			brickGround.lightmapIndex = 0;
 			GameObject shrooms = new GameObject("shrooms");
 			shrooms.transform.parent = gameObject.transform;
@@ -1743,9 +1740,7 @@ namespace MagnificusMod
 		    }
 		    break;
 		case '6':
-		    brickGround.material.color = new Color(0.3f, 0.3f, 0.3f, 1);
-		    brickGround.material.mainTexture = WallTextures.dungeon;
-		    brickGround.material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[3];
 		    brickGround.lightmapIndex = 0;
 		    GameObject sword = GameObject.Instantiate(GameObject.Find("swordModel"));
 		    sword.transform.parent = gameObject.transform;
@@ -1753,9 +1748,7 @@ namespace MagnificusMod
 		    sword.transform.rotation = Quaternion.Euler(180, 0, 0);
 		    break;
 		case '7':
-		    brickGround.material.color = new Color(0.3f, 0.3f, 0.3f, 1);
-		    brickGround.material.mainTexture = WallTextures.dungeon;
-		    brickGround.material.SetTexture("_BumpMap", WallTextures.dungeonNormal);
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[3];
 		    brickGround.lightmapIndex = 0;
 		    GameObject pedestalClue = new GameObject("pedestalClue");
 		    pedestalClue.transform.parent = gameObject.transform;
@@ -1808,9 +1801,7 @@ namespace MagnificusMod
 		    pedestalClues++;
 		    break;
 		case '8':
-		    brickGround.material.color = new Color(1f, 1f, 1f, 1);
-		    brickGround.material.mainTexture = WallTextures.bookShelf;
-		    brickGround.material.shaderKeywords = new string[0];
+		    brickGround.sharedMaterial = WallTextures.WallMaterials[4];
 		    brickGround.lightmapIndex = 0;
 		    break;
 
@@ -1819,7 +1810,7 @@ namespace MagnificusMod
 	    {
 		case 'N':
 		    gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 0, 0));
-		    gameObject.transform.position -= new Vector3(0, 0, 10);
+		    gameObject.transform.position += new Vector3(0, 0, -10);
 		    break;
 		case 'S':
 		    gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 180, 0));
@@ -1827,7 +1818,7 @@ namespace MagnificusMod
 		    break;
 		case 'E':
 		    gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 270, 0));
-		    gameObject.transform.position -= new Vector3(-10, 0, 0);
+		    gameObject.transform.position += new Vector3(10, 0, 0);
 		    break;
 		case 'W':
 		    gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 90, 0));
@@ -1856,9 +1847,9 @@ namespace MagnificusMod
 			    continue;
 			}
 
-			GameObject wall = GameObject.Instantiate(gameObject);
+			GameObject wall = i > 0 ? GameObject.Instantiate(gameObject): gameObject;
 			wall.transform.rotation = Quaternion.Euler(new Vector3(0, 90 * i, 0));
-			wall.transform.parent = GameObject.Find(parent).transform;
+			wall.transform.parent = parent;
 			wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
 			if (i == 3)
 			{
@@ -1913,9 +1904,9 @@ namespace MagnificusMod
 		case 'C':
 		    for (int i = 0; i < 4; i++)
 		    {
-			GameObject wall = GameObject.Instantiate(gameObject);
+			GameObject wall = i < 3 ? GameObject.Instantiate(gameObject): gameObject;
 			wall.transform.rotation = Quaternion.Euler(new Vector3(0, 90 * i, 0));
-			wall.transform.parent = GameObject.Find(parent).transform;
+			wall.transform.parent = parent;
 			wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
 			if (i == 3)
 			{
@@ -1966,9 +1957,9 @@ namespace MagnificusMod
 		case 'P':
 		    for (int i = 0; i < 4; i++)
 		    {
-			GameObject wall = GameObject.Instantiate(gameObject);
+			GameObject wall = i < 3 ? GameObject.Instantiate(gameObject): gameObject;
 			wall.transform.rotation = Quaternion.Euler(new Vector3(0, 90 * i, 0));
-			wall.transform.parent = GameObject.Find(parent).transform;
+			wall.transform.parent = parent;
 			wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
 			if (i == 3)
 			{
@@ -2027,19 +2018,11 @@ namespace MagnificusMod
 		    gameObject.transform.position = new Vector3(gameObject.transform.position.x, offset, gameObject.transform.position.z);
 		    if (wallType != '3')
 		    {
-			brickGround.material.color = new Color(0, 0, 0, 1);
-			brickGround.material.mainTexture = WallTextures.none;
-			if (RunState.Run.regionTier == 2)
-			{
-			    brickGround.material.color = new Color(1, 1, 1, 1);
-			    brickGround.material.mainTexture = WallTextures.lavafloor;
-			    brickGround.material.mainTextureScale = new Vector2(1, 1);
-			    brickGround.material.mainTextureOffset = new Vector2(0, 0);
-			    gameObject.transform.Find("BrickGround").gameObject.AddComponent<Light>().range = 50;
-			    gameObject.transform.Find("BrickGround").gameObject.GetComponent<Light>().color = new Color(1, 0.5f, 0, 1);
-			    gameObject.transform.Find("BrickGround").gameObject.GetComponent<Light>().intensity = 2;
+			brickGround.sharedMaterial = WallTextures.WallMaterials[0];
+			if (RunState.Run.regionTier == 2) {
+			    brickGround.sharedMaterial = WallTextures.WallMaterials[7];
+			    brickGround.lightmapIndex = -1;
 			}
-			brickGround.material.shaderKeywords = new string[0];
 		    }
 		    else
 		    {
@@ -2067,12 +2050,13 @@ namespace MagnificusMod
 	    {
 		GameObject wallcover = GameObject.Instantiate(gameObject);
 		wallcover.name = "x" + x.ToString() + " y" + y.ToString() + " cover";
-		wallcover.transform.parent = GameObject.Find(parent).transform;
+		wallcover.transform.parent = parent;
 		wallcover.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
 		Vector3 offset = new Vector3(0, 0, 0);
-		if (wallDir == 'N') { offset = new Vector3(0, 0, 10); } else if (wallDir == 'E') { offset = new Vector3(-10, 0, 0); } else if (wallDir == 'S') { offset = new Vector3(0, 0, -10); } else if (wallDir == 'W') { offset = new Vector3(10, 0, 0); } else if (wallDir == 'J') { offset = new Vector3(0, 0, 10); } else if (wallDir == 'P') { offset = new Vector3(0, 0, 5); }
+		if (wallDir == 'P') { offset = new Vector3(0, 0, 5); }
+
 		float yOffset = UnityEngine.Random.Range(0.0000f, .0150f);
-		wallcover.transform.position = new Vector3(gameObject.transform.position.x, 31f + yOffset, gameObject.transform.position.z) + offset;
+		wallcover.transform.position = new Vector3((float)(x * 20), 31f + yOffset, (float)(y * -20 + -9)) + offset;
 		wallcover.transform.localScale = new Vector3(20, 20, 1);
 		wallcover.transform.localRotation = Quaternion.Euler(90, 0, 0);
 		if (wallDir == 'P') { wallcover.transform.localScale = new Vector3(20, 10, 1); }
@@ -2085,7 +2069,7 @@ namespace MagnificusMod
 		{
 		    GameObject gameObject2 = GameObject.Instantiate(gameObject);
 		    gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
-		    gameObject2.transform.parent = GameObject.Find(parent).transform;
+		    gameObject2.transform.parent = parent;
 		    gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
 		    gameObject2.transform.position = gameObject.transform.position + new Vector3(0, 0, -20);
 		    gameObject2.transform.rotation = Quaternion.Euler(0, 0, 0);
@@ -2094,7 +2078,7 @@ namespace MagnificusMod
 		{
 		    GameObject gameObject2 = GameObject.Instantiate(gameObject);
 		    gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
-		    gameObject2.transform.parent = GameObject.Find(parent).transform;
+		    gameObject2.transform.parent = parent;
 		    gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
 		    gameObject2.transform.position = gameObject.transform.position + new Vector3(-20, 0, 0);
 		    gameObject2.transform.rotation = Quaternion.Euler(0, 90, 0);
@@ -2103,7 +2087,7 @@ namespace MagnificusMod
 		{
 		    GameObject gameObject2 = GameObject.Instantiate(gameObject);
 		    gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
-		    gameObject2.transform.parent = GameObject.Find(parent).transform;
+		    gameObject2.transform.parent = parent;
 		    gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
 		    gameObject2.transform.position = gameObject.transform.position + new Vector3(0, 0, 20);
 		    gameObject2.transform.rotation = Quaternion.Euler(0, 180, 0);
@@ -2112,7 +2096,7 @@ namespace MagnificusMod
 		{
 		    GameObject gameObject2 = GameObject.Instantiate(gameObject);
 		    gameObject2.name = "x" + x.ToString() + " y" + y.ToString();
-		    gameObject2.transform.parent = GameObject.Find(parent).transform;
+		    gameObject2.transform.parent = parent;
 		    gameObject2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
 		    gameObject2.transform.position = gameObject.transform.position + new Vector3(20, 0, 0);
 		    gameObject2.transform.rotation = Quaternion.Euler(0, 270, 0);
@@ -2125,7 +2109,7 @@ namespace MagnificusMod
 		    {
 			GameObject cover2 = GameObject.Instantiate(wallcover);
 			cover2.name = "x" + x.ToString() + " y" + y.ToString() + " cover2";
-			cover2.transform.parent = GameObject.Find(parent).transform;
+			cover2.transform.parent = parent;
 			cover2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
 			yOffset = UnityEngine.Random.Range(0, 10);
 			yOffset /= 100;
@@ -2198,7 +2182,7 @@ namespace MagnificusMod
                 {
                     if (map[y][x][0] == 'W')
                     {
-			generateWall(map, x, y, map[y][x][1], map[y][x][2], "battleRoom");
+			generateWall(map, x, y, map[y][x][1], map[y][x][2], battleRoom.transform);
                     }
                 }
             }
@@ -2363,6 +2347,7 @@ namespace MagnificusMod
                 wall.transform.rotation = Quaternion.Euler(new Vector3(0, 0, 0));
                 wall.transform.position = new Vector3(-1000, -1000, -1000);
 
+		WallTextures.SetupWallMaterials();
 
                 MagSave.GetSideDeck();
                 MagSave.getCleared();
@@ -2620,7 +2605,7 @@ namespace MagnificusMod
                     Tween.LocalRotation(GameObject.Find("Player").transform.Find("figure").transform, Quaternion.Euler(0, 0, 0), 0.15f, 0);
                     if (MagnificusMod.Generation.minimap && RunState.Run.regionTier > 0)
                     {
-                        GameObject playerIcon = GameObject.Find("playerMapNode");
+                        GameObject playerIcon = GameObject.Find("layerMapNode");
                         Tween.Rotation(playerIcon.transform.Find("Header").Find("IconSprite"), Quaternion.Euler(0, 0, 0), 0.25f, 0);
                     }
                 }
@@ -2813,11 +2798,14 @@ namespace MagnificusMod
             playerIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
             playerIcon.transform.localScale = new Vector3(1, 1, 1);
 
-	    if (nodeAmt > 15) { // Small Map
-		mapParent.transform.position = new Vector3(0, 0, 1.201f);
-		mapParent.transform.localScale = new Vector3(0.925f, 0.925f, 1f);
-		playerIcon.transform.position = new Vector3(0, 0, 1.199f);
-	    }
+	    //if (nodeAmt > 15) { // Small Map
+	    //mapParent.transform.position = new Vector3(0, 0, 1.201f);
+	    //mapParent.transform.localScale = new Vector3(0.935f, 0.935f, 1f);
+	    //playerIcon.transform.position = new Vector3(0, 0, 1.199f);
+	    //} else {
+		mapParent.transform.position = new Vector3(0, 0, 1.002f);
+		playerIcon.transform.position = new Vector3(0, 0, 1f);
+		//}
         }
 
 	public static void UpdateMiniMap(bool doAnimation = false) 
@@ -2850,7 +2838,7 @@ namespace MagnificusMod
 	    if (GameObject.Find(node_name) == null)  {
 		node = GameObject.Instantiate(mapNode);
 		node.transform.SetParent(GameObject.Find("MapParent").transform);
-		node.transform.position = new Vector3(0, 0, 1);
+		node.transform.position = GameObject.Find("MapParent").transform.position;
 		node.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(1.66f + xPos, -0.835f - yPos, 0);
 		node.name = node_name;
 	    } else {
@@ -3009,7 +2997,7 @@ namespace MagnificusMod
 			icon_sprite = "map_costchoice";
 		    else
 			icon_sprite = "map_cardchoice";
-		    SetUpMapIcon(node, mapIcon, "nodeIcon", icon_sprite, doAnimation);
+		    SetUpMapIcon(node, mapIcon, "nodeIcon", icon_sprite, doAnimation, true);
 		}
 	    }
 	    if (adjacency < 5)
@@ -3022,20 +3010,21 @@ namespace MagnificusMod
 	    }
 	}
 
-	private static void SetUpMapIcon(GameObject node, GameObject mapIcon, string icon_name, string sprite, bool doAnimation) {
+	private static void SetUpMapIcon(GameObject node, GameObject mapIcon, string icon_name, string sprite, bool doAnimation, bool big = false) {
 	    mapIcon = GameObject.Instantiate(GameObject.Find("MapParent").transform.Find("mapNodeBase").gameObject);
 	    mapIcon.name = icon_name;
 
 	    mapIcon.transform.SetParent(GameObject.Find("MapParent").transform);
-	    mapIcon.transform.position = new Vector3(0, 0, 1);
+	    mapIcon.transform.position = GameObject.Find("MapParent").transform.position;
 	    mapIcon.transform.localScale = new Vector3(1, 1, 1);
-	    mapIcon.transform.Find("Header").Find("IconSprite").localScale = doAnimation ? new Vector3(0, 0, 0.1f) : new Vector3(0.0215f, 0.0215f, 0.1f);
+	    Vector3 tarScale = !big ? new Vector3(0.0215f, 0.0215f, 0.1f) : new Vector3(0.05f, 0.05f, 0.1f);
+	    mapIcon.transform.Find("Header").Find("IconSprite").localScale = doAnimation ? new Vector3(0, 0, 0.1f) : tarScale;
 	    mapIcon.transform.Find("Header").Find("IconSprite").localPosition = node.transform.Find("Header").Find("IconSprite").localPosition;
 
 	    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite(sprite + ".png");
 	    mapIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
 	    if (doAnimation)
-		Tween.LocalScale(mapIcon.transform.Find("Header").Find("IconSprite"), new Vector3(0.0215f, 0.0215f, 0.1f), 0.5f, 1f, Tween.EaseIn);
+		Tween.LocalScale(mapIcon.transform.Find("Header").Find("IconSprite"), tarScale, 0.5f, 1f, Tween.EaseIn);
 	}
 
         //coroutines
@@ -3267,8 +3256,7 @@ namespace MagnificusMod
             GameObject.Find("Player").GetComponentInChildren<ViewManager>().SwitchToView(View.WizardBattleUnits, true, false);
             NavigationZone3D currentZone2 = GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone;
             string name2 = currentZone2.name;
-            bool flag120 = GameObject.Find(name2).transform.Find("nodeIcon") != null;
-            if (flag120)
+            if (GameObject.Find(name2).transform.Find("nodeIcon") != null)
             {
                 nodes.Remove(GameObject.Find(name2).transform.Find("nodeIcon").gameObject);
                 GameObject.Destroy(GameObject.Find(name2).transform.Find("nodeIcon").gameObject);
@@ -4248,7 +4236,7 @@ namespace MagnificusMod
 		    battleRoomLight.transform.parent = GameObject.Find("battleRoom").transform;
 		    battleRoomLight.transform.localPosition = new Vector3(60f, 50f, -80f);
                     battleRoomLight.GetComponent<Light>().intensity = 1f;
-                    battleRoomLight.GetComponent<Light>().range = 125;
+                    battleRoomLight.GetComponent<Light>().range = 255;
                     GameObject.Find("battleRoom").SetActive(false);
 
                     GameObject.Find("deckLight").transform.parent.localPosition = new Vector3(0f, 14f, 5);
@@ -4378,7 +4366,8 @@ namespace MagnificusMod
 		    GameObject battleRoomLantern = GameObject.Instantiate(lantern);
 		    battleRoomLantern.transform.parent = GameObject.Find("battleRoom").transform;
 		    battleRoomLantern.transform.localPosition = new Vector3(60f, 22, -75);
-                    battleRoomLantern.transform.Find("Light").gameObject.GetComponent<Light>().intensity = 1.5f;
+                    battleRoomLantern.transform.Find("Light").gameObject.GetComponent<Light>().intensity = 2f;
+                    battleRoomLantern.transform.Find("Light").gameObject.GetComponent<Light>().range = 285f;
                     GameObject.Find("battleRoom").SetActive(false);
 
                     GameObject.Find("Directional Light").GetComponent<Light>().intensity = 0f;
@@ -5171,6 +5160,12 @@ namespace MagnificusMod
                 GameObject.Find("Pixel Camera").transform.localRotation = Quaternion.Euler(Vector3.zero);
             }
 
+            if (location != "finale" && location != "tower" && location != "depths")
+            {
+                minimap = true;
+                CreateMiniMap(false, true);
+            }
+
             if (levelTitle != "~ ~") yield return fadeText(levelTitle);
             else yield return new WaitForSeconds(2.5f);
 
@@ -5178,12 +5173,8 @@ namespace MagnificusMod
             {
                 GameObject.Find("Player").transform.Find("PixelCameraParent").transform.localPosition = new Vector3(0, 7, -6.86f);
             }
-            if (location != "finale" && location != "tower" && location != "depths")
-            {
-                minimap = true;
-                CreateMiniMap(false, true);
-                SaveManager.SaveToFile();
-            }
+	    minimap = true;
+	    SaveManager.SaveToFile();
             yield break;
         }
 

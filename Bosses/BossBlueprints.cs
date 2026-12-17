@@ -581,20 +581,6 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-
-					}
-				});
-				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-				{
-					new EncounterBlueprintData.CardBlueprint
-					{
-
-					}
-				});
-				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-				{
-					new EncounterBlueprintData.CardBlueprint
-					{
 						card = CardLoader.GetCardByName("MoxRuby")
 					}
 				});
@@ -616,13 +602,6 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-
-					}
-				});
-				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-				{
-					new EncounterBlueprintData.CardBlueprint
-					{
 						card = CardLoader.GetCardByName("mag_scarecrow")
 					}
 				});
@@ -630,7 +609,7 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("OrangeMage")
+						card = CardLoader.GetCardByName("mag_rubymenace")
 					}
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
@@ -658,28 +637,13 @@ namespace MagnificusMod
 						card = CardLoader.GetCardByName("OrangeMage")
 					}
 				});
-				for (int i = 8; i < 100; i++)
+				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
 				{
-					if (i % 2 == 0)
-					{
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-						{
-							new EncounterBlueprintData.CardBlueprint
-							{
-								card = CardLoader.GetCardByName("mag_scarecrow")
-							}
-						});
-					} else
-                    {
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-						{
-							new EncounterBlueprintData.CardBlueprint
-							{
-								
-							}
-						});
-					}
-				}
+				    new EncounterBlueprintData.CardBlueprint
+				    {
+					card = CardLoader.GetCardByName("MageKnight")
+				    }
+				});
 			}
 		}
 
@@ -768,31 +732,12 @@ namespace MagnificusMod
 					new EncounterBlueprintData.CardBlueprint
 					{
 						card = CardLoader.GetCardByName("MageKnight")
-					}
+					},
+					new EncounterBlueprintData.CardBlueprint
+					{
+						card = CardLoader.GetCardByName("MoxRuby")
+					},
 				});
-				for (int i = 8; i < 100; i++)
-				{
-					if (i % 2 == 0)
-					{
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-					{
-						new EncounterBlueprintData.CardBlueprint
-						{
-
-						}
-					});
-					}
-					else
-					{
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-						{
-							new EncounterBlueprintData.CardBlueprint
-							{
-								card = CardLoader.GetCardByName("mag_scarecrow")
-							}
-						});
-					}
-				}
 			}
 		}
 
@@ -835,18 +780,7 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("MoxRuby")
-					}
-				});
-				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-				{
-					new EncounterBlueprintData.CardBlueprint
-					{
-						card = CardLoader.GetCardByName("OrangeMage")
-					},
-					new EncounterBlueprintData.CardBlueprint
-					{
-						card = CardLoader.GetCardByName("mag_atkspell")
+						card = CardLoader.GetCardByName("mag_tarflamespell")
 					}
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
@@ -861,7 +795,7 @@ namespace MagnificusMod
 					},
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("mag_scarecrow")
+						card = CardLoader.GetCardByName("mag_BOSStrapspear")
 					}
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
@@ -875,18 +809,24 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("OrangeMage")
-					}
-				});
-				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-				{
-					new EncounterBlueprintData.CardBlueprint
-					{
-						card = CardLoader.GetCardByName("mag_frostspell")
+						card = CardLoader.GetCardByName("RubyGolem")
 					},
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("mag_flamespell")
+						card = CardLoader.GetCardByName("mag_atkspell")
+					}
+				});
+				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
+				{
+					new EncounterBlueprintData.CardBlueprint
+					{
+					},
+				});
+				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
+				{
+					new EncounterBlueprintData.CardBlueprint
+					{
+						card = CardLoader.GetCardByName("mag_BOSStrapspear")
 					}
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
@@ -908,33 +848,9 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("OrangeMage")
+						card = CardLoader.GetCardByName("mag_rubymenace")
 					}
 				});
-				for (int i = 8; i < 100; i++)
-				{
-
-					if (i % 2 == 0)
-					{
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-						{
-							new EncounterBlueprintData.CardBlueprint
-							{
-								card = CardLoader.GetCardByName("mag_scarecrow")
-							}
-						});
-					}
-					else
-					{
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-						{
-							new EncounterBlueprintData.CardBlueprint
-							{
-
-							}
-						});
-					}
-				}
 			}
 		}
 
@@ -1025,29 +941,6 @@ namespace MagnificusMod
 						card = CardLoader.GetCardByName("OrangeMage")
 					}
 				});
-				for (int i = 8; i < 100; i++)
-				{
-					if (i % 2 == 0)
-					{
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-					{
-						new EncounterBlueprintData.CardBlueprint
-						{
-
-						}
-					});
-					}
-					else
-					{
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-						{
-							new EncounterBlueprintData.CardBlueprint
-							{
-								card = CardLoader.GetCardByName("mag_scarecrow")
-							}
-						});
-					}
-				}
 			}
 		}
 
@@ -1178,25 +1071,6 @@ namespace MagnificusMod
 						card = CardLoader.GetCardByName("FlyingMage")
 					}
 				});
-				for (int i = 8; i < 100; i++)
-				{
-					if (i % 2 == 0)
-					{
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-					{
-						new EncounterBlueprintData.CardBlueprint
-						{
-							card = CardLoader.GetCardByName("mag_BOSSstimmage")
-						}
-					});
-					} else
-                    {
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-					{
-						new EncounterBlueprintData.CardBlueprint()
-					});
-					}
-				}
 			}
 		}
 
@@ -1288,16 +1162,6 @@ namespace MagnificusMod
 						card = CardLoader.GetCardByName("FlyingMage")
 					}
 				});
-				for (int i = 8; i < 100; i++)
-				{
-					this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-					{
-						new EncounterBlueprintData.CardBlueprint
-						{
-							card = CardLoader.GetCardByName("FlyingMage")
-						}
-					});
-				}
 			}
 		}
 
@@ -1727,28 +1591,6 @@ namespace MagnificusMod
 						card = CardLoader.GetCardByName("mag_bleenehound")
 					}
 				});
-				for (int i = 8; i < 100; i++)
-				{
-					if (i % 2 == 0)
-					{
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-					{
-						new EncounterBlueprintData.CardBlueprint
-						{
-							card = CardLoader.GetCardByName("mag_skelejrsage")
-						}
-					});
-					} else
-                    {
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-					{
-						new EncounterBlueprintData.CardBlueprint
-						{
-							
-						}
-					});
-					}
-				}
 			}
 		}
 
@@ -1929,19 +1771,6 @@ namespace MagnificusMod
 						card = CardLoader.GetCardByName("GreenMage")
 					}
 				});
-				for (int i = 8; i < 100; i++)
-				{
-					if (i % 2 == 0)
-					{
-						this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-						{
-							new EncounterBlueprintData.CardBlueprint
-							{
-								card = CardLoader.GetCardByName("JuniorSage")
-							}
-						});
-					}
-				}
 			}
 		}
 

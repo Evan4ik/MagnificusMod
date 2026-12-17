@@ -64,7 +64,7 @@ namespace MagnificusMod
         public static List<List<string>> b2 = new List<List<string>>
             {
              new List<string> { "W5C", "W5N", "W5J","W5D","W5J","W5N","W5C" },
-            new List<string> { "W5E",  "PK",   "SWR",  "SWR",  "SWR",  "PK", "W5W" },
+            new List<string> { "W5E",  "PK",   "SWR",  "-",  "SWR",  "PK", "W5W" },
             new List<string> { "W5K",  "-",   "PK",  "-",  "PK",  "-", "W5K" },
             new List<string> { "W5d",  "-",   "SWR", "B2","SWR",  "-", "W5d" },
             new List<string> { "W5H",  "-",   "SWR",  "-",  "SWR",  "-", "W5K" },

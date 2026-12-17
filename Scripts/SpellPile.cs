@@ -22,7 +22,7 @@ namespace MagnificusMod
 
 		public virtual IEnumerator initialize(Vector3 pos, float time = 3.3f, bool dosine = true)
 		{
-			if (initializing) { yield break; }
+			if (initializing || this.gameObject == null) { yield break; }
 			initializing = true;
 			this.gameObject.GetComponent<SineWaveMovement>().enabled = false;
 			this.transform.localPosition = pos + new Vector3(0, 15f, 0);

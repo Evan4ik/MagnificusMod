@@ -122,17 +122,6 @@ namespace MagnificusMod
                 yield break;
             }
 
-            public static string GetGameObjectPath(GameObject obj)
-            {
-                string text = "/" + obj.name;
-                while (obj.transform.parent != null)
-                {
-                    obj = obj.transform.parent.gameObject;
-                    text = "/" + obj.name + text;
-                }
-                return text;
-            }
-
             public override void SetSceneEffectsShown(bool showEffects)
             {
 
@@ -309,21 +298,43 @@ namespace MagnificusMod
                 GameObject.Find("GameTable").transform.Find("Espeara").gameObject.GetComponent<SineWaveRotation>().xMagnitude = -2f;
                 GameObject.Find("GameTable").transform.Find("Espeara").gameObject.GetComponent<SineWaveRotation>().speed = 1;
                 base.StartCoroutine(paintTheFloor());
+
+		GameObject obj = CreateBattleBg();
+
+		obj.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("pikebattleaura.png");
+		obj.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(7, 7);
+		obj.GetComponent<MeshRenderer>().material.color = new Color(1f, 1f, 1f, 0.5f);
+		obj.gameObject.AddComponent<UVScroller>();
+		obj.GetComponent<UVScroller>().XscrollSpeed = 0.0025f;
+		obj.GetComponent<UVScroller>().YscrollSpeed = 0.0005f;
+
+		Tween.LocalScale(obj.transform, new Vector3(215, 200, 200), 8.5f, 1.5f, Tween.EaseOut);
                 yield return new WaitForSeconds(0.75f);
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
                 yield break;
             }
 
-            public static string GetGameObjectPath(GameObject obj)
-            {
-                string text = "/" + obj.name;
-                while (obj.transform.parent != null)
-                {
-                    obj = obj.transform.parent.gameObject;
-                    text = "/" + obj.name + text;
-                }
-                return text;
-            }
+	    public static GameObject CreateBattleBg(string name = "battlebg") {
+		GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+		obj.transform.parent = GameObject.Find("GameTable").transform;
+		obj.name = name;
+		obj.transform.localPosition = new Vector3(0f, 0f, 50);
+		obj.transform.localScale = Vector3.one * 1500;
+		MeshFilter meshCollider = obj.GetComponent<MeshFilter>();
+
+		var mesh = meshCollider.mesh;
+		mesh.triangles = mesh.triangles.Reverse().ToArray();
+		mesh.normals = mesh.normals.Select(n => -n).ToArray();
+
+		obj.GetComponent<MeshRenderer>().material.SetFloat("_Mode", 3f);
+		obj.GetComponent<MeshRenderer>().material.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+		obj.GetComponent<MeshRenderer>().material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+		obj.GetComponent<MeshRenderer>().material.SetInt("_ZWrite", 0);
+		obj.GetComponent<MeshRenderer>().material.DisableKeyword("_ALPHATEST_ON");
+		obj.GetComponent<MeshRenderer>().material.EnableKeyword("_ALPHABLEND_ON");
+		obj.GetComponent<MeshRenderer>().material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+		return obj;
+	    }
 
             public override void SetSceneEffectsShown(bool showEffects)
             {
@@ -377,6 +388,25 @@ namespace MagnificusMod
 
             public IEnumerator NewPhaseSequence()
             {
+		CustomTextDisplayerStuff.switchToSpeakerStyle(1);
+		GameObject battlebg = GameObject.Find("battlebg");
+		Tween.Color(battlebg.GetComponent<MeshRenderer>().material, new Color(1f, 1f, 1f, 0.75f), 2.0f, 1f, Tween.EaseIn);
+		battlebg.GetComponent<UVScroller>().XscrollSpeed = 0.0085f;
+		Tween.LocalScale(battlebg.transform, new Vector3(155, 200, 155), 2.5f, 0.5f, Tween.EaseOut);
+
+                Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
+		yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Haha.. Alright. Let's heat things up then.", 1.5f, 0.4f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+
+		GameObject obj = CreateBattleBg("lavabg");
+
+		obj.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.lavafloor;
+		obj.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(10, 10);
+		obj.GetComponent<MeshRenderer>().material.color = new Color(1f, 1f, 1f, 0.5f);
+		obj.gameObject.AddComponent<UVScroller>();
+		obj.GetComponent<UVScroller>().XscrollSpeed = 0.0055f;
+
+		Tween.LocalScale(obj.transform, new Vector3(215, 200, 200), 8.5f, 2.5f, Tween.EaseOut);
+
                 Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, true);
                 base.TurnPlan.Clear();
                 List<CardSlot> freeSlots = Singleton<BoardManager>.Instance.OpponentSlotsCopy.FindAll((CardSlot x) => x.Card == null);
@@ -394,13 +424,19 @@ namespace MagnificusMod
                         }
                     }
                     Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, true);
-                    CustomTextDisplayerStuff.switchToSpeakerStyle(1);
                     yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("These enchanted spears won't just damage your cards..", 1.5f, 0.4f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                     yield return new WaitForSeconds(0.5f);
-                    CustomTextDisplayerStuff.switchToSpeakerStyle(0);
                     Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
                 }
+		CustomTextDisplayerStuff.switchToSpeakerStyle(0);
                 yield break;
+            }
+
+            public override IEnumerator OutroSequence(bool wasDefeated)
+            {
+		Tween.Color(GameObject.Find("battlebg").GetComponent<MeshRenderer>().material, new Color(1f, 1f, 1f, 0f), 5.0f, 0f, Tween.EaseIn);
+		Tween.Color(GameObject.Find("lavabg").GetComponent<MeshRenderer>().material, new Color(1f, 1f, 1f, 0f), 5.0f, 0f, Tween.EaseIn);
+                yield return base.OutroSequence(wasDefeated);
             }
 
             public bool triggeredEnchantedSpear = false;
@@ -453,17 +489,6 @@ namespace MagnificusMod
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
                 yield return new WaitForSeconds(0.15f);
                 yield break;
-            }
-
-            public static string GetGameObjectPath(GameObject obj)
-            {
-                string text = "/" + obj.name;
-                while (obj.transform.parent != null)
-                {
-                    obj = obj.transform.parent.gameObject;
-                    text = "/" + obj.name + text;
-                }
-                return text;
             }
 
             public override void SetSceneEffectsShown(bool showEffects)
@@ -643,17 +668,6 @@ namespace MagnificusMod
                     yield return base.LifeLostSequence();
                 }
                 yield break;
-            }
-
-            public static string GetGameObjectPath(GameObject obj)
-            {
-                string text = "/" + obj.name;
-                while (obj.transform.parent != null)
-                {
-                    obj = obj.transform.parent.gameObject;
-                    text = "/" + obj.name + text;
-                }
-                return text;
             }
 
             public override void SetSceneEffectsShown(bool showEffects)
@@ -1096,17 +1110,6 @@ namespace MagnificusMod
                 yield break;
             }
 
-            public static string GetGameObjectPath(GameObject obj)
-            {
-                string text = "/" + obj.name;
-                while (obj.transform.parent != null)
-                {
-                    obj = obj.transform.parent.gameObject;
-                    text = "/" + obj.name + text;
-                }
-                return text;
-            }
-
             public override void SetSceneEffectsShown(bool showEffects)
             {
 
@@ -1240,17 +1243,6 @@ namespace MagnificusMod
                 bossPainting.GetComponent<SineWaveMovement>().enabled = true;
                 yield return new WaitForSeconds(0.15f);
                 yield break;
-            }
-
-            public static string GetGameObjectPath(GameObject obj)
-            {
-                string text = "/" + obj.name;
-                while (obj.transform.parent != null)
-                {
-                    obj = obj.transform.parent.gameObject;
-                    text = "/" + obj.name + text;
-                }
-                return text;
             }
 
             public override void SetSceneEffectsShown(bool showEffects)
@@ -1459,17 +1451,6 @@ namespace MagnificusMod
                 yield break;
             }
 
-            public static string GetGameObjectPath(GameObject obj)
-            {
-                string text = "/" + obj.name;
-                while (obj.transform.parent != null)
-                {
-                    obj = obj.transform.parent.gameObject;
-                    text = "/" + obj.name + text;
-                }
-                return text;
-            }
-
             public override void SetSceneEffectsShown(bool showEffects)
             {
 
@@ -1676,17 +1657,6 @@ namespace MagnificusMod
                     yield return base.LifeLostSequence();
                 }
                 yield break;
-            }
-
-            public static string GetGameObjectPath(GameObject obj)
-            {
-                string text = "/" + obj.name;
-                while (obj.transform.parent != null)
-                {
-                    obj = obj.transform.parent.gameObject;
-                    text = "/" + obj.name + text;
-                }
-                return text;
             }
 
             public override void SetSceneEffectsShown(bool showEffects)

@@ -100,6 +100,7 @@ namespace MagnificusMod
             Sigils.SelectMox();
             Sigils.GemReckoning();
             Sigils.ScholarSigil();
+	    Sigils.MixMoxAbility();
             Sigils.DrawWisp();
             Sigils.FrostyAbility();
 
@@ -282,6 +283,7 @@ namespace MagnificusMod
 	    // Rare Cards
 
             Cards.AddChaosMage();
+	    Cards.AddMoxMixer();
             Cards.AddGemifyMage();
             Cards.AddMoxMage();
             Cards.AddPheonix();

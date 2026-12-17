@@ -24,6 +24,9 @@ namespace MagnificusMod
         public static Sprite minimapNode;
         public static List<Sprite> gridTiles = new List<Sprite>();
         public static List<Texture2D> cardBackTextures = new List<Texture2D>();
+
+	public static Material[] WallMaterials = new Material[8];
+
         public static void getImages()
         {
             none = Tools.getImage("blank.png");
@@ -55,5 +58,70 @@ namespace MagnificusMod
             cardBackTextures.Add(Tools.getImage("model_rare.png"));
             cardBackTextures.Add(Tools.getImage("model_terrain.png"));
         }
+
+	public static void SetupWallMaterials() {
+	    MeshRenderer brickGround = GameObject.Find("wall").transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>();
+
+	    // 0
+	    Material noneMaterial = new Material(brickGround.material);
+	    noneMaterial.enableInstancing = true;
+	    noneMaterial.color = new Color(0f, 0f, 0f, 1);
+	    noneMaterial.mainTexture = WallTextures.none;
+	    noneMaterial.shaderKeywords = new string[0];
+	    WallMaterials[0] = noneMaterial;
+
+	    // 1
+	    Material defaultWall = new Material(brickGround.material);
+	    defaultWall.enableInstancing = true;
+	    defaultWall.color = new Color(1, 0.6866f, 0.1936f, 1);
+	    WallMaterials[1] = defaultWall;
+
+	    // 2
+	    Material shopWall = new Material(brickGround.material);
+	    shopWall.enableInstancing = true;
+	    shopWall.color = new Color(1f, 0.7487f, 0.1241f, 1);
+	    WallMaterials[2] = shopWall;
+
+	    // 3
+	    Material dungeonWall = new Material(brickGround.material);
+	    dungeonWall.enableInstancing = true;
+	    dungeonWall.color = new Color(0.3f, 0.3f, 0.3f, 1);
+	    dungeonWall.mainTexture = WallTextures.dungeon;
+	    dungeonWall.SetTexture("_BumpMap", WallTextures.dungeonNormal);
+	    WallMaterials[3] = dungeonWall;
+
+	    // 4
+	    Material libraryWall = new Material(brickGround.material);
+	    libraryWall.enableInstancing = true;
+	    libraryWall.color = new Color(1f, 1f, 1f, 1);
+	    libraryWall.mainTexture = WallTextures.bookShelf;
+	    libraryWall.shaderKeywords = new string[0];
+	    WallMaterials[4] = libraryWall;
+
+	    // 5
+	    Material gooMaterial = new Material(brickGround.material);
+	    gooMaterial.enableInstancing = true;
+	    gooMaterial.color = new Color(0.51f, 1f, 0.51f, 1);
+	    gooMaterial.mainTexture = WallTextures.goo;
+	    gooMaterial.SetTexture("_BumpMap", WallTextures.gooNormal);
+	    WallMaterials[5] = gooMaterial;
+
+	    // 6
+	    Material lavaMaterial = new Material(brickGround.material);
+	    lavaMaterial.enableInstancing = true;
+	    lavaMaterial.mainTexture = WallTextures.lava;
+	    lavaMaterial.SetTexture("_BumpMap", WallTextures.lavaNormal);
+	    lavaMaterial.mainTextureOffset = new Vector2(0, 0);
+	    WallMaterials[6] = lavaMaterial;
+
+	    // 7
+	    Material lavaFloorMaterial = new Material(brickGround.material);
+	    lavaFloorMaterial.enableInstancing = true;
+	    lavaFloorMaterial.mainTexture = WallTextures.lavafloor;
+	    lavaFloorMaterial.mainTextureOffset = new Vector2(0, 0);
+	    lavaFloorMaterial.mainTextureScale = new Vector2(1, 1);
+	    lavaFloorMaterial.shaderKeywords = new string[0];
+	    WallMaterials[7] = lavaFloorMaterial;
+	}
     }
 }

@@ -357,7 +357,7 @@ namespace MagnificusMod
 					rand = Random.RandomRangeInt(0, 100);
 					if (rand <= 33)
 					{
-					    yield return Singleton<TextDisplayer>.Instance.ShowMessage("Ahh.. I see you've defeated my [c:g2]Pike Mage[c:]..");
+					    yield return Singleton<TextDisplayer>.Instance.ShowMessage("Ahh.. I see you've defeated my [c:g2]Pike Mage[c:].. Impressive.");
 					}
 					else if (rand <= 66)
 					{
@@ -456,7 +456,7 @@ namespace MagnificusMod
 					rand = Random.RandomRangeInt(0, 100);
 					if (rand <= 33)
 					{
-					    yield return Singleton<TextDisplayer>.Instance.ShowMessage("Well challenger.. Now that you have defeated the [c:g3]Lonely Mage[c:]. You may now face me.");
+					    yield return Singleton<TextDisplayer>.Instance.ShowMessage("Now that you have defeated the [c:g3]Lonely Mage[c:]. You may now face me.");
 					}
 					else if (rand <= 66)
 					{

@@ -38,8 +38,11 @@ namespace MagnificusMod
 
 			public static IEnumerator Postfix(IEnumerator enumerator, WizardBattlePortraitSlot __state, PlayableCard otherCard)
 			{
-			    if (otherCard.Dead)
+			    if (otherCard.Dead) {
+				if (!otherCard.slot.IsPlayerSlot && otherCard.OriginatedFromQueue)
+				    __state.queueCardParent.gameObject.SetActive(false);
 				yield break;
+			    }
 			    if (otherCard.HasTrait(Trait.EatsWarrens) && otherCard.Info.GetExtendedPropertyAsBool("PhysicalSpell") == null)
 			    {
 				AudioController.Instance.PlaySound3D("card_death", MixerGroup.TableObjectsSFX, otherCard.transform.position, 0.5f, 0f, new AudioParams.Pitch(AudioParams.Pitch.Variation.Small), null, new AudioParams.Randomization(noRepeating: false)).spatialBlend = 0.05f;
@@ -657,20 +660,21 @@ namespace MagnificusMod
 								GameObject portraitSlots = GameObject.Find("OpponentSlots");
 								int dex = opposingSlot.Index;
 								Vector3 originPos = portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").position;
+								Vector3 originScale = portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").localScale;
 								Vector3 upPos = new Vector3(originPos.x, originPos.y, originPos.z);
 								upPos.y += 1f;
 								Tween.Position(portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame"), upPos, 0.3f, 0f, Tween.EaseOut);
 								GameObject quad = portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").gameObject.GetComponentInChildren<CanvasRenderStatsLayer>().gameObject.transform.Find("Quad").gameObject;
 								quad.gameObject.SetActive(true);
 								quad.GetComponent<MeshRenderer>().material.color = new Color(0.9333f, 0.9569f, 0.7765f, 0);
-								for (int i = 0; i < 30; i++)
-								{
-									float modify = i / 30;
-									quad.GetComponent<MeshRenderer>().material.color = new Color(0.9333f, 0.9569f, 0.7765f, modify);
-									yield return new WaitForSeconds(0.01f);
-								}
+
+								Tween.LocalScale(portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame"), Vector3.one * 0.75f, 0.2f, 0.1f, Tween.EaseOut);
+								Tween.Color(quad.GetComponent<MeshRenderer>().material, new Color(0.9333f, 0.9569f, 0.7765f, 1f), 0.3f, 0, Tween.EaseIn);
+								yield return new WaitForSeconds(0.35f);
+
 								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").gameObject.SetActive(false);
-								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").position = originPos;
+								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").gameObject.SetActive(false);
+								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").localScale = originScale;
 
 							}
 						}
@@ -972,6 +976,51 @@ namespace MagnificusMod
 			    tar_rot.z = 0;
 			    Tween.LocalRotation(model.transform, rot, tar_rot, 0.125f, 0.25f, Tween.EaseWobble);
 			    model.transform.localRotation = Quaternion.Euler(tar_rot);
+			}
+		}
+
+		[HarmonyPatch(typeof(CardAnimationController), "PlayTransformAnimation")]
+		public class TransformAnim
+		{
+			public static void Postfix(ref CardAnimationController __instance)
+			{
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus")
+				return;
+			    __instance.PlayableCard.SetCardback(Tools.getImage("magcardback.png"));
+			    __instance.Anim.SetTrigger("flip");
+			    if (__instance.PlayableCard.Slot == null)
+				return;
+
+			    int dex = __instance.PlayableCard.Slot.Index;
+			    string slotName = __instance.PlayableCard.OpponentCard ? "OpponentSlots" : "PlayerSlots";
+			    if (GameObject.Find(slotName).transform.GetChild(dex).childCount <= 5)
+				return;
+			    
+			    GameObject model = GameObject.Find(slotName).transform.GetChild(dex).GetChild(5).gameObject;
+			    for (int i = 5; i < model.transform.parent.childCount; i++)
+			    {
+				if (model.transform.parent.GetChild(i).gameObject.GetComponent<Card>() != null)
+				{
+				    model = model.transform.parent.GetChild(i).gameObject;
+
+				}
+			    }
+			    Vector3 rot = model.transform.localRotation.eulerAngles;
+			    Vector3 tar_rot = rot;
+			    tar_rot.z = 10;
+			    Tween.LocalRotation(model.transform, rot, tar_rot, 0.125f, 0f, Tween.EaseWobble);
+			    rot.z = -10;
+			    Tween.LocalRotation(model.transform, tar_rot, rot, 0.125f, 0.125f, Tween.EaseWobble);
+			    tar_rot.z = 0;
+			    Tween.LocalRotation(model.transform, rot, tar_rot, 0.125f, 0.25f, Tween.EaseWobble);
+			    model.transform.localRotation = Quaternion.Euler(tar_rot);
+
+			    GameObject quad = model.GetComponentInChildren<CanvasRenderStatsLayer>().gameObject.transform.Find("Quad").gameObject;
+			    quad.gameObject.SetActive(true);
+			    quad.GetComponent<MeshRenderer>().material.color = new Color(0.9333f, 0.9569f, 0.7765f, 0);
+			    Tween.Color(quad.GetComponent<MeshRenderer>().material, new Color(0.9333f, 0.9569f, 0.7765f, 1f), 0.08f, 0, Tween.EaseIn);
+			    Tween.Color(quad.GetComponent<MeshRenderer>().material, new Color(0.9333f, 0.9569f, 0.7765f, 0f), 0.525f, 0.1f, Tween.EaseOut);
+			    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Generation.WaitThenDisable(quad, 0.4f));
 			}
 		}
 

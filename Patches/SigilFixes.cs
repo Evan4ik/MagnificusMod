@@ -122,7 +122,7 @@ namespace MagnificusMod
 		{
 		    public static void Postfix(ref PlayableCard __instance, ref int __result)
 		    {
-			if (__instance.OnBoard && !__instance.Info.HasTrait(Trait.Gem) && __instance.Info.Attack == 0) {
+			if (__instance.OnBoard && !__instance.Info.HasTrait(Trait.Gem) && __instance.Info.Attack == 0 && __instance.Info.specialStatIcon == SpecialStatIcon.None) {
 			    foreach (CardSlot slot in Singleton<BoardManager>.Instance.GetSlots(!__instance.OpponentCard))
 			    {
 				if (slot.Card != null && slot.Card.HasAbility(SigilCode.Animator.ability))

@@ -480,6 +480,17 @@ namespace MagnificusMod
             SigilCode.DrawBook.ability = newAbility.ability;
         }
 
+        public static void MixMoxAbility()
+        {
+	    // TODO @Artwork Mix Moxes Ability
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Mixing", "When a card bearing this sigil is played, all gem cards on the owner's side of the board will turn into mixes of a same color.", typeof(SigilCode.MixMox), Tools.getImage("bones_stat_icon.png"))
+                .SetDefaultPart1Ability()
+                .SetIcon(Tools.getImage("bones_stat_icon.png"));
+            newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
+            newAbility.powerLevel = 4;
+            SigilCode.MixMox.ability = newAbility.ability;
+        }
+
         public static void MidasTouch()
         {
             AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Midas' Touch", "When a card bearing this sigil attacks another card, the attacked card will lose all of it's attack and turn to gold.", typeof(SigilCode.MidasTouchA), Tools.getImage("midas touch.png"))
@@ -492,7 +503,7 @@ namespace MagnificusMod
 
         public static void Gemification()
         {
-            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Gemification", "For every <color=#90ee90>Green Gem</color> on the board, gain +2 Health. For every <color=#FFD700>Orange Gem</color> on the board, gain +1 Attack. For every <color=#0000FF>Blue Gem</color> on the board, reduce this card's cost by one gem.", typeof(SigilCode.Gemification), Tools.getImage("gemify.png"))
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Gemification", "For every Green Gem on the board, gain +2 Health. For every Orange Gem on the board, gain +1 Attack. For every Blue Gem on the board, reduce this card's cost by one gem.", typeof(SigilCode.Gemification), Tools.getImage("gemify.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("gemify.png"));
             newAbility.powerLevel = 5;

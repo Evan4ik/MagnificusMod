@@ -886,7 +886,7 @@ namespace MagnificusMod
             {
                 get
                 {
-                    return Ability.SkeletonStrafe;
+                    return MoxStrafe.ability;
                 }
             }
 
@@ -1619,6 +1619,60 @@ namespace MagnificusMod
             public static Ability ability;
         }
 
+        public class MixMox : AbilityBehaviour
+        {
+            public override Ability Ability
+            {
+                get
+                {
+                    return MixMox.ability;
+                }
+            }
+
+            public override bool RespondsToResolveOnBoard()
+            {
+                return true;
+            }
+
+            public override IEnumerator OnResolveOnBoard()
+            {
+                yield return base.PreSuccessfulTriggerSequence();
+		List<CardSlot> boardSide = base.Card.slot.IsPlayerSlot ? Singleton<BoardManager>.Instance.PlayerSlotsCopy : Singleton<BoardManager>.Instance.OpponentSlotsCopy;
+                List<CardSlot> list = boardSide.FindAll((CardSlot x) => x.Card != null && (x.Card.Info.name == "MoxEmerald" || x.Card.Info.name == "MoxSapphire" || x.Card.Info.name == "MoxRuby"));
+		List<Ability> gemAbilities = new List<Ability> { Ability.GainGemGreen, Ability.GainGemOrange, Ability.GainGemBlue };
+		int seed = GetRandomSeed();
+                foreach (CardSlot slot in list)
+                {
+                    if (slot.Card == null)
+			continue;
+
+		    CardModificationInfo mixMod = new CardModificationInfo();
+		    Ability mixGem = gemAbilities[SeededRandom.Range(0, 3, seed)];
+		    seed += 35;
+		    mixMod.abilities.Add(mixGem);
+		    SaveManager.saveFile.randomSeed++;
+
+		    string nameReplacement = "";
+		    if ( (slot.Card.Info.HasAbility(Ability.GainGemGreen) || slot.Card.Info.HasAbility(Ability.GainGemOrange)) && (mixGem == Ability.GainGemOrange || mixGem == Ability.GainGemGreen)) { nameReplacement = "Goranj"; }
+		    if ( (slot.Card.Info.HasAbility(Ability.GainGemBlue) || slot.Card.Info.HasAbility(Ability.GainGemOrange)) && (mixGem == Ability.GainGemOrange || mixGem == Ability.GainGemBlue)) { nameReplacement = "Orlu"; }
+		    if ( (slot.Card.Info.HasAbility(Ability.GainGemGreen) || slot.Card.Info.HasAbility(Ability.GainGemBlue)) && (mixGem == Ability.GainGemBlue || mixGem == Ability.GainGemGreen)) { nameReplacement = "Bleene"; }
+
+		    if (nameReplacement == "")
+			nameReplacement = slot.Card.Info.DisplayedNameEnglish.Split(' ')[0];
+
+                    slot.Card.Anim.PlayTransformAnimation();
+		    slot.Card.RenderInfo.nameOverride = nameReplacement + " Mix";
+		    slot.Card.SwitchToPortrait(MagCurrentNode.getMixPortrait(nameReplacement));
+		    slot.Card.AddTemporaryMod(mixMod);
+                }
+		Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
+                yield return base.LearnAbility(0f);
+                yield break;
+            }
+
+            public static Ability ability;
+        }
+
         public class Multiplication : AbilityBehaviour
         {
             public override Ability Ability
@@ -1972,10 +2026,9 @@ namespace MagnificusMod
 
                         slot.Card.SetCardback(Tools.getImage("magcardback.png"));
 
-                        slot.Card.Anim.SetFaceDown(true);
                         CardInfo info = slot.Card.Info;
 
-                        switch (slot.Card.Info.abilities[0])
+                        switch (slot.Card.AllAbilities(true)[0])
                         {
                             case Ability.GainGemGreen:
                                 info = CardLoader.GetCardByName(cardNames[0]);
@@ -1989,9 +2042,9 @@ namespace MagnificusMod
                         }
 
 
+			slot.Card.Anim.PlayTransformAnimation();
+                        yield return new WaitForSeconds(0.15f);
                         slot.Card.SetInfo(info);
-                        yield return new WaitForSeconds(0.25f);
-                        slot.Card.Anim.SetFaceDown(false);
 
                         Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
                     }

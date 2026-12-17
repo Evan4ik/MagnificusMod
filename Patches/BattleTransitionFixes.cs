@@ -29,9 +29,11 @@ namespace MagnificusMod
         {
             public static bool Prefix(ref GameFlowManager __instance, ref GameState gameState)
             {
-                if (SceneLoader.ActiveSceneName == "finale_magnificus" && RunState.Run.regionTier == 2) { GameObject.Find("scenery").transform.Find("lanterns").position = new Vector3(0, 35, 0); }
-                if (SceneLoader.ActiveSceneName == "finale_magnificus" && RunState.Run.regionTier == 3) { GameObject.Find("GameTable").transform.Find("light").Find("floorLight").gameObject.SetActive(true); }
-                if (gameState == GameState.Map && SceneLoader.ActiveSceneName == "finale_magnificus")
+		if (SceneLoader.ActiveSceneName != "finale_magnificus")
+		    return true;
+                if (RunState.Run.regionTier == 2) { GameObject.Find("scenery").transform.Find("lanterns").position = new Vector3(0, 35, 0); }
+                if (RunState.Run.regionTier == 3) { GameObject.Find("GameTable").transform.Find("light").Find("floorLight").gameObject.SetActive(true); }
+                if (gameState == GameState.Map)
                 {
                     __instance.SceneSpecificTransitionTo(GameState.Map, false);
                     return false;
@@ -127,7 +129,6 @@ namespace MagnificusMod
                             GameObject.Find("scenery").transform.GetChild(i).gameObject.SetActive(true);
                         }
 
-
                         GameObject.Find("GameEnvironment").transform.Find("walls").gameObject.SetActive(true);
                         GameObject.Find("GameEnvironment").transform.Find("walls").position = new Vector3(GameObject.Find("walls").transform.position.x, -50.5f, GameObject.Find("walls").transform.position.z);
 			Tween.Position(GameObject.Find("GameEnvironment").transform.Find("battleRoom"), new Vector3(GameObject.Find("battleRoom").transform.position.x, 70.5f, GameObject.Find("battleRoom").transform.position.z), 0.75f, 0.2f);
@@ -143,6 +144,7 @@ namespace MagnificusMod
                     if (RunState.Run.regionTier == 2)
                     {
                         Singleton<FirstPersonController>.Instance.GetComponentInChildren<Camera>().farClipPlane = 325f - Generation.getClippingPlaneQualityAdjustment();
+			GameObject.Find("scenery").transform.Find("lanterns").gameObject.SetActive(true);
                         GameObject.Find("lanterns").transform.position = new Vector3(0, 0, 0);
                         GameObject.Find("GameTable").transform.Find("light").Find("deckLight").gameObject.GetComponent<Light>().intensity = 0;
                         GameObject.Find("GameTable").transform.Find("light").gameObject.GetComponent<Light>().intensity = 0;

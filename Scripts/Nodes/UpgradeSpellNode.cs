@@ -66,7 +66,6 @@ namespace MagnificusMod
                 component.coll.enabled = false;
                 yield return new WaitForSeconds(0.03f);
 
-		component.transform.SetParent(spellBook.transform);
                 component.SetCardback(Tools.getImage("magcardback.png"));
                 component.Anim.SetFaceDown(true);
                 component.FaceDown = true;
@@ -83,6 +82,8 @@ namespace MagnificusMod
                 component.RenderCard();
 
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
+		component.transform.SetParent(spellBook.transform);
+		Tween.LocalRotation(component.transform, new Vector3(79f, 270f, 270f), 0.05f, 0.01f);
 		Tween.LocalPosition(spellBook.transform, new Vector3(0.2f, 7.3f, 2.76f), 0.75f, 0f, Tween.EaseIn);
 		Tween.LocalRotation(spellBook.transform, new Vector3(300f, 180f, 16.3f), 0.5f, 0.25f, Tween.EaseIn);
                 this.confirmStone.Disable();
@@ -170,6 +171,12 @@ namespace MagnificusMod
 		Tween.LocalPosition(component.transform, new Vector3(0f, 6.4f, -1.55f), 0.5f, 0.01f, Tween.EaseOut);
 		Tween.LocalRotation(component.transform, new Vector3(30f, 0, 0), 0.5f, 0.01f, Tween.EaseOut);
                 yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Now your spell will last forever..", -0.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		if (component.Info.name == "mag_magnusspell") 
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Of course.. This one is great, but it cannot be free.", -0.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		else if (component.Info.name == "mag_gnomespell") 
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Ah.. trusty [c:g1]Hubert[c:].", -0.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		else if (component.Info.name == "mag_tarflamespell") 
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("This one would be my.. personal favourite.", -0.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                 component.gameObject.GetComponent<BoxCollider>().enabled = true;
 		GameObject.Destroy(GameObject.Find("EnchantLight"));
                 yield break;
@@ -177,6 +184,8 @@ namespace MagnificusMod
 
 	    public IEnumerator lerpLight(Light light, float target) {
 		for (int i = 0; i < 50; i++) {
+		    if (light == null)
+			yield break;
 		    light.intensity = Mathf.Lerp(light.intensity, target, 0.08f);
 		    yield return new WaitForSeconds(0.01f);
 		}
@@ -526,6 +535,7 @@ namespace MagnificusMod
                 yield return new WaitForSeconds(0.36f);
                 component.ExitBoard(0.3f, new Vector3(0f, 0f, -6f));
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
+		yield return NodeOutroSequence();
                 if (Singleton<DeckSpellBook>.Instance != null)
                     GameObject.Destroy(Singleton<DeckSpellBook>.Instance.gameObject);
                 CustomTextDisplayerStuff.switchToSpeakerStyle(0);

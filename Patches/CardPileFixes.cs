@@ -371,14 +371,10 @@ namespace MagnificusMod
                     Singleton<CardDrawPiles3D>.Instance.sidePile.DestroyCardsImmediate();
 
                     Singleton<MagnificusCardDrawPiles>.Instance.Deck.cards = nospellsallowed;
-                    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<CardDrawPiles3D>.Instance.pile.SpawnCards(nospellsallowed.Count, 0.01f));
-
                     Singleton<MagnificusCardDrawPiles>.Instance.SideDeck.cards = __instance.sideDeckList;
-                    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<CardDrawPiles3D>.Instance.sidePile.SpawnCards(__instance.sideDeckList.Count, 0.01f));
-
-
+                    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(InitializePiles(Singleton<CardDrawPiles3D>.Instance.pile, Singleton<CardDrawPiles3D>.Instance.sidePile));
                 }
-                catch { }
+                catch(System.Exception e) { Debug.Log($"Error in drawpile: {e.Message}\n"); }
                 for (int i = 0; i < Singleton<BoardManager>.Instance.gameObject.transform.Find("PlayerSlots").childCount; i++)
                 {
                     if (Singleton<BoardManager>.Instance.gameObject.transform.Find("PlayerSlots").GetChild(i).childCount > 2)
@@ -399,6 +395,13 @@ namespace MagnificusMod
                 return false;
             }
         }
+
+	public static IEnumerator InitializePiles(CardPile pile, CardPile sidePile) {
+	    Singleton<CardDrawPiles3D>.Instance.StartCoroutine(sidePile.SpawnCards(Singleton<CardDrawPiles3D>.Instance.SideDeck.CardsInDeck, 0.5f));
+	    yield return new WaitForSeconds(0.4f);
+	    yield return pile.SpawnCards(Singleton<CardDrawPiles3D>.Instance.Deck.CardsInDeck, 0.5f);
+	    yield return new WaitForSeconds(0.15f);
+	}
 
         public static void fixCardPileRender(CardDrawPiles3D __state)
         {
@@ -615,7 +618,6 @@ namespace MagnificusMod
                         list.Remove(item);
                     }
                 }
-
 
                 List<CardInfo> monoCost = new List<CardInfo>(list);
                 monoCost.RemoveAll((CardInfo x) => x.GemsCost.Count != 1 && x.BloodCost < 1);
