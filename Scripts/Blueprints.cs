@@ -2289,7 +2289,7 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("mag_frostspell")
+						card = CardLoader.GetCardByName("mag_tarflamespell")
 					}
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>

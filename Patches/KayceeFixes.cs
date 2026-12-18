@@ -369,7 +369,7 @@ namespace MagnificusMod
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.NoHook, CreateChallengeInfo(
 								       ChallengeManagement.RandomSidedeck,
 								       "Blank Mox",
-								       "Your sidedeck's mox is completely random.",
+								       "Your sidedeck's mox cannot be edited.",
 								       Tools.getSprite("challenge_randommox.png"),
 								       Tools.getSprite("challenge_base_active.png"),
 								       15
@@ -1113,11 +1113,11 @@ namespace MagnificusMod
                 if (isKaycee)
                 {
                     __instance.backgroundSpriteRenderer.sprite = (victory ? Tools.getSprite("ascension_endscreen_victory.png") : Tools.getSprite("ascension_endscreen_defeat.png"));
-                    for (int i = 0; i < __instance.transform.Find("Stats").Find("ScreenAnchor").childCount; i++)
-                    {
-                        Debug.Log(__instance.transform.Find("Stats").Find("ScreenAnchor").GetChild(i).Find("PixelText").gameObject.GetComponent<GBC.PixelText>().Text);
-
-                    }
+                    //for (int i = 0; i < __instance.transform.Find("Stats").Find("ScreenAnchor").childCount; i++)
+                    //{
+		    //Debug.Log(__instance.transform.Find("Stats").Find("ScreenAnchor").GetChild(i).Find("PixelText").gameObject.GetComponent<GBC.PixelText>().Text);
+		    //
+                    //}
                 }
             }
         }

@@ -434,8 +434,8 @@ namespace MagnificusMod
 
             public override IEnumerator OutroSequence(bool wasDefeated)
             {
-		Tween.Color(GameObject.Find("battlebg").GetComponent<MeshRenderer>().material, new Color(1f, 1f, 1f, 0f), 5.0f, 0f, Tween.EaseIn);
-		Tween.Color(GameObject.Find("lavabg").GetComponent<MeshRenderer>().material, new Color(1f, 1f, 1f, 0f), 5.0f, 0f, Tween.EaseIn);
+		Tween.Color(GameObject.Find("battlebg").GetComponent<MeshRenderer>().material, new Color(1f, 1f, 1f, 0f), 3.0f, 0f, Tween.EaseIn);
+		Tween.Color(GameObject.Find("lavabg").GetComponent<MeshRenderer>().material, new Color(1f, 1f, 1f, 0f), 3.0f, 0f, Tween.EaseIn);
                 yield return base.OutroSequence(wasDefeated);
             }
 

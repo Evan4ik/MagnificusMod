@@ -152,6 +152,8 @@ namespace MagnificusMod
 		 */
 
 
+	    public static bool choosingSpell = false;
+
 		[HarmonyPatch(typeof(CardSlot), "OnCursorEnter")]
 		public class showHoveringMarker
 		{
@@ -159,6 +161,7 @@ namespace MagnificusMod
 			{
 				if (SceneLoader.ActiveSceneName != "finale_magnificus") { return true; }
 
+				GameObject slot = GameObject.Find(__instance.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots").transform.GetChild(__instance.Index).gameObject;
 				if (__instance.Card != null)
 				{
 					bool isMana = Singleton<PlayerHand>.Instance.ChoosingSlotCard != null ? Singleton<PlayerHand>.Instance.ChoosingSlotCard.Info.GetExtendedPropertyAsBool("ManaCost") == true : false;
@@ -207,13 +210,21 @@ namespace MagnificusMod
 							__instance.Card.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").gameObject.GetComponent<MeshRenderer>().material.color = renderColor;
 						}
 					}
+
 					__instance.OnCursorEnterWithCard();
+					if (!choosingSpell || slot.transform.childCount <= 5)
+					    return false;
+			    
+					GameObject model = slot.transform.GetChild(5).gameObject;
+					Vector3 rot = model.transform.localRotation.eulerAngles;
+					Vector3 tar_rot = rot;
+					tar_rot.z = -10;
+					Tween.LocalRotation(model.transform, rot, tar_rot, 0.1f, 0f, Tween.EaseIn);
 					return false;
 				}
 				__instance.PlaySound();
-				GameObject slot = GameObject.Find(__instance.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots").transform.GetChild(__instance.Index).Find("Border").gameObject;
-				int slotIdx = int.Parse(slot.GetComponent<MeshRenderer>().material.name.Split(';')[1]);
-				slot.GetComponent<MeshRenderer>().material.mainTexture = Generation.slotTextures[slotIdx];
+				int slotIdx = int.Parse(slot.transform.Find("Border").GetComponent<MeshRenderer>().material.name.Split(';')[1]);
+				slot.transform.Find("Border").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Generation.slotTextures[slotIdx];
 				if (__instance.Chooseable)
 				{
 					__instance.ShowState(HighlightedInteractable.State.Highlighted, false, 0.15f);
@@ -230,6 +241,7 @@ namespace MagnificusMod
 			public static bool Prefix(ref CardSlot __instance)
 			{
 				if (SceneLoader.ActiveSceneName != "finale_magnificus") { return true; }
+				GameObject slot = GameObject.Find(__instance.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots").transform.GetChild(__instance.Index).gameObject;
 				if (__instance.Card != null)
 				{
 					__instance.Card.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").gameObject.GetComponent<LerpAlpha>().intendedAlpha = 0;
@@ -238,10 +250,17 @@ namespace MagnificusMod
 					{
 						__instance.StartCoroutine(MagnificusMod.Generation.WaitThenDisable(__instance.Card.Anim.gameObject.transform.GetChild(0).GetChild(0).Find("MagSacrificeMarker").gameObject, 2f));
 					}
+
+					if (choosingSpell && slot.transform.childCount > 5) {
+					    GameObject model = slot.transform.GetChild(5).gameObject;
+					    Vector3 rot = model.transform.localRotation.eulerAngles;
+					    Vector3 tar_rot = rot;
+					    tar_rot.z = 0;
+					    Tween.LocalRotation(model.transform, rot, tar_rot, 0.1f, 0f, Tween.EaseOut);
+					}
 				}
-				GameObject slot = GameObject.Find(__instance.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots").transform.GetChild(__instance.Index).Find("Border").gameObject;
-				int slotIdx = int.Parse(slot.GetComponent<MeshRenderer>().material.name.Split(';')[0]);
-				slot.GetComponent<MeshRenderer>().material.mainTexture = Generation.slotTextures[slotIdx];
+				int slotIdx = int.Parse(slot.transform.Find("Border").GetComponent<MeshRenderer>().material.name.Split(';')[0]);
+				slot.transform.Find("Border").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Generation.slotTextures[slotIdx];
 				__instance.ShowState(HighlightedInteractable.State.Interactable, false, 0.15f);
 				return false;
 			}

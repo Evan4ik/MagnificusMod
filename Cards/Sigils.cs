@@ -573,7 +573,7 @@ namespace MagnificusMod
 
         public static void FrostSpellAbility()
         {
-	    // TODO @Artwork
+	    // TODO @Artwork , freeze spell ability
             AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Freeze", "When a spell bearing this sigil is played, both sides of the board will be immune to direct damage for a turn.", typeof(SigilCode.FrostSpell), Tools.getImage("spell of frost_ability.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("spell of frost_ability.png"));

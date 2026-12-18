@@ -53,7 +53,11 @@ namespace MagnificusMod
                 {
 					ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.FadingMox);
 					__state.playerLife = KayceeStorage.FleetingLife;
-					__state.playerLifeCounter.ShowValue(KayceeStorage.FleetingLife);
+					if (__state.playerLife >= 100) { 
+					    KayceeStorage.FleetingLife = 75;
+					    __state.playerLife = 75;
+					}
+					__state.playerLifeCounter.ShowValue(__state.playerLife);
 				}
 				__state.opponentLifeCounter.transform.localPosition = new Vector3(10f, 23, 46);
 				__state.opponentLifeCounter.transform.localScale = Vector3.one * 0.8f;

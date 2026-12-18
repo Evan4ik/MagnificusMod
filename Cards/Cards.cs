@@ -560,7 +560,7 @@ namespace MagnificusMod
         {
             List<CardMetaCategory> list = new List<CardMetaCategory>();
 
-            CardInfo myCard = CardManager.New("mag", "mag_astralsorcererprojection", "Astral Projection", 1, 2, "real")
+            CardInfo myCard = CardManager.New("mag", "mag_astralsorcererprojection", "Astral Projection", 1, 3, "real")
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Blue })
                     .SetPortrait(Tools.getImage("astralprojection.png"));
             myCard.temple = CardTemple.Wizard;

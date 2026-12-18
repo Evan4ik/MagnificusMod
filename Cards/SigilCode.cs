@@ -1909,7 +1909,7 @@ namespace MagnificusMod
             {
                 if (base.Card.Info.BloodCost < 1 && base.Card.Info.GemsCost.Count > 0)
                 {
-                    List<GemType> baseCost = base.Card.Info.gemsCost;
+                    List<GemType> baseCost = base.Card.Info.GemsCost;
                     CardModificationInfo mod = new CardModificationInfo();
                     List<GemType> newGem = new List<GemType>();
                     mod.nullifyGemsCost = true;
@@ -1946,14 +1946,17 @@ namespace MagnificusMod
                         info.specialAbilities.Remove(Plugin.OuroChange);
 
                     List<CardModificationInfo> modList = new List<CardModificationInfo> { mod };
-                    info.mods.Add(mod);
 
                     foreach (CardModificationInfo baseMod in base.Card.Info.mods)
                     {
+			if (baseMod.nullifyGemsCost)
+			    continue;
                         modList.Add(baseMod);
                     }
                     foreach (CardModificationInfo tempMod in base.Card.temporaryMods)
                     {
+			if (tempMod.nullifyGemsCost)
+			    continue;
                         modList.Add(tempMod);
                     }
                     yield return base.PreSuccessfulTriggerSequence();

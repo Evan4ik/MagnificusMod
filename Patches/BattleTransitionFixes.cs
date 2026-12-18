@@ -113,11 +113,6 @@ namespace MagnificusMod
                     }
                     if (battleRoom)
                     {
-                        if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("FadingMox"))
-                        {
-                            KayceeStorage.FleetingLife = Singleton<MagnificusLifeManager>.Instance.playerLife;
-                        }
-
                         if (Singleton<SpellPile>.Instance != null)
                             Singleton<SpellPile>.Instance.senableCards(false);
 
@@ -186,11 +181,16 @@ namespace MagnificusMod
                     if (RunState.Run.regionTier != 0 && !GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").gameObject.activeSelf)
                     {
                         SavedVars.NodesCleared++;
-                        if (SavedVars.HasMapIcons && SavedVars.HasMap) { Generation.CreateMiniMap(true); }
                     }
 
                     if (GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").gameObject.activeSelf)
                     {
+
+                        if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("FadingMox"))
+                        {
+                            KayceeStorage.FleetingLife = Singleton<MagnificusLifeManager>.Instance.playerLife;
+                        }
+
                         for (int i = 0; i < 4; i++)
                         {
                             if (GameObject.Find("OpponentSlots").transform.GetChild(i).childCount > 5)
@@ -226,19 +226,21 @@ namespace MagnificusMod
                         Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.WaitThenDisable(GameObject.Find("CardBattle_Magnificus"), 2.5f));
                     }
                     catch { }
-                    if (GameObject.Find("walls").transform.position == new Vector3(0, -90, 9))
-                    {
-                        string nodeName = Singleton<FirstPersonController>.Instance.currentZone.gameObject.name;
-                        string[] x1 = nodeName.Split('x');
-                        string[] x2 = x1[1].Split(' ');
-                        int x = int.Parse(x2[0]);
-                        string[] y = x2[1].Split('y');
-                        x -= 21;
-                        Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.warp("x" + x + " y" + y[1], "whiteout"));
-                        MagSave.SaveNode("x" + x + " y" + y[1]);
-                        File.WriteAllText(SaveManager.SaveFolderPath + "MagnificusModSave.gwsave", SaveManager.ToJSON(MagSave.GetNodeStuff(false, false)));
-                        SaveManager.SaveToFile();
-                    }
+		    try {
+			if (GameObject.Find("walls").transform.position == new Vector3(0, -90, 9))
+			{
+			    string nodeName = Singleton<FirstPersonController>.Instance.currentZone.gameObject.name;
+			    string[] x1 = nodeName.Split('x');
+			    string[] x2 = x1[1].Split(' ');
+			    int x = int.Parse(x2[0]);
+			    string[] y = x2[1].Split('y');
+			    x -= 21;
+			    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.warp("x" + x + " y" + y[1], "whiteout"));
+			    MagSave.SaveNode("x" + x + " y" + y[1]);
+			    File.WriteAllText(SaveManager.SaveFolderPath + "MagnificusModSave.gwsave", SaveManager.ToJSON(MagSave.GetNodeStuff(false, false)));
+			    SaveManager.SaveToFile();
+			}
+		    } catch { }
                     if (RunState.Run.regionTier == 0 && MagSave.layout.Contains("3") && !SavedVars.LearnedMechanics.Contains("druid;") && !SaveManager.saveFile.ascensionActive)
                     {
                         if (Singleton<ViewManager>.Instance.CurrentView != View.Candles)

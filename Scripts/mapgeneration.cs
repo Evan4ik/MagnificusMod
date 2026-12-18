@@ -3290,6 +3290,7 @@ namespace MagnificusMod
             Singleton<ViewManager>.Instance.SwitchToView(View.WizardBattleSlots, false, false);
             instance.cardbattleParent.gameObject.transform.Find("Part1Scales").gameObject.SetActive(true);
             Singleton<MagnificusCardDrawPiles>.Instance.Awake();
+	    SacrificeAndCostFixes.choosingSpell = false;
         }
 
         public static void setupNodeStuff(MagnificusGameFlowManager instance, bool doBattleRoom = false)
@@ -3381,6 +3382,7 @@ namespace MagnificusMod
                 Singleton<RuleBookController>.Instance.SetShown(false, false);
             }
 
+	    IsometricStuff.rotating = true;
             Singleton<FirstPersonController>.Instance.enabled = false;
             GameObject.Find("Player").GetComponentInChildren<ViewController>().allowedViews = new List<View>();
             Singleton<FirstPersonController>.Instance.enabled = false;
@@ -3431,6 +3433,8 @@ namespace MagnificusMod
             Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
             GameObject.Find("GameTable").transform.Find("light").Find("deckLight").gameObject.GetComponent<Light>().enabled = true;
             if (config.gridActive) { GameObject.Find("Player").transform.Find("clickGrid").gameObject.SetActive(true); }
+	    yield return new WaitForSeconds(0.25f);
+	    IsometricStuff.rotating = false;
             yield break;
         }
 

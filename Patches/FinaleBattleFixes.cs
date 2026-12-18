@@ -1195,5 +1195,23 @@ namespace MagnificusMod
 				return false;
 			}
 		}
+
+		[HarmonyPatch(typeof(MagnificusResourcesManager), "CleanUp")]
+		public class BonesFix
+		{
+			public static void Prefix(out MagnificusResourcesManager __state, ref MagnificusResourcesManager __instance)
+			{
+				__state = __instance;
+			}
+
+			public static IEnumerator Postfix(IEnumerator enumerator, MagnificusResourcesManager __state)
+			{
+			    //yield return RemoveBones(PlayerBones);
+			    __state.PlayerBones = 0;
+			    __state.PlayerMaxEnergy = 0;
+			    __state.PlayerEnergy = 0;
+			    yield break;
+			}
+		}
 	}
 }

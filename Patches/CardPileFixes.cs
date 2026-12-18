@@ -304,14 +304,14 @@ namespace MagnificusMod
                 }
                 catch { }
 
-                if (MagnificusMod.Generation.challenges.Contains("RandomSidedeck") && SaveManager.saveFile.ascensionActive)
+                /*if (MagnificusMod.Generation.challenges.Contains("RandomSidedeck") && SaveManager.saveFile.ascensionActive)
                 {
                     __instance.sideDeckList = new List<CardInfo>();
                     for (int i = 0; i < 10; i++)
                     {
                         __instance.sideDeckList.Add(CardLoader.GetCardByName("mag_randommox"));
                     }
-                }
+		    }*/
 
                 if (!spellPileExists && onlyspellsallowed.Count > 0)
                 {
@@ -445,6 +445,27 @@ namespace MagnificusMod
             catch { }
         }
 
+        [HarmonyPatch(typeof(CardDrawPiles3D), "DrawOpeningHand")]
+        public class fixOpeningHand
+        {
+            public static void Prefix(out CardDrawPiles3D __state, ref CardDrawPiles3D __instance)
+            {
+                __state = __instance;
+            }
+
+            public static IEnumerator Postfix(IEnumerator enumerator, CardDrawPiles3D __state, List<CardInfo> fixedHand)
+            {
+		if (SceneLoader.ActiveSceneName == "finale_magnificus") {
+		    if (__state.sidePile == null || __state.sidePile.cards.Count < 1 || __state.sidePile.cards[0] == null) {
+			Singleton<MagnificusCardDrawPiles>.Instance.Awake();
+			yield return new WaitForSeconds(0.5f);
+		    }
+		}
+		yield return enumerator;
+		yield break;
+	    }
+	}
+
         [HarmonyPatch(typeof(CardDrawPiles3D), "ChooseDraw")]
         public class cardPilesAddSpell
         {
@@ -497,10 +518,10 @@ namespace MagnificusMod
 
                 if (selectedPile == __state.sidePile)
                 {
-                    if (MagnificusMod.Generation.challenges.Contains("RandomSidedeck") && SaveManager.saveFile.ascensionActive)
+                    /*if (MagnificusMod.Generation.challenges.Contains("RandomSidedeck") && SaveManager.saveFile.ascensionActive)
                     {
                         ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.RandomSidedeck);
-                    }
+			}*/
                     __state.sidePile.Draw();
                     yield return new WaitForSeconds(0.1f);
                 }

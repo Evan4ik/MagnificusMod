@@ -65,7 +65,7 @@ namespace MagnificusMod
                 }
                 else
                 {
-                    GameObject playerLife = GameObject.Instantiate(GameObject.Find("LifeManager").transform.Find("PlayerLife").gameObject);
+                    GameObject playerLife = GameObject.Instantiate(Singleton<MagnificusLifeManager>.Instance.transform.Find("PlayerLife").gameObject);
                     playerLife.transform.parent = GameObject.Find("GameTable").transform;
                     playerLife.name = "fakeLife";
                     playerLife.SetActive(true);

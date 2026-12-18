@@ -633,6 +633,7 @@ namespace MagnificusMod
 				// All card slots
 				List<CardSlot> allSlots = Singleton<BoardManager>.Instance.AllSlotsCopy;
 
+
 				if (card.Info.GetExtendedPropertyAsBool("TargetAllSpell") == true)
 				{
 					Generation.SetBigOpponentSlotHitboxes(true, GameObject.Find("BoardManager"), true);
@@ -649,11 +650,11 @@ namespace MagnificusMod
 					foreach (CardSlot slot in allSlots)
 					{
 						bool isValidTarget = (card.Info.GetExtendedPropertyAsBool("TargetedSpell") == true) ? IsValidTarget(slot, card) : true;
-
 						slot.SetEnabled(isValidTarget);
 						slot.ShowState(isValidTarget ? HighlightedInteractable.State.Interactable : HighlightedInteractable.State.NonInteractable);
 						slot.Chooseable = isValidTarget;
 					}
+					SacrificeAndCostFixes.choosingSpell = true;
 
 					yield return chooseSlotEnumerator.Current;
 					// Run through the rest of the code to determine what slot has been targeted
@@ -766,6 +767,7 @@ namespace MagnificusMod
 					Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
 				}
 
+				SacrificeAndCostFixes.choosingSpell = false;
 				Singleton<PlayerHand>.Instance.choosingSlotCard = null;
 
 				if (card != null && card.Anim != null)
@@ -782,6 +784,15 @@ namespace MagnificusMod
 					slot.SetEnabled(true);
 					slot.ShowState(HighlightedInteractable.State.Interactable);
 					slot.Chooseable = false;
+					
+					GameObject slotObj = GameObject.Find(slot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots").transform.GetChild(slot.Index).gameObject;
+					if (slotObj.transform.childCount <= 5)
+					    continue;
+					GameObject model = slotObj.transform.GetChild(5).gameObject;
+					Vector3 rot = model.transform.localRotation.eulerAngles;
+					Vector3 tar_rot = rot;
+					tar_rot.z = 0;
+					Tween.LocalRotation(model.transform, rot, tar_rot, 0.1f, 0f, Tween.EaseOut);
 				}
 
 

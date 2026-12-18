@@ -59,7 +59,7 @@ namespace MagnificusMod
 						//bool flag = gameObject.transform.parent.name == "x17 y4" && GameObject.Find("Player").GetComponent<FirstPersonController>().currentZone.gameObject.name == "x17 y4" && GameObject.Find("Player").GetComponent<FirstPersonController>().LookDirection == LookDirection.North;
 						//gameObject.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
 					}
-					if (MagnificusMod.Generation.minimap && RunState.Run.regionTier > 0)
+					if (MagnificusMod.Generation.minimap && RunState.Run.regionTier > 0 && RunState.Run.regionTier < 4)
 					{
 						float rotation = 0;
 						switch (Singleton<FirstPersonController>.Instance.LookDirection)

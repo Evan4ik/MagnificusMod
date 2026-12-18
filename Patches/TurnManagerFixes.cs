@@ -551,11 +551,12 @@ public class CombatPhasePatch
                 {
                     foreach (CardSlot cardSlot in attackingSlots)
                     {
-                        cardSlot.Card.AttackedThisTurn = false;
+                        if (cardSlot.Card != null && !cardSlot.Card.Dead)
+			    cardSlot.Card.AttackedThisTurn = false;
                     }
                     for (int i = 0; i < attackingSlots.Count; i++)
                     {
-                        if (attackingSlots[i].Card != null && !attackingSlots[i].Card.AttackedThisTurn)
+                        if (attackingSlots[i].Card != null && !attackingSlots[i].Card.Dead && !attackingSlots[i].Card.AttackedThisTurn)
                         {
                             attackingSlots[i].Card.AttackedThisTurn = true;
                             yield return __state.SlotAttackSequence(attackingSlots[i]);
@@ -629,7 +630,7 @@ public class CombatPhasePatch
                     yield return new WaitForSeconds(0.15f);
                     foreach (CardSlot cardSlot3 in attackingSlots)
                     {
-                        if (cardSlot3.Card != null && cardSlot3.Card.TriggerHandler.RespondsToTrigger(Trigger.AttackEnded, Array.Empty<object>()))
+                        if (cardSlot3.Card != null && !cardSlot3.Card.Dead && cardSlot3.Card.TriggerHandler.RespondsToTrigger(Trigger.AttackEnded, Array.Empty<object>()))
                         {
                             yield return cardSlot3.Card.TriggerHandler.OnTrigger(Trigger.AttackEnded, Array.Empty<object>());
                         }
