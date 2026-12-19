@@ -224,7 +224,7 @@ namespace MagnificusMod
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("1up.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
-            newAbility.powerLevel = 0;
+            newAbility.powerLevel = 1;
             SigilCode.LifeUpOmega.ability = newAbility.ability;
         }
 

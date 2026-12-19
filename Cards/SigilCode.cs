@@ -484,7 +484,7 @@ namespace MagnificusMod
             {
                 get
                 {
-                    List<string> books = new List<string> { "mag_bleenebookalchemy", "mag_bleenebookbuffgems", "mag_bleenebookgold", "mag_bleenebookimpaled", "mag_bleenebookrepulsive", "mag_bleenebookrevivor", "mag_bleenebooksharp", "mag_bleenebookrunes", "mag_bleenebookslime", "mag_bleenebookstinky" };
+                    List<string> books = new List<string> { "mag_bleenebookalchemy", "mag_bleenebookbuffgems", "mag_bleenebookgold", "mag_bleenebookimpaled", "mag_bleenebookrepulsive", "mag_bleenebookevivor", "mag_bleenebooksharp", "mag_bleenebookrunes", "mag_bleenebookslime", "mag_bleenebookstinky" };
                     List<CardInfo> selectedCards = new List<CardInfo>();
 
                     for (int i = 0; i < 1; i++)
@@ -1834,7 +1834,7 @@ namespace MagnificusMod
 
             public override bool RespondsToResolveOnBoard()
             {
-                return true;
+                return base.Card != null && !base.Card.Dead;
             }
             public override IEnumerator OnResolveOnBoard()
             {
@@ -2209,28 +2209,14 @@ namespace MagnificusMod
 
             public override bool RespondsToOtherCardResolve(PlayableCard otherCard)
             {
-                return otherCard.slot.opposingSlot.Card == base.Card && otherCard != null && !otherCard.Dead;
+                return otherCard.slot.Index == base.Card.slot.Index && otherCard != null && !otherCard.Dead;
             }
 
             public override IEnumerator OnOtherCardResolve(PlayableCard otherCard)
             {
                 CardModificationInfo nullify = new CardModificationInfo();
-                nullify.negateAbilities = base.Card.slot.opposingSlot.Card.Info.abilities;
-                base.Card.slot.opposingSlot.Card.AddTemporaryMod(nullify);
-                string slotName = base.Card.slot.IsPlayerSlot ? "OpponentSlots" : "PlayerSlots";
-                foreach (CardSlot slot in Singleton<BoardManager>.Instance.OpponentSlotsCopy)
-                {
-                    if (slot.Card != null && slot.Card.Info != base.Card.Info)
-                    {
-                        int dex;
-                        dex = slot.Index;
-                        if (GameObject.Find(slotName).transform.GetChild(dex).childCount > 5)
-                        {
-                            GameObject model = GameObject.Find(slotName).transform.GetChild(dex).GetChild(5).gameObject;
-                            model.GetComponent<Card>().RenderCard();
-                        }
-                    }
-                }
+                nullify.negateAbilities = otherCard.AllAbilities();
+                otherCard.AddTemporaryMod(nullify);
                 yield break;
             }
 
@@ -2243,22 +2229,8 @@ namespace MagnificusMod
                 if (base.Card.slot.opposingSlot.Card != null)
                 {
                     CardModificationInfo nullify = new CardModificationInfo();
-                    nullify.negateAbilities = base.Card.slot.opposingSlot.Card.Info.abilities;
+		    nullify.negateAbilities = base.Card.slot.opposingSlot.Card.AllAbilities();
                     base.Card.slot.opposingSlot.Card.AddTemporaryMod(nullify);
-                    string slotName = base.Card.slot.IsPlayerSlot ? "OpponentSlots" : "PlayerSlots";
-                    foreach (CardSlot slot in Singleton<BoardManager>.Instance.OpponentSlotsCopy)
-                    {
-                        if (slot.Card != null && slot.Card.Info != base.Card.Info)
-                        {
-                            int dex;
-                            dex = slot.Index;
-                            if (GameObject.Find(slotName).transform.GetChild(dex).childCount > 5)
-                            {
-                                GameObject model = GameObject.Find(slotName).transform.GetChild(dex).GetChild(5).gameObject;
-                                model.GetComponent<Card>().RenderCard();
-                            }
-                        }
-                    }
                 }
                 yield break;
             }
@@ -3136,12 +3108,7 @@ namespace MagnificusMod
             private void RemoveCardAbilities(PlayableCard card)
             {
                 CardModificationInfo cardModificationInfo = new CardModificationInfo();
-                cardModificationInfo.negateAbilities = new List<Ability>();
-                foreach (CardModificationInfo cardModificationInfo2 in card.TemporaryMods)
-                {
-                    cardModificationInfo.negateAbilities.AddRange(cardModificationInfo2.abilities);
-                }
-                cardModificationInfo.negateAbilities.AddRange(card.Info.Abilities);
+                cardModificationInfo.negateAbilities = card.AllAbilities();
                 card.AddTemporaryMod(cardModificationInfo);
             }
 

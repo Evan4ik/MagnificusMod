@@ -186,7 +186,7 @@ namespace MagnificusMod
                     if (GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").gameObject.activeSelf)
                     {
 
-                        if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("FadingMox"))
+                        if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("FadingMox") && Singleton<MagnificusLifeManager>.Instance.playerLife < 75)
                         {
                             KayceeStorage.FleetingLife = Singleton<MagnificusLifeManager>.Instance.playerLife;
                         }

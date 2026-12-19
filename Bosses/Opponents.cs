@@ -147,11 +147,11 @@ namespace MagnificusMod
             {
                 Singleton<MagnificusLifeManager>.Instance.opponentLife = 10;
                 Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(10);
-                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
-                {
-                    Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
-                    Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
-                }
+                //if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
+                //{
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
+		    //}
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
                 yield return this.NewPhaseSequence();
                 yield return base.ClearQueue();
@@ -371,11 +371,11 @@ namespace MagnificusMod
             {
                 Singleton<MagnificusLifeManager>.Instance.opponentLife = 10;
                 Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(10);
-                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
-                {
-                    Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
-                    Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
-                }
+                //if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
+                //{
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
+		    //}
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
                 yield return base.ClearQueue();
                 yield return this.NewPhaseSequence();
@@ -517,11 +517,11 @@ namespace MagnificusMod
                 phase = 2;
                 Singleton<MagnificusLifeManager>.Instance.opponentLife = 10;
                 Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(10);
-                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
-                {
-                    Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
-                    Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
-                }
+                //if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
+                //{
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
+		    //}
                 Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, true);
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
                 yield return new WaitForSeconds(0.5f);
@@ -694,11 +694,11 @@ namespace MagnificusMod
             {
                 Singleton<MagnificusLifeManager>.Instance.opponentLife = 10;
                 Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(10);
-                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
-                {
-                    Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
-                    Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
-                }
+                //if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
+                //{
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
+		    //}
                 if (Singleton<MagnificusLifeManager>.Instance.playerLife < 5)
                 {
                     Singleton<MagnificusLifeManager>.Instance.playerLife = 5;
@@ -1144,11 +1144,11 @@ namespace MagnificusMod
             {
                 Singleton<MagnificusLifeManager>.Instance.opponentLife = 10;
                 Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(10);
-                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
-                {
-                    Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
-                    Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
-                }
+                //if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
+                //{
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
+		    //}
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default);
 
@@ -1277,11 +1277,11 @@ namespace MagnificusMod
             {
                 Singleton<MagnificusLifeManager>.Instance.opponentLife = 10;
                 Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(10);
-                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
-                {
-                    Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
-                    Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
-                }
+                //if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
+                //{
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
+		    //}
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default);
                 CustomTextDisplayerStuff.switchToSpeakerStyle(4);
@@ -1483,11 +1483,11 @@ namespace MagnificusMod
             {
                 Singleton<MagnificusLifeManager>.Instance.opponentLife = 10;
                 Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(10);
-                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
-                {
-                    Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
-                    Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
-                }
+                //if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
+                //{
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
+		    //}
                 CustomTextDisplayerStuff.switchToSpeakerStyle(5);
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default);
@@ -1682,11 +1682,11 @@ namespace MagnificusMod
             {
                 Singleton<MagnificusLifeManager>.Instance.opponentLife = 10;
                 Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(10);
-                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
-                {
-                    Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
-                    Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
-                }
+                //if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("MoreHpOpponent"))
+                //{
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLife = 15;
+                    //Singleton<MagnificusLifeManager>.Instance.opponentLifeCounter.ShowValue(15);
+		    //}
                 if (Singleton<MagnificusLifeManager>.Instance.playerLife < 6)
                 {
                     Singleton<MagnificusLifeManager>.Instance.playerLife = 6;

@@ -438,7 +438,7 @@ namespace MagnificusMod
                 yield return new WaitForSeconds(0.65f);
 		moonCardSlot = randomSlot;
             }
-            CardModificationInfo mod = new CardModificationInfo(0, Convert.ToInt32(Math.Floor(RunState.Run.playerDeck.cardIds.Count / 3f)));
+            CardModificationInfo mod = new CardModificationInfo(0, Convert.ToInt32(Math.Floor(RunState.Run.playerDeck.cardIds.Count / 4f)));
             cardInfo.Mods.Add(mod);
             yield return Singleton<BoardManager>.Instance.CreateCardInSlot(cardInfo, moonCardSlot, 0.1f);
             ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.MasterMagnus);

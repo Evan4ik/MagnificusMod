@@ -767,6 +767,10 @@ namespace MagnificusMod
 					new EncounterBlueprintData.CardBlueprint
 					{
 						card = CardLoader.GetCardByName("mag_spear")
+					},
+					new EncounterBlueprintData.CardBlueprint
+					{
+						card = CardLoader.GetCardByName("mag_tarflamespell")
 					}
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
@@ -774,13 +778,6 @@ namespace MagnificusMod
 					new EncounterBlueprintData.CardBlueprint
 					{
 						card = CardLoader.GetCardByName("mag_scarecrow")
-					}
-				});
-				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-				{
-					new EncounterBlueprintData.CardBlueprint
-					{
-						card = CardLoader.GetCardByName("mag_tarflamespell")
 					}
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>

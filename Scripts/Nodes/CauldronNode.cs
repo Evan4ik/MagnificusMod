@@ -6,8 +6,6 @@ using System.Linq;
 using APIPlugin;
 using InscryptionAPI.Card;
 using InscryptionCommunityPatch.Card;
-using InscryptionAPI.Card;
-using InscryptionCommunityPatch.Card;
 using DiskCardGame;
 using UnityEngine;
 using SavedVars = MagnificusMod.SaveVariables;

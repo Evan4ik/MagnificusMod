@@ -184,7 +184,6 @@ namespace MagnificusMod
             Cards.AddBossExclusive();
             Cards.AddBossValkyrie();
             Cards.AddBleeneBooks();
-            Sigils.ChangeMox();
             Sigils.DropRuby();
             Sigils.DropEmerald();
             Sigils.DropSpear();
@@ -232,7 +231,8 @@ namespace MagnificusMod
 			*/
             Cards.AddGnome();
             Cards.AddMushroomMage();
-            //Cards.AddScubaGnome();
+            Cards.AddScubaGnome();
+	    
 
             Sigils.FlameSpellAbility();
             Sigils.HPSpellAbility();
@@ -243,10 +243,10 @@ namespace MagnificusMod
             Sigils.WhirlwindSpellAbility();
             Sigils.ChaosAbility();
             Sigils.WaterSpellAbility();
-            Sigils.MagnusSpellAbility();
+            //Sigils.MagnusSpellAbility();
             Sigils.VaseofGreedAbility();
             Sigils.GnomeAbility();
-            Sigils.CursedAbility();
+            //Sigils.CursedAbility();
             Sigils.InspirationAbility();
             Sigils.FireballAbility();
             Sigils.RageAbility();

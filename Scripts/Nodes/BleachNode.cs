@@ -114,22 +114,14 @@ namespace MagnificusMod
 		yield return new WaitForSeconds(0.03f);
 		CardModificationInfo componentInfoShite = new CardModificationInfo();
 
-		if (component.Info.Abilities.Count > 0)
-		{
-		    List<Ability> toNegate = component.Info.Abilities;
-		    componentInfoShite.negateAbilities = toNegate.Count == 1 ? toNegate : new List<Ability> { toNegate[UnityEngine.Random.Range(0, toNegate.Count)] };
+		List<Ability> toNegate = component.Info.Abilities;
 
-		    bool unbleachableAbility = false;
-		    foreach (Ability negate in componentInfoShite.negateAbilities)
-		    {
-			if (AbilitiesUtil.GetInfo(negate).powerLevel < 0) { unbleachableAbility = true; break; }
-		    }
-		    if (unbleachableAbility && Generation.challenges.Contains("WeakBleach") && SaveManager.saveFile.ascensionActive)
-		    {
-			failBleach = true;
-			componentInfoShite.negateAbilities = new List<Ability>();
-		    }
-		}
+		if (Generation.challenges.Contains("WeakBleach") && SaveManager.saveFile.ascensionActive)
+		    toNegate.RemoveAll((Ability x) => AbilitiesUtil.GetInfo(x).powerLevel < 0);
+		if (toNegate.Count < 1)
+		    failBleach = true;
+
+		componentInfoShite.negateAbilities = toNegate.Count <= 1 ? toNegate : new List<Ability> { toNegate[UnityEngine.Random.Range(0, toNegate.Count)] };
 
 		//componentInfoShite.fromCardMerge = true;
 		RunState.Run.playerDeck.ModifyCard(component.Info, componentInfoShite);

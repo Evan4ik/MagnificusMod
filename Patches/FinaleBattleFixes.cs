@@ -1146,11 +1146,34 @@ namespace MagnificusMod
 				Singleton<BoardManager>.Instance.QueueCardForSlot(playableCard, slot, 0.25f, doTween, setStartPosition);
 				__state.Queue.Add(playableCard);
 				playableCard.transform.parent = Singleton<BoardManager>.Instance.transform.Find("OpponentSlots").GetChild(slot.Index + 4);
-				if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && Singleton<TurnManager>.Instance.TurnNumber % 2 == 0 && Singleton<TurnManager>.Instance.TurnNumber > 1 && Random.RandomRangeInt(0, 100) > 100 - (RunState.Run.regionTier * 10) + (SavedVars.NodesCleared * 2f) && !playableCard.Info.HasTrait(Trait.Gem)) 
+				bool doPaint = Singleton<TurnManager>.Instance.TurnNumber % 2 == 0 && Singleton<TurnManager>.Instance.TurnNumber > 1 && !playableCard.Info.HasTrait(Trait.Gem);
+				if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && doPaint) 
 				{
-				    List<Ability> modAbilites = new List<Ability> { Ability.BuffGems, Ability.ExplodeGems, Ability.ExplodeOnDeath,Ability.Reach, Ability.BuffNeighbours, Ability.DrawRabbits, SigilCode.GemGuardianFix.ability, SigilCode.Stimulation.ability,
-					SigilCode.MoxStrafe.ability, Ability.StrafePush, Ability.MoveBeside, Ability.DrawRandomCardOnDeath, Ability.Submerge, Ability.MadeOfStone, SigilCode.MoxCycling.ability, SigilCode.LifeUpOmega.ability, SigilCode.GoobertDebuff.ability,
-					SigilCode.MagDropSpear.ability, Ability.Sharp, SigilCode.OrluHit.ability, Ability.DeathShield};
+				    SaveManager.saveFile.randomSeed++;
+				    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed) < 70 - (RunState.Run.regionTier * 10))
+					yield break;
+
+				    List<Ability> modAbilites = new List<Ability> {
+					Ability.BuffGems,
+					Ability.ExplodeGems,
+					Ability.ExplodeOnDeath,Ability.Reach,
+					Ability.BuffNeighbours,
+					Ability.DrawRabbits,
+					SigilCode.GemGuardianFix.ability,
+					SigilCode.Stimulation.ability,
+					SigilCode.MoxStrafe.ability,
+					Ability.StrafePush,
+					Ability.MoveBeside,
+					Ability.DrawRandomCardOnDeath,
+					Ability.Submerge,
+					Ability.MadeOfStone,
+					SigilCode.MoxCycling.ability,
+					SigilCode.LifeUpOmega.ability,
+					SigilCode.GoobertDebuff.ability,
+					Ability.Sharp,
+					SigilCode.OrluHit.ability,
+					Ability.DeathShield
+				    };
 
 				    List<Ability> attackingAbilites = new List<Ability> { Ability.Flying, SigilCode.LifeSteal.ability, SigilCode.FrostyA.ability, Ability.Deathtouch, Ability.SwapStats };
 

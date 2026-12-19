@@ -631,7 +631,7 @@ namespace MagnificusMod
                 }
                 if (includeTier0Card)
                 {
-                    List<CardInfo> list2 = list.FindAll((CardInfo x) => x.CostTier == 0 && !x.HasAbility(Ability.GemDependant));
+                    List<CardInfo> list2 = list.FindAll((CardInfo x) => x.CostTier == 0 && !x.HasAbility(SigilCode.FamiliarA.ability));
                     if (list2.Count > 0)
                     {
                         CardInfo item = list2[SeededRandom.Range(0, list2.Count, SaveManager.saveFile.randomSeed++)];

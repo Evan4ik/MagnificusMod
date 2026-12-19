@@ -242,6 +242,7 @@ namespace MagnificusMod
 			    }
 			    if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("FadingMox"))
 			    {
+				Debug.Log("Set life to: " + Singleton<MagnificusLifeManager>.Instance.playerLife);
 				KayceeStorage.FleetingLife = Singleton<MagnificusLifeManager>.Instance.playerLife;
 			    }
 			    AudioController.Instance.FadeOutLoop(0.5f);

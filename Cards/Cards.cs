@@ -1515,7 +1515,7 @@ namespace MagnificusMod
 
             List<CardAppearanceBehaviour.Appearance> list3 = new List<CardAppearanceBehaviour.Appearance>();
             list3.Add(CardAppearanceBehaviour.Appearance.RareCardBackground);
-            CardInfo myCard = CardManager.New("mag", "mag_mastertriple2", "Master Magnus", 2, 1, "Yo")
+            CardInfo myCard = CardManager.New("mag", "mag_mastertriple2", "Master Magnus", 1, 2, "Yo")
 
                     .SetPortrait(Tools.getImage("MasterMagnus_2.png"))
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Orange })

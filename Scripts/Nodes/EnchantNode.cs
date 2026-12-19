@@ -16,6 +16,131 @@ namespace MagnificusMod
 {
     public class EnchantNode {
 
+	public static List<List<Ability>> tier1 = new List<List<Ability>> {
+	    new List<Ability> { // Positive
+		Ability.Flying,
+		Ability.Reach,
+		SigilCode.GemGuardianFix.ability,
+		Ability.DebuffEnemy,
+		SigilCode.MagDropRubyOnDeath.ability,
+		SigilCode.MagDropEmeraldOnDeath.ability,
+		SigilCode.MoxStrafe.ability,
+	    },
+	    new List<Ability> { // Negative
+		Ability.ExplodeOnDeath,
+		Ability.BuffEnemy,
+		Ability.ExplodeGems,
+		Ability.Submerge,
+		Ability.MoveBeside,
+		Ability.StrafePush,
+		Ability.SwapStats,
+		Ability.EdaxioTorso
+	    }
+	};
+
+	public static List<List<Ability>> tier2 = new List<List<Ability>> {
+	    new List<Ability> { // Positive
+		Ability.Sharp,
+		Ability.Sniper,
+		Ability.Flying,
+		Ability.Reach,
+		SigilCode.GemGuardianFix.ability,
+		Ability.BuffNeighbours,
+		Ability.DebuffEnemy,
+		SigilCode.MagDropRubyOnDeath.ability,
+		SigilCode.MagDropEmeraldOnDeath.ability,
+			      },
+	    new List<Ability> { // Negative
+		Ability.ExplodeOnDeath,
+		Ability.SwapStats,
+		Ability.EdaxioLegs,
+		SigilCode.MoxCycling.ability,
+		Ability.GemDependant,
+		SigilCode.FamiliarA.ability,
+		SigilCode.RandomPower.ability,
+		Ability.EdaxioTorso,
+		Ability.RandomAbility
+	    }
+	};
+
+	public static List<List<Ability>> tier3 = new List<List<Ability>>
+	{
+	    new List<Ability> { // Positive
+		Ability.Sharp,
+		Ability.Sniper,
+		SigilCode.GemGuardianFix.ability,
+		Ability.BuffGems,
+		SigilCode.MagDropEmeraldOnDeath.ability,
+		SigilCode.MagDropSapphireOnDeath.ability,
+		SigilCode.BlueMageDraw.ability,
+		Ability.EdaxioHead,
+		SigilCode.FecundityCycle.ability,
+		SigilCode.BoneMarrow.ability
+	    },
+	    new List<Ability> { // Curse
+		Ability.EdaxioLegs,
+		Ability.SwapStats,
+		SigilCode.GemAbsorber.ability,
+		SigilCode.MagDropSpear.ability,
+		SigilCode.RandomPower.ability,
+		Ability.RandomAbility,
+		Ability.GemDependant,
+		SigilCode.FamiliarA.ability,
+	    }
+	};
+	public static List<List<Ability>> tier4 = new List<List<Ability>>
+	{
+	    new List<Ability> { // Positive
+		SigilCode.BoneMarrow.ability,
+		Ability.Sniper,
+		SigilCode.BlueMageDraw.ability,
+		SigilCode.OrluHit.ability,
+		Ability.Deathtouch,
+		Ability.EdaxioHead,
+		SigilCode.FecundityCycle.ability,
+		Ability.BuffGems,
+		SigilCode.AstralProjection.ability,
+		SigilCode.FrostyA.ability,
+		SigilCode.MoxSelect.ability,
+		SigilCode.WispOnHit.ability
+	    },
+	    new List<Ability> { // Negative
+		SigilCode.MidasTouchA.ability,
+		Ability.EdaxioArms,
+		SigilCode.GemAbsorber.ability,
+		Ability.Sacrificial,
+		SigilCode.MagDropSpear.ability,
+		SigilCode.GoobertDebuff.ability,
+		SigilCode.RandomPower.ability,
+		SigilCode.WhirlwindSpell.ability,
+		Ability.SwapStats
+	    }
+	};
+
+	public static List<List<Ability>> tier5 = new List<List<Ability>>
+	{
+	    new List<Ability> { // Positive
+		Ability.SplitStrike,
+		SigilCode.LifeSteal.ability,
+		Ability.Tutor,
+		SigilCode.OrluHit.ability,
+		SigilCode.FrostyA.ability,
+		SigilCode.FecundityCycle.ability,
+		SigilCode.AstralProjection.ability,
+		SigilCode.MoxSelect.ability,
+		SigilCode.WispOnHit.ability
+	    },
+	    new List<Ability> { // Negative
+		SigilCode.MidasTouchA.ability,
+		Ability.Sacrificial,
+		SigilCode.MagDropSpear.ability,
+		SigilCode.GoobertDebuff.ability,
+		SigilCode.WhirlwindSpell.ability,
+		SigilCode.RandomPower.ability,
+		SigilCode.GemAbsorber.ability
+	    }
+	};
+
         public class EnchantEvent : SpecialNodeData//SpellCardChoice
         {
             public CardChoicesType choicesType { get; set; }
@@ -33,13 +158,9 @@ namespace MagnificusMod
             public string name = "enchant";
         }
 
+
         public class enchant : CardChoicesSequencer
         {
-            public List<List<Ability>> tier1 = new List<List<Ability>> { new List<Ability> { Ability.Flying, Ability.Reach, SigilCode.GemGuardianFix.ability, Ability.DebuffEnemy, SigilCode.MagDropRubyOnDeath.ability, SigilCode.MagDropEmeraldOnDeath.ability, SigilCode.MoxStrafe.ability }, new List<Ability> { Ability.ExplodeOnDeath, Ability.BuffEnemy, Ability.ExplodeGems, Ability.Submerge, Ability.MoveBeside, Ability.StrafePush, Ability.SwapStats, Ability.EdaxioTorso } };
-            public List<List<Ability>> tier2 = new List<List<Ability>> { new List<Ability> { Ability.Sharp, Ability.Sniper, Ability.Flying, Ability.Reach, SigilCode.GemGuardianFix.ability, Ability.BuffNeighbours, Ability.DebuffEnemy, SigilCode.MagDropRubyOnDeath.ability, SigilCode.MagDropEmeraldOnDeath.ability, SigilCode.BoneMarrow.ability }, new List<Ability> { Ability.ExplodeOnDeath, Ability.SwapStats, Ability.EdaxioLegs, SigilCode.MoxCycling.ability, Ability.GemDependant, SigilCode.FamiliarA.ability, SigilCode.RandomPower.ability, Ability.EdaxioTorso, Ability.RandomAbility } };
-            public List<List<Ability>> tier3 = new List<List<Ability>> { new List<Ability> { Ability.Sharp, Ability.Sniper, SigilCode.GemGuardianFix.ability, Ability.BuffGems, SigilCode.MagDropEmeraldOnDeath.ability, SigilCode.MagDropSapphireOnDeath.ability, Ability.EdaxioHead, SigilCode.FecundityCycle.ability, SigilCode.BoneMarrow.ability }, new List<Ability> { Ability.EdaxioLegs, Ability.SwapStats, SigilCode.GemAbsorber.ability, SigilCode.MagDropSpear.ability, SigilCode.RandomPower.ability, Ability.RandomAbility } };
-            public List<List<Ability>> tier4 = new List<List<Ability>> { new List<Ability> { SigilCode.BoneMarrow.ability, Ability.Sniper, SigilCode.BlueMageDraw.ability, SigilCode.OrluHit.ability, Ability.Deathtouch, Ability.EdaxioHead, SigilCode.FecundityCycle.ability, Ability.BuffGems, SigilCode.AstralProjection.ability, SigilCode.FrostyA.ability, SigilCode.MoxSelect.ability, SigilCode.WispOnHit.ability }, new List<Ability> { SigilCode.MidasTouchA.ability, Ability.EdaxioArms, SigilCode.GemAbsorber.ability, Ability.Sacrificial, SigilCode.MagDropSpear.ability, SigilCode.GoobertDebuff.ability, SigilCode.RandomPower.ability, SigilCode.WhirlwindSpell.ability, Ability.SwapStats } };
-            public List<List<Ability>> tier5 = new List<List<Ability>> { new List<Ability> { Ability.SplitStrike, SigilCode.LifeSteal.ability, Ability.Tutor, SigilCode.OrluHit.ability, SigilCode.FrostyA.ability, SigilCode.FecundityCycle.ability, SigilCode.AstralProjection.ability, SigilCode.MoxSelect.ability, SigilCode.WispOnHit.ability }, new List<Ability> { SigilCode.MidasTouchA.ability, Ability.Sacrificial, SigilCode.MagDropSpear.ability, SigilCode.GoobertDebuff.ability, SigilCode.WhirlwindSpell.ability, SigilCode.RandomPower.ability, SigilCode.GemAbsorber.ability } };
 
             public List<Ability> selected = new List<Ability>();
             public ConfirmStoneButton confirmStone { get; set; }
@@ -331,7 +452,10 @@ namespace MagnificusMod
 
                 List<Ability> bannedAbilities = new List<Ability>();
                 if (component.Info.SpecialStatIcon != SpecialStatIcon.None) { bannedAbilities.AddRange(new List<Ability> { Ability.EdaxioArms, Ability.EdaxioHead, Ability.EdaxioLegs, Ability.EdaxioTorso, Ability.SwapStats }); }
-                if (component.Info.Attack < 1) { bannedAbilities.AddRange(new List<Ability> { Ability.Sniper, Ability.Flying, Ability.SplitStrike, SigilCode.OrluHit.ability, SigilCode.FrostyA.ability, SigilCode.MidasTouchA.ability, Ability.SwapStats }); }
+		if (component.Info.Attack < 1) { bannedAbilities.AddRange(new List<Ability> { Ability.Sniper, Ability.Flying, Ability.SplitStrike, SigilCode.OrluHit.ability, SigilCode.FrostyA.ability, SigilCode.MidasTouchA.ability, Ability.SwapStats }); }
+                if (component.Info.Health < 1) { bannedAbilities.AddRange(new List<Ability> { Ability.SwapStats }); }
+		bannedAbilities.AddRange(component.Info.Abilities);
+
                 List<Ability> modifySelected = new List<Ability>(selected);
                 for (int i = 0; i < modifySelected.Count; i++)
                 {
@@ -381,7 +505,7 @@ namespace MagnificusMod
                     selectedAbility = Ability.None;
 
                     curHp -= 1;
-                    atkChange = curHp + 2;
+                    atkChange = curHp + 1;
                     curHp = -curHp;
                     hpChange = curHp;
                     base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened with Glass Cannon!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
@@ -392,7 +516,7 @@ namespace MagnificusMod
                     else if (component.Info.HasAbility(SigilCode.FamiliarA.ability) && selectedAbility == SigilCode.FamiliarA.ability) { selectedAbility = Ability.GemDependant; }
                     if (sacValue > 1)
                     {
-                        hpChange = 1;
+                        hpChange = 2;
                         atkChange = (component.Info.name != "ForceMage") ? 1 : 0;
                     }
                     base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
