@@ -395,6 +395,19 @@ namespace MagnificusMod
                 }
             }
         }
+
+        [HarmonyPatch(typeof(GBC.CurrencyTab), "ManagedUpdate")]
+        public class displayDebt
+        {
+            public static void Postfix(ref GBC.CurrencyTab __instance)
+            {
+                if (SceneLoader.ActiveSceneName != "finale_magnificus")
+		    return;
+		foreach (Transform child in __instance.transform.Find("PixelBorderNumeral")) {
+		    child.gameObject.GetComponent<SpriteRenderer>().color = __instance.GetCurrency() < 0 ? new Color(1f, 0.2f, 0.2f, 1): new Color(1,1,1,1);
+		}
+            }
+        }
         /* maybe one day this will work
 		[HarmonyPatch(typeof(StartScreenThemeSetter), "Start")]
 		public class addMagnificusTheme

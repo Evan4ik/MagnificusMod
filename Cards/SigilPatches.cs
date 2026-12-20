@@ -664,97 +664,99 @@ namespace MagnificusMod
 
 					if (!Singleton<BoardManager>.Instance.cancelledPlacementWithInput)// && Singleton<ViewManager>.Instance.CurrentView == View.OpponentQueue))
 					{
-						cardWasPlayed = true;
-						card.Anim.SetSelectedToPlay(false);
-						// Now we take care of actually playing the card
-						if (Singleton<PlayerHand>.Instance.CardsInHand.Contains(card))
+					    SacrificeAndCostFixes.choosingSpell = false;
+					    cardWasPlayed = true;
+					    card.Anim.SetSelectedToPlay(false);
+					    // Now we take care of actually playing the card
+					    if (Singleton<PlayerHand>.Instance.CardsInHand.Contains(card))
+					    {
+						if (card.Info.BonesCost > 0)
+						    yield return Singleton<ResourcesManager>.Instance.SpendBones(card.Info.BonesCost);
+
+						if (card.EnergyCost > 0)
+						    yield return Singleton<ResourcesManager>.Instance.SpendEnergy(card.EnergyCost);
+
+						Singleton<PlayerHand>.Instance.RemoveCardFromHand(card);
+
+						// PlayFromHand
+						if (card.TriggerHandler.RespondsToTrigger(Trigger.PlayFromHand, Array.Empty<object>()))
+						    yield return card.TriggerHandler.OnTrigger(Trigger.PlayFromHand, Array.Empty<object>());
+
+						// ResolveOnBoard - recreates full behaviour
+						if (card.TriggerHandler.RespondsToTrigger(Trigger.ResolveOnBoard, Array.Empty<object>()))
 						{
-							if (card.Info.BonesCost > 0)
-								yield return Singleton<ResourcesManager>.Instance.SpendBones(card.Info.BonesCost);
+						    List<CardSlot> resolveSlots;
+						    if (card.Info.GetExtendedPropertyAsBool("TargetedSpell") == true)
+							resolveSlots = GetAffectedSlots(Singleton<BoardManager>.Instance.LastSelectedSlot, card);
+						    else
+							resolveSlots = new List<CardSlot>() { null }; // For global spells, just resolve once, globally
 
-							if (card.EnergyCost > 0)
-								yield return Singleton<ResourcesManager>.Instance.SpendEnergy(card.EnergyCost);
+						    foreach (CardSlot slot in resolveSlots)
+						    {
+							card.Slot = slot;
 
-							Singleton<PlayerHand>.Instance.RemoveCardFromHand(card);
-
-							// PlayFromHand
-							if (card.TriggerHandler.RespondsToTrigger(Trigger.PlayFromHand, Array.Empty<object>()))
-								yield return card.TriggerHandler.OnTrigger(Trigger.PlayFromHand, Array.Empty<object>());
-
-							// ResolveOnBoard - recreates full behaviour
-							if (card.TriggerHandler.RespondsToTrigger(Trigger.ResolveOnBoard, Array.Empty<object>()))
+							IEnumerator resolveTrigger = card.TriggerHandler.OnTrigger(Trigger.ResolveOnBoard, Array.Empty<object>());
+							for (bool active = true; active;)
 							{
-								List<CardSlot> resolveSlots;
-								if (card.Info.GetExtendedPropertyAsBool("TargetedSpell") == true)
-									resolveSlots = GetAffectedSlots(Singleton<BoardManager>.Instance.LastSelectedSlot, card);
-								else
-									resolveSlots = new List<CardSlot>() { null }; // For global spells, just resolve once, globally
+							    try // Catch exceptions only on executing/resuming the iterator function
+							    {
+								active = resolveTrigger.MoveNext();
+							    }
+							    catch (Exception ex)
+							    {
+								Debug.Log("IteratorFunction() threw exception: " + ex);
+							    }
 
-								foreach (CardSlot slot in resolveSlots)
-								{
-									card.Slot = slot;
-
-									IEnumerator resolveTrigger = card.TriggerHandler.OnTrigger(Trigger.ResolveOnBoard, Array.Empty<object>());
-									for (bool active = true; active;)
-									{
-										try // Catch exceptions only on executing/resuming the iterator function
-										{
-											active = resolveTrigger.MoveNext();
-										}
-										catch (Exception ex)
-										{
-											Debug.Log("IteratorFunction() threw exception: " + ex);
-										}
-
-										if (active) // Yielding and other loop logic is moved outside of the try-catch
-											yield return resolveTrigger.Current;
-									}
-
-									card.Slot = null;
-								}
+							    if (active) // Yielding and other loop logic is moved outside of the try-catch
+								yield return resolveTrigger.Current;
 							}
 
-
-							// SlotTargetedForAttack (targeted spells only)
-							if (card.Info.GetExtendedPropertyAsBool("TargetedSpell") == true)
-							{
-								foreach (CardSlot targetSlot in GetAffectedSlots(Singleton<BoardManager>.Instance.LastSelectedSlot, card))
-								{
-									object[] targetArgs = new object[] { targetSlot, card };
-									yield return card.TriggerHandler.OnTrigger(Trigger.SlotTargetedForAttack, targetArgs);
-								}
-							}
-
-							card.Dead = true;
-							card.Anim.PlayDeathAnimation(false);
-
-							// Die
-							object[] diedArgs = new object[] { true, null };
-							if (card.TriggerHandler.RespondsToTrigger(Trigger.Die, diedArgs))
-								yield return card.TriggerHandler.OnTrigger(Trigger.Die, diedArgs);
-
-
-
-							yield return new WaitUntil(() => Singleton<GlobalTriggerHandler>.Instance.StackSize == 0);
-
-							if (Singleton<TurnManager>.Instance.IsPlayerTurn)
-							{
-								Singleton<BoardManager>.Instance.playerCardsPlayedThisRound.Add(card.Info);
-							}
-
-							Singleton<InteractionCursor>.Instance.ClearForcedCursorType();
-							Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
-							Singleton<ViewManager>.Instance.SwitchToView(View.WizardBattleUnits, false, false);
-							if (card.Info.GetExtendedPropertyAsBool("TargetAllSpell") == true)
-							{
-								Generation.SetBigOpponentSlotHitboxes(false, GameObject.Find("BoardManager"), true);
-							}
-							yield return new WaitForSeconds(0.6f);
-							GameObject.Destroy(card.gameObject, 0.5f);
-							Singleton<ViewManager>.Instance.SwitchToView(View.WizardBattleUnits);
+							card.Slot = null;
+						    }
 						}
+
+
+						// SlotTargetedForAttack (targeted spells only)
+						if (card.Info.GetExtendedPropertyAsBool("TargetedSpell") == true)
+						{
+						    foreach (CardSlot targetSlot in GetAffectedSlots(Singleton<BoardManager>.Instance.LastSelectedSlot, card))
+						    {
+							object[] targetArgs = new object[] { targetSlot, card };
+							yield return card.TriggerHandler.OnTrigger(Trigger.SlotTargetedForAttack, targetArgs);
+						    }
+						}
+
+						card.Dead = true;
+						card.Anim.PlayDeathAnimation(false);
+
+						// Die
+						object[] diedArgs = new object[] { true, null };
+						if (card.TriggerHandler.RespondsToTrigger(Trigger.Die, diedArgs))
+						    yield return card.TriggerHandler.OnTrigger(Trigger.Die, diedArgs);
+
+
+
+						yield return new WaitUntil(() => Singleton<GlobalTriggerHandler>.Instance.StackSize == 0);
+
+						if (Singleton<TurnManager>.Instance.IsPlayerTurn)
+						{
+						    Singleton<BoardManager>.Instance.playerCardsPlayedThisRound.Add(card.Info);
+						}
+
+						Singleton<InteractionCursor>.Instance.ClearForcedCursorType();
+						Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
+						Singleton<ViewManager>.Instance.SwitchToView(View.WizardBattleUnits, false, false);
+						if (card.Info.GetExtendedPropertyAsBool("TargetAllSpell") == true)
+						{
+						    Generation.SetBigOpponentSlotHitboxes(false, GameObject.Find("BoardManager"), true);
+						}
+						yield return new WaitForSeconds(0.6f);
+						GameObject.Destroy(card.gameObject, 0.5f);
+						Singleton<ViewManager>.Instance.SwitchToView(View.WizardBattleUnits);
+					    }
 					}
 				}
+				SacrificeAndCostFixes.choosingSpell = false;
 				if (card.Info.GetExtendedPropertyAsBool("TargetAllSpell") == true)
 				{
 					Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
@@ -767,7 +769,6 @@ namespace MagnificusMod
 					Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
 				}
 
-				SacrificeAndCostFixes.choosingSpell = false;
 				Singleton<PlayerHand>.Instance.choosingSlotCard = null;
 
 				if (card != null && card.Anim != null)

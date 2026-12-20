@@ -424,7 +424,7 @@ namespace MagnificusMod
                 ));
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.WeakStarterDeck, CreateChallengeInfo(
 								       ChallengeManagement.IronMaiden,
-								       // TODO @Artwork, Iron Maiden needs new icon and title
+	       // TODO @Artwork, Iron Maiden needs new icon and title
 								       "Iron Maiden",
 								       "When a card with a gem cost is played, the providing gem sigil will be consumed.",
 								       Tools.getSprite("challenge_ironmaiden.png"),

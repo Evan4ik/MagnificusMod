@@ -456,6 +456,13 @@ namespace MagnificusMod
             public static IEnumerator Postfix(IEnumerator enumerator, CardDrawPiles3D __state, List<CardInfo> fixedHand)
             {
 		if (SceneLoader.ActiveSceneName == "finale_magnificus") {
+		    Debug.Log("New CardPile Draw");
+		    Debug.Log(__state.sidePile);
+		    Debug.Log(__state.sidePile.cards.Count);
+		    Debug.Log(__state.sidePile.cards[0]);
+		    Debug.Log(__state.pile);
+		    Debug.Log(__state.pile.cards.Count);
+		    Debug.Log(__state.pile.cards[0]);
 		    if (__state.sidePile == null || __state.sidePile.cards.Count < 1 || __state.sidePile.cards[0] == null) {
 			Singleton<MagnificusCardDrawPiles>.Instance.Awake();
 			yield return new WaitForSeconds(0.5f);

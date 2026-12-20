@@ -48,11 +48,6 @@ namespace MagnificusMod
                 yield break;
             }
 
-            private void AddMod()
-            {
-                base.Card.Status.hiddenAbilities.Add(this.Ability);
-            }
-
             private string ChooseAbility()
             {
                 List<string> list = new List<string>
@@ -2140,7 +2135,8 @@ namespace MagnificusMod
 
                 base.Card.Anim.SetFaceDown(true);
 
-                yield return new WaitForSeconds(0.05f);
+                if (base.Card.slot.IsPlayerSlot)
+		    yield return new WaitForSeconds(0.05f);
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
                 if (base.Card.Info.name == "mag_crystalworm") base.Card.SetInfo(selectedCard);
                 else
@@ -2148,12 +2144,15 @@ namespace MagnificusMod
                     CardModificationInfo gemMod = new CardModificationInfo();
                     gemMod.abilities = selectedCard.abilities;
                     base.Card.AddTemporaryMod(gemMod);
-                    base.Card.Status.hiddenAbilities.Add(SigilCode.MoxSelect.ability);
+                    base.Card.Status.hiddenAbilities.Add(this.Ability);
+		    base.Card.RenderCard();
                 }
-                yield return new WaitForSeconds(0.2f);
+                if (base.Card.slot.IsPlayerSlot) { 
+		    yield return new WaitForSeconds(0.2f);
+		    base.Card.Anim.SetFaceDown(false);
+		}
 
                 Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
-                base.Card.Anim.SetFaceDown(false);
 
 
                 Singleton<CardDrawPiles3D>.Instance.pile.DestroyCardsImmediate();
@@ -2217,6 +2216,7 @@ namespace MagnificusMod
                 CardModificationInfo nullify = new CardModificationInfo();
                 nullify.negateAbilities = otherCard.AllAbilities();
                 otherCard.AddTemporaryMod(nullify);
+		Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
                 yield break;
             }
 
@@ -2232,6 +2232,7 @@ namespace MagnificusMod
 		    nullify.negateAbilities = base.Card.slot.opposingSlot.Card.AllAbilities();
                     base.Card.slot.opposingSlot.Card.AddTemporaryMod(nullify);
                 }
+		Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
                 yield break;
             }
 
@@ -2332,17 +2333,8 @@ namespace MagnificusMod
                 if (GameObject.Find(slotName).transform.GetChild(dex).childCount > 5)
                 {
                     GameObject model = GameObject.Find(slotName).transform.GetChild(dex).GetChild(5).gameObject;
-                    for (int i = 5; i < model.transform.parent.childCount; i++)
-                    {
-                        if (model.transform.parent.GetChild(i).gameObject.GetComponent<Card>() != null)
-                        {
-                            model = model.transform.parent.GetChild(i).gameObject;
-
-                        }
-                    }
                     target.AddTemporaryMod(mod);
-                    model.transform.Find("RenderStatsLayer").Find("Quad").gameObject.SetActive(true);
-                    model.transform.Find("RenderStatsLayer").Find("Quad").GetComponent<MeshRenderer>().material.color = new Color(0.94f, 0.6792f, 0, 0.5f);
+                    model.transform.Find("RenderStatsLayer").GetComponent<MeshRenderer>().material.color = new Color(0.94f, 0.6792f, 0, 1f);
                 }
                 yield break;
             }
@@ -3102,6 +3094,7 @@ namespace MagnificusMod
                         }
                     }
                 }
+		Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
                 yield break;
             }
 

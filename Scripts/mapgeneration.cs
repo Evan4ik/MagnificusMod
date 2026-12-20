@@ -315,7 +315,7 @@ namespace MagnificusMod
 	    switch (RunState.Run.regionTier) {
 		case 1:
 		    spawnableNodes = new Dictionary<string, Vector2> {
-			{"bleach",		new Vector2(35, 4)},
+			{"bleach",		new Vector2(30, 3)},
 			{"enchant",		new Vector2(30, 4)},
 			{"costchng",		new Vector2(11, 2)},
 			{"goobert",		new Vector2(9,  1)},
@@ -327,8 +327,8 @@ namespace MagnificusMod
 		    break;
 		case 2:
 		    spawnableNodes = new Dictionary<string, Vector2> {
-			{"bleach",		new Vector2(35, 3)},
-			{"enchant",		new Vector2(30, 4)},
+			{"bleach",		new Vector2(28, 3)},
+			{"enchant",		new Vector2(20, 4)},
 			{"costchng",		new Vector2(10, 1)},
 			{"merge",		new Vector2(8,  2)},
 			{"spellupgrade",	new Vector2(6,  2)},
@@ -340,8 +340,8 @@ namespace MagnificusMod
 		    break;
 		case 3:
 		    spawnableNodes = new Dictionary<string, Vector2> {
-			{"bleach",		new Vector2(30, 4)},
-			{"enchant",		new Vector2(28, 3)},
+			{"bleach",		new Vector2(28, 3)},
+			{"enchant",		new Vector2(20, 3)},
 			{"costchng",		new Vector2(13, 1)},
 			{"cauldron",		new Vector2(12, 1)},
 			{"painting",		new Vector2(10, 2)},
@@ -936,6 +936,7 @@ namespace MagnificusMod
 	public static void generateScenery(List<List<string>> map, int x, int y, bool loading) {
 	    if (map[y][x] == " ")
 		return;
+	    Debug.Log("Spawning :" + map[y][x]);
 
 	    if (map[y][x][0] == 'W')
 	    {
@@ -1354,6 +1355,7 @@ namespace MagnificusMod
 	    if (map[y][x] == "-")
 	    {
 		node.GetComponent<NavigationZone3D>().events = new List<NavigationEvent>();
+		return;
 	    }
 
 	    if (map[y][x] == "MCL")
@@ -1603,18 +1605,29 @@ namespace MagnificusMod
 		    Generation.nodes.Add(icon2);
 		    icon2.transform.position = new Vector3(node.transform.position.x + 1f, 13f, node.transform.position.z);
 		    icon2.transform.parent = node.transform;
-		    string spawnNodeName = allNodes[nodesLoaded];
+		    string spawnNodeName = "bleach";
 
 		    if (!loading)
 		    {
 			List<string> nodesPool = new List<string>();
+			Debug.Log("Making node pool!");
 			foreach(KeyValuePair<string,Vector2> spawnNode in spawnableNodes) {
+			    Debug.Log(spawnNode.Key + " is weight: " + spawnNode.Value.x + " with remaining: " + spawnNode.Value.y);
 			    for (int i = 0; i < spawnNode.Value.x; i++) {
 				nodesPool.Add(spawnNode.Key);
 			    }
 			}
 			int random = UnityEngine.Random.RandomRangeInt(0, nodesPool.Count);
+			if (nodesPool.Count <= 0) {
+			    Debug.Log("Chaos!!");   
+			    foreach(KeyValuePair<string,Vector2> spawnNode in spawnableNodes)
+				nodesPool.Add(spawnNode.Key);
+			    random = UnityEngine.Random.RandomRangeInt(0, nodesPool.Count);
+			}
 			spawnNodeName = nodesPool[random];
+			Debug.Log("selecyed: " + spawnNodeName);
+		    } else {
+			spawnNodeName = allNodes[nodesLoaded];
 		    }
 
 		    switch (spawnNodeName)
@@ -1659,7 +1672,7 @@ namespace MagnificusMod
 			if (weightVector.y <= 0)
 			    weightVector.x = 0;
 			else
-			    weightVector.x -= weightVector.x / weightVector.y;
+			    weightVector.x -= weightVector.x / (weightVector.y + 1);
 			spawnableNodes[spawnNodeName] = weightVector;
 			SavedVars.GeneratedEvents += spawnNodeName + ";";
 		    }
@@ -2963,6 +2976,7 @@ namespace MagnificusMod
                 SavedVars.HasMap = true;
                 SavedVars.HasMapIcons = false;
                 SavedVars.ExploredRooms = "";
+		exploredRooms = "";
                 Singleton<FirstPersonController>.Instance.enabled = false;
                 SavedVars.KilledCards = "";
                 if (!SavedVars.LearnedMechanics.Contains("introdialogue"))
@@ -3019,6 +3033,7 @@ namespace MagnificusMod
                 SavedVars.HasMap = true;
                 SavedVars.HasMapIcons = false;
                 SavedVars.ExploredRooms = "";
+		exploredRooms = "";
                 if (SaveManager.saveFile.ascensionActive && challenges.Contains("FadingMox"))
                     RunState.Run.playerLives = 1;
                 SaveManager.saveFile.grimoraData.deck.cardIdModInfos = new Dictionary<string, List<CardModificationInfo>>();

@@ -176,12 +176,16 @@ namespace MagnificusMod
             {
                 int[] array = new int[2];
 		int maxSpells = SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("SmallSpellbook") ? 2 : 4;
-		Transform spells = Singleton<SpellPile>.Instance.transform.Find("selectableSpells");
-		int spellCount = 0;
-		foreach (Transform child in spells)
-		    if (child.gameObject.activeSelf)
-			spellCount++;
-                array[0] = Convert.ToInt32(maxSpells - spellCount);
+		if (Singleton<SpellPile>.Instance != null) {
+		    int spellCount = 0;
+		    Transform spells = Singleton<SpellPile>.Instance.transform.Find("selectableSpells");
+		    foreach (Transform child in spells)
+			if (child.gameObject.activeSelf)
+			    spellCount++;
+		    array[0] = Convert.ToInt32(maxSpells - spellCount);
+		} else {
+		    array[0] = 0;
+		}
                 return array;
             }
 

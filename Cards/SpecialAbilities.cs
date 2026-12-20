@@ -215,10 +215,14 @@ namespace MagnificusMod
 				GameObject paintSplotch = Instantiate(new GameObject());
 				paintSplotch.AddComponent<SpriteRenderer>().sprite = Tools.getSprite("paint.png");
 				paintSplotch.name = "paintSplotch";
-				List<Color> random = new List<Color> { new Color(1, 0.5f, 0, 1), new Color(0, 0.5f, 1, 1), new Color(0, 1, 0.1f, 1) };
-				List<GemType> gemTypes = new List<GemType> { GemType.Orange, GemType.Blue, GemType.Green };
+				List<Color> random = new List<Color> { new Color(1, 0.5f, 0, 1), new Color(0, 0.5f, 1, 1), new Color(0, 1, 0.1f, 1), new Color(0.75f, 0.5f, 1f, 1) };
 
-				paintSplotch.GetComponent<SpriteRenderer>().color = random[gemTypes.IndexOf((GemType)base.Card.Info.mods[0].bountyHunterInfo.tier)];
+				if (base.Card.Info.GemsCost.Count > 0) {
+				    List<GemType> gemTypes = new List<GemType> { GemType.Orange, GemType.Blue, GemType.Green };
+				    paintSplotch.GetComponent<SpriteRenderer>().color = random[gemTypes.IndexOf(base.Card.Info.GemsCost[0])];
+				} else {
+				    paintSplotch.GetComponent<SpriteRenderer>().color = random[3];
+				}
 				paintSplotch.transform.position = new Vector3(0, 0, 0);
 				paintSplotch.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
 				paintSplotch.layer = 13;
@@ -289,7 +293,6 @@ namespace MagnificusMod
 					switch (splotchData[3])
 					{
 						case "0":
-							splotch.GetComponent<SpriteRenderer>().color = random[gemTypes.IndexOf((GemType)base.Card.Info.mods[0].bountyHunterInfo.tier)];
 							break;
 						case "2":
 							splotch.GetComponent<SpriteRenderer>().color = new Color(0, 0, 0, 1);

@@ -1146,17 +1146,18 @@ namespace MagnificusMod
 				Singleton<BoardManager>.Instance.QueueCardForSlot(playableCard, slot, 0.25f, doTween, setStartPosition);
 				__state.Queue.Add(playableCard);
 				playableCard.transform.parent = Singleton<BoardManager>.Instance.transform.Find("OpponentSlots").GetChild(slot.Index + 4);
-				bool doPaint = Singleton<TurnManager>.Instance.TurnNumber % 2 == 0 && Singleton<TurnManager>.Instance.TurnNumber > 1 && !playableCard.Info.HasTrait(Trait.Gem);
+				bool doPaint = Singleton<TurnManager>.Instance.TurnNumber > 1 && !playableCard.Info.HasTrait(Trait.Gem);
 				if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && doPaint) 
 				{
 				    SaveManager.saveFile.randomSeed++;
-				    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed) < 70 - (RunState.Run.regionTier * 10))
+				    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed) < 75 - (RunState.Run.regionTier * (5 + Singleton<TurnManager>.Instance.TurnNumber)))
 					yield break;
 
 				    List<Ability> modAbilites = new List<Ability> {
 					Ability.BuffGems,
 					Ability.ExplodeGems,
-					Ability.ExplodeOnDeath,Ability.Reach,
+					Ability.ExplodeOnDeath,
+					Ability.Reach,
 					Ability.BuffNeighbours,
 					Ability.DrawRabbits,
 					SigilCode.GemGuardianFix.ability,
@@ -1171,17 +1172,23 @@ namespace MagnificusMod
 					SigilCode.LifeUpOmega.ability,
 					SigilCode.GoobertDebuff.ability,
 					Ability.Sharp,
-					SigilCode.OrluHit.ability,
 					Ability.DeathShield
 				    };
 
-				    List<Ability> attackingAbilites = new List<Ability> { Ability.Flying, SigilCode.LifeSteal.ability, SigilCode.FrostyA.ability, Ability.Deathtouch, Ability.SwapStats };
+				    List<Ability> attackingAbilites = new List<Ability> {
+					Ability.Flying,
+					SigilCode.LifeSteal.ability,
+					SigilCode.FrostyA.ability,
+					Ability.Deathtouch,
+					Ability.SwapStats,
+					SigilCode.OrluHit.ability,
+				    };
 
 				    if (playableCard.Attack > 0) modAbilites.AddRange(attackingAbilites);
+				    modAbilites.RemoveAll((Ability x) => playableCard.HasAbility(x));
 
 				    CardModificationInfo sigilMod = new CardModificationInfo();
 				    sigilMod.abilities = new List<Ability> { modAbilites[Random.RandomRangeInt(0, modAbilites.Count)] };
-				    sigilMod.abilities.Add(modAbilites[Random.RandomRangeInt(0, modAbilites.Count)]);
 				    playableCard.AddTemporaryMod(sigilMod);
 				    ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.PaintedSigils);
 				}

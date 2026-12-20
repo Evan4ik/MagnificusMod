@@ -516,25 +516,25 @@ namespace MagnificusMod
 				bool targetedSpell = Singleton<PlayerHand>.Instance.ChoosingSlotCard != null ? Singleton<PlayerHand>.Instance.ChoosingSlotCard.Info.GetExtendedPropertyAsBool("TargetedSpell") == true : false;
 				if (card.Info.HasTrait(Trait.Gem) && targetedSpell == true)
 				{
-					Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("You won't have any cards to use that spell on."));
+					Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowThenClear("You won't have any cards to use that spell on.", 4.5f));
 					return false;
 				}
 				int bitch = UnityEngine.Random.Range(0, 100);
 				if (bitch < 25)
 				{
-					Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + card.Info.DisplayedNameLocalized + " wields no mana."));
+				    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowThenClear("Your " + card.Info.DisplayedNameLocalized + " wields no mana.", 4.5f));
 				}
 				else if (bitch < 50)
 				{
-					Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("That doesn't have any mana."));
+				    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowThenClear("That doesn't have any mana.", 4.5f));
 				}
 				else if (bitch < 75)
 				{
-					Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("The " + card.Info.DisplayedNameLocalized + " has no mana."));
+				    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowThenClear("The " + card.Info.DisplayedNameLocalized + " has no mana.", 4.5f));
 				}
 				else
 				{
-					Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("You can not draw mana from that."));
+				    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowThenClear("You can not draw mana from that.", 4.5f));
 				}
 				return false;
 			}

@@ -227,17 +227,27 @@ namespace MagnificusMod
                 List<CardInfo> deck = new List<CardInfo>();
 
                 List<CardInfo> killedCards = CardLoader.GetUnlockedCards(CardMetaCategory.ChoiceNode, CardTemple.Wizard);
+                killedCards.RemoveAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens) || x.SpecialStatIcon != SpecialStatIcon.None || !x.gemsCost.Contains(allColors[color]));
+		List<CardInfo> attack = new List<CardInfo>(killedCards);
+		attack.RemoveAll((CardInfo x) => x.Attack < 1);
+		if (attack.Count > 0) {
+		    CardInfo attackCard = attack[UnityEngine.Random.RandomRangeInt(0, attack.Count)];
+		    Debug.Log("Attack card: " + attackCard.name);
+		    deck.Add(attackCard);
+		    killedCards.Remove(attackCard);
 
-                for (int i = 0; i < killedCards.Count; i++)
-                {
-                    int inDex = Random.RandomRangeInt(0, killedCards.Count);
-
-                    CardInfo card = killedCards[inDex];
-
-                    killedCards.RemoveAt(inDex);
-                    deck.Add(card);
-                }
-                deck.RemoveAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens) || x.SpecialStatIcon != SpecialStatIcon.None || x.gemsCost.Count < 1 || !x.gemsCost.Contains(allColors[color]));
+		    List<CardInfo> health = new List<CardInfo>(killedCards);
+		    health.RemoveAll((CardInfo x) => x.Health < 2 || x.Attack == attackCard.Attack);
+		    if (health.Count > 0) {
+			CardInfo healthCard = health[UnityEngine.Random.RandomRangeInt(0, health.Count)];
+			deck.Add(healthCard);
+			killedCards.Remove(healthCard);
+			Debug.Log("Health card: " + healthCard.name);
+		    }
+		} 
+		if (killedCards.Count > 0) 
+		    deck.Add(killedCards[UnityEngine.Random.RandomRangeInt(0, killedCards.Count)]);
+		
                 cardChoice = new List<SelectableCard>();
                 for (int i = 0; i < 3; i++)
                 {
@@ -419,12 +429,12 @@ namespace MagnificusMod
                 WhiteBrush.transform.localPosition = new Vector3(0, 0, 0);
                 WhiteBrush.transform.localRotation = Quaternion.Euler(0, 0, 0);
                 WhiteBrush.SetActive(false);
-                GameObject GemBrush = Instantiate(brushModel);
+                GameObject GemBrush = Instantiate(pot.transform.GetChild(0).GetChild(1).gameObject);
                 GemBrush.name = "brush.gem";
                 GemBrush.transform.parent = brushColors.transform.GetChild(0).GetChild(0);
-                GemBrush.transform.localScale = new Vector3(1f, 1f, 1f);
                 GemBrush.transform.localPosition = new Vector3(0, 0, 0);
-                GemBrush.transform.localRotation = Quaternion.Euler(90, 0, 0);
+                GemBrush.transform.localRotation = Quaternion.Euler(0, 0, 0);
+		GemBrush.GetComponent<MeshRenderer>().material.color = color;
                 GemBrush.SetActive(true);
                 if (brushColors.transform.childCount > 1)
                 {
@@ -437,8 +447,8 @@ namespace MagnificusMod
                     Tween.LocalRotation(brushColors.transform.GetChild(0).GetChild(0).Find("brush.black"), new Vector3(0, -15f, 0f), 0.1f, 0);
                     Tween.LocalPosition(brushColors.transform.GetChild(0).GetChild(0).Find("brush.white"), new Vector3(0, -0.1f, 0f), 0.1f, 0);
                     Tween.LocalRotation(brushColors.transform.GetChild(0).GetChild(0).Find("brush.white"), new Vector3(0, -15f, 0f), 0.1f, 0);
-                    Tween.LocalPosition(brushColors.transform.GetChild(0).GetChild(0).Find("brush.gem"), new Vector3(0, -0.1f, 0f), 0.1f, 0);
-                    Tween.LocalRotation(brushColors.transform.GetChild(0).GetChild(0).Find("brush.gem"), new Vector3(90, -15f, 0f), 0.1f, 0);
+                    Tween.LocalPosition(brushColors.transform.GetChild(0).GetChild(0).Find("brush.gem"),   new Vector3(0, -0.1f, 0f), 0.1f, 0);
+                    Tween.LocalRotation(brushColors.transform.GetChild(0).GetChild(0).Find("brush.gem"),   new Vector3(0, -15f, 0f), 0.1f, 0);
                 }));
 
                 brushColors.GetComponent<ConsumableItemSlot>().CursorExited = (Action<MainInputInteractable>)Delegate.Combine(brushColors.GetComponent<ConsumableItemSlot>().CursorExited, new Action<MainInputInteractable>(delegate (MainInputInteractable i)
@@ -447,8 +457,8 @@ namespace MagnificusMod
                     Tween.LocalRotation(brushColors.transform.GetChild(0).GetChild(0).Find("brush.black"), new Vector3(0, 0f, 0f), 0.1f, 0);
                     Tween.LocalPosition(brushColors.transform.GetChild(0).GetChild(0).Find("brush.white"), new Vector3(0, 0f, 0f), 0.1f, 0);
                     Tween.LocalRotation(brushColors.transform.GetChild(0).GetChild(0).Find("brush.white"), new Vector3(0, 0f, 0f), 0.1f, 0);
-                    Tween.LocalPosition(brushColors.transform.GetChild(0).GetChild(0).Find("brush.gem"), new Vector3(0, 0f, 0f), 0.1f, 0);
-                    Tween.LocalRotation(brushColors.transform.GetChild(0).GetChild(0).Find("brush.gem"), new Vector3(90, 0f, 0f), 0.1f, 0);
+                    Tween.LocalPosition(brushColors.transform.GetChild(0).GetChild(0).Find("brush.gem"),   new Vector3(0, 0f, 0f), 0.1f, 0);
+                    Tween.LocalRotation(brushColors.transform.GetChild(0).GetChild(0).Find("brush.gem"),   new Vector3(0, 0f, 0f), 0.1f, 0);
                 }));
 
                 brushColors.GetComponent<ConsumableItemSlot>().CursorSelectStarted = (Action<MainInputInteractable>)Delegate.Combine(brushColors.GetComponent<ConsumableItemSlot>().CursorSelectStarted, new Action<MainInputInteractable>(delegate (MainInputInteractable j)
@@ -535,24 +545,28 @@ namespace MagnificusMod
 
             public void imbueSigils(SelectableCard card)
             {
-                component.Info.mods[0].abilities = card.Info.abilities;
+                component.Info.mods[0].abilities = card.Info.Abilities;
 
                 int statsTally = 0;
-                foreach (Ability modability in card.Info.abilities)
+                foreach (Ability modability in card.Info.Abilities)
                 {
+		    Debug.Log(AbilitiesUtil.GetInfo(modability));
                     statsTally += AbilitiesUtil.GetInfo(modability).powerLevel;
                 }
 
                 statsTally += card.Info.Attack * 2;
                 statsTally += card.Info.Health;
+		Debug.Log(statsTally);
 
 
                 GemType gCost = (GemType)component.Info.mods[0].bountyHunterInfo.tier;
-                if (statsTally <= 3) { component.Info.mods[0].addGemCost = new List<GemType>(); }
-                else if (statsTally >= 8) { component.Info.mods[0].addGemCost = new List<GemType> { gCost, gCost }; }
+                if (statsTally <= 3) {
+		    component.Info.mods[0].addGemCost = new List<GemType>();
+		    color = new Color(0.75f, 0.5f, 1f, 1);
+		}
+                else if (statsTally >= 7) { component.Info.mods[0].addGemCost = new List<GemType> { gCost, gCost }; }
                 else { component.Info.mods[0].addGemCost = new List<GemType> { gCost }; }
-
-
+		
 
                 //component.Info.gemsCost = component.Info.mods[0].addGemCost;
                 component.renderInfo.temporaryMods = new List<CardModificationInfo> { component.Info.mods[0] };
