@@ -125,61 +125,37 @@ namespace MagnificusMod
         {
             KayceeStorage.ActiveChallenges = "";
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.RandomSidedeck))
-            {
                 KayceeStorage.ActiveChallenges += "RandomSidedeck,";
-            }
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.WeakBleach))
-            {
                 KayceeStorage.ActiveChallenges += "WeakBleach,";
-            }
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.TurnWipeout))
-            {
                 KayceeStorage.ActiveChallenges += "TurnWipeout,";
-            }
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.MoreHpOpponent))
-            {
                 KayceeStorage.ActiveChallenges += "MoreHpOpponent,";
-            }
-            if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.DyingBreath))
+            /*if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.DyingBreath))
             {
                 KayceeStorage.ActiveChallenges += "DyingBreath,";
-            }
+		}*/
+            if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.Tuition))
+                KayceeStorage.ActiveChallenges += "Tuition,";
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.MasterMagnus))
-            {
                 KayceeStorage.ActiveChallenges += "MasterMagnus,";
-            }
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.MasterBosses))
-            {
                 KayceeStorage.ActiveChallenges += "MasterBosses,";
-            }
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.GemDependantDeck))
-            {
                 KayceeStorage.ActiveChallenges += "GemDependantDeck,";
-            }
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.ShieldedMox))
-            {
                 KayceeStorage.ActiveChallenges += "ShieldedMox,";
-            }
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.FadingMox))
-            {
                 KayceeStorage.ActiveChallenges += "FadingMox,";
-            }
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.IronMaiden))
-            {
                 KayceeStorage.ActiveChallenges += "IronMaiden,";
-            }
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.PaintedSigils))
-            {
                 KayceeStorage.ActiveChallenges += "PaintedSigils,";
-            }
             if (AscensionSaveData.Data.ChallengeIsActive(ChallengeManagement.ItemSpells))
-            {
                 KayceeStorage.ActiveChallenges += "SmallSpellbook,";
-            }
             if (AscensionSaveData.Data.activeChallenges.Count < 1)
-            {
                 KayceeStorage.ActiveChallenges = "none,";
-            }
         }
 
         [HarmonyAfter(new string[]
@@ -304,7 +280,8 @@ namespace MagnificusMod
 
             public static AscensionChallenge ItemSpells { get; private set; }
 
-            public static AscensionChallenge DyingBreath { get; private set; }
+            //public static AscensionChallenge DyingBreath { get; private set; }
+            public static AscensionChallenge Tuition { get; private set; }
 
             public static AscensionChallenge MasterMagnus { get; private set; }
 
@@ -357,7 +334,8 @@ namespace MagnificusMod
                 ChallengeManagement.TurnWipeout = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "TurnWipeout");
                 ChallengeManagement.MoreHpOpponent = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "MoreHpOpponent");
                 ChallengeManagement.ItemSpells = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "ItemSpells");
-                ChallengeManagement.DyingBreath = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "DyingBreath");
+                //ChallengeManagement.DyingBreath = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "DyingBreath");
+                ChallengeManagement.Tuition = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "Tuition");
                 ChallengeManagement.ShieldedMox = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "ShieldedMox");
                 ChallengeManagement.FadingMox = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "FadingMox");
                 ChallengeManagement.GemDependantDeck = GuidManager.GetEnumValue<AscensionChallenge>("silenceman.inscryption.magnificusmodstarterdecks", "GemDependantDeck");
@@ -385,7 +363,7 @@ namespace MagnificusMod
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.StartingDamage, CreateChallengeInfo(
 								       ChallengeManagement.TurnWipeout,
 								       "Turn Wipeout",
-								       "When you ring the bell past turn 6 (12 on bosses) you take 1 damage.",
+								       "When ringing the bell past turn 10 (15 on bosses), take 1 damage.",
 								       Tools.getSprite("challenge_turnwipeout.png"),
 								       Tools.getSprite("challenge_morehpopponent_active.png"),
 								       20
@@ -406,12 +384,20 @@ namespace MagnificusMod
 								       Tools.getSprite("challenge_itemspells_active.png"),
 								       10
                 ));
-                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.ExpensivePelts, CreateChallengeInfo(
+                /*ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.ExpensivePelts, CreateChallengeInfo(
 								       ChallengeManagement.DyingBreath,
 								       "Displeased Spirits",
 								       "The enchanted grounds will always be displeased.",
 								       Tools.getSprite("challenge_dyingbreath.png"),
 								       Tools.getSprite("challenge_base_active.png"),
+								       15
+								       ));*/
+                ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.ExpensivePelts, CreateChallengeInfo(
+								       ChallengeManagement.Tuition,
+								       "Student Tuition",
+								       "You start with -10 crystals.",
+								       Tools.getSprite("challenge_tuition.png"),
+								       Tools.getSprite("challenge_tuition_active.png"),
 								       15
                 ));
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.AllTotems, CreateChallengeInfo(
@@ -425,8 +411,8 @@ namespace MagnificusMod
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.WeakStarterDeck, CreateChallengeInfo(
 								       ChallengeManagement.IronMaiden,
 	       // TODO @Artwork, Iron Maiden needs new icon and title
-								       "Iron Maiden",
-								       "When a card with a gem cost is played, the providing gem sigil will be consumed.",
+								       "Consumabloe Gems",
+								       "When a gem-cost card is played, the providing gem sigil(s) will be erased.",
 								       Tools.getSprite("challenge_ironmaiden.png"),
 								       Tools.getSprite("challenge_base_active.png"),
 								       40
@@ -478,7 +464,8 @@ namespace MagnificusMod
                     ChallengeManagement.TurnWipeout,
                     ChallengeManagement.MoreHpOpponent,
                     ChallengeManagement.ItemSpells,
-                    ChallengeManagement.DyingBreath,
+                    //ChallengeManagement.DyingBreath,
+                    ChallengeManagement.Tuition,
                     ChallengeManagement.MasterMagnus,
                     ChallengeManagement.MasterBosses,
                     ChallengeManagement.ShieldedMox,
@@ -682,10 +669,6 @@ namespace MagnificusMod
                     {
                         card.temple = CardTemple.Wizard;
                     }
-                    if (card.appearanceBehaviour.Contains(CardAppearanceBehaviour.Appearance.RareCardBackground))
-                    {
-                        card.metaCategories.Add(CardMetaCategory.Rare);
-                    }
                     else if (card.HasTrait(Trait.EatsWarrens))
                     {
                         card.metaCategories.Add(Plugin.SpellPool);
@@ -732,7 +715,7 @@ namespace MagnificusMod
                     {
                         if (card.temple == CardTemple.Wizard || card.name.Contains("mag_")) { magicCards++; }
                     }
-                    if (magicCards > RunState.Run.playerDeck.Cards.Count / 2)
+                    if (magicCards > RunState.Run.playerDeck.Cards.Count / 2 && magicCards > 5)
                     {
                         __instance.StartCoroutine(leshyInterveneDialogue());
 

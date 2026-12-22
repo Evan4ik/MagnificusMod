@@ -1627,7 +1627,7 @@ namespace MagnificusMod
                     yield return new WaitForSeconds(0.5f);
                     ////if (SaveFile.IsAscension) { AchievementManager.Unlock(MagnificusMod.Achievements.OwloftheBlackForest); }
                     yield return new WaitForSeconds(1f);
-                    if (Generation.challenges.Contains("RandomSidedeck") && Generation.challenges.Contains("WeakBleach") && Generation.challenges.Contains("TurnWipeout") && Generation.challenges.Contains("MoreHpOpponent") && Generation.challenges.Contains("DyingBreath") && Generation.challenges.Contains("MasterMagnus") && Generation.challenges.Contains("GemDependantDeck") && Generation.challenges.Contains("ShieldedMox") && Generation.challenges.Contains("FadingMox") && Generation.challenges.Contains("SmallSpellbook") && Generation.challenges.Contains("IronMaiden") && Generation.challenges.Contains("PaintedSigils"))
+                    if (Generation.challenges.Contains("RandomSidedeck") && Generation.challenges.Contains("WeakBleach") && Generation.challenges.Contains("TurnWipeout") && Generation.challenges.Contains("MoreHpOpponent") && Generation.challenges.Contains("Tuition") && Generation.challenges.Contains("MasterMagnus") && Generation.challenges.Contains("GemDependantDeck") && Generation.challenges.Contains("ShieldedMox") && Generation.challenges.Contains("FadingMox") && Generation.challenges.Contains("SmallSpellbook") && Generation.challenges.Contains("IronMaiden") && Generation.challenges.Contains("PaintedSigils"))
                     {
                         yield return new WaitForSeconds(3f);
                         ////AchievementManager.Unlock(MagnificusMod.Achievements.BlackSkullDragon);
@@ -2898,13 +2898,13 @@ namespace MagnificusMod
                     BellTimer.name = "BellTime";
                     BellTimer.transform.parent = GameObject.Find("PlayerLife").transform.parent;
                     BellTimer.transform.localScale = new Vector3(0.3f, 0.25f, 0.25f);
-                    BellTimer.transform.localPosition = new Vector3(-2.25f, 22.575f, 18.3f);
+                    BellTimer.transform.localPosition = new Vector3(-3.2f, 23.35f, 18.3f);
                     BellTimer.transform.GetChild(1).gameObject.SetActive(false);
                     BellTimer.transform.GetChild(2).gameObject.GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 1);
                 }
-                for (int i = 0; i < 8; i++)
+                for (int i = 0; i < 6; i++)
                 {
-                    GameObject.Find("BellTime").GetComponent<LifeTotalCounter3D>().ShowValue(8 - i);
+                    GameObject.Find("BellTime").GetComponent<LifeTotalCounter3D>().ShowValue(6 - i);
                     yield return new WaitForSeconds(1f);
                     if (!Singleton<TurnManager>.Instance.IsPlayerTurn || Singleton<MagnificusLifeManager>.Instance.opponentLife < 1 || Singleton<MagnificusLifeManager>.Instance.playerLife < 1)
                     {

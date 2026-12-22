@@ -395,7 +395,7 @@ namespace MagnificusMod
             public static IEnumerator NodeOutroSequence()
             {
                 GameObject npc = GameObject.Find("Espeara");
-                Tween.LocalPosition(npc.transform, new Vector3(0, -37f, 36f), 3.75f, 0.375f);
+                Tween.LocalPosition(npc.transform, new Vector3(0, -37f, 36f), 3.75f, 0.375f, Tween.EaseOut);
                 Tween.Rotation(npc.transform, Quaternion.Euler(0, 0, 0), 4f, 0.375f);
                 yield return new WaitForSeconds(4.5f);
                 npc.SetActive(false);

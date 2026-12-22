@@ -25,6 +25,7 @@ namespace MagnificusMod
 		SigilCode.MagDropRubyOnDeath.ability,
 		SigilCode.MagDropEmeraldOnDeath.ability,
 		SigilCode.MoxStrafe.ability,
+		Ability.DrawRandomCardOnDeath,
 	    },
 	    new List<Ability> { // Negative
 		Ability.ExplodeOnDeath,
@@ -33,8 +34,9 @@ namespace MagnificusMod
 		Ability.Submerge,
 		Ability.MoveBeside,
 		Ability.StrafePush,
-		Ability.SwapStats,
-		Ability.EdaxioTorso
+		Ability.EdaxioTorso,
+		Ability.GuardDog,
+		SigilCode.LifeUpOmega.ability,
 	    }
 	};
 
@@ -43,23 +45,28 @@ namespace MagnificusMod
 		Ability.Sharp,
 		Ability.Sniper,
 		Ability.Flying,
+		Ability.Deathtouch,
 		Ability.Reach,
 		SigilCode.GemGuardianFix.ability,
-		Ability.BuffNeighbours,
 		Ability.DebuffEnemy,
 		SigilCode.MagDropRubyOnDeath.ability,
 		SigilCode.MagDropEmeraldOnDeath.ability,
+		Ability.DrawRandomCardOnDeath,
 			      },
 	    new List<Ability> { // Negative
 		Ability.ExplodeOnDeath,
-		Ability.SwapStats,
 		Ability.EdaxioLegs,
 		SigilCode.MoxCycling.ability,
 		Ability.GemDependant,
 		SigilCode.FamiliarA.ability,
 		SigilCode.RandomPower.ability,
 		Ability.EdaxioTorso,
-		Ability.RandomAbility
+		Ability.RandomAbility,
+		SigilCode.LifeUpOmega.ability,
+		SigilCode.SummonRunes.ability,
+		SigilCode.FadingA.ability,
+		Ability.Submerge,
+		Ability.GuardDog,
 	    }
 	};
 
@@ -75,23 +82,29 @@ namespace MagnificusMod
 		SigilCode.BlueMageDraw.ability,
 		Ability.EdaxioHead,
 		SigilCode.FecundityCycle.ability,
-		SigilCode.BoneMarrow.ability
+		SigilCode.BoneMarrow.ability,
+		Ability.Deathtouch,
+		Ability.BuffNeighbours,
+		SigilCode.ImprovedSteelTrap.ability,
+		Ability.DrawRabbits,
+		Ability.DrawRandomCardOnDeath,
 	    },
 	    new List<Ability> { // Curse
 		Ability.EdaxioLegs,
 		Ability.SwapStats,
 		SigilCode.GemAbsorber.ability,
-		SigilCode.MagDropSpear.ability,
 		SigilCode.RandomPower.ability,
 		Ability.RandomAbility,
 		Ability.GemDependant,
 		SigilCode.FamiliarA.ability,
+		SigilCode.NullifySigils.ability,
+		SigilCode.SummonRunes.ability,
+		SigilCode.FadingA.ability,
 	    }
 	};
 	public static List<List<Ability>> tier4 = new List<List<Ability>>
 	{
 	    new List<Ability> { // Positive
-		SigilCode.BoneMarrow.ability,
 		Ability.Sniper,
 		SigilCode.BlueMageDraw.ability,
 		SigilCode.OrluHit.ability,
@@ -102,7 +115,10 @@ namespace MagnificusMod
 		SigilCode.AstralProjection.ability,
 		SigilCode.FrostyA.ability,
 		SigilCode.MoxSelect.ability,
-		SigilCode.WispOnHit.ability
+		SigilCode.WispOnHit.ability,
+		Ability.GainAttackOnKill,
+		SigilCode.ImprovedSteelTrap.ability,
+		Ability.DrawRabbits,
 	    },
 	    new List<Ability> { // Negative
 		SigilCode.MidasTouchA.ability,
@@ -113,7 +129,9 @@ namespace MagnificusMod
 		SigilCode.GoobertDebuff.ability,
 		SigilCode.RandomPower.ability,
 		SigilCode.WhirlwindSpell.ability,
-		Ability.SwapStats
+		Ability.SwapStats,
+		SigilCode.NullifySigils.ability,
+		SigilCode.SummonRunes.ability,
 	    }
 	};
 
@@ -128,6 +146,8 @@ namespace MagnificusMod
 		SigilCode.FecundityCycle.ability,
 		SigilCode.AstralProjection.ability,
 		SigilCode.MoxSelect.ability,
+		SigilCode.PlatingWork.ability,
+		Ability.GainAttackOnKill,
 		SigilCode.WispOnHit.ability
 	    },
 	    new List<Ability> { // Negative
@@ -137,7 +157,8 @@ namespace MagnificusMod
 		SigilCode.GoobertDebuff.ability,
 		SigilCode.WhirlwindSpell.ability,
 		SigilCode.RandomPower.ability,
-		SigilCode.GemAbsorber.ability
+		SigilCode.GemAbsorber.ability,
+		SigilCode.NullifySigils.ability,
 	    }
 	};
 
@@ -288,13 +309,14 @@ namespace MagnificusMod
 
                 generateAbilities(sacValue);
 
-                bool displeased = SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("DyingBreath");
+                //bool displeased = SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("DyingBreath");
+		bool displeased = false;
                 fireSlot.GetComponent<Light>().intensity = 2;
 
                 Color color = new Color(1, 1, 1, 1);
                 string description = "";
 
-                if (displeased) ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.DyingBreath);
+                //if (displeased) ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.DyingBreath);
                 if (sacValue > 5) sacValue = 5;
                 switch (sacValue)
                 {
@@ -427,7 +449,7 @@ namespace MagnificusMod
                     SavedVars.LearnedMechanics += "sacrificesigils;";
                     yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " sits on the enchanted grounds...\nYou could either leave it there, to enchant it..", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                     yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Or you can slaughter it to improve the enchantment, dictated by the [c:g1]Ethereal Sigils[c:].", -1.0f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("The choice is yours.", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);// The choice is yours.
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("The choice is yours.", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);// The choice is yours. <-- random kid
 
                 }
                 else if (!SavedVars.LearnedMechanics.Contains("sacrificesigils;"))
@@ -451,9 +473,8 @@ namespace MagnificusMod
                 Tween.LocalPosition(this.confirmStone.transform.parent.parent.parent, new Vector3(10f, 30.75f, -2.6f), 0.15f, 0.1f, null, Tween.LoopType.None, null, null, true);
 
                 List<Ability> bannedAbilities = new List<Ability>();
-                if (component.Info.SpecialStatIcon != SpecialStatIcon.None) { bannedAbilities.AddRange(new List<Ability> { Ability.EdaxioArms, Ability.EdaxioHead, Ability.EdaxioLegs, Ability.EdaxioTorso, Ability.SwapStats }); }
 		if (component.Info.Attack < 1) { bannedAbilities.AddRange(new List<Ability> { Ability.Sniper, Ability.Flying, Ability.SplitStrike, SigilCode.OrluHit.ability, SigilCode.FrostyA.ability, SigilCode.MidasTouchA.ability, Ability.SwapStats }); }
-                if (component.Info.Health < 1) { bannedAbilities.AddRange(new List<Ability> { Ability.SwapStats }); }
+                if (component.Info.Health < 2) { bannedAbilities.AddRange(new List<Ability> { Ability.SwapStats }); }
 		bannedAbilities.AddRange(component.Info.Abilities);
 
                 List<Ability> modifySelected = new List<Ability>(selected);
@@ -472,6 +493,7 @@ namespace MagnificusMod
 
                 int curHp = component.Info.Health;
                 int curAtk = component.Info.Attack;
+
                 if (selectedAbility == Ability.EdaxioLegs && curHp > 1 || selectedAbility == Ability.EdaxioTorso && curAtk < 1 && curHp > 1)
                 {
                     selectedAbility = Ability.None;
@@ -480,7 +502,7 @@ namespace MagnificusMod
                     atkChange = curHp;
                     curHp = -curHp;
                     hpChange = curHp;
-                    base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened with Glass Cannon!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened with Glass Cannon!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                 }
                 else if (selectedAbility == Ability.EdaxioTorso && curAtk > 0 || selectedAbility == Ability.EdaxioLegs && curHp < 2 && curAtk > 0)
                 {
@@ -490,7 +512,7 @@ namespace MagnificusMod
                     hpChange = curAtk;
                     curAtk = -curAtk;
                     atkChange = curAtk;
-                    base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened with Tank!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened with Tank!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                 }
                 else if (selectedAbility == Ability.EdaxioHead || selectedAbility == Ability.EdaxioLegs || selectedAbility == Ability.EdaxioTorso)
                 {
@@ -498,7 +520,7 @@ namespace MagnificusMod
                     bool doHp = (Random.RandomRangeInt(0, 100) > 45 || component.Info.name == "ForceMage");
                     hpChange = doHp ? 2 : 0;
                     atkChange = !doHp ? 1 : 0;
-                    base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been blessed!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been blessed!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                 }
                 else if (selectedAbility == Ability.EdaxioArms)
                 {
@@ -508,7 +530,7 @@ namespace MagnificusMod
                     atkChange = curHp + 1;
                     curHp = -curHp;
                     hpChange = curHp;
-                    base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened with Glass Cannon!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened with Glass Cannon!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                 }
                 else if (selectedAbility == Ability.GemDependant || selectedAbility == SigilCode.FamiliarA.ability)
                 {
@@ -519,7 +541,7 @@ namespace MagnificusMod
                         hpChange = 2;
                         atkChange = (component.Info.name != "ForceMage") ? 1 : 0;
                     }
-                    base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
 
                 }
                 else if (selectedAbility == Ability.Sacrificial)
@@ -532,14 +554,28 @@ namespace MagnificusMod
                         if (Random.RandomRangeInt(0, 100) > 50) { selectedAbility = Ability.GemDependant; }
                         else { selectedAbility = SigilCode.FamiliarA.ability; }
                     }
-                    base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " is now free.. But more unstable..", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " is now free.. But more unstable..", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
 
+                }
+                else if (selectedAbility == SigilCode.LifeUpOmega.ability)
+                {
+		    if (sacValue > 2)
+			hpChange = 2;
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " is dabbling with necromancy!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+
+                }
+                else if (selectedAbility == SigilCode.FadingA.ability)
+                {
+		    hpChange = 2;
+		    atkChange = 1;
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + "'s life is shorter, yet richer!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                 }
                 else
                 {
                     string abilityName = AbilitiesUtil.GetInfo(selectedAbility).rulebookName;
-                    base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput(String.Format("Your " + component.Info.DisplayedNameLocalized + " has been {0} with {1}!", (!isCurse) ? "blessed" : "burdened", abilityName), -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput(String.Format("Your " + component.Info.DisplayedNameLocalized + " has been {0} with {1}!", (!isCurse) ? "blessed" : "burdened", abilityName), -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                 }
+
 
                 GameObject abilityIconsParent = GameObject.Find("abilityIconsParent");
                 for (int i = 0; i < abilityIconsParent.transform.childCount; i++)
@@ -554,6 +590,12 @@ namespace MagnificusMod
                 timesDone++;
                 component.SetCardback(Tools.getImage("magcardback.png"));
                 component.Anim.PlayTransformAnimation();
+		if (component.Info.SpecialStatIcon != SpecialStatIcon.None) {
+		    if (component.Info.baseAttack <= 0)
+			atkChange = 0;
+		    else if (component.Info.baseHealth <= 0)
+			hpChange = 0;
+		}
                 this.ApplyMod(component.Info, atkChange, hpChange, selectedAbility, nullifyCost);
                 component.SetInfo(component.Info);
                 component.gameObject.GetComponent<BoxCollider>().enabled = true;

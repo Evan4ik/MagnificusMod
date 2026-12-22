@@ -53,16 +53,16 @@ namespace MagnificusMod
             {
                 CustomTextDisplayerStuff.switchToSpeakerStyle(0);
                 GameObject npc = GameObject.Find("LonelyMage");
-                Tween.LocalScale(npc.transform.GetChild(2).GetChild(0).GetChild(0).GetChild(1).Find("LeftEye"), new Vector3(1, 1, 0), 3, 1f);
-                Tween.LocalScale(npc.transform.GetChild(2).GetChild(0).GetChild(0).GetChild(2).Find("RightEye"), new Vector3(-1, 0, -1), 3, 1f);
-                Tween.LocalPosition(npc.transform, new Vector3(0, -7, 15), 1, 4);
+                Tween.LocalScale(npc.transform.GetChild(2).GetChild(0).GetChild(0).GetChild(1).Find("LeftEye"), new Vector3(1, 1, 0), 3, 1f, Tween.EaseIn);
+                Tween.LocalScale(npc.transform.GetChild(2).GetChild(0).GetChild(0).GetChild(2).Find("RightEye"), new Vector3(-1, 0, -1), 3, 1f, Tween.EaseIn);
+                Tween.LocalPosition(npc.transform, new Vector3(0, -7, 15), 1, 4, Tween.EaseOut);
 
                 for (int i = 0; i < 100; i++)
                 {
                     npc.GetComponent<Animator>().speed = 1 - (i / 100f);
                     yield return new WaitForSeconds(0.01f);
                 }
-                yield return new WaitForSeconds(4.5f);
+                yield return new WaitForSeconds(1.5f);
                 CustomTextDisplayerStuff.switchToSpeakerStyle(0);
                 npc.SetActive(false);
 
@@ -87,6 +87,7 @@ namespace MagnificusMod
                 if (doing) { return; }
                 if (done)
                 {
+		    File.WriteAllText(SaveManager.SaveFolderPath + "MagnificusModSave.gwsave", SaveManager.ToJSON(MagCurrentNode.GetNodeStuff(false, true)));
                     this.confirmStone.Exit();
                     Destroy(GameObject.Find("TESTSTONE"));
 
@@ -298,16 +299,14 @@ namespace MagnificusMod
                 else if (choice2.Info.HasAbility(Ability.GainGemGreen)) { MagCurrentNode.editSideDeck(0, -1, 0); }
                 else if (choice2.Info.HasAbility(Ability.GainGemBlue)) { MagCurrentNode.editSideDeck(0, 0, -1); }
 
-                File.WriteAllText(SaveManager.SaveFolderPath + "MagnificusModSave.gwsave", SaveManager.ToJSON(MagCurrentNode.GetNodeStuff(false, true)));
-
                 CardInfo potion = CardLoader.GetCardByName(choice1.Info.name);
                 CardModificationInfo potionMod = new CardModificationInfo();
 
                 string nameReplacement = "";
 
-                if (choice1.Info.HasAbility(Ability.GainGemGreen) || choice2.Info.HasAbility(Ability.GainGemGreen) && (choice1.Info.HasAbility(Ability.GainGemOrange) || choice2.Info.HasAbility(Ability.GainGemOrange))) { nameReplacement = "Goranj"; }
-                if (choice1.Info.HasAbility(Ability.GainGemOrange) || choice2.Info.HasAbility(Ability.GainGemOrange) && (choice1.Info.HasAbility(Ability.GainGemBlue) || choice2.Info.HasAbility(Ability.GainGemBlue))) { nameReplacement = "Orlu"; }
-                if (choice1.Info.HasAbility(Ability.GainGemBlue) || choice2.Info.HasAbility(Ability.GainGemBlue) && (choice1.Info.HasAbility(Ability.GainGemGreen) || choice2.Info.HasAbility(Ability.GainGemGreen))) { nameReplacement = "Bleene"; }
+                if ( (choice1.Info.HasAbility(Ability.GainGemGreen) || choice2.Info.HasAbility(Ability.GainGemGreen)) && (choice1.Info.HasAbility(Ability.GainGemOrange) || choice2.Info.HasAbility(Ability.GainGemOrange))) { nameReplacement = "Goranj"; }
+                if ( (choice1.Info.HasAbility(Ability.GainGemOrange) || choice2.Info.HasAbility(Ability.GainGemOrange)) && (choice1.Info.HasAbility(Ability.GainGemBlue) || choice2.Info.HasAbility(Ability.GainGemBlue))) { nameReplacement = "Orlu"; }
+                if ( (choice1.Info.HasAbility(Ability.GainGemBlue) || choice2.Info.HasAbility(Ability.GainGemBlue)) && (choice1.Info.HasAbility(Ability.GainGemGreen) || choice2.Info.HasAbility(Ability.GainGemGreen))) { nameReplacement = "Bleene"; }
 
                 if (choice1.Info.name == choice2.Info.name)
                     nameReplacement = choice1.Info.DisplayedNameEnglish.Split(' ')[0];
@@ -319,14 +318,13 @@ namespace MagnificusMod
                 component.Info.SetPortrait(MagCurrentNode.getMixPortrait(nameReplacement));
                 component.RenderCard();
 
-
                 int amts = 0;
-                foreach (string modName in SaveManager.saveFile.grimoraData.deck.cardIdModInfos.Keys)
+                foreach (string modName in RunState.Run.playerDeck.cardIdModInfos.Keys)
                 {
-                    if (modName == choice1.Info.name)
+                    if (modName.Contains(choice1.Info.name))
                         amts++;
                 }
-                SaveManager.saveFile.grimoraData.deck.cardIdModInfos[choice1.Info.name + "#" + amts] = new List<CardModificationInfo>() { potionMod }; // Shitty hack but I dont know where else to store this information without it being needlessly complex
+                RunState.Run.playerDeck.cardIdModInfos[choice1.Info.name + "#" + amts] = new List<CardModificationInfo>() { potionMod }; // Shitty hack but I dont know where else to store this information without it being needlessly complex
 
                 GameObject.Destroy(choice1.gameObject);
 

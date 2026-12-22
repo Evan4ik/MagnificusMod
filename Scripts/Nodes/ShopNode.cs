@@ -166,7 +166,20 @@ namespace MagnificusMod
 		shopObjects.transform.localPosition = new Vector3(0, 0, 0);
 		clickEnabled = true;
 
-		Singleton<TextDisplayer>.Instance.ShowMessage(string.Format("[c:g3]~ {0} Crystal{1} ~[c:]", RunState.Run.currency, (RunState.Run.currency != 1) ? "s" : ""), Emotion.Laughter, TextDisplayer.LetterAnimation.WavyJitter);
+		if (Generation.challenges.Contains("Tuition") && SaveManager.saveFile.ascensionActive && !SavedVars.LearnedMechanics.Contains("tuitiontutorial") && RunState.Run.currency < 0)
+		{
+		    SavedVars.LearnedMechanics += "tuitiontutorial;";
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Ahh.. Hmm.. Curious.", -0.5f, 0.15f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("It seems like you actually owe [c:g2]ME[c:] crystals!", -0.5f, 0.15f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Hah, perhaps it is only fair... For me to charge for my education.", -0.5f, 0.15f, Emotion.Anger, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		}
+
+		if (RunState.Run.currency >= 0) {
+		    Singleton<TextDisplayer>.Instance.ShowMessage(string.Format("[c:g3]~ {0} Crystal{1} ~[c:]", RunState.Run.currency, (RunState.Run.currency != 1) ? "s" : ""), Emotion.Laughter, TextDisplayer.LetterAnimation.WavyJitter);
+		} else {
+		    ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.Tuition);
+		    Singleton<TextDisplayer>.Instance.ShowMessage(string.Format("[c:bR]~ You owe me {0} Crystal{1}! ~[c:]", Math.Abs(RunState.Run.currency), (RunState.Run.currency != 1) ? "s" : ""), Emotion.Laughter, TextDisplayer.LetterAnimation.WavyJitter);
+		}
 
 		yield break;
 	    }
@@ -607,9 +620,9 @@ namespace MagnificusMod
 			else if (card.name == "MoxSapphire") { idx = 2; }
 
 			//if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("IronMaiden")) { card.mods.Add(new CardModificationInfo(0, 1)); }
-			if (!SaveManager.saveFile.grimoraData.deck.cardIdModInfos.ContainsKey(card.name + "#" + amts[idx])) { continue; }
+			if (!RunState.Run.playerDeck.cardIdModInfos.ContainsKey(card.name + "#" + amts[idx])) { continue; }
 
-			card.mods.AddRange(SaveManager.saveFile.grimoraData.deck.cardIdModInfos[card.name + "#" + amts[idx]]);
+			card.mods.AddRange(RunState.Run.playerDeck.cardIdModInfos[card.name + "#" + amts[idx]]);
 			card.SetPortrait(MagCurrentNode.getMixPortrait(card.mods[0].nameReplacement));
 			amts[idx]++;
 		    }

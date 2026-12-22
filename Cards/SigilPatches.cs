@@ -34,8 +34,36 @@ namespace MagnificusMod
 					__instance.Card.Status.hiddenAbilities.Add(__instance.Ability);
 					List<Ability> learnedAbilities = AbilitiesUtil.GetLearnedAbilities(false, 0, 5, AbilityMetaCategory.MagnificusRulebook);
 					var instance = __instance;
-					List<Ability> bannedAbilites = new List<Ability> { Ability.EdaxioArms, Ability.EdaxioHead, Ability.EdaxioLegs, Ability.EdaxioTorso, Ability.VirtualReality, Ability.GainGemBlue, Ability.GainGemGreen, Ability.GainGemOrange, Ability.DropRubyOnDeath, Ability.GemsDraw };
-					if (__instance.Card.Info.HasTrait(Trait.EatsWarrens)) { bannedAbilites.Add(Ability.Tutor); }
+					List<Ability> bannedAbilites =
+					new List<Ability> {
+					Ability.EdaxioArms,
+					Ability.EdaxioHead,
+					Ability.EdaxioLegs,
+					Ability.EdaxioTorso,
+					Ability.VirtualReality,
+					Ability.GainGemBlue,
+					Ability.GainGemGreen,
+					Ability.GainGemOrange,
+					Ability.DropRubyOnDeath,
+					Ability.GemsDraw,
+					//OnResolve abilites
+					SigilCode.MoxSelect.ability,
+					SigilCode.BlueMageDraw.ability,
+					SigilCode.GemAbsorber.ability,
+					SigilCode.Ditto.ability,
+					SigilCode.FecundityCycle.ability,
+					SigilCode.Ignite.ability,
+					SigilCode.DrawSpell.ability,
+					SigilCode.DrawBook.ability,
+					SigilCode.MixMox.ability,
+					SigilCode.SummonBells.ability,
+					SigilCode.SummonRunes.ability,
+					SigilCode.Chaos.ability,
+					SigilCode.WhirlwindSpell.ability,
+					Ability.Tutor
+					};
+					if (__instance.Card.Info.HasTrait(Trait.EatsWarrens))
+					    bannedAbilites.Add(Ability.Tutor);
 					learnedAbilities.RemoveAll((Ability x) => x == Ability.RandomAbility || instance.Card.HasAbility(x) || bannedAbilites.Contains(x) || AbilitiesUtil.GetInfo(x).activated || AbilitiesUtil.GetInfo(x).powerLevel > 5);
 					Ability result = Ability.Sharp;
 					if (learnedAbilities.Count > 0)
@@ -43,16 +71,6 @@ namespace MagnificusMod
 						result = learnedAbilities[SeededRandom.Range(0, learnedAbilities.Count, Environment.TickCount)];
 					}
 					CardModificationInfo cardModificationInfo = new CardModificationInfo(result);
-					CardModificationInfo cardModificationInfo2 = __instance.Card.TemporaryMods.Find((CardModificationInfo x) => x.HasAbility(instance.Ability));
-					if (cardModificationInfo2 == null)
-					{
-						cardModificationInfo2 = __instance.Card.Info.Mods.Find((CardModificationInfo x) => x.HasAbility(instance.Ability));
-					}
-					if (cardModificationInfo2 != null)
-					{
-						cardModificationInfo.fromTotem = cardModificationInfo2.fromTotem;
-						cardModificationInfo.fromCardMerge = cardModificationInfo2.fromCardMerge;
-					}
 					__instance.Card.AddTemporaryMod(cardModificationInfo);
 					return false;
 				}
@@ -392,7 +410,7 @@ namespace MagnificusMod
                 if (swappedCard != null)
                 {
                     __state.Card.Anim.StrongNegationEffect();
-                    float x = (swappedCard.Slot.transform.position.x + __state.Card.Slot.transform.position.x) / 2f;
+                    /*float x = (swappedCard.Slot.transform.position.x + __state.Card.Slot.transform.position.x) / 2f;
                     float y = swappedCard.transform.position.y + 0.35f;
                     float z = swappedCard.transform.position.z;
                     Tween.Position(swappedCard.transform, new Vector3(x, y, z), 0.3f, 0f, Tween.EaseOut, Tween.LoopType.None, null, null, true);
@@ -406,7 +424,7 @@ namespace MagnificusMod
 			    Tween.Position(WizardCardBoy.transform, slotPos, 0.3f, 0.0f, Tween.EaseOut);
 			}
 		    }
-		    catch { }
+		    catch { }*/
                 }
                 CardSlot originalSlot = __state.Card.Slot;
                 yield return __state.MoveToSlot(cardSlot, true);
@@ -795,8 +813,6 @@ namespace MagnificusMod
 					tar_rot.z = 0;
 					Tween.LocalRotation(model.transform, rot, tar_rot, 0.1f, 0f, Tween.EaseOut);
 				}
-
-
 				yield break;
 			}
 		}

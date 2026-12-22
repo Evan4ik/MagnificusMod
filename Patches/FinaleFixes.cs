@@ -156,7 +156,7 @@ namespace MagnificusMod
 
 							break;
 						case View.Consumables:
-							if (Singleton<SpellPile>.Instance != null && !Singleton<SpellPile>.Instance.initializing)
+						if (Singleton<SpellPile>.Instance != null && !Singleton<SpellPile>.Instance.initializing && Singleton<SpellPile>.Instance.gameObject.activeSelf)
 							{
 								Singleton<SpellPile>.Instance.gameObject.GetComponent<SineWaveMovement>().enabled = false;
 								Tween.LocalPosition(Singleton<SpellPile>.Instance.transform, new Vector3(5.5f, 7f, 5f), 0.3f, 0f, Tween.EaseInOut);

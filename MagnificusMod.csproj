@@ -548,6 +548,8 @@
     <EmbeddedResource Include="Resources\environment\templerug3.png" />
     <EmbeddedResource Include="Resources\environment\templerug_normal.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_ironmaiden.png" />
+    <EmbeddedResource Include="Resources\kayceestuff\challenge_tuition.png" />
+    <EmbeddedResource Include="Resources\kayceestuff\challenge_tuition_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_paintedsigils.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_paintedsigils_active.png" />
     <EmbeddedResource Include="Resources\minimap\boss hat_icon.png" />
@@ -676,6 +678,8 @@
     <EmbeddedResource Include="Resources\kayceestuff\challenge_shieldedmox.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_shieldedmox_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_turnwipeout.png" />
+    <EmbeddedResource Include="Resources\environment\turnwipeoutbell.png" />
+    <EmbeddedResource Include="Resources\environment\turnwipeoutbellboss.png" />
     <EmbeddedResource Include="Resources\environment\cloudfloor.png" />
     <EmbeddedResource Include="Resources\environment\cloudfloornormal.png" />
     <EmbeddedResource Include="Resources\nodeassets\copycardnode.png" />

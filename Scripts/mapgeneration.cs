@@ -318,9 +318,9 @@ namespace MagnificusMod
 			{"bleach",		new Vector2(30, 3)},
 			{"enchant",		new Vector2(30, 4)},
 			{"costchng",		new Vector2(11, 2)},
-			{"goobert",		new Vector2(9,  1)},
-			{"spellupgrade",	new Vector2(9,  1)},
-			{"painting",		new Vector2(9,  1)},
+			{"goobert",		new Vector2(15,  1)},
+			{"spellupgrade",	new Vector2(8,  1)},
+			{"painting",		new Vector2(8,  1)},
 		    };
 		    if (!SavedVars.LearnedMechanics.Contains("beatamber;"))
 			spawnableNodes.Remove("spellupgrade");
@@ -343,8 +343,8 @@ namespace MagnificusMod
 			{"bleach",		new Vector2(28, 3)},
 			{"enchant",		new Vector2(20, 3)},
 			{"costchng",		new Vector2(13, 1)},
-			{"cauldron",		new Vector2(12, 1)},
-			{"painting",		new Vector2(10, 2)},
+			{"cauldron",		new Vector2(15, 1)},
+			{"painting",		new Vector2(15, 2)},
 			{"goobert",		new Vector2(8,  2)},
 			{"spellupgrade",	new Vector2(8,  1)},
 		    };
@@ -2257,6 +2257,24 @@ namespace MagnificusMod
                     string chalenge = KayceeStorage.ActiveChallenges;
                     challenges = chalenge.Split(',');
 
+		    if (challenges.Contains("TurnWipeout"))
+		    {
+			Transform bellModel = Singleton<MagnificusGameFlowManager>.Instance.combatBell.transform.Find("Anim").GetChild(1);
+			for (int i = 0; i < 7; i++) {
+			    bellModel = bellModel.transform.GetChild(0);
+			}
+			bellModel.gameObject.GetComponent<MeshRenderer>().materials[1].mainTexture = Tools.getImage("turnwipeoutbell.png");
+			bellModel.gameObject.GetComponent<MeshRenderer>().materials[1].mainTextureScale = new Vector2(0.5f, 1);
+			bellModel.transform.localRotation = Quaternion.Euler(0, 20, 0);
+
+			GameObject currentTurn = GameObject.Instantiate(GameObject.Find("emeraldMoxPref").transform.Find("Gem").gameObject);
+			currentTurn.transform.parent = bellModel.parent;
+			currentTurn.transform.localRotation = Quaternion.Euler(297.5f, 22.3f, 0);
+			currentTurn.transform.localScale = new Vector3(0.35f, 0.05f, 0.28f);
+			currentTurn.transform.localPosition = new Vector3(-0.155f, -1, -0.45f);
+			currentTurn.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(1.6f, 1f);
+			currentTurn.GetComponent<MeshRenderer>().material.color = new Color(1f, 0.6f, 0.6f, 1);
+		    }
                 }
                 else
                 {
@@ -2566,6 +2584,17 @@ namespace MagnificusMod
             {
                 float xOffset = 2.1f * i;
                 boardManager.transform.Find("OpponentSlots").GetChild(i).gameObject.GetComponent<BoxCollider>().size = new Vector3(1.4f, y, 2.1f);
+		if (set)
+		    continue;
+					
+		GameObject slotObj = GameObject.Find("OpponentSlots").transform.GetChild(i).gameObject;
+		if (slotObj.transform.childCount <= 5)
+		    continue;
+		GameObject model = slotObj.transform.GetChild(5).gameObject;
+		Vector3 rot = model.transform.localRotation.eulerAngles;
+		Vector3 tar_rot = rot;
+		tar_rot.z = 0;
+		Tween.LocalRotation(model.transform, rot, tar_rot, 0.1f, 0f, Tween.EaseOut);
             }
             if (setPlayer)
             {
@@ -2590,6 +2619,15 @@ namespace MagnificusMod
                         boardManager.transform.Find("PlayerSlots").GetChild(i).localScale = new Vector3(1f, 1f, 1f);
                         boardManager.transform.Find("PlayerSlots").GetChild(i).localPosition = new Vector3(-2.88f + xOffset, 0.15f, 1.39f);
                         boardManager.transform.Find("PlayerSlots").GetChild(i).gameObject.GetComponent<BoxCollider>().size = new Vector3(1.4f, 0.2f, 2.1f);
+
+			GameObject slotObj = GameObject.Find("PlayerSlots").transform.GetChild(i).gameObject;
+			if (slotObj.transform.childCount <= 5)
+			    continue;
+			GameObject model = slotObj.transform.GetChild(5).gameObject;
+			Vector3 rot = model.transform.localRotation.eulerAngles;
+			Vector3 tar_rot = rot;
+			tar_rot.z = 0;
+			Tween.LocalRotation(model.transform, rot, tar_rot, 0.1f, 0f, Tween.EaseOut);
                     }
                 }
             }
@@ -2625,7 +2663,7 @@ namespace MagnificusMod
 	    return best;
 	}
 
-	public static void CreateMiniMap(bool wIcons = false, bool doAnimation = false) 
+	public static void CreateMiniMap(bool wIcons = false) 
         {
 	    exploredRooms = SavedVars.ExploredRooms;
             SavedVars.HasMap = true;
@@ -2654,9 +2692,21 @@ namespace MagnificusMod
             mapNode.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = WallTextures.minimapNode;
             mapNode.transform.Find("Header").Find("IconSprite").localScale = new Vector3(0.0215f, 0.0215f, 0.1f);
             mapNode.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(1.66f, -0.835f, 0);
-            mapNode.AddComponent<UnityEngine.UI.CanvasScaler>();
-            mapNode.GetComponent<UnityEngine.Canvas>().worldCamera = GameObject.Find("PerspectiveUICamera").GetComponent<Camera>();
+	    GameObject.Destroy(mapNode.transform.Find("Header").gameObject.GetComponent<ViewportRelativePosition>());
+
+	    mapParent.AddComponent<UnityEngine.UI.CanvasScaler>();
+	    mapParent.GetComponent<UnityEngine.UI.CanvasScaler>().uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+	    mapParent.GetComponent<UnityEngine.UI.CanvasScaler>().referenceResolution = new Vector2(1920f, 1080f);
+	    mapParent.GetComponent<UnityEngine.UI.CanvasScaler>().screenMatchMode = UnityEngine.UI.CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+	    mapParent.GetComponent<UnityEngine.UI.CanvasScaler>().matchWidthOrHeight = 0.5f; // balance width and height
+	    if (mapParent.GetComponent<UnityEngine.Canvas>() == null)
+		mapParent.AddComponent<UnityEngine.Canvas>();
+	    mapParent.GetComponent<UnityEngine.Canvas>().worldCamera = GameObject.Find("PerspectiveUICamera").GetComponent<Camera>();
+
+
             GameObject.DestroyImmediate(mapNode.transform.Find("Header").Find("IconSprite").gameObject.GetComponentByName("DiskCardGame.AscensionIconBlinkEffect"));
+            //mapNode.transform.Find("Header").gameObject.AddComponent<UnityEngine.UI.CanvasScaler>();
+            //mapNode.transform.Find("Header").gameObject.AddComponent<UnityEngine.Canvas>().worldCamera = GameObject.Find("PerspectiveUiCamera").GetComponent<Camera>();
             mapNode.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<PixelSnapSprite>().enabled = false;
             mapNode.transform.position = new Vector3(0, 0, 0);
             GameObject.DestroyImmediate(mapNode.transform.Find("Footer").gameObject);
@@ -2674,7 +2724,7 @@ namespace MagnificusMod
 		    ++nodeAmt;
 		    if (adjacency == 0 && map[y][x] != "0")
 			continue;
-		    CreateMapNode(y, x, map, adjacency, mapNode, wIcons, doAnimation);
+		    CreateMapNode(y, x, map, adjacency, mapNode, wIcons, false);
                 }
             }
             string nodeName = Singleton<FirstPersonController>.Instance.currentZone.gameObject.name;
@@ -2696,14 +2746,24 @@ namespace MagnificusMod
             playerIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
             playerIcon.transform.localScale = new Vector3(1, 1, 1);
 
+	    UpdateMapResolution((float)mapParent.GetComponent<UnityEngine.Canvas>().renderingDisplaySize.x , mapParent.GetComponent<UnityEngine.Canvas>().renderingDisplaySize.y);
 	    //if (nodeAmt > 15) { // Small Map
 	    //mapParent.transform.position = new Vector3(0, 0, 1.201f);
 	    //mapParent.transform.localScale = new Vector3(0.935f, 0.935f, 1f);
 	    //playerIcon.transform.position = new Vector3(0, 0, 1.199f);
 	    //} else {
-		mapParent.transform.position = new Vector3(0, 0, 1.002f);
-		playerIcon.transform.position = new Vector3(0, 0, 1f);
 		//}
+
+
+	    /*foreach (Transform node in mapParent.transform) {
+		Debug.Log(node.gameObject.name);
+		if (node.childCount < 1)
+		    continue;
+		Debug.Log(node.GetChild(0).gameObject.name);
+		foreach (Transform icon in node) {
+		    icon.gameObject.GetComponent<ViewportRelativePosition>().offset = new Vector2(0.5f * offsetScale, -0.5f * offsetScale);
+		}
+		}*/
         }
 
 	public static void UpdateMiniMap(bool doAnimation = false) 
@@ -2725,6 +2785,20 @@ namespace MagnificusMod
                 }
             }
         }
+
+	public static void UpdateMapResolution(float width, float height) {
+	    GameObject mapParent = GameObject.Find("MapParent");
+	    float referenceAspect = 1920f / 1080f;
+	    float currentAspect = width / height;
+	    float aspectScale = currentAspect / referenceAspect;
+	    float xPos = -0.75f;
+	    if (aspectScale < 1)
+		xPos = -1.1f;
+
+	    mapParent.transform.position = new Vector3(xPos, 0.425f, 1.002f);
+	    GameObject.Find("playerMapNode").transform.position = new Vector3(xPos, 0.425f, 1f);
+	}
+
 
 	private static void CreateMapNode(int y, int x, List<List<string>> map, int adjacency, GameObject mapNode, bool wIcons, bool doAnimation = false)
 	{
@@ -3034,8 +3108,10 @@ namespace MagnificusMod
                 SavedVars.HasMapIcons = false;
                 SavedVars.ExploredRooms = "";
 		exploredRooms = "";
-                if (SaveManager.saveFile.ascensionActive && challenges.Contains("FadingMox"))
+                if (challenges.Contains("FadingMox"))
                     RunState.Run.playerLives = 1;
+                if (challenges.Contains("Tuition"))
+                    RunState.Run.currency = -10;
                 SaveManager.saveFile.grimoraData.deck.cardIdModInfos = new Dictionary<string, List<CardModificationInfo>>();
                 SavedVars.KilledCards = "";
                 if (!KayceeStorage.DialogueEvent1)
@@ -3146,6 +3222,7 @@ namespace MagnificusMod
                 SavedVars.HasMapIcons = false;
 		SavedVars.ExploredRooms = "";
                 GameObject.Destroy(GameObject.Find("MapParent"));
+
             }
 
             if (!instance.cardbattleParent.activeSelf)
@@ -3179,9 +3256,17 @@ namespace MagnificusMod
             instance.combatBell.transform.Find("Anim").gameObject.SetActive(true);
             instance.combatBell.gameObject.SetActive(true);
             instance.combatBell.SetBesideBoard(false, true);
+	    Transform bellModel = Singleton<MagnificusGameFlowManager>.Instance.combatBell.transform.Find("Anim").GetChild(1);
+	    for (int i = 0; i < 7; i++) {
+		bellModel = bellModel.transform.GetChild(0);
+	    }
+	    bellModel.transform.localRotation = Quaternion.Euler(0, removeMap ? 103 : 20, 0);
+
+	    if (removeMap && Generation.challenges.Contains("TurnWipeout")) // Assume removeMap is a bossfight (which it is)
+		bellModel.gameObject.GetComponent<MeshRenderer>().materials[1].mainTexture = Tools.getImage("turnwipeoutbellboss.png");
+
 
             Tween.Rotation(GameObject.Find("Player").transform, Quaternion.Euler(0, 0, 0), 0.25f, 1);
-
             Singleton<MagnificusDuelDisk>.Instance.basePosition = new Vector3(0.89f, 4.2424f, -2.8576f);
             instance.duelDiskParent.transform.localPosition = new Vector3(0.89f, 4.2424f, -2.8576f);
             instance.playerHand.transform.localPosition = new Vector3(1.42f, 3.12f, -5.47f);
@@ -3191,6 +3276,21 @@ namespace MagnificusMod
             instance.cardbattleParent.gameObject.transform.Find("Part1Scales").gameObject.SetActive(true);
             Singleton<MagnificusCardDrawPiles>.Instance.Awake();
 	    SacrificeAndCostFixes.choosingSpell = false;
+
+	    /*
+	    if (!SaveManager.saveFile.ascensionActive || (SaveManager.saveFile.ascensionActive && !Generation.challenges.Contains("TurnWipeout")))
+		return;
+
+	    ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.TurnWipeout);
+	    GameObject turnWipeout = GameObject.Instantiate(Singleton<MagnificusLifeManager>.Instance.transform.Find("PlayerLife").gameObject);
+	    turnWipeout.transform.parent = instance.cardbattleParent.transform;
+	    turnWipeout.name = "wipeoutTimer";
+	    turnWipeout.SetActive(true);
+	    turnWipeout.transform.localRotation = Quaternion.Euler(0, 65, 0);
+	    turnWipeout.transform.localScale = Vector3.one * 0.15f;
+	    turnWipeout.transform.localPosition = new Vector3(7.8f, 20.28f, 1.35f);
+	    turnWipeout.GetComponent<LifeTotalCounter3D>().ShowValue(10, true);
+	    */
         }
 
         public static void setupNodeStuff(MagnificusGameFlowManager instance, bool doBattleRoom = false)
@@ -3559,6 +3659,7 @@ namespace MagnificusMod
             GameObject.Find("tbPillar").transform.localScale = new Vector3(4, 1, 4);
 
             MagnificusColum.transform.Find("Smoke").gameObject.SetActive(false);
+
             if (!Singleton<MagnificusGameFlowManager>.Instance.cardbattleParent.activeSelf)
             {
                 Singleton<MagnificusGameFlowManager>.Instance.cardbattleParent.SetActive(true);
@@ -3592,6 +3693,16 @@ namespace MagnificusMod
             Singleton<MagnificusGameFlowManager>.Instance.combatBell.transform.Find("Anim").gameObject.SetActive(true);
             Singleton<MagnificusGameFlowManager>.Instance.combatBell.gameObject.SetActive(true);
             Singleton<MagnificusGameFlowManager>.Instance.combatBell.SetBesideBoard(false, true);
+
+	    if (Generation.challenges.Contains("TurnWipeout"))
+	    { 
+		Transform bellModel = Singleton<MagnificusGameFlowManager>.Instance.combatBell.transform.Find("Anim").GetChild(1);
+		for (int i = 0; i < 7; i++) {
+		    bellModel = bellModel.transform.GetChild(0);
+		}
+		bellModel.transform.localRotation = Quaternion.Euler(0, 103, 0);
+		bellModel.gameObject.GetComponent<MeshRenderer>().materials[1].mainTexture = Tools.getImage("turnwipeoutbellboss.png");
+	    }
 
             Singleton<MagnificusDuelDisk>.Instance.basePosition = new Vector3(0.89f, 4.5f, -2.8576f);
             Singleton<MagnificusDuelDisk>.Instance.gameObject.transform.Find("Anim").gameObject.GetComponent<Animator>().speed = 999;
@@ -5067,7 +5178,7 @@ namespace MagnificusMod
             if (location != "finale" && location != "tower" && location != "depths")
             {
                 minimap = true;
-                CreateMiniMap(false, true);
+                CreateMiniMap(false);
             }
 
             if (levelTitle != "~ ~") yield return fadeText(levelTitle);

@@ -287,9 +287,9 @@ namespace MagnificusMod
                     else if (card.name == "MoxSapphire") { idx = 2; }
 
                     //if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("IronMaiden")) { card.mods.Add(new CardModificationInfo(0, 1)); }
-                    if (!SaveManager.saveFile.grimoraData.deck.cardIdModInfos.ContainsKey(card.name + "#" + amts[idx])) { continue; }
+                    if (!RunState.Run.playerDeck.cardIdModInfos.ContainsKey(card.name + "#" + amts[idx])) { continue; }
 
-                    card.mods.AddRange(SaveManager.saveFile.grimoraData.deck.cardIdModInfos[card.name + "#" + amts[idx]]);
+                    card.mods.AddRange(RunState.Run.playerDeck.cardIdModInfos[card.name + "#" + amts[idx]]);
                     card.SetPortrait(MagCurrentNode.getMixPortrait(card.mods[0].nameReplacement));
                     amts[idx]++;
                 }
@@ -324,13 +324,14 @@ namespace MagnificusMod
 
                     spellCardDrawPile.GetComponent<SpellPile>().initializeItems();
                 }
-
-
                 if (onlyspellsallowed.Count > 0)
                 {
+		    GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject.SetActive(true);
                     __instance.StartCoroutine(GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject.GetComponent<SpellPile>().initialize(new Vector3(8.75f, 5.5f, 5.55f)));
                     GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject.GetComponent<SpellPile>().refreshSpellBookCards(onlyspellsallowed);
-                }
+                } else if (spellPileExists) {
+		    GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject.SetActive(false);
+		}
 
                 var instance = __instance;
                 CardPile pile = instance.pile;
@@ -463,9 +464,16 @@ namespace MagnificusMod
 		    Debug.Log(__state.pile);
 		    Debug.Log(__state.pile.cards.Count);
 		    Debug.Log(__state.pile.cards[0]);
-		    if (__state.sidePile == null || __state.sidePile.cards.Count < 1 || __state.sidePile.cards[0] == null) {
+		    int i = 0;
+		    while (__state.sidePile == null || __state.sidePile.cards.Count < 1 || __state.sidePile.cards[0] == null) {
+			yield return new WaitForSeconds(2.0f);
+			Debug.Log("Passed nullcheck! " + i);
+			if (i < 1) {
+			    i++;
+			    continue;
+			}
 			Singleton<MagnificusCardDrawPiles>.Instance.Awake();
-			yield return new WaitForSeconds(0.5f);
+			yield return new WaitForSeconds(1.5f);
 		    }
 		}
 		yield return enumerator;
@@ -629,7 +637,7 @@ namespace MagnificusMod
                 List<CardInfo> hand = new List<CardInfo>();
 
                 Dictionary<string, GemType> gemTypes = new Dictionary<string, GemType> { { "MoxEmerald", GemType.Green }, { "MoxRuby", GemType.Orange }, { "MoxSapphire", GemType.Blue } };
-                GemType drawnGem = existingHand.Count > 0 && gemTypes.ContainsKey(existingHand[0].name) ? gemTypes[existingHand[0].name] : gemTypes.ElementAt(Random.RandomRangeInt(0, 2)).Value;
+                GemType drawnGem = existingHand.Count > 0 && gemTypes.ContainsKey(existingHand[0].name) ? gemTypes[existingHand[0].name] : gemTypes.ElementAt(0).Value;
 
                 if (existingHand != null)
                 {
@@ -655,6 +663,9 @@ namespace MagnificusMod
                     List<CardInfo> gemCost = new List<CardInfo>(monoCost);
                     gemCost.RemoveAll((CardInfo x) => x.GemsCost.Count < 1 || x.GemsCost[0] != drawnGem || x.HasSpecialAbility(Plugin.OuroChange));
 
+                    List<CardInfo> manaCost = new List<CardInfo>(monoCost);
+                    manaCost.RemoveAll((CardInfo x) => x.BloodCost != 1);
+
                     if (gemCost.Count > 0)
                     {
                         CardInfo item2 = gemCost[SeededRandom.Range(0, gemCost.Count, SaveManager.saveFile.randomSeed++)];
@@ -662,7 +673,13 @@ namespace MagnificusMod
 
                         monoCost.Remove(item2);
                         list.Remove(item2);
-                    }
+                    } else if (manaCost.Count > 0) {
+                        CardInfo item2 = manaCost[SeededRandom.Range(0, manaCost.Count, SaveManager.saveFile.randomSeed++)];
+                        hand.Add(item2);
+
+                        monoCost.Remove(item2);
+                        list.Remove(item2);
+		    }
                 }
 
                 while (hand.Count < numCards - 1)

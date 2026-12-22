@@ -41,6 +41,7 @@ namespace MagnificusMod
 			    if (otherCard.Dead) {
 				if (!otherCard.slot.IsPlayerSlot && otherCard.OriginatedFromQueue)
 				    __state.queueCardParent.gameObject.SetActive(false);
+				AudioController.Instance.PlaySound3D("card_death", MixerGroup.TableObjectsSFX, otherCard.transform.position, 0.5f, 0f, new AudioParams.Pitch(AudioParams.Pitch.Variation.Small), null, new AudioParams.Randomization(noRepeating: false)).spatialBlend = 0.05f;
 				yield break;
 			    }
 			    if (otherCard.HasTrait(Trait.EatsWarrens) && otherCard.Info.GetExtendedPropertyAsBool("PhysicalSpell") == null)
@@ -101,7 +102,7 @@ namespace MagnificusMod
 				    break;
 			    }
 			    foreach (CardSlot slot in Singleton<BoardManager>.Instance.PlayerSlotsCopy) {
-				if (slot.Card == null)
+				if (slot.Card == null || slot.Card == otherCard)
 				    continue;
 				PlayableCard card = slot.Card;
 				if (!card.HasAbility(removeMod.negateAbilities[0]) && !card.HasAbility(SigilCode.MagGainGemTriple.ability) && !card.HasAbility(Ability.GainGemTriple)) 
@@ -267,49 +268,51 @@ namespace MagnificusMod
 				Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
 				if (slot.Card.HasAbility(Ability.Sniper) && slot.IsPlayerSlot)
 				{
+				    SacrificeAndCostFixes.choosingSpell = true;
 				    Generation.SetBigOpponentSlotHitboxes(true, GameObject.Find("BoardManager"));
-					opposingSlots.Clear();
-					int numAttacks = 1;
-					if (slot.Card.HasTriStrike())
+				    opposingSlots.Clear();
+				    int numAttacks = 1;
+				    if (slot.Card.HasTriStrike())
+				    {
+					numAttacks = 3;
+				    }
+				    else if (slot.Card.HasAbility(Ability.SplitStrike))
+				    {
+					numAttacks = 2;
+				    }
+				    if (SceneLoader.ActiveSceneName != "finale_magnificus")
+				    {
+					Singleton<ViewManager>.Instance.Controller.SwitchToControlMode(Singleton<BoardManager>.Instance.ChoosingSlotViewMode);
+				    }
+				    else
+				    {
+					Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, false);
+				    }
+				    Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
+				    for (int i = 0; i < numAttacks; i++)
+				    {
+					__state.VisualizeStartSniperAbility(slot);
+					CardSlot cardSlot = Singleton<InteractionCursor>.Instance.CurrentInteractable as CardSlot;
+					if (cardSlot != null && opposingSlots.Contains(cardSlot))
 					{
-						numAttacks = 3;
+					    __state.VisualizeAimSniperAbility(slot, cardSlot);
 					}
-					else if (slot.Card.HasAbility(Ability.SplitStrike))
-					{
-						numAttacks = 2;
-					}
-					if (SceneLoader.ActiveSceneName != "finale_magnificus")
-					{
-						Singleton<ViewManager>.Instance.Controller.SwitchToControlMode(Singleton<BoardManager>.Instance.ChoosingSlotViewMode);
-					}
-					else
-					{
-						Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, false);
-					}
-					Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
-					for (int i = 0; i < numAttacks; i++)
-					{
-						__state.VisualizeStartSniperAbility(slot);
-						CardSlot cardSlot = Singleton<InteractionCursor>.Instance.CurrentInteractable as CardSlot;
-						if (cardSlot != null && opposingSlots.Contains(cardSlot))
-						{
-							__state.VisualizeAimSniperAbility(slot, cardSlot);
-						}
-						yield return Singleton<BoardManager>.Instance.ChooseTarget(Singleton<BoardManager>.Instance.OpponentSlotsCopy, Singleton<BoardManager>.Instance.OpponentSlotsCopy, delegate (CardSlot s)
-						{
-							opposingSlots.Add(s);
-							__state.VisualizeConfirmSniperAbility(s);
-						}, null, delegate (CardSlot s)
-						{
-							__state.VisualizeAimSniperAbility(slot, s);
-						}, () => false, CursorType.Target);
-					}
-					Singleton<ViewManager>.Instance.Controller.SwitchToControlMode(Singleton<BoardManager>.Instance.DefaultViewMode);
-					Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
-					if (SceneLoader.ActiveSceneName == "finale_magnificus")
-					{
-						Generation.SetBigOpponentSlotHitboxes(false, GameObject.Find("BoardManager"));
-					}
+					yield return Singleton<BoardManager>.Instance.ChooseTarget(Singleton<BoardManager>.Instance.OpponentSlotsCopy, Singleton<BoardManager>.Instance.OpponentSlotsCopy, delegate (CardSlot s)
+												   {
+												       opposingSlots.Add(s);
+												       __state.VisualizeConfirmSniperAbility(s);
+												   }, null, delegate (CardSlot s)
+												   {
+												       __state.VisualizeAimSniperAbility(slot, s);
+												   }, () => false, CursorType.Target);
+				    }
+				    Singleton<ViewManager>.Instance.Controller.SwitchToControlMode(Singleton<BoardManager>.Instance.DefaultViewMode);
+				    Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
+				    if (SceneLoader.ActiveSceneName == "finale_magnificus")
+				    {
+					Generation.SetBigOpponentSlotHitboxes(false, GameObject.Find("BoardManager"));
+					SacrificeAndCostFixes.choosingSpell = false;
+				    }
 				}
 				float j = 0;
 				bool strongPull = Singleton<BoardManager>.Instance.GetSlots(false).Find((CardSlot x) => x.Card != null && x.Card.HasAbility(SigilCode.StrongPull.ability)) != null && slot.IsPlayerSlot;
@@ -768,7 +771,7 @@ namespace MagnificusMod
 				bool queuedCardSummon = card.OpponentCard && card.OriginatedFromQueue;
 				GameObject cardModel2;
 				cardModel2 = GameObject.Instantiate(GameObject.Find("OpponentSlots").transform.Find("3DPortraitSlot").Find("QueuedCardFrame").Find("Anim").Find("SineWaveMovement").GetChild(0).gameObject); // Kind of janky but the other solution is worse 
-
+				cardModel2.transform.Find("RenderStatsLayer").gameObject.GetComponent<MeshRenderer>().material = new Material(cardModel2.transform.Find("RenderStatsLayer").gameObject.GetComponent<MeshRenderer>().material);
 
 				if (!config.oldCardDesigns)
 				{
@@ -1146,7 +1149,7 @@ namespace MagnificusMod
 				Singleton<BoardManager>.Instance.QueueCardForSlot(playableCard, slot, 0.25f, doTween, setStartPosition);
 				__state.Queue.Add(playableCard);
 				playableCard.transform.parent = Singleton<BoardManager>.Instance.transform.Find("OpponentSlots").GetChild(slot.Index + 4);
-				bool doPaint = Singleton<TurnManager>.Instance.TurnNumber > 1 && !playableCard.Info.HasTrait(Trait.Gem);
+				bool doPaint = Singleton<TurnManager>.Instance.TurnNumber > 1 && !playableCard.Info.HasTrait(Trait.Gem) && !playableCard.Info.HasTrait(Trait.EatsWarrens);
 				if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && doPaint) 
 				{
 				    SaveManager.saveFile.randomSeed++;
@@ -1172,7 +1175,7 @@ namespace MagnificusMod
 					SigilCode.LifeUpOmega.ability,
 					SigilCode.GoobertDebuff.ability,
 					Ability.Sharp,
-					Ability.DeathShield
+					Ability.DeathShield,
 				    };
 
 				    List<Ability> attackingAbilites = new List<Ability> {
@@ -1185,6 +1188,7 @@ namespace MagnificusMod
 				    };
 
 				    if (playableCard.Attack > 0) modAbilites.AddRange(attackingAbilites);
+				    if (playableCard.Health < 2) modAbilites.Remove(Ability.SwapStats);
 				    modAbilites.RemoveAll((Ability x) => playableCard.HasAbility(x));
 
 				    CardModificationInfo sigilMod = new CardModificationInfo();

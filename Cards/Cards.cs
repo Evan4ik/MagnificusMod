@@ -456,7 +456,7 @@ namespace MagnificusMod
 
             List<GemType> gemCost = new List<GemType> { GemType.Blue, GemType.Blue };
 
-            CardInfo myCard = CardManager.New("mag", "mag_moxmixer", "Splicer", 0, 3, "This one was always obsessed with merging things together..")
+            CardInfo myCard = CardManager.New("mag", "mag_moxmixer", "Splicer", 1, 4, "This one was always obsessed with merging things together..")
                     .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
                     .SetPortrait(Tools.getImage("moxmixer.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
@@ -1024,13 +1024,11 @@ namespace MagnificusMod
         public static void AddGemShielder()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<Ability> list2 = new List<Ability>();
-            list2.Add(SigilCode.GemGuardianFix.ability);
             CardInfo myCard = CardManager.New("mag", "mag_gemshield", "Gem Guardian", 0, 3, "The inverse of the Gem Detonator, this one seeks to protect all mox.")
 
                         .SetCost(bloodCost: 1)
                         .SetPortrait(Tools.getImage("mag_gemshielder.png"))
-                        .AddAbilities(list2[0]);
+                        .AddAbilities(SigilCode.GemGuardianFix.ability);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
@@ -1054,7 +1052,7 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory>();
             list.Add(CardMetaCategory.ChoiceNode);
 
-            CardInfo myCard = CardManager.New("mag", "mag_gemabsorber", "Gem Absorber", 0, 1, "It seeks out to consume all mana within Mox to grow stronger.")
+            CardInfo myCard = CardManager.New("mag", "mag_gemabsorber", "Gem Absorber", 1, 1, "It seeks out to consume all mana within Mox to grow stronger.")
                         .SetCost(bloodCost: 1)
                         .SetPortrait(Tools.getImage("mag_gemabsorber.png"))
                         .SetPixelPortrait(Tools.getSprite("pixelportrait_gemabsorber.png"))

@@ -222,14 +222,13 @@ namespace MagnificusMod
                 Singleton<ViewManager>.Instance.SwitchToView(View.Choices);
                 yield return new WaitForSeconds(0.5f);
 
-
-
                 List<CardInfo> deck = new List<CardInfo>();
 
                 List<CardInfo> killedCards = CardLoader.GetUnlockedCards(CardMetaCategory.ChoiceNode, CardTemple.Wizard);
-                killedCards.RemoveAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens) || x.SpecialStatIcon != SpecialStatIcon.None || !x.gemsCost.Contains(allColors[color]));
+                killedCards.RemoveAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens) || x.SpecialStatIcon != SpecialStatIcon.None);
+		
 		List<CardInfo> attack = new List<CardInfo>(killedCards);
-		attack.RemoveAll((CardInfo x) => x.Attack < 1);
+		attack.RemoveAll((CardInfo x) => x.Attack < 1 || !x.gemsCost.Contains(allColors[color]));
 		if (attack.Count > 0) {
 		    CardInfo attackCard = attack[UnityEngine.Random.RandomRangeInt(0, attack.Count)];
 		    Debug.Log("Attack card: " + attackCard.name);
@@ -237,7 +236,7 @@ namespace MagnificusMod
 		    killedCards.Remove(attackCard);
 
 		    List<CardInfo> health = new List<CardInfo>(killedCards);
-		    health.RemoveAll((CardInfo x) => x.Health < 2 || x.Attack == attackCard.Attack);
+		    health.RemoveAll((CardInfo x) => x.Health < 2 || x.Attack >= attackCard.Attack || !x.gemsCost.Contains(allColors[color]));
 		    if (health.Count > 0) {
 			CardInfo healthCard = health[UnityEngine.Random.RandomRangeInt(0, health.Count)];
 			deck.Add(healthCard);

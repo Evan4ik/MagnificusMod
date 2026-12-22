@@ -409,7 +409,7 @@ namespace MagnificusMod
 
         public const string PluginName = "MagnificusMod";
 
-        public const string PluginVersion = "3.6.0";
+        public const string PluginVersion = "3.7.0";
 
         public static string lastMox = "";
 

@@ -479,7 +479,7 @@ namespace MagnificusMod
             {
                 get
                 {
-                    List<string> books = new List<string> { "mag_bleenebookalchemy", "mag_bleenebookbuffgems", "mag_bleenebookgold", "mag_bleenebookimpaled", "mag_bleenebookrepulsive", "mag_bleenebookevivor", "mag_bleenebooksharp", "mag_bleenebookrunes", "mag_bleenebookslime", "mag_bleenebookstinky" };
+                    List<string> books = new List<string> { "mag_bleenebookalchemy", "mag_bleenebookbuffgems", "mag_bleenebookgold", "mag_bleenebookimpaled", "mag_bleenebookrepulsive", "mag_bleenebookrevivor", "mag_bleenebooksharp", "mag_bleenebookrunes", "mag_bleenebookslime", "mag_bleenebookstinky" };
                     List<CardInfo> selectedCards = new List<CardInfo>();
 
                     for (int i = 0; i < 1; i++)
@@ -1021,6 +1021,7 @@ namespace MagnificusMod
                 cardModificationInfo.singletonId = "randompower";
                 cardModificationInfo.attackAdjustment = negative;
                 base.Card.AddTemporaryMod(cardModificationInfo);
+                base.Card.Anim.StrongNegationEffect();
                 yield break;
             }
 
@@ -1633,33 +1634,34 @@ namespace MagnificusMod
             {
                 yield return base.PreSuccessfulTriggerSequence();
 		List<CardSlot> boardSide = base.Card.slot.IsPlayerSlot ? Singleton<BoardManager>.Instance.PlayerSlotsCopy : Singleton<BoardManager>.Instance.OpponentSlotsCopy;
-                List<CardSlot> list = boardSide.FindAll((CardSlot x) => x.Card != null && (x.Card.Info.name == "MoxEmerald" || x.Card.Info.name == "MoxSapphire" || x.Card.Info.name == "MoxRuby"));
+                List<CardSlot> list = boardSide.FindAll((CardSlot x) => x.Card != null && (x.Card.Info.HasTrait(Trait.Gem)));
 		List<Ability> gemAbilities = new List<Ability> { Ability.GainGemGreen, Ability.GainGemOrange, Ability.GainGemBlue };
-		int seed = GetRandomSeed();
                 foreach (CardSlot slot in list)
                 {
                     if (slot.Card == null)
 			continue;
 
 		    CardModificationInfo mixMod = new CardModificationInfo();
-		    Ability mixGem = gemAbilities[SeededRandom.Range(0, 3, seed)];
-		    seed += 35;
+		    Ability mixGem = gemAbilities[Random.Range(0, gemAbilities.Count)];
 		    mixMod.abilities.Add(mixGem);
-		    SaveManager.saveFile.randomSeed++;
-
-		    string nameReplacement = "";
-		    if ( (slot.Card.Info.HasAbility(Ability.GainGemGreen) || slot.Card.Info.HasAbility(Ability.GainGemOrange)) && (mixGem == Ability.GainGemOrange || mixGem == Ability.GainGemGreen)) { nameReplacement = "Goranj"; }
-		    if ( (slot.Card.Info.HasAbility(Ability.GainGemBlue) || slot.Card.Info.HasAbility(Ability.GainGemOrange)) && (mixGem == Ability.GainGemOrange || mixGem == Ability.GainGemBlue)) { nameReplacement = "Orlu"; }
-		    if ( (slot.Card.Info.HasAbility(Ability.GainGemGreen) || slot.Card.Info.HasAbility(Ability.GainGemBlue)) && (mixGem == Ability.GainGemBlue || mixGem == Ability.GainGemGreen)) { nameReplacement = "Bleene"; }
-
-		    if (nameReplacement == "")
-			nameReplacement = slot.Card.Info.DisplayedNameEnglish.Split(' ')[0];
-
                     slot.Card.Anim.PlayTransformAnimation();
-		    slot.Card.RenderInfo.nameOverride = nameReplacement + " Mix";
-		    slot.Card.SwitchToPortrait(MagCurrentNode.getMixPortrait(nameReplacement));
 		    slot.Card.AddTemporaryMod(mixMod);
+
+		    if (slot.Card.Info.name == "MoxEmerald" || slot.Card.Info.name == "MoxRuby" || slot.Card.Info.name == "MoxSapphire")
+		    {
+			string nameReplacement = "";
+			if ( (slot.Card.Info.HasAbility(Ability.GainGemGreen) || slot.Card.Info.HasAbility(Ability.GainGemOrange)) && (mixGem == Ability.GainGemOrange || mixGem == Ability.GainGemGreen)) { nameReplacement = "Goranj"; }
+			if ( (slot.Card.Info.HasAbility(Ability.GainGemBlue) || slot.Card.Info.HasAbility(Ability.GainGemOrange)) && (mixGem == Ability.GainGemOrange || mixGem == Ability.GainGemBlue)) { nameReplacement = "Orlu"; }
+			if ( (slot.Card.Info.HasAbility(Ability.GainGemGreen) || slot.Card.Info.HasAbility(Ability.GainGemBlue)) && (mixGem == Ability.GainGemBlue || mixGem == Ability.GainGemGreen)) { nameReplacement = "Bleene"; }
+
+			if (nameReplacement == "")
+			    nameReplacement = slot.Card.Info.DisplayedNameEnglish.Split(' ')[0];
+			slot.Card.RenderInfo.nameOverride = nameReplacement + " Mix";
+			slot.Card.SwitchToPortrait(MagCurrentNode.getMixPortrait(nameReplacement));
+		    }
+
                 }
+		SaveManager.saveFile.randomSeed++;
 		Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
                 yield return base.LearnAbility(0f);
                 yield break;
@@ -1904,7 +1906,7 @@ namespace MagnificusMod
             {
                 if (base.Card.Info.BloodCost < 1 && base.Card.Info.GemsCost.Count > 0)
                 {
-                    List<GemType> baseCost = base.Card.Info.GemsCost;
+                    List<GemType> baseCost = base.Card.GetPlayableCardGemsCost();
                     CardModificationInfo mod = new CardModificationInfo();
                     List<GemType> newGem = new List<GemType>();
                     mod.nullifyGemsCost = true;
@@ -2011,7 +2013,7 @@ namespace MagnificusMod
 
                 foreach (CardSlot slot in slots)
                 {
-                    if (slot.Card != null && slot.Card.Info.HasTrait(Trait.Gem))
+                    if (slot.Card != null && slot.Card.Info.HasTrait(Trait.Gem) && slot.Card.AllAbilities(true).Count > 0)
                     {
                         if (slot.Card.Info.name.Contains("mag_maux")) continue;
                         List<string> cardNames = new List<string> { "MoxSapphire", "MoxRuby", "MoxEmerald" };
@@ -2208,7 +2210,7 @@ namespace MagnificusMod
 
             public override bool RespondsToOtherCardResolve(PlayableCard otherCard)
             {
-                return otherCard.slot.Index == base.Card.slot.Index && otherCard != null && !otherCard.Dead;
+                return otherCard != null && !otherCard.Dead && otherCard.slot.Index == base.Card.slot.Index && otherCard.OpponentCard != base.Card.OpponentCard;
             }
 
             public override IEnumerator OnOtherCardResolve(PlayableCard otherCard)

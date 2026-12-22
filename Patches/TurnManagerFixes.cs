@@ -337,7 +337,18 @@ namespace MagnificusMod
                     return;
                 }
                 bool boss = (GameObject.Find("GameTable").transform.Find("Goober").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("Espeara").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("LonelyMage").gameObject.activeSelf || RunState.Run.regionTier == 4 || GameObject.Find("goranjPainting") != null || GameObject.Find("orluPainting") != null || GameObject.Find("bleenePainting") != null);
-                int turns = boss ? 12 : 6;
+                int turns = boss ? 14 : 9;
+
+		Transform bellModel = Singleton<MagnificusGameFlowManager>.Instance.combatBell.transform.Find("Anim").GetChild(1);
+		for (int i = 0; i < 7; i++) {
+		    bellModel = bellModel.transform.GetChild(0);
+		}
+		// 228, 380
+		float startRot = boss ? 103 : 20;
+		Tween.LocalRotation(bellModel.transform, new Vector3(0, startRot - (16.8f * Mathf.Min(__instance.TurnNumber, turns)), 0), 0.65f, 0f);
+		//float wipeoutColor = 1f - Mathf.Min((float)__instance.TurnNumber / (float)turns, 1f);
+		//bellModel.gameObject.GetComponent<MeshRenderer>().materials[1].color = new Color(1f,wipeoutColor,wipeoutColor,1f);
+
                 if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("TurnWipeout") && __instance.TurnNumber > turns)
                 {
                     ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.TurnWipeout);
@@ -382,6 +393,9 @@ namespace MagnificusMod
                     return;
                 }
 		Plugin.lastHealth[1] = Singleton<MagnificusLifeManager>.Instance.opponentLife;
+		// secret
+		Singleton<ResourcesManager>.Instance.StartCoroutine(Singleton<ResourcesManager>.Instance.AddMaxEnergy(1));
+		Singleton<ResourcesManager>.Instance.StartCoroutine(Singleton<ResourcesManager>.Instance.RefreshEnergy());
                 Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
 
                 bool boss = (GameObject.Find("GameTable").transform.Find("Goober").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("Espeara").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("LonelyMage").gameObject.activeSelf || RunState.Run.regionTier == 4 || GameObject.Find("goranjPainting") != null || GameObject.Find("orluPainting") != null || GameObject.Find("bleenePainting") != null);
@@ -438,7 +452,7 @@ namespace MagnificusMod
                 yield return new WaitForSeconds(0.65f);
 		moonCardSlot = randomSlot;
             }
-            CardModificationInfo mod = new CardModificationInfo(0, Convert.ToInt32(Math.Floor(RunState.Run.playerDeck.cardIds.Count / 4f)));
+            CardModificationInfo mod = new CardModificationInfo(0, Convert.ToInt32(Math.Floor(RunState.Run.playerDeck.cardIds.Count / 5f)));
             cardInfo.Mods.Add(mod);
             yield return Singleton<BoardManager>.Instance.CreateCardInSlot(cardInfo, moonCardSlot, 0.1f);
             ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.MasterMagnus);

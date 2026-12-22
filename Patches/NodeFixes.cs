@@ -108,7 +108,7 @@ namespace MagnificusMod
 			foreach (GameObject gameObject in MagnificusMod.Generation.nodes)
 			{
 			    if (gameObject == null) { return; }
-			    if (gameObject.name.Contains("nodeIcon") && config.isometricMode == true)
+			    if (gameObject.name.Contains("nodeIcon") && config.isometricMode == true && RunState.Run.regionTier < 4)
 			    {
 				gameObject.transform.localRotation = Quaternion.Euler(30, (float)Singleton<FirstPersonController>.Instance.LookDirection * 90, 0);
 				if (NavigationGrid.instance.GetZoneInDirection((LookDirection)((int)(Singleton<FirstPersonController>.Instance.LookDirection + 2) % 4), gameObject.transform.GetParent().gameObject.GetComponent<NavigationZone>()) == null)
@@ -135,7 +135,9 @@ namespace MagnificusMod
 				} else
 				{ gameObject.transform.localPosition = new Vector3(1f, 22.72f, 0); }
 				continue;
-			    } 
+			    } else if (gameObject.name.Contains("nodeIcon") && RunState.Run.regionTier > 3) {
+				gameObject.transform.localPosition = new Vector3(0f, 22.72f, 0);
+			    }
 			    float oldRot = gameObject.transform.eulerAngles.y;
 			    float xRot = gameObject.transform.eulerAngles.x;
 			    float zRot = gameObject.transform.eulerAngles.z;
@@ -160,7 +162,7 @@ namespace MagnificusMod
 			Tween.Position(GameObject.Find("PixelCameraParent").transform, new Vector3(x, 16.5f, z), 0f, 0f, null, Tween.LoopType.None, null, null, true);
 			Singleton<FirstPersonController>.Instance.enabled = true;
 			Singleton<ViewController>.Instance.allowedViews = new List<View>();
-			if (MagnificusMod.Generation.minimap && RunState.Run.regionTier > 0)
+			if (MagnificusMod.Generation.minimap && RunState.Run.regionTier > 0 && RunState.Run.regionTier < 4)
 			{
 			    string nodeName = Singleton<FirstPersonController>.Instance.currentZone.gameObject.name;
 			    if (nodeName == "mirror")

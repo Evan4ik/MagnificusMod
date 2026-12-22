@@ -351,7 +351,7 @@ namespace MagnificusMod
 					    SavedVars.LearnedMechanics += "beatamber;";
 					}
 					npc = GameObject.Find("Espeara");
-					Tween.LocalPosition(npc.transform, new Vector3(0, -35f, 36f), 4f, 0.375f);
+					Tween.LocalPosition(npc.transform, new Vector3(0, -35f, 36f), 4f, 0.375f, Tween.EaseOut);
 					Tween.Rotation(npc.transform, Quaternion.Euler(0, 0, 0), 4f, 0.375f);
 					yield return new WaitForSeconds(4.5f);
 					GameObject.Destroy(GameObject.Find("ceiling"));
@@ -444,9 +444,9 @@ namespace MagnificusMod
 					  }
 					  yield break;*/
 					npc = GameObject.Find("LonelyMage");
-					Tween.LocalScale(npc.transform.GetChild(2).GetChild(0).GetChild(0).GetChild(1).Find("LeftEye"), new Vector3(1, 1, 0), 3, 1f);
-					Tween.LocalScale(npc.transform.GetChild(2).GetChild(0).GetChild(0).GetChild(2).Find("RightEye"), new Vector3(-1, 0, -1), 3, 1f);
-					Tween.LocalPosition(npc.transform, new Vector3(0, -7, 15), 1, 4);
+					Tween.LocalScale(npc.transform.GetChild(2).GetChild(0).GetChild(0).GetChild(1).Find("LeftEye"), new Vector3(1, 1, 0), 3, 1f, Tween.EaseIn);
+					Tween.LocalScale(npc.transform.GetChild(2).GetChild(0).GetChild(0).GetChild(2).Find("RightEye"), new Vector3(-1, 0, -1), 3, 1f, Tween.EaseIn);
+					Tween.LocalPosition(npc.transform, new Vector3(0, -7, 15), 1, 4, Tween.EaseOut);
 
 					for (int i = 0; i < 100; i++)
 					{
@@ -621,21 +621,14 @@ namespace MagnificusMod
 			    __state.selectableCards = __state.SpawnCards(3, GameObject.Find("GameTable").transform, new Vector3(-1.55f, 5.01f, 0.5f), 1.5f);
 			    int randomSeed = SaveManager.saveFile.GetCurrentRandomSeed();
 			    List<CardChoice> list = new List<CardChoice>();
+			    List<CardInfo> unlockedCards = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.metaCategories.Contains(CardMetaCategory.Rare) && x.temple == CardTemple.Wizard);
 			    for (int i = 0; i < 3; i++)
 			    {
-				List<CardInfo> unlockedCards = CardLoader.GetUnlockedCards(CardMetaCategory.Rare, CardTemple.Wizard);
 				unlockedCards.RemoveAll((CardInfo x) => x.name == "MoxTriple" && x.HasTrait(Trait.Gem));
 
 				CardInfo card = CardLoader.Clone(unlockedCards[SeededRandom.Range(0, unlockedCards.Count, SaveManager.saveFile.randomSeed)]);
-				if (unlockedCards.Count >= 3)
-				{
-				    SaveManager.saveFile.randomSeed++;
-				    while (list.Exists((CardChoice x) => x.CardInfo.name == card.name))
-				    {
-					card = CardLoader.Clone(unlockedCards[SeededRandom.Range(0, unlockedCards.Count, SaveManager.saveFile.randomSeed)]);
-					SaveManager.saveFile.randomSeed++;
-				    }
-				}
+				unlockedCards.RemoveAll((CardInfo x) => x.name == card.name);
+				SaveManager.saveFile.randomSeed++;
 				list.Add(new CardChoice
 				{
 				    CardInfo = card
