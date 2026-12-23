@@ -394,8 +394,10 @@ namespace MagnificusMod
                 }
 		Plugin.lastHealth[1] = Singleton<MagnificusLifeManager>.Instance.opponentLife;
 		// secret
-		Singleton<ResourcesManager>.Instance.StartCoroutine(Singleton<ResourcesManager>.Instance.AddMaxEnergy(1));
-		Singleton<ResourcesManager>.Instance.StartCoroutine(Singleton<ResourcesManager>.Instance.RefreshEnergy());
+		{
+		    Singleton<ResourcesManager>.Instance.StartCoroutine(Singleton<ResourcesManager>.Instance.AddMaxEnergy(1));
+		    Singleton<ResourcesManager>.Instance.StartCoroutine(Singleton<ResourcesManager>.Instance.RefreshEnergy());
+		}
                 Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
 
                 bool boss = (GameObject.Find("GameTable").transform.Find("Goober").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("Espeara").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("LonelyMage").gameObject.activeSelf || RunState.Run.regionTier == 4 || GameObject.Find("goranjPainting") != null || GameObject.Find("orluPainting") != null || GameObject.Find("bleenePainting") != null);

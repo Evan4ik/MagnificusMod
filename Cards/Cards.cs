@@ -708,10 +708,10 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
 
             CardInfo myCard = CardManager.New("mag", "mag_soulcatcher", "Spirit Catcher", 1, 3, "A barren husk of what was left of a Mage. Infused by Spirits, its inanimate body serves as a host")
-
-                    .SetPortrait(Tools.getImage("souldude.png"))
-                    .SetCost(bloodCost: 2)
-                    .AddAbilities(SigilCode.WispOnHit.ability);
+		.SetPortrait(Tools.getImage("souldude.png"))
+		.SetPixelPortrait(Tools.getImage("pixelportrait_souldude.png"))
+		.SetCost(bloodCost: 2)
+		.AddAbilities(SigilCode.WispOnHit.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
             myCard.SetExtendedProperty("ManaCost", true);
@@ -1107,6 +1107,7 @@ namespace MagnificusMod
                             .SetBloodCost(bloodCost: 1)
                             .AddTraits(Trait.Gem)
                             .SetPortrait(Tools.getImage("moxmage.png"))
+                            .SetPixelPortrait(Tools.getImage("pixelportrait_moxmage.png"))
                             .AddAppearances(CardAppearanceBehaviour.Appearance.RareCardBackground)
                             .AddAbilities(Ability.GainGemOrange, SigilCode.MoxCycling.ability)
                             .AddMetaCategories(CardMetaCategory.Rare);
@@ -1216,11 +1217,11 @@ namespace MagnificusMod
             list.Add(CardMetaCategory.ChoiceNode);
 
             CardInfo myCard = CardManager.New("mag", "mag_duncemage", "Dunce", 1, 1, "This one can never seem to hit its target..")
-
-                            .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Green })
-                            .SetPortrait(Tools.getImage("the wiz.png"))
-                            .AddAbilities(Ability.SplitStrike)
-                            .AddMetaCategories(list[0]);
+		.SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Green })
+		.SetPortrait(Tools.getImage("the wiz.png"))
+		.SetPixelPortrait(Tools.getSprite("pixelportrait_thewiz.png"))
+		.AddAbilities(Ability.SplitStrike)
+		.AddMetaCategories(list[0]);
 
             myCard.temple = CardTemple.Wizard;
         }

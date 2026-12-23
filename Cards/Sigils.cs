@@ -51,7 +51,8 @@ namespace MagnificusMod
         {
             AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Spirit Bearer", "When a card bearing this sigil is struck, draw a random Spirit card.", typeof(SigilCode.WispOnHit), Tools.getImage("random mox icon.png"))
                 .SetDefaultPart1Ability()
-                .SetIcon(Tools.getImage("wispbearer.png"));
+                .SetIcon(Tools.getImage("wispbearer.png"))
+                .SetPixelAbilityIcon(Tools.getImage("pixelability_wispbearer.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
             newAbility.powerLevel = 3;
             SigilCode.WispOnHit.ability = newAbility.ability;

@@ -2681,7 +2681,7 @@ namespace MagnificusMod
             mapParent.transform.SetParent(GameObject.Find("PerspectiveUICamera").transform);
             GameObject.Destroy(mapParent.GetComponentByName("DiskCardGame.ChallengeActivationUI"));
             mapParent.name = "MapParent";
-	    mapParent.transform.position = new Vector3(0, 0, 1.001f);
+	    mapParent.transform.position = new Vector3(0f, 0f, 1.002f);
             GameObject mapNode = GameObject.Find("MapParent").transform.Find("VisibleParent").gameObject;
             mapNode.SetActive(true);
             mapNode.transform.Find("Header").gameObject.layer = 5;
@@ -2694,14 +2694,14 @@ namespace MagnificusMod
             mapNode.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(1.66f, -0.835f, 0);
 	    GameObject.Destroy(mapNode.transform.Find("Header").gameObject.GetComponent<ViewportRelativePosition>());
 
-	    mapParent.AddComponent<UnityEngine.UI.CanvasScaler>();
+	    /*mapParent.AddComponent<UnityEngine.UI.CanvasScaler>();
 	    mapParent.GetComponent<UnityEngine.UI.CanvasScaler>().uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
 	    mapParent.GetComponent<UnityEngine.UI.CanvasScaler>().referenceResolution = new Vector2(1920f, 1080f);
 	    mapParent.GetComponent<UnityEngine.UI.CanvasScaler>().screenMatchMode = UnityEngine.UI.CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
 	    mapParent.GetComponent<UnityEngine.UI.CanvasScaler>().matchWidthOrHeight = 0.5f; // balance width and height
 	    if (mapParent.GetComponent<UnityEngine.Canvas>() == null)
 		mapParent.AddComponent<UnityEngine.Canvas>();
-	    mapParent.GetComponent<UnityEngine.Canvas>().worldCamera = GameObject.Find("PerspectiveUICamera").GetComponent<Camera>();
+		mapParent.GetComponent<UnityEngine.Canvas>().worldCamera = GameObject.Find("PerspectiveUICamera").GetComponent<Camera>();*/
 
 
             GameObject.DestroyImmediate(mapNode.transform.Find("Header").Find("IconSprite").gameObject.GetComponentByName("DiskCardGame.AscensionIconBlinkEffect"));
@@ -2746,7 +2746,7 @@ namespace MagnificusMod
             playerIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
             playerIcon.transform.localScale = new Vector3(1, 1, 1);
 
-	    UpdateMapResolution((float)mapParent.GetComponent<UnityEngine.Canvas>().renderingDisplaySize.x , mapParent.GetComponent<UnityEngine.Canvas>().renderingDisplaySize.y);
+	    UpdateMapResolution((float)GameObject.Find("PerspectiveUICamera").GetComponent<Camera>().pixelWidth, (float)GameObject.Find("PerspectiveUICamera").GetComponent<Camera>().pixelHeight);
 	    //if (nodeAmt > 15) { // Small Map
 	    //mapParent.transform.position = new Vector3(0, 0, 1.201f);
 	    //mapParent.transform.localScale = new Vector3(0.935f, 0.935f, 1f);

@@ -1153,7 +1153,7 @@ namespace MagnificusMod
 				if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && doPaint) 
 				{
 				    SaveManager.saveFile.randomSeed++;
-				    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed) < 75 - (RunState.Run.regionTier * (5 + Singleton<TurnManager>.Instance.TurnNumber)))
+				    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed + slot.Index) < 75 - ( (RunState.Run.regionTier * 5) + Singleton<TurnManager>.Instance.TurnNumber))
 					yield break;
 
 				    List<Ability> modAbilites = new List<Ability> {
@@ -1230,22 +1230,5 @@ namespace MagnificusMod
 			}
 		}
 
-		[HarmonyPatch(typeof(MagnificusResourcesManager), "CleanUp")]
-		public class BonesFix
-		{
-			public static void Prefix(out MagnificusResourcesManager __state, ref MagnificusResourcesManager __instance)
-			{
-				__state = __instance;
-			}
-
-			public static IEnumerator Postfix(IEnumerator enumerator, MagnificusResourcesManager __state)
-			{
-			    //yield return RemoveBones(PlayerBones);
-			    __state.PlayerBones = 0;
-			    __state.PlayerMaxEnergy = 0;
-			    __state.PlayerEnergy = 0;
-			    yield break;
-			}
-		}
 	}
 }

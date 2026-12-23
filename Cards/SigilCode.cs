@@ -1306,7 +1306,7 @@ namespace MagnificusMod
 		int healthBonus = 0;
 		int costBonus   = 0;
 		foreach (CardSlot slot in Singleton<BoardManager>.Instance.GetSlots(!base.Card.OpponentCard).FindAll((CardSlot x) => x.Card != null && !x.Card.Dead)) {
-		    foreach (Ability sigil in slot.Card.Info.Abilities) {
+		    foreach (Ability sigil in slot.Card.AllAbilities(true)) {
                         switch (sigil) {
 			    case Ability.GainGemGreen:
 				healthBonus += 2;
@@ -2916,9 +2916,9 @@ namespace MagnificusMod
 			bool oppPlayerCheck = (assignment.Value.Index == oppSlots.Count - 1 || assignment.Value.Index == oppSlots.Count - 3) && assignment.Value.IsPlayerSlot;
 			if (playerOppCheck || oppPlayerCheck)
 			{
-			    card.SetFaceDown(faceDown: false);
 			    card.UpdateFaceUpOnBoardEffects();
 			}
+			card.SetFaceDown(false);
 		    }
 		}
                 Singleton<ResourcesManager>.Instance.ForceGemsUpdate();

@@ -212,15 +212,15 @@ namespace MagnificusMod
                 StarterDeckManager.FullStarterDeck manaDeck = StarterDeckManager.Add("silenceman.inscryption.magnificusmodstarterdecks", StarterDecks.CreateStarterDeckInfo("Mana;2", "starterdeck_icon_mana.png", new string[]
                 {
                     "mag_erraticscholar",
-                    "mag_gemabsorber",
                     "mag_skelemage",
-                    "mag_crystalsage"
+                    "mag_crystalsage",
+                    "mag_soulcatcher",
                 }), 0);
                 StarterDeckManager.FullStarterDeck spellDeck = StarterDeckManager.Add("silenceman.inscryption.magnificusmodstarterdecks", StarterDecks.CreateStarterDeckInfo("Spell;2", "starterdeck_icon_spell.png", new string[]
                 {
                     "mag_spellcaster",
                     "mag_rubyfiend",
-                    "mag_bunnymage",
+                    "mag_duncemage",
                     "mag_gnomespell"
                 }), 0);
                 StarterDeckManager.FullStarterDeck freeDeck = StarterDeckManager.Add("silenceman.inscryption.magnificusmodstarterdecks", StarterDecks.CreateStarterDeckInfo("Free;3", "starterdeck_icon_free.png", new string[]
@@ -234,7 +234,7 @@ namespace MagnificusMod
                 {
                     "mag_multiplymage",
                     "mag_multiplymage",
-                    "mag_jester",
+                    "mag_moxmage",
                     "mag_erraticscholar"
                 }), 0);
                 StarterDeckManager.ModifyDeckList += delegate (List<StarterDeckManager.FullStarterDeck> decks)

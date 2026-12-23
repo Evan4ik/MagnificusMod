@@ -648,24 +648,20 @@ namespace MagnificusMod
 			    // Aditional Cost Displayer Stuff (For mods)
 			    GameObject additionalManaCost = __instance.gameObject.transform.Find("AdditionalManaCost").gameObject;
 
-			    if (__instance.info.BloodCost > 0 && (__instance.info.BonesCost > 0 || __instance.info.energyCost > 0 || __instance.info.GemsCost.Count > 0))
+			    if (__instance.info.BloodCost > 0 && (__instance.info.BonesCost > 0 || __instance.info.EnergyCost > 0 || __instance.info.GemsCost.Count > 0))
 			    {
 				if (__instance.info.GetExtendedProperty("ManaCost") != null)
-				{
 				    additionalManaCost.GetComponent<SpriteRenderer>().sprite = Generation.manaCostTextures[__instance.info.BloodCost];
-				}
 				else
-				{
 				    additionalManaCost.GetComponent<SpriteRenderer>().sprite = __instance.costTextures[__instance.info.BloodCost];
-				}
 
 			    }
-			    else if (__instance.info.BonesCost > 0 && (__instance.info.BloodCost > 0 || __instance.info.energyCost > 0 || __instance.info.GemsCost.Count > 0))
+			    else if (__instance.info.BonesCost > 0 && (__instance.info.BloodCost > 0 || __instance.info.EnergyCost > 0 || __instance.info.GemsCost.Count > 0))
 			    {
 				additionalManaCost.GetComponent<SpriteRenderer>().sprite = __instance.boneCostTextures[__instance.info.BonesCost - 1];
 
 			    }
-			    else if (__instance.info.energyCost > 0 && (__instance.info.BloodCost > 0 || __instance.info.bonesCost > 0 || __instance.info.GemsCost.Count > 0))
+			    else if (__instance.info.EnergyCost > 0 && (__instance.info.BloodCost > 0 || __instance.info.BonesCost > 0 || __instance.info.GemsCost.Count > 0))
 			    {
 				additionalManaCost.GetComponent<SpriteRenderer>().sprite = __instance.energyCostTextures[__instance.info.EnergyCost - 1];
 
@@ -736,15 +732,21 @@ namespace MagnificusMod
 		    data[1] -= 1f;
 		    data[2] -= 1f;
 		}
-		if (info.GemsCost.Contains(GemType.Blue) && info.GemsCost.Contains(GemType.Orange) || info.HasAbility(Ability.GainGemBlue) && info.HasAbility(Ability.GainGemOrange))
+		else if (info.BonesCost > 0) {
+		    data = new List<float> { 0.2f, 0.55f, 0.3f };
+		}
+		else if (info.EnergyCost > 0) {
+		    data = new List<float> { 0.2f, 0.55f, 0.3f };
+		}
+		if ( (info.GemsCost.Contains(GemType.Blue) && info.GemsCost.Contains(GemType.Orange)) || (info.HasAbility(Ability.GainGemBlue) && info.HasAbility(Ability.GainGemOrange)))
 		{
 		    data = new List<float> { 0.45f, 0f, 1f };
 		}
-		else if (info.GemsCost.Contains(GemType.Green) && info.GemsCost.Contains(GemType.Orange) || info.HasAbility(Ability.GainGemOrange) && info.HasAbility(Ability.GainGemGreen))
+		else if ( (info.GemsCost.Contains(GemType.Green) && info.GemsCost.Contains(GemType.Orange)) || (info.HasAbility(Ability.GainGemOrange) && info.HasAbility(Ability.GainGemGreen)))
 		{
 		    data = new List<float> { 0.58f, 0.28f, 0 };
 		}
-		else if (info.GemsCost.Contains(GemType.Green) && info.GemsCost.Contains(GemType.Blue) || info.HasAbility(Ability.GainGemBlue) && info.HasAbility(Ability.GainGemGreen))
+		else if ( (info.GemsCost.Contains(GemType.Green) && info.GemsCost.Contains(GemType.Blue)) || (info.HasAbility(Ability.GainGemBlue) && info.HasAbility(Ability.GainGemGreen)) || info.EnergyCost > 0)
 		{
 		    data = new List<float> { 0f, 1f, 1f };
 		}

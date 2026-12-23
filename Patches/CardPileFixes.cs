@@ -229,26 +229,17 @@ namespace MagnificusMod
 
                     sacrificeMarker.SetActive(false);
                 }
+
                 __instance.pile.cardbackPrefab.gameObject.transform.Find("StaticCard").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("magcardback.png");
                 __instance.sidePile.cardbackPrefab.gameObject.transform.Find("StaticCard").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("magcardback.png");
-                List<CardInfo> nospellsallowed = new List<CardInfo>();
-                List<CardInfo> onlyspellsallowed = new List<CardInfo>();
+                List<CardInfo> overallDeck = new List<CardInfo>(RunState.Run.playerDeck.Cards);
 
-                List<CardInfo> overallDeck = new List<CardInfo>();
+                List<CardInfo> nospellsallowed = new List<CardInfo>(overallDeck);
+		nospellsallowed.RemoveAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens));
 
-                for (int i = 0; i < RunState.Run.playerDeck.Cards.Count; i++)
-                {
-                    if (!RunState.Run.playerDeck.Cards[i].HasTrait(Trait.EatsWarrens))
-                    {
-                        nospellsallowed.Add(RunState.Run.playerDeck.Cards[i]);
-                    }
-                    else
-                    {
-                        onlyspellsallowed.Add(RunState.Run.playerDeck.Cards[i]);
-                    }
-                    overallDeck.Add(RunState.Run.playerDeck.Cards[i]);
-                }
-                //deck.RemoveAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens));
+                List<CardInfo> onlyspellsallowed = new List<CardInfo>(overallDeck);
+		onlyspellsallowed.RemoveAll((CardInfo x) => !x.HasTrait(Trait.EatsWarrens));
+
                 __instance.deckList = nospellsallowed;
                 __instance.sideDeckList = new List<CardInfo>();
 
@@ -294,43 +285,18 @@ namespace MagnificusMod
                     amts[idx]++;
                 }
 
-                bool spellPileExists = false;
-                try
-                {
-                    if (GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject.activeSelf)
-                    {
-                        spellPileExists = true;
-                    }
-                }
-                catch { }
+		TrySpawnSpellPile(onlyspellsallowed);
+		
 
-                /*if (MagnificusMod.Generation.challenges.Contains("RandomSidedeck") && SaveManager.saveFile.ascensionActive)
-                {
-                    __instance.sideDeckList = new List<CardInfo>();
-                    for (int i = 0; i < 10; i++)
-                    {
-                        __instance.sideDeckList.Add(CardLoader.GetCardByName("mag_randommox"));
-                    }
-		    }*/
+                List<CardInfo> energy = new List<CardInfo>(overallDeck);
+		energy.RemoveAll((CardInfo x) => x.EnergyCost < 1);
+                List<CardInfo> bones = new List<CardInfo>(overallDeck);
+		bones.RemoveAll((CardInfo x) => x.BonesCost < 1);
 
-                if (!spellPileExists && onlyspellsallowed.Count > 0)
-                {
-                    GameObject spellCardDrawPile = new GameObject("SpellPile");
-                    spellCardDrawPile.gameObject.AddComponent<MagnificusMod.SpellPile>();
-                    spellCardDrawPile.transform.parent = GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus");
-                    spellCardDrawPile.transform.localPosition = new Vector3(8.75f, 5.5f, 5.55f);
-                    spellCardDrawPile.transform.localScale = new Vector3(0.75f, 0.75f, 0.75f);
-                    spellCardDrawPile.transform.localRotation = Quaternion.Euler(0, 35, 0);
-
-                    spellCardDrawPile.GetComponent<SpellPile>().initializeItems();
-                }
-                if (onlyspellsallowed.Count > 0)
-                {
-		    GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject.SetActive(true);
-                    __instance.StartCoroutine(GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject.GetComponent<SpellPile>().initialize(new Vector3(8.75f, 5.5f, 5.55f)));
-                    GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject.GetComponent<SpellPile>().refreshSpellBookCards(onlyspellsallowed);
-                } else if (spellPileExists) {
-		    GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject.SetActive(false);
+		if (energy.Count > 0 || bones.Count > 0) {
+		    __instance.StartCoroutine(EnableDrone(bones.Count > 0));
+		} else if (Singleton<ResourceDrone>.Instance != null) {
+		    Singleton<ResourceDrone>.Instance.gameObject.SetActive(false);
 		}
 
                 var instance = __instance;
@@ -396,6 +362,144 @@ namespace MagnificusMod
                 return false;
             }
         }
+
+	private static void TrySpawnSpellPile(List<CardInfo> spellCards) {
+	    bool spellPileExists = false;
+	    try
+	    {
+		if (GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject.activeSelf)
+		{
+		    spellPileExists = true;
+		}
+	    }
+	    catch { }
+
+	    if (!spellPileExists && spellCards.Count > 0)
+	    {
+		GameObject spellCardDrawPile = new GameObject("SpellPile");
+		spellCardDrawPile.gameObject.AddComponent<MagnificusMod.SpellPile>();
+		spellCardDrawPile.transform.parent = GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus");
+		spellCardDrawPile.transform.localPosition = new Vector3(8.75f, 5.5f, 5.55f);
+		spellCardDrawPile.transform.localScale = new Vector3(0.75f, 0.75f, 0.75f);
+		spellCardDrawPile.transform.localRotation = Quaternion.Euler(0, 35, 0);
+
+		spellCardDrawPile.GetComponent<SpellPile>().initializeItems();
+	    } else if (!spellPileExists) {
+		return;
+	    }
+	    GameObject spellPile = GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("SpellPile").gameObject;
+	    if (spellCards.Count > 0)
+	    {
+		spellPile.SetActive(true);
+		Singleton<MagnificusCardDrawPiles>.Instance.StartCoroutine(spellPile.GetComponent<SpellPile>().initialize(new Vector3(8.75f, 5.5f, 5.55f)));
+		spellPile.GetComponent<SpellPile>().refreshSpellBookCards(spellCards);
+	    } else if (spellPileExists) {
+		spellPile.SetActive(false);
+	    }
+	}
+
+	private static bool doingDroneSequence = false;
+
+	private static IEnumerator EnableDrone(bool doBones = false) {
+	    if (doingDroneSequence)
+		yield break;
+	    doingDroneSequence = true;
+	    while (GameObject.Find("PlayerLife") == null)
+		yield return new WaitForSeconds(0.5f);
+	    Singleton<ResourceDrone>.Instance.gameObject.SetActive(false);
+	    GameObject glitchEffect = GameObject.Find("PerspectiveUICamera").transform.Find("ScreenEffects").Find("GlitchEffect").Find("GlitchSprite").gameObject;
+	    if (GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("ResourceDrone") == null) {
+		GameObject drone = Singleton<ResourceDrone>.Instance.gameObject;
+		drone.name = "ResourceDrone";
+		drone.SetActive(false);
+		drone.transform.parent = GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus");
+		drone.transform.localPosition = new Vector3(5.6f, 5.2f, 8f);
+		yield return new WaitForSeconds(3.5f);
+		AudioController.Instance.PlaySound2D("glitch");
+		glitchEffect.SetActive(true);
+		glitchEffect.GetComponent<AnimatingSprite>().StartAnimating();
+		drone.SetActive(true);
+		yield return new WaitForSeconds(0.75f);
+		glitchEffect.GetComponent<AnimatingSprite>().Clear();
+		glitchEffect.SetActive(false);
+		if (!SavedVars.LearnedMechanics.Contains("energydrone"))
+		{
+		    yield return new WaitForSeconds(1.05f);
+		    while (Singleton<TextDisplayer>.Instance.Displaying)
+			yield return new WaitForSeconds(1.75f);
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("What on earth..?", -1.5f, 0.5f, Emotion.Curious);
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Irritating. Something like.. [c:g3]this[c:] finds its way in here...", -1.5f, 0.5f, Emotion.Anger);
+		    SavedVars.LearnedMechanics += "energydrone;";
+		}
+	    } else {
+		GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("ResourceDrone").gameObject.SetActive(true);
+	    }
+	    doingDroneSequence = false;
+	    if (GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("ResourceDrone").Find("BonePainting") != null) {
+		GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("ResourceDrone").Find("BonePainting").gameObject.SetActive(doBones);
+		yield break;
+	    }
+	    if (!doBones)
+		yield break;
+	    Debug.Log("Spawning bone paint");
+	    GameObject bonePainting = GameObject.Instantiate<GameObject>(GameObject.Find("nodeIconBase"));
+	    bonePainting.name = "BonePainting";
+	    bonePainting.SetActive(false);
+	    bonePainting.transform.parent = Singleton<ResourceDrone>.Instance.transform.Find("Anim");
+	    bonePainting.transform.localPosition =new Vector3(0.6f, 0.07f, -0.9f);
+	    bonePainting.transform.localScale =new Vector3(0.035f, 0.035f, 0.8f);
+	    bonePainting.transform.localRotation = Quaternion.Euler(270, 90, 0);
+	    bonePainting.transform.Find("Frame").Find("canvas_low").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("cardnodebase.png");
+	    GameObject.Destroy(bonePainting.transform.Find("Frame").Find("CanvasQuad").gameObject);
+
+	    GameObject BonesCount = GameObject.Instantiate(GameObject.Find("PlayerLife"));
+	    BonesCount.name = "num";
+	    BonesCount.transform.parent = bonePainting.transform;
+	    BonesCount.transform.localScale = new Vector3(1f, 1f, 0.05f);
+	    BonesCount.transform.localPosition = new Vector3(2.65f, 19.5f, 0.13f);
+	    BonesCount.transform.localRotation = Quaternion.Euler(0, 0, 90);
+	    foreach (Transform digit in BonesCount.transform) {
+		digit.gameObject.GetComponent<MeshRenderer>().material = new Material(Shader.Find("Standard"));
+		digit.gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.15f, 0.45f, 0.15f, 1f);
+		digit.gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("cardnodebase.png");
+		GameObject.Destroy(digit.gameObject.GetComponent<SineWaveMovement>());
+		digit.gameObject.SetActive(digit.gameObject.name.Contains("3"));
+		digit.transform.GetChild(0).localPosition = new Vector3(0, 0, 0.05f);
+		digit.transform.GetChild(0).localRotation = Quaternion.Euler(0, 180, 0);
+		digit.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = new Color(0, 0, 0, 0.2f);
+		if (digit.gameObject.activeSelf)
+		    digit.transform.localPosition = new Vector3(4.7f, 0.0191f, 0);
+	    }
+	    BonesCount.GetComponent<LifeTotalCounter3D>().ShowValue(0);
+	    GameObject token = GameObject.Instantiate((GameObject)Resources.Load("prefabs/environment/BoneToken"));
+	    token.name = "Token";
+	    token.transform.parent = bonePainting.transform;
+	    GameObject.DestroyImmediate(token.gameObject.GetComponent<Rigidbody>());
+	    GameObject.DestroyImmediate(token.gameObject.GetComponent<BoxCollider>());
+	    GameObject.DestroyImmediate(token.gameObject.GetComponent<BoneTokenInteractable>());
+	    token.transform.localPosition = new Vector3(2.13f, 6.4f, 0f);
+	    token.transform.localScale = new Vector3(25f, 25f, 1f);
+	    token.transform.localRotation = Quaternion.Euler(0, 0, 290);
+	    token.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.5f, 1f, 0f, 1);
+
+	    yield return new WaitForSeconds(0.5f);
+	    AudioController.Instance.PlaySound2D("glitch");
+	    glitchEffect.SetActive(true);
+	    glitchEffect.GetComponent<AnimatingSprite>().StartAnimating();
+	    bonePainting.SetActive(true);
+	    yield return new WaitForSeconds(0.5f);
+	    glitchEffect.GetComponent<AnimatingSprite>().Clear();
+	    glitchEffect.SetActive(false);
+	    if (!SavedVars.LearnedMechanics.Contains("bonedrone"))
+	    {
+		yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]This[c:], as well.", -1.5f, 0.5f, Emotion.Curious);
+		yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Funny, I've always held a sort of... affinity for this mechanic.", -1.5f, 0.5f, Emotion.Neutral);
+		SavedVars.LearnedMechanics += "bonedrone;";
+	    }
+	    //BonesCount.transform.GetChild(2).gameObject.GetComponent<MeshRenderer>().material.color = new Color(0, 0, 1, 1);
+
+	    //bonePainting.transform.position = new Vector3(GameObject.Find("x4 y6").transform.position.x, 13f, GameObject.Find("x4 y6").transform.position.z);
+	}
 
 	public static IEnumerator InitializePiles(CardPile pile, CardPile sidePile) {
 	    Singleton<CardDrawPiles3D>.Instance.StartCoroutine(sidePile.SpawnCards(Singleton<CardDrawPiles3D>.Instance.SideDeck.CardsInDeck, 0.5f));
