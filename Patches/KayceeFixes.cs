@@ -785,6 +785,7 @@ namespace MagnificusMod
 		    {
 			CardModificationInfo cardModificationInfo = new CardModificationInfo();
 			cardModificationInfo.abilities.Add(Ability.GemDependant);
+			cardModificationInfo.singletonId = "FromKaycee";
 			__instance.currentRun.playerDeck.ModifyCard(card, cardModificationInfo);
 		    }
 		}

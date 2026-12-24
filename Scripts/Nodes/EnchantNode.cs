@@ -16,153 +16,121 @@ namespace MagnificusMod
 {
     public class EnchantNode {
 
-	public static List<List<Ability>> tier1 = new List<List<Ability>> {
-	    new List<Ability> { // Positive
-		Ability.Flying,
-		Ability.Reach,
-		SigilCode.GemGuardianFix.ability,
-		Ability.DebuffEnemy,
-		SigilCode.MagDropRubyOnDeath.ability,
-		SigilCode.MagDropEmeraldOnDeath.ability,
-		SigilCode.MoxStrafe.ability,
-		Ability.DrawRandomCardOnDeath,
-	    },
-	    new List<Ability> { // Negative
-		Ability.ExplodeOnDeath,
-		Ability.BuffEnemy,
-		Ability.ExplodeGems,
-		Ability.Submerge,
-		Ability.MoveBeside,
-		Ability.StrafePush,
-		Ability.EdaxioTorso,
-		Ability.GuardDog,
-		SigilCode.LifeUpOmega.ability,
-	    }
+
+	//When nothing is sacrificed
+	public static List<Ability> weak = new List<Ability> {
+	    Ability.ExplodeOnDeath,
+	    Ability.Reach,
+	    Ability.GuardDog,
+	    Ability.Submerge,
+	    Ability.Strafe,
+	    Ability.MoveBeside,
+	    Ability.WhackAMole,
+	    SigilCode.MoxCycling.ability,
+	    Ability.Flying,
+	    Ability.StrafePush,
+	    //special
+	    Ability.EdaxioTorso,
+	    Ability.GemDependant,
 	};
 
-	public static List<List<Ability>> tier2 = new List<List<Ability>> {
-	    new List<Ability> { // Positive
-		Ability.Sharp,
-		Ability.Sniper,
-		Ability.Flying,
-		Ability.Deathtouch,
-		Ability.Reach,
-		SigilCode.GemGuardianFix.ability,
-		Ability.DebuffEnemy,
-		SigilCode.MagDropRubyOnDeath.ability,
-		SigilCode.MagDropEmeraldOnDeath.ability,
-		Ability.DrawRandomCardOnDeath,
-			      },
-	    new List<Ability> { // Negative
-		Ability.ExplodeOnDeath,
-		Ability.EdaxioLegs,
-		SigilCode.MoxCycling.ability,
-		Ability.GemDependant,
-		SigilCode.FamiliarA.ability,
-		SigilCode.RandomPower.ability,
-		Ability.EdaxioTorso,
-		Ability.RandomAbility,
-		SigilCode.LifeUpOmega.ability,
-		SigilCode.SummonRunes.ability,
-		SigilCode.FadingA.ability,
-		Ability.Submerge,
-		Ability.GuardDog,
-	    }
+	public static List<Ability> orange = new List<Ability> {
+	    Ability.Flying,
+	    Ability.Sniper,
+	    Ability.Deathtouch,
+	    SigilCode.RandomPower.ability,
+	    SigilCode.GemAbsorber.ability,
+	    Ability.ExplodeGems,
+	    SigilCode.MagDropRubyOnDeath.ability,
+	    SigilCode.SummonRunes.ability,
+	    Ability.Sharp,
+	    Ability.BuffGems,
+	    SigilCode.FrostyA.ability,
+	    // special
+	    Ability.EdaxioLegs,
+	    SigilCode.FadingA.ability,
 	};
 
-	public static List<List<Ability>> tier3 = new List<List<Ability>>
-	{
-	    new List<Ability> { // Positive
-		Ability.Sharp,
-		Ability.Sniper,
-		SigilCode.GemGuardianFix.ability,
-		Ability.BuffGems,
-		SigilCode.MagDropEmeraldOnDeath.ability,
-		SigilCode.MagDropSapphireOnDeath.ability,
-		SigilCode.BlueMageDraw.ability,
-		Ability.EdaxioHead,
-		SigilCode.FecundityCycle.ability,
-		SigilCode.BoneMarrow.ability,
-		Ability.Deathtouch,
-		Ability.BuffNeighbours,
-		SigilCode.ImprovedSteelTrap.ability,
-		Ability.DrawRabbits,
-		Ability.DrawRandomCardOnDeath,
-	    },
-	    new List<Ability> { // Curse
-		Ability.EdaxioLegs,
-		Ability.SwapStats,
-		SigilCode.GemAbsorber.ability,
-		SigilCode.RandomPower.ability,
-		Ability.RandomAbility,
-		Ability.GemDependant,
-		SigilCode.FamiliarA.ability,
-		SigilCode.NullifySigils.ability,
-		SigilCode.SummonRunes.ability,
-		SigilCode.FadingA.ability,
-	    }
-	};
-	public static List<List<Ability>> tier4 = new List<List<Ability>>
-	{
-	    new List<Ability> { // Positive
-		Ability.Sniper,
-		SigilCode.BlueMageDraw.ability,
-		SigilCode.OrluHit.ability,
-		Ability.Deathtouch,
-		Ability.EdaxioHead,
-		SigilCode.FecundityCycle.ability,
-		Ability.BuffGems,
-		SigilCode.AstralProjection.ability,
-		SigilCode.FrostyA.ability,
-		SigilCode.MoxSelect.ability,
-		SigilCode.WispOnHit.ability,
-		Ability.GainAttackOnKill,
-		SigilCode.ImprovedSteelTrap.ability,
-		Ability.DrawRabbits,
-	    },
-	    new List<Ability> { // Negative
-		SigilCode.MidasTouchA.ability,
-		Ability.EdaxioArms,
-		SigilCode.GemAbsorber.ability,
-		Ability.Sacrificial,
-		SigilCode.MagDropSpear.ability,
-		SigilCode.GoobertDebuff.ability,
-		SigilCode.RandomPower.ability,
-		SigilCode.WhirlwindSpell.ability,
-		Ability.SwapStats,
-		SigilCode.NullifySigils.ability,
-		SigilCode.SummonRunes.ability,
-	    }
+	public static List<Ability> green = new List<Ability> {
+	    SigilCode.GemGuardianFix.ability,
+	    SigilCode.MagDropEmeraldOnDeath.ability,
+	    Ability.DebuffEnemy,
+	    Ability.BuffNeighbours,
+	    SigilCode.ImprovedSteelTrap.ability,
+	    SigilCode.GoobertDebuff.ability,
+	    SigilCode.NullifySigils.ability,
+	    SigilCode.WispOnHit.ability,
+	    Ability.SwapStats,
+	    Ability.DeathShield,
+	    SigilCode.MagDropSpear.ability,
+	    Ability.StrafePush,
+	    //special
+	    Ability.GemDependant,
+	    SigilCode.LifeUpOmega.ability, // + 1 hp
 	};
 
-	public static List<List<Ability>> tier5 = new List<List<Ability>>
-	{
-	    new List<Ability> { // Positive
-		Ability.SplitStrike,
-		SigilCode.LifeSteal.ability,
-		Ability.Tutor,
-		SigilCode.OrluHit.ability,
-		SigilCode.FrostyA.ability,
-		SigilCode.FecundityCycle.ability,
-		SigilCode.AstralProjection.ability,
-		SigilCode.MoxSelect.ability,
-		SigilCode.PlatingWork.ability,
-		Ability.GainAttackOnKill,
-		SigilCode.WispOnHit.ability
-	    },
-	    new List<Ability> { // Negative
-		SigilCode.MidasTouchA.ability,
-		Ability.Sacrificial,
-		SigilCode.MagDropSpear.ability,
-		SigilCode.GoobertDebuff.ability,
-		SigilCode.WhirlwindSpell.ability,
-		SigilCode.RandomPower.ability,
-		SigilCode.GemAbsorber.ability,
-		SigilCode.NullifySigils.ability,
-	    }
+	public static List<Ability> blue = new List<Ability> {
+	    SigilCode.MagDropSapphireOnDeath.ability,
+	    SigilCode.BlueMageDraw.ability,
+	    Ability.RandomAbility,
+	    SigilCode.AstralProjection.ability,
+	    SigilCode.MoxSelect.ability,
+	    Ability.DrawRabbits,
+	    SigilCode.MoxStrafe.ability,
+	    Ability.DrawRandomCardOnDeath,
+	    SigilCode.AddCardToDeck.ability,
+	    Ability.CreateBells,
+	    // special
+	    Ability.EdaxioLegs,
+	    SigilCode.FadingA.ability,
 	};
 
-        public class EnchantEvent : SpecialNodeData//SpellCardChoice
+	// When sacrificing a card with mods on it.
+	// This is mixed together with the cards color pool
+	// (where weaker sigils are removed)
+	public static List<Ability> subrare = new List<Ability> {
+	    SigilCode.FecundityCycle.ability,
+	    Ability.GainAttackOnKill,
+	    SigilCode.BoneMarrow.ability,
+	    Ability.Tutor,
+	    SigilCode.Stimulation.ability,
+	    SigilCode.WhirlwindSpell.ability,
+	    SigilCode.PlatingWork.ability,
+	    SigilCode.Animator.ability,
+	    SigilCode.DrawMoxFromSideDeck.ability,
+	    SigilCode.LifeSteal.ability,
+	    SigilCode.OrluHit.ability,
+	    Ability.DeathShield,
+	    SigilCode.MidasTouchA.ability,
+	    //special
+	    SigilCode.StrongPull.ability,  // Adds health
+	    Ability.EdaxioHead,
+	    Ability.EdaxioArms,
+	    SigilCode.FamiliarA.ability,
+	};
+
+	// Rare card
+	public static List<Ability> rare = new List<Ability> {
+	    Ability.SplitStrike,
+	    SigilCode.DrawSpell.ability,
+	    SigilCode.Chaos.ability,
+	    SigilCode.MixMox.ability,
+	    SigilCode.Stimulation.ability,
+	    SigilCode.Gemification.ability,
+	    SigilCode.MidasTouchA.ability,
+	    SigilCode.FecundityCycle.ability,
+	    SigilCode.OrluHit.ability,
+	    SigilCode.BleeneDraw.ability,
+	    Ability.SquirrelOrbit,
+	    //special
+	    Ability.DrawCopyOnDeath, // Add brittle if gem/free
+	    Ability.EdaxioHead,
+	    Ability.EdaxioArms,
+	    SigilCode.FamiliarA.ability,
+	};
+
+
+        public class EnchantEvent : SpecialNodeData
         {
             public CardChoicesType choicesType { get; set; }
 
@@ -266,20 +234,6 @@ namespace MagnificusMod
                 yield break;
             }
 
-            public void ApplyMod(CardInfo card, int attack, int health, Ability modAbility, bool nullify = false)
-            {
-                CardModificationInfo cardModificationInfo = new CardModificationInfo();
-                cardModificationInfo.healthAdjustment = health;
-                cardModificationInfo.attackAdjustment = attack;
-                cardModificationInfo.abilities.Add(modAbility);
-                if (nullify)
-                {
-                    cardModificationInfo.nullifyGemsCost = true;
-                    cardModificationInfo.bloodCostAdjustment = -card.BloodCost;
-                }
-                RunState.Run.playerDeck.ModifyCard(card, cardModificationInfo);
-            }
-
             public IEnumerator waitforsacrifice(SelectableCard component)
             {
                 sacrificingWho = component.Info.name;
@@ -289,61 +243,23 @@ namespace MagnificusMod
                     yield break;
                 }
                 doneSacrifice = true;
-                sacValue++;
-                foreach (Ability ability in component.Info.abilities)
-                {
-                    if (AbilitiesUtil.GetInfo(ability).powerLevel > 0) { sacValue++; }
-                    if (AbilitiesUtil.GetInfo(ability).powerLevel >= 4) { sacValue++; }
-                }
-                if (component.Info.Attack > 1) { sacValue++; }
 
-                if (component.Info.Health > 1) { sacValue++; }
+		int rareValue = 0;
 
-                if (component.Info.metaCategories.Contains(CardMetaCategory.Rare)) { sacValue += 2; }
+		List<CardModificationInfo> mods = new List<CardModificationInfo>(component.Info.Mods);
+		mods.RemoveAll((CardModificationInfo x) => x.singletonId == "FromKaycee");
 
-                if (component.Info.ModAbilities.Count > 0) { sacValue++; }
+                if (mods.Count > 0) { rareValue = 1; } // subrare
+                if (mods.Count > 2) { rareValue = 2; }
+                if (component.Info.metaCategories.Contains(CardMetaCategory.Rare)) { rareValue = 2; } // Actual rare
+		if (component.Info.name == "mag_duncemage") { rareValue = -5; }
 
-                if (component.Info.name == "mag_obelisk") { sacValue += 2; }
 
-                GameObject fireSlot = GameObject.Find("enchantmentSlot");
-
-                generateAbilities(sacValue);
+                generateAbilities(component.Info.GemsCost, rareValue, component.Info.DisplayedNameLocalized);
 
                 //bool displeased = SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("DyingBreath");
-		bool displeased = false;
-                fireSlot.GetComponent<Light>().intensity = 2;
-
-                Color color = new Color(1, 1, 1, 1);
-                string description = "";
-
                 //if (displeased) ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.DyingBreath);
-                if (sacValue > 5) sacValue = 5;
-                switch (sacValue)
-                {
-                    case 2:
-                        description = !displeased ? "seem to be slightly improved." : "are unsatisfied..";
-                        color = !displeased ? new Color(0.65f, 1f, 1f, 1) : new Color(1, 0.175f, 0.175f, 1);
-                        break;
-                    case 3:
-                        description = !displeased ? "dimly light up with sacrifical energy." : "are displeased..";
-                        color = !displeased ? new Color(0.45f, 1f, 1f, 1) : new Color(1f, 0.125f, 0.125f, 1);
-                        break;
-                    case 4:
-                        description = !displeased ? "light up with supernatural energy." : "are angered..";
-                        color = !displeased ? new Color(0.25f, 1f, 1f, 1) : new Color(1f, 0.075f, 0.075f, 1);
-                        break;
-                    case 5:
-                        description = !displeased ? "are absolutely bursting with sacrifical energy." : "are furious.";
-                        color = !displeased ? new Color(0f, 1f, 1f, 1) : new Color(1f, 0f, 0f, 1);
-                        break;
-                }
 
-                base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput(string.Format("The Enchanted Grounds {0}", description), -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
-                fireSlot.transform.Find("Quad").gameObject.GetComponent<MeshRenderer>().material.color = color;
-                fireSlot.transform.Find("FireAnim").gameObject.GetComponent<MeshRenderer>().material.color = color;
-                fireSlot.GetComponent<Light>().color = color;
-
-                List<CardModificationInfo> mods = component.Info.mods;
                 RunState.Run.playerDeck.RemoveCard(component.Info);
 
                 component.Anim.PlayDeathAnimation();
@@ -473,109 +389,26 @@ namespace MagnificusMod
                 Tween.LocalPosition(this.confirmStone.transform.parent.parent.parent, new Vector3(10f, 30.75f, -2.6f), 0.15f, 0.1f, null, Tween.LoopType.None, null, null, true);
 
                 List<Ability> bannedAbilities = new List<Ability>();
-		if (component.Info.Attack < 1) { bannedAbilities.AddRange(new List<Ability> { Ability.Sniper, Ability.Flying, Ability.SplitStrike, SigilCode.OrluHit.ability, SigilCode.FrostyA.ability, SigilCode.MidasTouchA.ability, Ability.SwapStats }); }
+		if (component.Info.Attack < 1) { bannedAbilities.AddRange(new List<Ability> { Ability.Sniper, Ability.Flying, Ability.SplitStrike, SigilCode.OrluHit.ability, SigilCode.FrostyA.ability, SigilCode.MidasTouchA.ability, Ability.SwapStats, Ability.EdaxioTorso }); }
                 if (component.Info.Health < 2) { bannedAbilities.AddRange(new List<Ability> { Ability.SwapStats }); }
+                if (component.Info.Health < 1) { bannedAbilities.AddRange(new List<Ability> { Ability.EdaxioLegs, Ability.EdaxioArms }); }
+
+                if (component.Info.GemsCost.Count < 1 && component.Info.BloodCost < 1 && component.Info.BonesCost < 1 && component.Info.EnergyCost < 1) { bannedAbilities.AddRange(new List<Ability> { SigilCode.FamiliarA.ability }); }
+
 		bannedAbilities.AddRange(component.Info.Abilities);
 
                 List<Ability> modifySelected = new List<Ability>(selected);
-                for (int i = 0; i < modifySelected.Count; i++)
-                {
-                    if (bannedAbilities.Contains(modifySelected[i])) { modifySelected.RemoveAt(i); i--; }
-                }
-                if (modifySelected.Count < 1) { modifySelected = selected; }
-                int abilityIdx = SeededRandom.Range(0, modifySelected.Count, SaveManager.SaveFile.GetCurrentRandomSeed());
-                Ability selectedAbility = modifySelected[abilityIdx];
-                abilityIdx = selected.IndexOf(selectedAbility);
-                bool isCurse = (abilityIdx > 1 || SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("DyingBreath"));
-                int hpChange = 0;
-                int atkChange = 0;
-                bool nullifyCost = false;
+		modifySelected.RemoveAll((Ability x) => bannedAbilities.Contains(x));
+		bool special = false;
+                if (modifySelected.Count < 1) {
+		    modifySelected = new List<Ability> { Ability.GemDependant, SigilCode.FadingA.ability };
+		    modifySelected.RemoveAll((Ability x) => bannedAbilities.Contains(x));
+		    special = true;
+		}
 
-                int curHp = component.Info.Health;
-                int curAtk = component.Info.Attack;
-
-                if (selectedAbility == Ability.EdaxioLegs && curHp > 1 || selectedAbility == Ability.EdaxioTorso && curAtk < 1 && curHp > 1)
-                {
-                    selectedAbility = Ability.None;
-
-                    curHp -= 1;
-                    atkChange = curHp;
-                    curHp = -curHp;
-                    hpChange = curHp;
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened with Glass Cannon!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                }
-                else if (selectedAbility == Ability.EdaxioTorso && curAtk > 0 || selectedAbility == Ability.EdaxioLegs && curHp < 2 && curAtk > 0)
-                {
-                    selectedAbility = Ability.None;
-
-                    curAtk -= 1;
-                    hpChange = curAtk;
-                    curAtk = -curAtk;
-                    atkChange = curAtk;
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened with Tank!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                }
-                else if (selectedAbility == Ability.EdaxioHead || selectedAbility == Ability.EdaxioLegs || selectedAbility == Ability.EdaxioTorso)
-                {
-                    selectedAbility = Ability.None;
-                    bool doHp = (Random.RandomRangeInt(0, 100) > 45 || component.Info.name == "ForceMage");
-                    hpChange = doHp ? 2 : 0;
-                    atkChange = !doHp ? 1 : 0;
-		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been blessed!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                }
-                else if (selectedAbility == Ability.EdaxioArms)
-                {
-                    selectedAbility = Ability.None;
-
-                    curHp -= 1;
-                    atkChange = curHp + 1;
-                    curHp = -curHp;
-                    hpChange = curHp;
-		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened with Glass Cannon!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                }
-                else if (selectedAbility == Ability.GemDependant || selectedAbility == SigilCode.FamiliarA.ability)
-                {
-                    if (component.Info.HasAbility(Ability.GemDependant) && selectedAbility == Ability.GemDependant) { selectedAbility = SigilCode.FamiliarA.ability; }
-                    else if (component.Info.HasAbility(SigilCode.FamiliarA.ability) && selectedAbility == SigilCode.FamiliarA.ability) { selectedAbility = Ability.GemDependant; }
-                    if (sacValue > 1)
-                    {
-                        hpChange = 2;
-                        atkChange = (component.Info.name != "ForceMage") ? 1 : 0;
-                    }
-		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " has been burdened!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-
-                }
-                else if (selectedAbility == Ability.Sacrificial)
-                {
-                    nullifyCost = true;
-                    if (component.Info.HasAbility(SigilCode.FamiliarA.ability)) { selectedAbility = Ability.GemDependant; }
-                    else if (component.Info.HasAbility(Ability.GemDependant)) { selectedAbility = SigilCode.FamiliarA.ability; }
-                    else
-                    {
-                        if (Random.RandomRangeInt(0, 100) > 50) { selectedAbility = Ability.GemDependant; }
-                        else { selectedAbility = SigilCode.FamiliarA.ability; }
-                    }
-		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " is now free.. But more unstable..", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-
-                }
-                else if (selectedAbility == SigilCode.LifeUpOmega.ability)
-                {
-		    if (sacValue > 2)
-			hpChange = 2;
-		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " is dabbling with necromancy!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-
-                }
-                else if (selectedAbility == SigilCode.FadingA.ability)
-                {
-		    hpChange = 2;
-		    atkChange = 1;
-		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + "'s life is shorter, yet richer!", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                }
-                else
-                {
-                    string abilityName = AbilitiesUtil.GetInfo(selectedAbility).rulebookName;
-		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput(String.Format("Your " + component.Info.DisplayedNameLocalized + " has been {0} with {1}!", (!isCurse) ? "blessed" : "burdened", abilityName), -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                }
-
+                Ability selectedAbility = modifySelected[SeededRandom.Range(0, modifySelected.Count, SaveManager.SaveFile.GetCurrentRandomSeed() + 1)];
+                int abilityIdx = selected.IndexOf(selectedAbility);
+                //bool isCurse = (abilityIdx > 1 || SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("DyingBreath"));
 
                 GameObject abilityIconsParent = GameObject.Find("abilityIconsParent");
                 for (int i = 0; i < abilityIconsParent.transform.childCount; i++)
@@ -588,16 +421,17 @@ namespace MagnificusMod
                     Tween.LocalScale(abilityIconsParent.transform.GetChild(i), Vector3.zero, 0.25f, 0f, Tween.EaseIn);
                 }
                 timesDone++;
+
+		string description = ApplyAbility(selectedAbility, component.Info);
+		if (special)
+		    description = "Your {0} was unable to harness any of the spilled wisdom!";
+		string abilityName = AbilitiesUtil.GetInfo(selectedAbility).rulebookName;
+
                 component.SetCardback(Tools.getImage("magcardback.png"));
                 component.Anim.PlayTransformAnimation();
-		if (component.Info.SpecialStatIcon != SpecialStatIcon.None) {
-		    if (component.Info.baseAttack <= 0)
-			atkChange = 0;
-		    else if (component.Info.baseHealth <= 0)
-			hpChange = 0;
-		}
-                this.ApplyMod(component.Info, atkChange, hpChange, selectedAbility, nullifyCost);
+
                 component.SetInfo(component.Info);
+		yield return Singleton<TextDisplayer>.Instance.ShowUntilInput(String.Format(description, component.Info.DisplayedNameLocalized, abilityName), -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                 component.gameObject.GetComponent<BoxCollider>().enabled = true;
 
                 yield break;
@@ -606,7 +440,6 @@ namespace MagnificusMod
             public IEnumerator sequencer(EnchantEvent tradeCardsData)
             {
                 doneSacrifice = false;
-                sacValue = 1;
                 Singleton<ViewManager>.Instance.SwitchToView(View.MapDefault);
                 GameObject ruins = GameObject.Instantiate(new GameObject());
                 ruins.transform.parent = base.transform;
@@ -631,7 +464,7 @@ namespace MagnificusMod
                 fireSlot.GetComponent<SelectCardFromDeckSlot>().Disable();
                 Plugin p = new Plugin();
                 Texture2D fire = Tools.getImage("sacrifice.png");
-                Texture2D slot = Tools.getImage("fireSlot.png");
+                Texture2D slot = Generation.slotTextures[0];
                 fireSlot.transform.Find("Quad").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1);
                 fireSlot.transform.Find("FireAnim").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1);
                 fireSlot.SetActive(true);
@@ -669,9 +502,10 @@ namespace MagnificusMod
                     iconInstance.transform.localRotation = Quaternion.Euler((i < 2) ? 35 : 55, (i % 2 != 0) ? 10 : 350, 0);
                 }
                 abilityIconsParent.AddComponent<SineWaveMovement>().speed = 0.5f;
+                abilityIconsParent.GetComponent<SineWaveMovement>().originalPosition = new Vector3(0.15f, 0f, 0f);
                 abilityIconsParent.GetComponent<SineWaveMovement>().xMagnitude = 0.025f;
                 abilityIconsParent.GetComponent<SineWaveMovement>().yMagnitude = 0.05f;
-                generateAbilities(0);
+                generateAbilities(new List<GemType>());
                 base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("The [c:g1]Sacrifical Grounds[c:] stand before you.\nLegends tell of cards growing exponentially in power here, under the right circumstances..", -2.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
                 yield return new WaitForSeconds(1.25f);
                 this.card = 0;
@@ -702,41 +536,56 @@ namespace MagnificusMod
                 yield break;
             }
 
-            public void generateAbilities(int sacValue)
+            public void generateAbilities(List<GemType> gems, int rareValue = -1, string cardName = "")
             {
-                List<List<Ability>> tier = new List<List<Ability>>(tier1);
+                List<Ability> tier = new List<Ability>();
 
-                if (sacValue > 5) sacValue = 5;
-                bool displeased = SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("DyingBreath");
+		bool doStupid = false;
+		if (rareValue <= -5) { // dunce sequence!
+		    doStupid = true;
+		    rareValue = 0;
+		}
 
-                switch (sacValue)
-                {
-                    case 1:
-                        tier = new List<List<Ability>>(tier1);
-                        break;
-                    case 2:
-                        tier = new List<List<Ability>>(tier2);
-                        break;
-                    case 3:
-                        tier = new List<List<Ability>>(tier3);
-                        break;
-                    case 4:
-                        tier = new List<List<Ability>>(tier4);
-                        break;
-                    case 5:
-                        tier = new List<List<Ability>>(tier5);
-                        break;
-                }
-                List<Ability> bannedAbilities = new List<Ability>();
+                //bool displeased = SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("DyingBreath");
+
+		if (gems.Count < 1 && rareValue >= 0) gems.AddRange(new List<GemType> { GemType.Orange, GemType.Green, GemType.Blue } ); // Chaos!
+		if (gems.Contains(GemType.Orange)) tier.AddRange(orange);
+		if (gems.Contains(GemType.Green) ) tier.AddRange(green);
+		if (gems.Contains(GemType.Blue)  ) tier.AddRange(blue);
+
+                List<Ability> guaranteed = new List<Ability>();
+		if (rareValue < 0) { 
+		    tier = new List<Ability>(weak);
+		} else if (rareValue == 1) {// subrare
+		    tier.RemoveAll((Ability x) => AbilitiesUtil.GetInfo(x).powerLevel <= 1);
+		    tier.AddRange(subrare);
+		    guaranteed = new List<Ability>(subrare);
+		} else if (rareValue >= 2) {// real rare
+		    tier.RemoveAll((Ability x) => AbilitiesUtil.GetInfo(x).powerLevel <= 3);
+		    tier.AddRange(rare);
+		    guaranteed = new List<Ability>(rare);
+		}
+		if (doStupid) {
+		    tier.RemoveAll((Ability x) => AbilitiesUtil.GetInfo(x).powerLevel > 1);
+		    tier.AddRange(weak);
+		    guaranteed = new List<Ability>(weak);
+		}
+
+		Debug.Log("Full tier");
+		foreach(Ability ability in tier) 
+		    Debug.Log(AbilitiesUtil.GetInfo(ability).rulebookName);
 
                 selected = new List<Ability>();
 
                 for (int i = 0; i < 4; i++)
                 {
-                    int pool = (i < 2 && !displeased) ? 0 : 1;
-                    int card = SeededRandom.Range(0, tier[pool].Count, SaveManager.SaveFile.GetCurrentRandomSeed());
-                    selected.Add(tier[pool][card]);
-                    tier[pool].RemoveAt(card);
+		    bool doGuaranteed = i >= 2 && guaranteed.Count > 0;
+		    int poolCount = doGuaranteed ? guaranteed.Count : tier.Count;
+                    int card = SeededRandom.Range(0, poolCount, SaveManager.SaveFile.GetCurrentRandomSeed());
+		    Ability selectedA = doGuaranteed ? guaranteed[card] : tier[card];
+                    selected.Add(selectedA);
+		    tier.RemoveAll((Ability x) => x == selectedA); // this takes care of duplicates
+		    guaranteed.RemoveAll((Ability x) => x == selectedA); // this takes care of duplicates
                 }
                 GameObject abilityIconsParent = GameObject.Find("abilityIconsParent");
                 for (int i = 0; i < abilityIconsParent.transform.childCount; i++)
@@ -745,7 +594,153 @@ namespace MagnificusMod
                     abilityIconsParent.transform.GetChild(i).gameObject.GetComponent<AbilityIconInteractable>().Ability = selected[i];
                     abilityIconsParent.transform.GetChild(i).gameObject.SetActive(true);
                 }
+
+                GameObject fireSlot = GameObject.Find("enchantmentSlot");
+
+                Color color = new Color(1, 1, 1, 1);
+                string description = "";
+		string rareAdd = " ";
+
+		if (gems.Contains(GemType.Green) && gems.Contains(GemType.Blue) && gems.Contains(GemType.Orange)) {
+		    color = new Color(1f, 0.08f, 0.4f, 0.35f);
+		    description = "The {0}'s{1} knowledge of [c:gray]disarray[c:] has been passed down.";
+		} else if (gems.Contains(GemType.Green) && gems.Contains(GemType.Blue)) {
+		    color = new Color(0f, 1f, 1f, 0.2f);
+		    description = "The {0}'s{1} knowledge of [c:bSG]adaptability[c:] has been passed down.";
+		} else if (gems.Contains(GemType.Orange) && gems.Contains(GemType.Blue)) {
+		    color = new Color(1f, 0f, 1f, 0.5f);
+		    description = "The {0}'s{1} knowledge of [c:R]prowess[c:] has been passed down.";
+		} else if (gems.Contains(GemType.Orange) && gems.Contains(GemType.Green)) {
+		    color = new Color(1f, 0.4f, 0f, 0.25f);
+		    description = "The {0}'s{1} knowledge of [c:brnO]fortitude[c:] has been passed down.";
+		} else if (gems.Contains(GemType.Green)) {
+		    color = new Color(0f, 0.8f, 0.1f, 0.1f);
+		    description = "The {0}'s{1} knowledge of [c:g1]endurance[c:] has been passed down.";
+		} else if (gems.Contains(GemType.Blue)) {
+		    color = new Color(0f, 0f, 0.8f, 0.2f);
+		    description = "The {0}'s{1} knowledge of [c:g3]versatility[c:] has been passed down.";
+		} else if (gems.Contains(GemType.Orange)) {
+		    color = new Color(1f, 0.17f, 0f, 0.2f);
+		    description = "The {0}'s{1} knowledge of [c:g2]battle[c:] has been passed down.";
+		}
+
+		if (rareValue == 1) {
+		    color.a = 1f;
+		    rareAdd = " advanced";
+		} else if (rareValue > 1) {
+		    color = new Color(1f, 1f, 0f, 1f);
+		    description = "{0}'s{1} legendary knowledge of [c:G]mysticality[c:] has been passed down.";
+		}
+		if (doStupid)
+		    description = "It appears the {0} has [c:bR]NO[c:] intelligent thoughts!";
+
+
+                fireSlot.transform.Find("Quad").gameObject.GetComponent<MeshRenderer>().material.color = color;
+                fireSlot.transform.Find("FireAnim").gameObject.GetComponent<MeshRenderer>().material.color = color;
+                fireSlot.GetComponent<Light>().color = color;
+                fireSlot.GetComponent<Light>().intensity = 2;
+
+		base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput(String.Format(description, cardName, rareAdd), -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
+
             }
+
+	    private string ApplyAbility(Ability selectedAbility, CardInfo info)
+	    {
+                CardModificationInfo cardModificationInfo = new CardModificationInfo();
+		int curHp = info.Health;
+		int curAtk = info.Attack;
+
+		int atkChange = 0;
+		int hpChange = 0;
+
+		string description = "Your {0} has absorbed the knowledge of [c:g2]{1}[c:] for itself!";
+
+                if (selectedAbility == Ability.EdaxioLegs)
+                {
+                    selectedAbility = Ability.None;
+
+		    hpChange = -(curHp - 1);
+		    atkChange = curHp - 1;
+		    description = "Your {0} is more fragile, yet more fierce.";
+                }
+                else if (selectedAbility == Ability.EdaxioTorso)
+                {
+                    selectedAbility = Ability.None;
+
+		    hpChange = curAtk + 1;
+		    atkChange = -curAtk;
+		    description = "Your {0} has given up attack for defense!";
+                }
+                else if (selectedAbility == Ability.EdaxioHead)
+                {
+                    selectedAbility = Ability.None;
+                    hpChange  = 1;
+                    atkChange = 1;
+
+		    description = "Your {0} has unlocked its inner potential!";
+                }
+                else if (selectedAbility == Ability.EdaxioArms)
+                {
+                    selectedAbility = Ability.None;
+
+		    hpChange = -(curHp - 1);
+		    atkChange = curHp;
+		    description = "Your {0} is more fragile, yet much more fierce!";
+                }
+                else if (selectedAbility == Ability.GemDependant)
+                {
+                    atkChange = 1;
+		    description = "Your {0} has grown dependant on gems to become stronger!";
+                }
+                else if (selectedAbility == SigilCode.FamiliarA.ability)
+                {
+                    cardModificationInfo.nullifyGemsCost = true;
+                    cardModificationInfo.bloodCostAdjustment = -info.BloodCost;
+
+		    description = "Your {0} is free of its cost, but dependant on company!";
+                }
+                else if (selectedAbility == SigilCode.LifeUpOmega.ability)
+                {
+		    hpChange = 1;
+		    description = "Your {0} is dabbling in necromancy!";
+                }
+                else if (selectedAbility == SigilCode.FadingA.ability)
+                {
+		    hpChange = 3 - curHp;
+		    if (hpChange <= 0)
+			hpChange = 0;
+		    atkChange = 1;
+		    description = "Your {0}'s life is shorter, yet richer!";
+                }
+		else if (selectedAbility == SigilCode.StrongPull.ability)
+		{
+		    hpChange = 3 - curHp;
+		    if (hpChange <= 0)
+			hpChange = 0;
+		    description = "Your {0} has gleamed the knowledge of orbital mechanics!";
+		} else if (selectedAbility == Ability.DrawCopyOnDeath) {
+		    if (info.BloodCost < 1 && info.BonesCost < 1 && info.EnergyCost < 1) {
+			cardModificationInfo.abilities.Add(Ability.Brittle);
+			description = "Your {0} has achieved immortality, at a price..";
+		    } else {
+			description = "Your {0} has achieved immortality!";
+		    }
+		}
+
+		if (info.SpecialStatIcon != SpecialStatIcon.None) {
+		    if (info.baseAttack <= 0)
+			atkChange = 0;
+		    else if (info.baseHealth <= 0)
+			hpChange = 0;
+		}
+
+		cardModificationInfo.healthAdjustment = hpChange;
+		cardModificationInfo.attackAdjustment = atkChange;
+		cardModificationInfo.abilities.Add(selectedAbility);
+                RunState.Run.playerDeck.ModifyCard(info, cardModificationInfo);
+
+		return description;
+	    }
 
             public int i = 0;
 
@@ -754,8 +749,6 @@ namespace MagnificusMod
             public int selectingoptions = 3;
 
             public int timesDone = 0;
-
-            public int sacValue = 1;
 
             public bool dead = false;
 

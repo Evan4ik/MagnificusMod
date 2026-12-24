@@ -553,8 +553,6 @@
     <EmbeddedResource Include="Resources\kayceestuff\wizardcardpack.png" />
     <EmbeddedResource Include="Resources\sigils\familiar.png" />
     <EmbeddedResource Include="Resources\cards\fire.png" />
-    <EmbeddedResource Include="Resources\nodeassets\firenode.png" />
-    <EmbeddedResource Include="Resources\nodeassets\fireSlot.png" />
     <EmbeddedResource Include="Resources\cards\FlyingMage.png" />
     <EmbeddedResource Include="Resources\cards\ForceMage.png" />
     <EmbeddedResource Include="Resources\cards\GemFeind.png" />

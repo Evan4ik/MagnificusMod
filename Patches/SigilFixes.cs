@@ -282,5 +282,14 @@ namespace MagnificusMod
 			    yield break;
 			}
 		}
+
+		[HarmonyPatch(typeof(CreateCardsAdjacent), "ModifySpawnedCard")]
+		public class NoThanksBellist
+		{
+			public static bool Prefix(CardInfo card)
+			{
+			    return SceneLoader.ActiveSceneName != "finale_magnificus";
+			}
+		}
 	}
 }

@@ -722,7 +722,7 @@ namespace MagnificusMod
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("frosty.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
-            newAbility.powerLevel = 4;
+            newAbility.powerLevel = 3;
             SigilCode.FrostyA.ability = newAbility.ability;
         }
 

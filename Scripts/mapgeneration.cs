@@ -936,7 +936,6 @@ namespace MagnificusMod
 	public static void generateScenery(List<List<string>> map, int x, int y, bool loading) {
 	    if (map[y][x] == " ")
 		return;
-	    Debug.Log("Spawning :" + map[y][x]);
 
 	    if (map[y][x][0] == 'W')
 	    {
@@ -1610,7 +1609,6 @@ namespace MagnificusMod
 		    if (!loading)
 		    {
 			List<string> nodesPool = new List<string>();
-			Debug.Log("Making node pool!");
 			foreach(KeyValuePair<string,Vector2> spawnNode in spawnableNodes) {
 			    Debug.Log(spawnNode.Key + " is weight: " + spawnNode.Value.x + " with remaining: " + spawnNode.Value.y);
 			    for (int i = 0; i < spawnNode.Value.x; i++) {
@@ -1625,7 +1623,6 @@ namespace MagnificusMod
 			    random = UnityEngine.Random.RandomRangeInt(0, nodesPool.Count);
 			}
 			spawnNodeName = nodesPool[random];
-			Debug.Log("selecyed: " + spawnNodeName);
 		    } else {
 			spawnNodeName = allNodes[nodesLoaded];
 		    }
@@ -2119,6 +2116,25 @@ namespace MagnificusMod
             public static bool Prefix(ref MagnificusGameFlowManager __instance)
             {
                 setupStuff setup = new setupStuff();
+
+		/*
+		List<CardInfo> orangeCards = new List<CardInfo>(CardLoader.allData);
+		orangeCards.RemoveAll((CardInfo x) => !x.gemsCost.Contains(GemType.Orange) || !x.metaCategories.Contains(CardMetaCategory.ChoiceNode));
+		List<CardInfo> blueCards   = new List<CardInfo>(CardLoader.allData);
+		blueCards.RemoveAll((CardInfo x) => !x.gemsCost.Contains(GemType.Blue) || !x.metaCategories.Contains(CardMetaCategory.ChoiceNode));
+		List<CardInfo> greenCards  = new List<CardInfo>(CardLoader.allData);
+		greenCards.RemoveAll((CardInfo x) => !x.gemsCost.Contains(GemType.Green) || !x.metaCategories.Contains(CardMetaCategory.ChoiceNode));
+
+		Debug.Log("Orange cards: " + orangeCards.Count);
+		foreach(CardInfo card in orangeCards)
+		    Debug.Log(card.name);
+		Debug.Log("Blue cards: " +   blueCards.Count);
+		foreach(CardInfo card in blueCards)
+		    Debug.Log(card.name);
+		Debug.Log("Green cards: " +  greenCards.Count);
+		foreach(CardInfo card in greenCards)
+		    Debug.Log(card.name);
+		*/
 
                 SaveManager.saveFile.currentScene = "finale_magnificus";
 
@@ -2668,14 +2684,10 @@ namespace MagnificusMod
 	    exploredRooms = SavedVars.ExploredRooms;
             SavedVars.HasMap = true;
             minimap = true;
+	    if (GameObject.Find("MapParent") != null) { GameObject.DestroyImmediate(GameObject.Find("MapParent")); }
             if (wIcons)
             {
                 SavedVars.HasMapIcons = true;
-                try
-                {
-                    if (GameObject.Find("MapParent") != null) { GameObject.DestroyImmediate(GameObject.Find("MapParent")); }
-                }
-                catch { }
             }
             GameObject mapParent = GameObject.Instantiate(GameObject.Find("ChallengeActivationUI"));
             mapParent.transform.SetParent(GameObject.Find("PerspectiveUICamera").transform);
@@ -2692,7 +2704,7 @@ namespace MagnificusMod
             mapNode.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = WallTextures.minimapNode;
             mapNode.transform.Find("Header").Find("IconSprite").localScale = new Vector3(0.0215f, 0.0215f, 0.1f);
             mapNode.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(1.66f, -0.835f, 0);
-	    GameObject.Destroy(mapNode.transform.Find("Header").gameObject.GetComponent<ViewportRelativePosition>());
+	    GameObject.DestroyImmediate(mapNode.transform.Find("Header").gameObject.GetComponent<ViewportRelativePosition>());
 
 	    /*mapParent.AddComponent<UnityEngine.UI.CanvasScaler>();
 	    mapParent.GetComponent<UnityEngine.UI.CanvasScaler>().uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -2741,6 +2753,7 @@ namespace MagnificusMod
             playerIcon.name = "playerMapNode";
             playerIcon.transform.SetParent(GameObject.Find("MapParent").transform);
             playerIcon.transform.position = new Vector3(0, 0, 1);
+	    playerIcon.transform.Find("Header").transform.localPosition = new Vector3(-3.5356f, 1.77f, 0);
             playerIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().sprite = Tools.getSprite("mapplayer.png");
             playerIcon.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(1.66f + xPos2, -0.835f - yPos2, 0);
             playerIcon.transform.Find("Header").Find("IconSprite").gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
@@ -2812,6 +2825,7 @@ namespace MagnificusMod
 		node.transform.SetParent(GameObject.Find("MapParent").transform);
 		node.transform.position = GameObject.Find("MapParent").transform.position;
 		node.transform.Find("Header").Find("IconSprite").localPosition = new Vector3(1.66f + xPos, -0.835f - yPos, 0);
+		node.transform.Find("Header").transform.localPosition = new Vector3(-3.5356f, 1.77f, 0); // This is required because yes.
 		node.name = node_name;
 	    } else {
 		node = GameObject.Find(node_name);
@@ -2990,6 +3004,7 @@ namespace MagnificusMod
 	    mapIcon.transform.position = GameObject.Find("MapParent").transform.position;
 	    mapIcon.transform.localScale = new Vector3(1, 1, 1);
 	    Vector3 tarScale = !big ? new Vector3(0.0215f, 0.0215f, 0.1f) : new Vector3(0.05f, 0.05f, 0.1f);
+	    mapIcon.transform.Find("Header").transform.localPosition = new Vector3(-3.5356f, 1.77f, 0);
 	    mapIcon.transform.Find("Header").Find("IconSprite").localScale = doAnimation ? new Vector3(0, 0, 0.1f) : tarScale;
 	    mapIcon.transform.Find("Header").Find("IconSprite").localPosition = node.transform.Find("Header").Find("IconSprite").localPosition;
 

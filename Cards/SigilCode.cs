@@ -2043,6 +2043,11 @@ namespace MagnificusMod
 
 
 			slot.Card.Anim.PlayTransformAnimation();
+
+			List<CardModificationInfo> mods = new List<CardModificationInfo>();
+			mods.AddRange(base.Card.temporaryMods);
+			mods.AddRange(base.Card.Info.Mods);
+			info.Mods.AddRange(mods);
                         yield return new WaitForSeconds(0.15f);
                         slot.Card.SetInfo(info);
 

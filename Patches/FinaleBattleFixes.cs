@@ -1153,7 +1153,7 @@ namespace MagnificusMod
 				if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && doPaint) 
 				{
 				    SaveManager.saveFile.randomSeed++;
-				    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed + slot.Index) < 75 - ( (RunState.Run.regionTier * 5) + Singleton<TurnManager>.Instance.TurnNumber))
+				    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed + slot.Index) < 85 - ( (RunState.Run.regionTier * 5) + Singleton<TurnManager>.Instance.TurnNumber))
 					yield break;
 
 				    List<Ability> modAbilites = new List<Ability> {
@@ -1176,6 +1176,12 @@ namespace MagnificusMod
 					SigilCode.GoobertDebuff.ability,
 					Ability.Sharp,
 					Ability.DeathShield,
+					SigilCode.MagDropRubyOnDeath.ability,
+					Ability.GuardDog,
+					Ability.DebuffEnemy,
+					SigilCode.RandomPower.ability,
+					SigilCode.NullifySigils.ability,
+					Ability.Reach,
 				    };
 
 				    List<Ability> attackingAbilites = new List<Ability> {

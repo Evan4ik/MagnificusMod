@@ -597,7 +597,7 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
             List<GemType> gemCost = new List<GemType> { GemType.Blue };
 
-            CardInfo myCard = CardManager.New("mag", "mag_magimorph", "Magimorph", 1, 1, "Its disgusting gooey body warps and distorts into distant forms. It's wonderous if you look at it right.")
+            CardInfo myCard = CardManager.New("mag", "mag_magimorph", "Magimorph", 1, 1, "Its malleable body warps and distorts into distant forms. Wonderous if you look at it right.")
                     .SetPixelPortrait(Tools.getImage("pixelportrait_magimorph.png"))
                     .SetPortrait(Tools.getImage("magimorph.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
@@ -693,7 +693,7 @@ namespace MagnificusMod
         public static void AddGrazer()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<GemType> gemCost = new List<GemType> { GemType.Blue, GemType.Blue };
+            List<GemType> gemCost = new List<GemType> { GemType.Orange };
 
             CardInfo myCard = CardManager.New("mag", "mag_gazer", "The Gazer", 1, 2, "A quiet mage with a cold, piercing gaze.")
                     .SetPortrait(Tools.getImage("gazer.png"))
