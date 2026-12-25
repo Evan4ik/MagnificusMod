@@ -24,11 +24,6 @@ namespace MagnificusMod
 {
     class TableRuleBookHostageFixes
     {
-		//rotate the nodes
-
-
-
-
 		[HarmonyPatch(typeof(TableRuleBook), "MoveOnBoard")]
 		public class FixRedText1
 		{
@@ -75,7 +70,7 @@ namespace MagnificusMod
 
 		__result = new List<RuleBookPageInfo>();
 
-		List<Ability> bannedAbilities = new List<Ability> { Ability.QuadrupleBones, Ability.BeesOnHit, Ability.PermaDeath, Ability.CellTriStrike, Ability.CellDrawRandomCardOnDeath, Ability.CellBuffSelf, Ability.ConduitSpawnGems, SigilCode.GemGuardianFix.ability, Ability.Transformer, Ability.DeleteFile, Ability.LatchBrittle, Ability.LatchDeathShield, Ability.LatchExplodeOnDeath, Ability.FileSizeDamage, Ability.GainBattery, Ability.ConduitNull, Ability.ConduitBuffAttack, Ability.GemsDraw, Ability.DropRubyOnDeath, Ability.ShieldGems, Ability.CreateBells };
+		List<Ability> bannedAbilities = new List<Ability> { Ability.QuadrupleBones, Ability.BeesOnHit, Ability.PermaDeath, Ability.CellTriStrike, Ability.CellDrawRandomCardOnDeath, Ability.CellBuffSelf, Ability.ConduitSpawnGems, Ability.Transformer, Ability.DeleteFile, Ability.LatchBrittle, Ability.LatchDeathShield, Ability.LatchExplodeOnDeath, Ability.FileSizeDamage, Ability.GainBattery, Ability.ConduitNull, Ability.ConduitBuffAttack, Ability.GemsDraw, Ability.DropRubyOnDeath, Ability.ShieldGems };
 
 		List<int> allAbilities = new List<int>();
 

@@ -2142,11 +2142,15 @@ namespace MagnificusMod
 
                 base.Card.Anim.SetFaceDown(true);
 
-                if (base.Card.slot.IsPlayerSlot)
-		    yield return new WaitForSeconds(0.05f);
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
-                if (base.Card.Info.name == "mag_crystalworm") base.Card.SetInfo(selectedCard);
-                else
+                if (base.Card.Info.name == "mag_crystalworm") {
+		    List<CardModificationInfo> mods = new List<CardModificationInfo>();
+		    mods.AddRange(base.Card.temporaryMods);
+		    mods.AddRange(base.Card.Info.Mods);
+		    selectedCard.Mods.AddRange(mods);
+		    base.Card.SetInfo(selectedCard);
+                }
+		else
                 {
                     CardModificationInfo gemMod = new CardModificationInfo();
                     gemMod.abilities = selectedCard.abilities;
@@ -2155,7 +2159,7 @@ namespace MagnificusMod
 		    base.Card.RenderCard();
                 }
                 if (base.Card.slot.IsPlayerSlot) { 
-		    yield return new WaitForSeconds(0.2f);
+		    yield return new WaitForSeconds(0.1f);
 		    base.Card.Anim.SetFaceDown(false);
 		}
 

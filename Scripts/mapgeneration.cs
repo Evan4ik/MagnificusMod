@@ -317,10 +317,9 @@ namespace MagnificusMod
 		    spawnableNodes = new Dictionary<string, Vector2> {
 			{"bleach",		new Vector2(30, 3)},
 			{"enchant",		new Vector2(30, 4)},
-			{"costchng",		new Vector2(11, 2)},
+			{"costchng",		new Vector2(18, 2)},
 			{"goobert",		new Vector2(15,  1)},
-			{"spellupgrade",	new Vector2(8,  1)},
-			{"painting",		new Vector2(8,  1)},
+			{"painting",		new Vector2(7,  1)},
 		    };
 		    if (!SavedVars.LearnedMechanics.Contains("beatamber;"))
 			spawnableNodes.Remove("spellupgrade");
@@ -331,7 +330,7 @@ namespace MagnificusMod
 			{"enchant",		new Vector2(20, 4)},
 			{"costchng",		new Vector2(10, 1)},
 			{"merge",		new Vector2(8,  2)},
-			{"spellupgrade",	new Vector2(6,  2)},
+			{"spellupgrade",	new Vector2(6,  1)},
 			{"goobert",		new Vector2(3,  1)},
 			{"cauldron",		new Vector2(4,  1)},
 		    };

@@ -715,7 +715,7 @@ namespace MagnificusMod
                     {
                         if (card.temple == CardTemple.Wizard || card.name.Contains("mag_")) { magicCards++; }
                     }
-                    if (magicCards > RunState.Run.playerDeck.Cards.Count / 2 && magicCards > 5)
+                    if (magicCards > RunState.Run.playerDeck.Cards.Count / 2 && magicCards > 6)
                     {
                         __instance.StartCoroutine(leshyInterveneDialogue());
 

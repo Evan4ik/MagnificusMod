@@ -16,8 +16,20 @@ namespace MagnificusMod
 {
     public class EnchantNode {
 
+	// MODDERS !!
+	//
+	// You can add custom modded abilities to these pools
+	// using extended properties!
+	//
+	// Use the function SetExtendedProperty() from the API
+	// on an AbilityInfo to add them in.
+	//
+	// for example: `newAbility.SetExtendedProperty("Enchant_weak", true);`
+	//
+	// See a list of all property and pool names below
 
 	//When nothing is sacrificed
+	// ExtendedProperty("Enchant_weak")
 	public static List<Ability> weak = new List<Ability> {
 	    Ability.ExplodeOnDeath,
 	    Ability.Reach,
@@ -25,7 +37,7 @@ namespace MagnificusMod
 	    Ability.Submerge,
 	    Ability.Strafe,
 	    Ability.MoveBeside,
-	    Ability.WhackAMole,
+	    Ability.Sharp,
 	    SigilCode.MoxCycling.ability,
 	    Ability.Flying,
 	    Ability.StrafePush,
@@ -34,6 +46,7 @@ namespace MagnificusMod
 	    Ability.GemDependant,
 	};
 
+	// ExtendedProperty("Enchant_orange")
 	public static List<Ability> orange = new List<Ability> {
 	    Ability.Flying,
 	    Ability.Sniper,
@@ -51,6 +64,7 @@ namespace MagnificusMod
 	    SigilCode.FadingA.ability,
 	};
 
+	// ExtendedProperty("Enchant_green")
 	public static List<Ability> green = new List<Ability> {
 	    SigilCode.GemGuardianFix.ability,
 	    SigilCode.MagDropEmeraldOnDeath.ability,
@@ -69,6 +83,7 @@ namespace MagnificusMod
 	    SigilCode.LifeUpOmega.ability, // + 1 hp
 	};
 
+	// ExtendedProperty("Enchant_blue")
 	public static List<Ability> blue = new List<Ability> {
 	    SigilCode.MagDropSapphireOnDeath.ability,
 	    SigilCode.BlueMageDraw.ability,
@@ -88,6 +103,7 @@ namespace MagnificusMod
 	// When sacrificing a card with mods on it.
 	// This is mixed together with the cards color pool
 	// (where weaker sigils are removed)
+	// ExtendedProperty("Enchant_subrare")
 	public static List<Ability> subrare = new List<Ability> {
 	    SigilCode.FecundityCycle.ability,
 	    Ability.GainAttackOnKill,
@@ -110,6 +126,9 @@ namespace MagnificusMod
 	};
 
 	// Rare card
+	// This is mixed together with the cards color pool
+	// (where weaker sigils are removed)
+	// ExtendedProperty("Enchant_rare")
 	public static List<Ability> rare = new List<Ability> {
 	    Ability.SplitStrike,
 	    SigilCode.DrawSpell.ability,
@@ -129,6 +148,13 @@ namespace MagnificusMod
 	    SigilCode.FamiliarA.ability,
 	};
 
+	public enum RarityValue {
+	    SuperWeak,
+	    Weak,
+	    Default,
+	    SubRare,
+	    Rare,
+	}
 
         public class EnchantEvent : SpecialNodeData
         {
@@ -150,6 +176,11 @@ namespace MagnificusMod
 
         public class enchant : CardChoicesSequencer
         {
+	    private List<List<Color>> bookColors = new List<List<Color>> {
+		new List<Color> { new Color(0.5f, 1f, 0.3f, 1), new Color(0.95f, 1f, 0.9f, 1) },
+		new List<Color> { new Color(1f, 0.6f, 0.2f, 1), new Color(1f, 0.95f, 0.9f, 1) },
+		new List<Color> { new Color(0.3f, 0.4f, 1f, 1f), new Color(0.8f, 0.95f, 1f, 1f) },
+	    };
 
             public List<Ability> selected = new List<Ability>();
             public ConfirmStoneButton confirmStone { get; set; }
@@ -158,6 +189,7 @@ namespace MagnificusMod
 
             public string sacrificingWho = "idk";
 
+	    private bool tutorialDone = true;
             public bool doneSacrifice = false;
             public void removeselectablecardfromdeck(SelectableCard component)
             {
@@ -173,30 +205,36 @@ namespace MagnificusMod
                     Destroy(GameObject.Find("TBruins"));
                     confirmStone.Disable();
                     confirmStoneTwo.Disable();
-                    Destroy(base.transform.Find("TESTSTONE").gameObject);
-                    Destroy(base.transform.Find("TESTTWO").gameObject);
+		    if (base.transform.Find("TESTSTONE") != null)
+			Destroy(base.transform.Find("TESTSTONE").gameObject);
+		    if (base.transform.Find("TESTTWO") != null)
+			Destroy(base.transform.Find("TESTTWO").gameObject);
 		    confirmStone = null;
 		    confirmStoneTwo = null;
                     component.ExitBoard(0.3f, new Vector3(-1f, -1f, 6f));
                     Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
                     //base.StartCoroutine(LeshyAnimationController.Instance.TakeOffMask());
-                    bool flag3 = Singleton<GameFlowManager>.Instance != null;
-                    if (flag3)
-                    {
+                    if (Singleton<GameFlowManager>.Instance != null)
                         Singleton<GameFlowManager>.Instance.TransitionToGameState(GameState.Map, null);
-                    }
                     SaveManager.SaveToFile(true);
                 }
                 else
                 {
                     Singleton<ViewManager>.Instance.SwitchToView(View.MapDefault);
-                    Tween.LocalPosition(fireSlot.transform, new Vector3(0.6001f, 5f, 2.46f), 0.3f, 0.2f, null, Tween.LoopType.None, null, null, true);
-                    Tween.LocalPosition(GameObject.Find("TBruins").transform, new Vector3(0, 0, 0), 0.3f, 0.2f, null, Tween.LoopType.None, null, null, true);
+                    Tween.LocalPosition(fireSlot.transform, new Vector3(0.2f, 5f, 2.46f), 0.3f, 0.2f, null, Tween.LoopType.None, null, null, true);
+                    Tween.LocalPosition(GameObject.Find("TBruins").transform, new Vector3(-0.25f, 0, 0), 0.3f, 0.2f, null, Tween.LoopType.None, null, null, true);
+
                     component.ExitBoard(0.3f, new Vector3(-1f, -1f, 6f));
                     if (!doneSacrifice)
                     {
                         GameObject.Find("TESTSTONE").GetComponent<BoxCollider>().size = new Vector3(0f, 0f, 0f);
                         GameObject.Find("TESTSTONE").SetActive(false);
+
+			int index = 0;
+			foreach(Transform book in GameObject.Find("TBruins").transform.Find("flyingbooks")) {
+			    Tween.Color(book.gameObject.GetComponent<MeshRenderer>().material, bookColors[index][1], 0.25f, 0f, Tween.EaseOut);
+			    index++;
+			}
                     }
                     GameObject.Find("TESTTWO").GetComponent<BoxCollider>().size = new Vector3(0f, 0f, 0f);
                     GameObject.Find("TESTTWO").SetActive(false);
@@ -244,29 +282,43 @@ namespace MagnificusMod
                 }
                 doneSacrifice = true;
 
-		int rareValue = 0;
+		RarityValue rareValue = RarityValue.Default;
 
 		List<CardModificationInfo> mods = new List<CardModificationInfo>(component.Info.Mods);
 		mods.RemoveAll((CardModificationInfo x) => x.singletonId == "FromKaycee");
 
-                if (mods.Count > 0) { rareValue = 1; } // subrare
-                if (mods.Count > 2) { rareValue = 2; }
-                if (component.Info.metaCategories.Contains(CardMetaCategory.Rare)) { rareValue = 2; } // Actual rare
-		if (component.Info.name == "mag_duncemage") { rareValue = -5; }
+                if (mods.Count > 0) { rareValue = RarityValue.SubRare; }
+                if (mods.Count > 2) { rareValue = RarityValue.Rare; }
+                if (component.Info.metaCategories.Contains(CardMetaCategory.Rare)) { rareValue = RarityValue.Rare; } 
+		if (component.Info.name == "mag_duncemage") { rareValue = RarityValue.SuperWeak; }
 
-
-                generateAbilities(component.Info.GemsCost, rareValue, component.Info.DisplayedNameLocalized);
+                generateAbilities(component.Info.GemsCost, rareValue, component.Info.DisplayedNameLocalized, true);
 
                 //bool displeased = SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("DyingBreath");
                 //if (displeased) ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.DyingBreath);
 
                 RunState.Run.playerDeck.RemoveCard(component.Info);
 
+                component.Anim.PlaySacrificeParticles();
                 component.Anim.PlayDeathAnimation();
                 confirmStone.Exit();
                 confirmStoneTwo.Exit();
                 GameObject.Find("TESTSTONE").SetActive(false);
-                yield return new WaitForSeconds(0.65f);
+                yield return new WaitForSeconds(0.25f);
+		component.transform.GetChild(0).gameObject.SetActive(true);
+                yield return new WaitForSeconds(1.05f);
+		component.transform.GetChild(0).gameObject.SetActive(false);
+                yield return new WaitForSeconds(0.55f);
+		if (!SavedVars.LearnedMechanics.Contains("newenchantment")) {
+		    while (Singleton<TextDisplayer>.Instance.Displaying) // Hack because of generateAbilities using a coroutine instead of yield returning input.
+			yield return new WaitForSeconds(0.35f);
+
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("And so it was.", -0.5f, 0.5f, Emotion.Curious, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput(String.Format("The learned {0}'s knowledge of its cost, all laid out.", component.Info.DisplayedNameLocalized), -0.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("One must decide, thinking carefully, who shall inherit it.", -0.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		} else if (rareValue == RarityValue.SuperWeak) {
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput(String.Format("It appears the {0} has [c:bR]NO[c:] intelligent thoughts!", component.Info.DisplayedNameLocalized), -0.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		}
                 cardpickingupscropt(component);
                 yield break;
 
@@ -276,11 +328,10 @@ namespace MagnificusMod
                 GameObject fireSlot = GameObject.Find("enchantmentSlot");
                 this.cardpickedfromdeck.Remove(component);
                 this.cd = 0;
-                Tween.LocalPosition(fireSlot.transform, new Vector3(0.32f, 5, -0.75f), 0.2f, 0.2f, null, Tween.LoopType.None, null, null, true);
-                Tween.LocalPosition(GameObject.Find("TBruins").transform, new Vector3(-0.2195F, 0, -3f), 0.2f, 0.2f, null, Tween.LoopType.None, null, null, true);
-                Tween.LocalPosition(component.transform, new Vector3(0.3f, 0.01f, 0.25f), 0.4f, 0.2f, null, Tween.LoopType.None, null, null, true);
+                Tween.LocalPosition(fireSlot.transform, new Vector3(0f, 5, -0.75f), 0.2f, 0.2f, null, Tween.LoopType.None, null, null, true);
+                Tween.LocalPosition(GameObject.Find("TBruins").transform, new Vector3(-0.5f, 0, -3f), 0.2f, 0.2f, null, Tween.LoopType.None, null, null, true);
+                Tween.LocalPosition(component.transform, new Vector3(0f, 0.01f, 0.25f), 0.4f, 0.2f, null, Tween.LoopType.None, null, null, true);
                 yield return new WaitForSeconds(0.2f);
-                bool tutorialDone = SavedVars.LearnedMechanics.Contains("enchantment");
                 //ProgressionData.SetMechanicLearned((MechanicsConcept)220);
                 bool isTestStone = false;
                 if (!doneSacrifice)
@@ -312,10 +363,17 @@ namespace MagnificusMod
                         VARIABLE.ExitBoard(0.3f, new Vector3(0.5662f, 4.999f, 2.12f));
                     }
                     this.confirmStone.Enter();
-                    float onex = component.Info.HasTrait(Trait.EatsWarrens) ? 0.25f : -0.4f;
+                    float onex = component.Info.HasTrait(Trait.EatsWarrens) ? 0f : -0.7f;
                     GameObject.Find("TESTSTONE").transform.localPosition = new Vector3(onex, 10, -2.3f);
                     Tween.LocalPosition(GameObject.Find("TESTSTONE").transform, new Vector3(onex, 5, -2.3f), 0.15f, 0.25f);
                     this.confirmStone.SetEnabled(true);
+
+		    int index = 0;
+		    foreach(Transform book in GameObject.Find("TBruins").transform.Find("flyingbooks")) {
+			bool hasGem = component.Info.GemsCost.Contains((GemType)index) || component.Info.GemsCost.Count < 1;
+			Tween.Color(book.gameObject.GetComponent<MeshRenderer>().material, bookColors[index][hasGem ? 0 : 1], 0.25f, 0f, Tween.EaseIn);
+			index++;
+		    }
                 }
                 isTestStone = false;
                 try
@@ -349,8 +407,8 @@ namespace MagnificusMod
                 if (!component.Info.HasTrait(Trait.EatsWarrens))
                 {
                     this.confirmStoneTwo.Enter();
-                    float twox = 1;
-                    if (doneSacrifice) { twox = 0.28f; }
+                    float twox = 0.7f;
+                    if (doneSacrifice) { twox = 0f; }
                     GameObject.Find("TESTTWO").transform.localPosition = new Vector3(twox, 10, -2.3f);
                     Tween.LocalPosition(GameObject.Find("TESTTWO").transform, new Vector3(twox, 5, -2.3f), 0.15f, 0.25f);
                     this.confirmStoneTwo.SetEnabled(true);
@@ -361,18 +419,11 @@ namespace MagnificusMod
                 }
                 if (!tutorialDone)
                 {
-                    SavedVars.LearnedMechanics += "enchantment;";
-                    SavedVars.LearnedMechanics += "sacrificesigils;";
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Your " + component.Info.DisplayedNameLocalized + " sits on the enchanted grounds...\nYou could either leave it there, to enchant it..", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Or you can slaughter it to improve the enchantment, dictated by the [c:g1]Ethereal Sigils[c:].", -1.0f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("The choice is yours.", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);// The choice is yours. <-- random kid
-
-                }
-                else if (!SavedVars.LearnedMechanics.Contains("sacrificesigils;"))
-                {
-                    SavedVars.LearnedMechanics += "sacrificesigils;";
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]Ethereal Sigils[c:] hover around the grounds.", -1.0f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("You may use them to predict a possible outcome..", -1.0f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Fleeting wisdom, from past mages, hovers around.", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("You may attempt to use it as is...", -1.0f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Or offer one of your own, and take in its knowledge.", -1.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("The choice is yours.", -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		    tutorialDone = true;
                 }
                 component.gameObject.GetComponent<BoxCollider>().enabled = true;
                 component.Initialize(component.Info, new Action<SelectableCard>(this.cardpickingupscropt), null, false, null);
@@ -432,6 +483,8 @@ namespace MagnificusMod
 
                 component.SetInfo(component.Info);
 		yield return Singleton<TextDisplayer>.Instance.ShowUntilInput(String.Format(description, component.Info.DisplayedNameLocalized, abilityName), -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		if (!SavedVars.LearnedMechanics.Contains("newenchantment"))
+                    SavedVars.LearnedMechanics += "newenchantment;";
                 component.gameObject.GetComponent<BoxCollider>().enabled = true;
 
                 yield break;
@@ -441,26 +494,42 @@ namespace MagnificusMod
             {
                 doneSacrifice = false;
                 Singleton<ViewManager>.Instance.SwitchToView(View.MapDefault);
-                GameObject ruins = GameObject.Instantiate(new GameObject());
+                GameObject ruins = new GameObject("TBruins");
                 ruins.transform.parent = base.transform;
-                ruins.name = "TBruins";
-                ruins.transform.localPosition = new Vector3(0, 0, 0);
-                GameObject arch1 = GameObject.Instantiate(GameObject.Find("AncientRuins_ArchBroken"));
-                arch1.transform.parent = ruins.transform;
-                arch1.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
-                arch1.transform.localPosition = new Vector3(0.4f, 5f, 3.82f);
-                GameObject collumn = GameObject.Instantiate(GameObject.Find("AncientRuins_FullColumn"));
-                collumn.transform.parent = ruins.transform;
-                collumn.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
-                collumn.transform.localPosition = new Vector3(1.5f, 5f, 1.28f);
-                collumn.transform.localRotation = Quaternion.Euler(270.1519f, 296.6658f, -0.0019f);
+                ruins.transform.localPosition = new Vector3(-0.25f, 0, 0);
+
+		GameObject flyingbooks = GameObject.Instantiate(GameObject.Find("floatingBook"));
+		flyingbooks.name = "flyingbooks";
+		flyingbooks.transform.parent = ruins.transform;
+                flyingbooks.transform.localPosition = new Vector3(0f, 5.2f, 2.8f);
+                flyingbooks.transform.localScale = Vector3.one * 0.15f;
+		flyingbooks.transform.rotation = Quaternion.Euler(0, 180, 0);
+
+		foreach(Transform book in flyingbooks.transform)
+		    book.gameObject.GetComponent<SineWaveMovement>().enabled = false;
+
+		flyingbooks.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = bookColors[0][1]; // g
+		flyingbooks.transform.GetChild(0).localPosition = new Vector3(8f, 0.2f, 0);
+
+		flyingbooks.transform.GetChild(1).gameObject.GetComponent<MeshRenderer>().material.color = bookColors[1][1]; // o
+		flyingbooks.transform.GetChild(1).localPosition = new Vector3(-14.5f, 3.2f, -2.25f);
+
+		flyingbooks.transform.GetChild(2).gameObject.GetComponent<MeshRenderer>().material.color = bookColors[2][1]; // b
+		flyingbooks.transform.GetChild(2).localPosition = new Vector3(-3.3f, 5.5f, -8.8f);
+
+		foreach(Transform book in flyingbooks.transform)
+		    book.gameObject.GetComponent<SineWaveMovement>().enabled = true;
+
                 GameObject fireSlot = GameObject.Instantiate(Singleton<CardStatBoostSequencer>.Instance.selectionSlot.gameObject);
                 fireSlot.name = "enchantmentSlot";
                 fireSlot.transform.parent = base.transform;
-                fireSlot.AddComponent<Light>().intensity = 0;
-                fireSlot.GetComponent<Light>().range = 35;
+		GameObject light = new GameObject("SlotLight");
+		light.transform.parent = fireSlot.transform;
+		light.transform.localPosition = new Vector3(0, 4.5f, 0);
+                light.AddComponent<Light>().intensity = 0;
+                light.GetComponent<Light>().range = 35;
                 this.timesDone = 0;
-                fireSlot.transform.localPosition = new Vector3(0.6001f, 5f, 2.46f);
+                fireSlot.transform.localPosition = new Vector3(0.2f, 5f, 2.46f);
                 fireSlot.GetComponent<SelectCardFromDeckSlot>().Disable();
                 Plugin p = new Plugin();
                 Texture2D fire = Tools.getImage("sacrifice.png");
@@ -495,27 +564,21 @@ namespace MagnificusMod
                     GameObject iconInstance = GameObject.Instantiate(abilityIconInstance);
                     iconInstance.name = "sacrificeAbility" + i;
                     iconInstance.transform.parent = abilityIconsParent.transform;
-                    float xMod = (i < 2) ? -0.75f : -1.0f;
+                    float xMod = (i < 2) ? -0.6f : -0.9f;
                     xMod += (i % 2 != 0) ? 1 : 0;
                     if (i == 3) xMod += 0.5f;
                     iconInstance.transform.localPosition = new Vector3(xMod, 1.5f, (i < 2) ? 0.45f : -1);
                     iconInstance.transform.localRotation = Quaternion.Euler((i < 2) ? 35 : 55, (i % 2 != 0) ? 10 : 350, 0);
                 }
                 abilityIconsParent.AddComponent<SineWaveMovement>().speed = 0.5f;
-                abilityIconsParent.GetComponent<SineWaveMovement>().originalPosition = new Vector3(0.15f, 0f, 0f);
                 abilityIconsParent.GetComponent<SineWaveMovement>().xMagnitude = 0.025f;
                 abilityIconsParent.GetComponent<SineWaveMovement>().yMagnitude = 0.05f;
                 generateAbilities(new List<GemType>());
-                base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput("The [c:g1]Sacrifical Grounds[c:] stand before you.\nLegends tell of cards growing exponentially in power here, under the right circumstances..", -2.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
                 yield return new WaitForSeconds(1.25f);
                 this.card = 0;
-                List<CardInfo> deck = new List<CardInfo>();
-                foreach (CardInfo card in RunState.Run.playerDeck.Cards)
-                {
-                    deck.Add(card);
-                }
-
+                List<CardInfo> deck = new List<CardInfo>(RunState.Run.playerDeck.Cards);
                 deck.RemoveAll((CardInfo x) => x.Abilities.Count >= 4 || x.HasTrait(Trait.EatsWarrens));
+
                 GameObject theDeck = Singleton<DeckReviewSequencer>.Instance.gameObject;
                 theDeck.transform.parent = GameObject.Find("GameTable").transform;
                 theDeck.transform.localPosition = new Vector3(0, 5.01f, -1f);
@@ -525,9 +588,19 @@ namespace MagnificusMod
                 {
                     this.cardpickedfromdeck.Add(theDeck.transform.GetChild(i).gameObject.GetComponent<SelectableCard>());
                 }
+		tutorialDone = SavedVars.LearnedMechanics.Contains("newenchantment");
+		if (!tutorialDone) {
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Every student of mine trains carefully, absorbing as much knowledge as they can.", -0.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Knowledge, wisdom of their respective gem color, each hoping to attain true mastery!", -1.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Here, a card's true inner skills, [c:g3]sigils[c:], can be shared amongst your deck.", -2.0f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Although, it must depart from its body in order to do so...", -1.0f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Gruesome, yes. But such is the price of progress.", -1.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		} else {
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Offer a card to absorb the knowledge of another.", -0.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+		}
                 if (deck.Count < 1)
                 {
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput(".. However, it appears that you don't have anything to offer to the enchanted grounds..", -2.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput(".. Disappointing. Nobody is eligible.", -2.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
                     Destroy(fireSlot);
                     Destroy(ruins);
                     Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
@@ -536,39 +609,53 @@ namespace MagnificusMod
                 yield break;
             }
 
-            public void generateAbilities(List<GemType> gems, int rareValue = -1, string cardName = "")
+            public void generateAbilities(List<GemType> gems, RarityValue rareValue = RarityValue.Weak, string cardName = "", bool doAnim = false)
             {
                 List<Ability> tier = new List<Ability>();
 
 		bool doStupid = false;
-		if (rareValue <= -5) { // dunce sequence!
+		if (rareValue == RarityValue.SuperWeak) { // dunce sequence!
 		    doStupid = true;
 		    rareValue = 0;
 		}
 
-                //bool displeased = SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("DyingBreath");
-
-		if (gems.Count < 1 && rareValue >= 0) gems.AddRange(new List<GemType> { GemType.Orange, GemType.Green, GemType.Blue } ); // Chaos!
-		if (gems.Contains(GemType.Orange)) tier.AddRange(orange);
-		if (gems.Contains(GemType.Green) ) tier.AddRange(green);
-		if (gems.Contains(GemType.Blue)  ) tier.AddRange(blue);
+		if (gems.Count < 1 && rareValue >= RarityValue.Default) gems.AddRange(new List<GemType> { GemType.Orange, GemType.Green, GemType.Blue } ); // Chaos!
+		if (gems.Contains(GemType.Orange)) {
+		    tier.AddRange(orange);
+		    tier.AddRange(GetModdedAbilities("Enchant_orange"));
+		}
+		if (gems.Contains(GemType.Green) ) {
+		    tier.AddRange(green);
+		    tier.AddRange(GetModdedAbilities("Enchant_green"));
+		}
+		if (gems.Contains(GemType.Blue)  ) {
+		    tier.AddRange(blue);
+		    tier.AddRange(GetModdedAbilities("Enchant_blue"));
+		}
 
                 List<Ability> guaranteed = new List<Ability>();
-		if (rareValue < 0) { 
+		if (rareValue <= RarityValue.Weak) { 
 		    tier = new List<Ability>(weak);
-		} else if (rareValue == 1) {// subrare
+		    tier.AddRange(GetModdedAbilities("Enchant_weak"));
+		} else if (rareValue == RarityValue.SubRare) {
 		    tier.RemoveAll((Ability x) => AbilitiesUtil.GetInfo(x).powerLevel <= 1);
-		    tier.AddRange(subrare);
+		    //tier.AddRange(subrare);
+		    tier.AddRange(GetModdedAbilities("Enchant_subrare"));
 		    guaranteed = new List<Ability>(subrare);
-		} else if (rareValue >= 2) {// real rare
-		    tier.RemoveAll((Ability x) => AbilitiesUtil.GetInfo(x).powerLevel <= 3);
+		    guaranteed.AddRange(GetModdedAbilities("Enchant_subrare"));
+		} else if (rareValue >= RarityValue.Rare) {
+		    tier.RemoveAll((Ability x) => AbilitiesUtil.GetInfo(x).powerLevel < 3);
 		    tier.AddRange(rare);
+		    tier.AddRange(GetModdedAbilities("Enchant_rare"));
 		    guaranteed = new List<Ability>(rare);
+		    guaranteed.AddRange(GetModdedAbilities("Enchant_rare"));
 		}
 		if (doStupid) {
 		    tier.RemoveAll((Ability x) => AbilitiesUtil.GetInfo(x).powerLevel > 1);
 		    tier.AddRange(weak);
+		    tier.AddRange(GetModdedAbilities("Enchant_weak"));
 		    guaranteed = new List<Ability>(weak);
+		    guaranteed.AddRange(GetModdedAbilities("Enchant_weak"));
 		}
 
 		Debug.Log("Full tier");
@@ -588,11 +675,35 @@ namespace MagnificusMod
 		    guaranteed.RemoveAll((Ability x) => x == selectedA); // this takes care of duplicates
                 }
                 GameObject abilityIconsParent = GameObject.Find("abilityIconsParent");
-                for (int i = 0; i < abilityIconsParent.transform.childCount; i++)
+		int index = 0;
+		foreach(Transform abilityIcon in abilityIconsParent.transform)
                 {
-                    abilityIconsParent.transform.GetChild(i).gameObject.GetComponent<AbilityIconInteractable>().AssignAbility(selected[i], CardLoader.GetCardByName("JuniorSage"), null);
-                    abilityIconsParent.transform.GetChild(i).gameObject.GetComponent<AbilityIconInteractable>().Ability = selected[i];
-                    abilityIconsParent.transform.GetChild(i).gameObject.SetActive(true);
+                    abilityIcon.gameObject.GetComponent<AbilityIconInteractable>().AssignAbility(selected[index], CardLoader.GetCardByName("JuniorSage"), null);
+                    abilityIcon.gameObject.GetComponent<AbilityIconInteractable>().Ability = selected[index];
+		    float opacity = 0.5f;
+		    if (rareValue <= RarityValue.Weak)
+			opacity = 0.35f;
+		    else if (rareValue == RarityValue.SubRare)
+			opacity = 0.65f;
+		    else if (rareValue == RarityValue.Rare)
+			opacity = 0.8f;
+                    abilityIcon.gameObject.SetActive(true);
+		    if (!doAnim) {
+			abilityIcon.gameObject.GetComponent<MeshRenderer>().material.color = new Color(1f,1f,1f, opacity);
+			index++;
+			continue;
+		    }
+		    abilityIcon.gameObject.GetComponent<MeshRenderer>().material.color = new Color(1f,1f,1f, 0f);
+
+                    float xMod = (index < 2) ? -0.6f : -0.9f;
+                    xMod += (index % 2 != 0) ? 1 : 0;
+                    if (index == 3) xMod += 0.5f;
+                    Vector3 savePos = new Vector3(xMod, 1.5f, (index < 2) ? 0.45f : -1);
+		    abilityIcon.localPosition = new Vector3(-0.15f, -0.35f, -0.6f);
+
+		    Tween.LocalPosition(abilityIcon, savePos, 0.75f, 0.25f * (index + 1), Tween.EaseIn);
+		    Tween.Color(abilityIcon.gameObject.GetComponent<MeshRenderer>().material, new Color(1f,1f,1f,opacity), 0.85f, 0.3f * (index + 1), Tween.EaseOut);
+		    index++;
                 }
 
                 GameObject fireSlot = GameObject.Find("enchantmentSlot");
@@ -624,25 +735,29 @@ namespace MagnificusMod
 		    description = "The {0}'s{1} knowledge of [c:g2]battle[c:] has been passed down.";
 		}
 
-		if (rareValue == 1) {
+		if (rareValue == RarityValue.SubRare) {
 		    color.a = 1f;
 		    rareAdd = " advanced";
-		} else if (rareValue > 1) {
+		} else if (rareValue == RarityValue.Rare) {
 		    color = new Color(1f, 1f, 0f, 1f);
 		    description = "{0}'s{1} legendary knowledge of [c:G]mysticality[c:] has been passed down.";
 		}
-		if (doStupid)
-		    description = "It appears the {0} has [c:bR]NO[c:] intelligent thoughts!";
-
 
                 fireSlot.transform.Find("Quad").gameObject.GetComponent<MeshRenderer>().material.color = color;
                 fireSlot.transform.Find("FireAnim").gameObject.GetComponent<MeshRenderer>().material.color = color;
-                fireSlot.GetComponent<Light>().color = color;
-                fireSlot.GetComponent<Light>().intensity = 2;
+                fireSlot.transform.Find("SlotLight").gameObject.GetComponent<Light>().color = color;
+                fireSlot.transform.Find("SlotLight").gameObject.GetComponent<Light>().intensity = rareValue >= RarityValue.SubRare ? 3f : 1.5f;
+		if (rareValue == RarityValue.Weak)
+		    fireSlot.transform.Find("SlotLight").gameObject.GetComponent<Light>().intensity = 0f;
 
 		base.StartCoroutine(Singleton<TextDisplayer>.Instance.ShowUntilInput(String.Format(description, cardName, rareAdd), -0.25f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true));
 
             }
+
+	    private List<Ability> GetModdedAbilities(string pool) {
+		List<AbilityInfo> moddedAbilities = AbilityManager.AllAbilityInfos.FindAll((AbilityInfo x) => x.GetExtendedProperty(pool) != null);
+		return moddedAbilities.Select(item => item.ability).ToList();
+	    }
 
 	    private string ApplyAbility(Ability selectedAbility, CardInfo info)
 	    {

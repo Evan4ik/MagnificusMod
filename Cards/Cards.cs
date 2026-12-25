@@ -695,7 +695,7 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
             List<GemType> gemCost = new List<GemType> { GemType.Orange };
 
-            CardInfo myCard = CardManager.New("mag", "mag_gazer", "The Gazer", 1, 2, "A quiet mage with a cold, piercing gaze.")
+            CardInfo myCard = CardManager.New("mag", "mag_gazer", "The Gazer", 1, 1, "A quiet mage with a cold, piercing gaze.")
                     .SetPortrait(Tools.getImage("gazer.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
                     .AddAbilities(SigilCode.FrostyA.ability);

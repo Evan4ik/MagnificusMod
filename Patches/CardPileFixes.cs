@@ -435,8 +435,8 @@ namespace MagnificusMod
 		GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("ResourceDrone").gameObject.SetActive(true);
 	    }
 	    doingDroneSequence = false;
-	    if (GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("ResourceDrone").Find("BonePainting") != null) {
-		GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("ResourceDrone").Find("BonePainting").gameObject.SetActive(doBones);
+	    if (Singleton<ResourceDrone>.Instance.transform.Find("Anim").Find("BonePainting") != null) {
+		Singleton<ResourceDrone>.Instance.transform.Find("Anim").Find("BonePainting").gameObject.SetActive(doBones);
 		yield break;
 	    }
 	    if (!doBones)
@@ -460,7 +460,7 @@ namespace MagnificusMod
 	    BonesCount.transform.localRotation = Quaternion.Euler(0, 0, 90);
 	    foreach (Transform digit in BonesCount.transform) {
 		digit.gameObject.GetComponent<MeshRenderer>().material = new Material(Shader.Find("Standard"));
-		digit.gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.15f, 0.45f, 0.15f, 1f);
+		digit.gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.55f, 0.55f, 0.55f, 1f);
 		digit.gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("cardnodebase.png");
 		GameObject.Destroy(digit.gameObject.GetComponent<SineWaveMovement>());
 		digit.gameObject.SetActive(digit.gameObject.name.Contains("3"));
@@ -480,7 +480,7 @@ namespace MagnificusMod
 	    token.transform.localPosition = new Vector3(2.13f, 6.4f, 0f);
 	    token.transform.localScale = new Vector3(25f, 25f, 1f);
 	    token.transform.localRotation = Quaternion.Euler(0, 0, 290);
-	    token.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.5f, 1f, 0f, 1);
+	    token.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.5f, 0.5f, 0.5f, 1);
 
 	    yield return new WaitForSeconds(0.5f);
 	    AudioController.Instance.PlaySound2D("glitch");
