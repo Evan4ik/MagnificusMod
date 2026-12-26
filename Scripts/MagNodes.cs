@@ -274,7 +274,7 @@ namespace MagnificusMod
 
 
         [HarmonyPatch(typeof(CardInfo), "GemsCost", MethodType.Getter)]
-        public class DanielMullinsWriteBetterCode //I don't know why this code works
+        public class DanielMullinsWriteBetterCode
         {
             public static bool Prefix(ref List<GemType> __result, ref CardInfo __instance)
             {

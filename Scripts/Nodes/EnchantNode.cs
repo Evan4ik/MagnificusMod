@@ -501,18 +501,20 @@ namespace MagnificusMod
 		GameObject flyingbooks = GameObject.Instantiate(GameObject.Find("floatingBook"));
 		flyingbooks.name = "flyingbooks";
 		flyingbooks.transform.parent = ruins.transform;
-                flyingbooks.transform.localPosition = new Vector3(0f, 5.2f, 2.8f);
-                flyingbooks.transform.localScale = Vector3.one * 0.15f;
+                flyingbooks.transform.localPosition = new Vector3(-0.2f, 5.2f, 2.8f);
+                flyingbooks.transform.localScale = Vector3.one * 0.2f;
 		flyingbooks.transform.rotation = Quaternion.Euler(0, 180, 0);
 
 		foreach(Transform book in flyingbooks.transform)
 		    book.gameObject.GetComponent<SineWaveMovement>().enabled = false;
 
 		flyingbooks.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = bookColors[0][1]; // g
-		flyingbooks.transform.GetChild(0).localPosition = new Vector3(8f, 0.2f, 0);
+		flyingbooks.transform.GetChild(0).localPosition = new Vector3(8f, 1.6f, -8.3f);
+		flyingbooks.transform.GetChild(0).localRotation = Quaternion.Euler(327f, 310f, 292f);
 
 		flyingbooks.transform.GetChild(1).gameObject.GetComponent<MeshRenderer>().material.color = bookColors[1][1]; // o
-		flyingbooks.transform.GetChild(1).localPosition = new Vector3(-14.5f, 3.2f, -2.25f);
+		flyingbooks.transform.GetChild(1).localPosition = new Vector3(-11.8f, 3.9f, -6.3f);
+		flyingbooks.transform.GetChild(1).localRotation = Quaternion.Euler(11.9f, 41.5f, 302f);
 
 		flyingbooks.transform.GetChild(2).gameObject.GetComponent<MeshRenderer>().material.color = bookColors[2][1]; // b
 		flyingbooks.transform.GetChild(2).localPosition = new Vector3(-3.3f, 5.5f, -8.8f);

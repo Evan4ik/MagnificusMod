@@ -22,18 +22,18 @@ namespace MagnificusMod
 
             int limit = (room != "goobert") ? 4 : 3;
 
-            int seperatePart = Random.RandomRangeInt(1, limit);
-            int seperatePartX = Random.RandomRangeInt(1, 3);
-
+            int seperatePart = Random.RandomRangeInt(1, limit); // These select a random part to skip generating,
+            int seperatePartX = Random.RandomRangeInt(1, 3);    // Since it gets filled in with a the bridge algorithm. 
+	                                                        // Produces more interesting dungeons
+	    int roomsMade = 0; // Goobert has a minimum room count.
             switch (room)
             {
                 case "goobert":
-
                     for (int y = 0; y < limit; y++)
                     {
                         for (int x = 0; x < 5 + Random.RandomRangeInt(-1, 1); x++)
                         {
-                            if (y == seperatePart && Random.RandomRangeInt(0, 100) > 62 || x == seperatePartX && Random.RandomRangeInt(0, 100) > 35) { lastChar = "-"; id2[y].Add("-");continue; }
+                            if ( (y == seperatePart && Random.RandomRangeInt(0, 100) > 32) || x == seperatePartX && Random.RandomRangeInt(0, 100) > 75) { lastChar = "-"; id2[y].Add("-");continue; }
                             
                             if (lastChar == "/" && Random.Range(0, 100) > 55)
                             {
@@ -53,10 +53,11 @@ namespace MagnificusMod
                             }
                             lastChar = room2add.ToString();
                             string room2add2 = room2add.ToString();
-                            if (Random.RandomRangeInt(0, 100) > 81 + ( y * 2))
+                            if (Random.RandomRangeInt(0, 100) > 72 + ( y * 2))
                             {
                                 room2add2 += "bl";
                             }
+			    roomsMade++;
                             id2[y].Add(room2add2);
                         }
                         if (y != limit - 1)
@@ -64,13 +65,14 @@ namespace MagnificusMod
                             id2.Add(new List<string>());
                         }
                     }
+		    Debug.Log(roomsMade);
                     break;
                 case "espeara":
                     for (int y = 0; y < limit; y++)
                     {
                         for (int x = 0; x < 5 + Random.RandomRangeInt(-1, 1); x++)
                         {
-                            if (y == seperatePart && Random.RandomRangeInt(0, 100) > 35 || x == seperatePartX) { lastChar = "-"; id2[y].Add("-"); continue; }
+                            if (y == seperatePart && Random.RandomRangeInt(0, 100) > 35 || x == seperatePartX && Random.RandomRangeInt(0, 100) > 35) { lastChar = "-"; id2[y].Add("-"); continue; }
 
                             if (lastChar == "/" && Random.Range(0, 100) > 55)
                             {
@@ -129,7 +131,7 @@ namespace MagnificusMod
                             }
                             lastChar = room2add.ToString();
                             string room2add2 = room2add.ToString();
-                            if (Random.RandomRangeInt(0, 100) > 86 + (y * 2))
+                            if (Random.RandomRangeInt(0, 100) > 82 + (y * 2))
                             {
                                 room2add2 += "bl";
                             }
@@ -142,18 +144,16 @@ namespace MagnificusMod
                     }
                     break;
             }
+	    int spawnX = 0; // Keep track to put boss on opposite side for goobert
 
             if (Random.Range(0, 100) > 51)//make spawn (also messy)
             {
                 List<string> lastRow = id2[id2.Count - 1];
                 if (lastRow[lastRow.Count - 1] != "-")
-                {
                     id2[id2.Count - 1].Add("0");
-                }
                 else
-                {
                     id2[id2.Count - 1][id2[id2.Count - 1].Count - 1] = "0";
-                }
+		spawnX = id2[id2.Count - 1].Count - 1;
             } else
             {
                 List<string> lastRow = id2[id2.Count - 1];
@@ -174,17 +174,42 @@ namespace MagnificusMod
                 {
                     id2[id2.Count - 1][spawnLoc] = "0";
                 }
+		spawnX = spawnLoc;
+
             }
 
+	    if (id2[id2.Count - 2].Count > spawnX && id2[id2.Count - 2][spawnX].Contains("bl"))
+		id2[id2.Count - 2][spawnX] = id2[id2.Count - 2][spawnX].Split('b')[0];
+	    if (spawnX > 0 && id2[id2.Count - 1][spawnX - 1].Contains("bl"))
+		id2[id2.Count - 1][spawnX - 1] = id2[id2.Count - 1][spawnX - 1].Split('b')[0];
+		
+	    if (room == "goobert" && roomsMade < 10)
+	    {
+		Debug.Log("New row!");
+		id2.Add(new List<string>());
+		int newCount = id2[id2.Count - 2].Count + Random.RandomRangeInt(0, 1);
+		for (int i = 0; i < newCount; i++)
+		{
+		    int room2add = Random.Range(1, VoidRooms.Count);
+		    while (room2add.ToString() == lastChar)
+		    {
+			room2add = Random.Range(1, VoidRooms.Count);
+		    }
+		    lastChar = room2add.ToString();
+		    id2[id2.Count - 1].Add( (Random.RandomRangeInt(0, 100) > 60 || i == spawnX) ? lastChar : "-");
+		}
+	    }
+
+	    int shopRowX = room == "goobert" ? 2 : Random.RandomRangeInt(2, id2.Count - 2);
             if (Random.Range(0, 100) > 51)//append shop (not that messy ( i think ))
             {
-                List<string> shopRow = id2[id2.Count - 2];
+                List<string> shopRow = id2[shopRowX];
                 int randomThing = Random.RandomRangeInt(0, shopRow.Count);
                 id2[id2.Count - 2][randomThing] = "s";
             }
             else
             {
-                List<string> shopRow = id2[id2.Count - 2];
+                List<string> shopRow = id2[shopRowX];
                 if (shopRow[shopRow.Count - 1] == "-") 
                 {
                     shopRow[shopRow.Count - 1] = "s";
@@ -228,6 +253,7 @@ namespace MagnificusMod
             }
             if (room == "goobert")
             {
+		theBoss = Math.Max(0, firstRow.Count - (spawnX + 1));
                 for (int i = 0; i < firstRow.Count; i++)
                 {
                    newRow.Add((i != theBoss) ? "-" : "b");

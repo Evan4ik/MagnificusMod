@@ -742,7 +742,7 @@ namespace MagnificusMod
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("strongpull.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
-            newAbility.powerLevel = 10;
+            newAbility.powerLevel = 3;
             SigilCode.StrongPull.ability = newAbility.ability;
         }
 

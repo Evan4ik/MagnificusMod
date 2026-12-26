@@ -69,6 +69,8 @@ namespace MagnificusMod
 		    return;
 		}
 		setLifeColor(new Color(0, 0, 0, 1), new Color(0, 0, 0, 1));
+		Singleton<MagnificusCardDrawPiles>.Instance.sidePile.DestroyCardsImmediate();
+		Singleton<MagnificusCardDrawPiles>.Instance.pile.DestroyCardsImmediate();
 		turnEffects = new List<int[]>();
 		frozenHp = false;
 		GameObject portraitSlots = GameObject.Find("OpponentSlots");

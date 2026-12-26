@@ -163,13 +163,34 @@ namespace MagnificusMod
                         string[] theSplit = GameObject.Find(name).transform.GetChild(0).gameObject.name.Split(';');
                         for (int i = 1; i < 9; i++)
                         {
-                            try
-                            {
-                                GameObject.Find(theSplit[0] + ";N" + i).transform.parent.gameObject.GetComponent<NavigationZone3D>().events.Clear();
-                                GameObject.Destroy(GameObject.Find(theSplit[0] + ";N" + i));
-                                MagSave.ClearNode(GameObject.Find(theSplit[0] + ";N" + i).transform.parent.gameObject.name);
-                            }
-                            catch { }
+			    if (GameObject.Find(theSplit[0] + ";N" + i) == null)
+				continue;
+			    GameObject painting = GameObject.Find(theSplit[0] + ";N" + i);
+			    painting.transform.parent.gameObject.GetComponent<NavigationZone3D>().events.Clear();
+			    Debug.Log(painting.transform.parent.gameObject.name);
+			    GameObject.Destroy(painting);
+			    MagSave.ClearNode(painting.transform.parent.gameObject.name);
+
+			    string[] x1 = painting.transform.parent.gameObject.name.Split('x');
+			    string[] x2 = x1[1].Split(' ');
+			    int x = int.Parse(x2[0]);
+			    int y = int.Parse(x2[1].Split('y')[1]);
+
+			    for (int j = 0; j < 4; j++) { // Clear adjacent battles to the BL. Like goobert boss for example, or other groups.
+				int nX = x;
+				if (j < 2) nX += j % 2 == 0 ? -1 : 1;
+				int nY = y;
+				if (j >= 2) nY += j % 2 == 0 ? -1 : 1;
+				GameObject nPainting = GameObject.Find("x" + nX + " y" + nY);
+				if (nPainting == null || nPainting.transform.Find("nodeIcon") == null)
+				    continue;
+				Debug.Log(nPainting.GetComponent<NavigationZone3D>().events.Contains(Generation.cardBattle));
+				if (!nPainting.GetComponent<NavigationZone3D>().events.Contains(Generation.cardBattle))
+				    continue;
+				nPainting.GetComponent<NavigationZone3D>().events.Clear();
+				GameObject.Destroy(nPainting.transform.Find("nodeIcon").gameObject);
+				MagSave.ClearNode(nPainting.name);
+			    }
                         }
                     }
                     GameObject.Find("Player").transform.Find("Directional Light").gameObject.SetActive(true);

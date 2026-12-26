@@ -302,14 +302,6 @@ namespace MagnificusMod
                 var instance = __instance;
                 CardPile pile = instance.pile;
 
-                if (pile.gameObject.transform.childCount >= 23)
-                {
-                    for (int i = 22; i < pile.gameObject.transform.childCount; i++)
-                    {
-                        pile.gameObject.transform.GetChild(i).GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 0);
-                    }
-                }
-
                 pile.CursorEntered = (Action<MainInputInteractable>)Delegate.Combine(pile.CursorEntered, new Action<MainInputInteractable>(delegate (MainInputInteractable m)
                 {
                     instance.OnPileCursorEnter(true);
@@ -332,6 +324,7 @@ namespace MagnificusMod
 
                 __instance.pileIconDefaultColor = __instance.mainPileLitRenderer.material.GetColor("_EmissionColor");
 
+
                 try
                 {
                     Singleton<CardDrawPiles3D>.Instance.pile.DestroyCardsImmediate();
@@ -339,9 +332,11 @@ namespace MagnificusMod
 
                     Singleton<MagnificusCardDrawPiles>.Instance.Deck.cards = nospellsallowed;
                     Singleton<MagnificusCardDrawPiles>.Instance.SideDeck.cards = __instance.sideDeckList;
-                    Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(InitializePiles(Singleton<CardDrawPiles3D>.Instance.pile, Singleton<CardDrawPiles3D>.Instance.sidePile));
+                    //Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(InitializePiles(Singleton<CardDrawPiles3D>.Instance.pile, Singleton<CardDrawPiles3D>.Instance.sidePile));
+		    // This is unnecessary ^^
                 }
                 catch(System.Exception e) { Debug.Log($"Error in drawpile: {e.Message}\n"); }
+
                 for (int i = 0; i < Singleton<BoardManager>.Instance.gameObject.transform.Find("PlayerSlots").childCount; i++)
                 {
                     if (Singleton<BoardManager>.Instance.gameObject.transform.Find("PlayerSlots").GetChild(i).childCount > 2)
@@ -356,8 +351,6 @@ namespace MagnificusMod
                         GameObject.Destroy(Singleton<BoardManager>.Instance.gameObject.transform.Find("OpponentSlots").GetChild(i).GetChild(1).gameObject);
                     }
                 }
-
-                fixCardPileRender(__instance);
 
                 return false;
             }
@@ -502,10 +495,11 @@ namespace MagnificusMod
 	}
 
 	public static IEnumerator InitializePiles(CardPile pile, CardPile sidePile) {
-	    Singleton<CardDrawPiles3D>.Instance.StartCoroutine(sidePile.SpawnCards(Singleton<CardDrawPiles3D>.Instance.SideDeck.CardsInDeck, 0.5f));
+	    yield return sidePile.SpawnCards(Singleton<CardDrawPiles3D>.Instance.SideDeck.CardsInDeck, 0.5f);
 	    yield return new WaitForSeconds(0.4f);
 	    yield return pile.SpawnCards(Singleton<CardDrawPiles3D>.Instance.Deck.CardsInDeck, 0.5f);
 	    yield return new WaitForSeconds(0.15f);
+	    fixCardPileRender(Singleton<CardDrawPiles3D>.Instance);
 	}
 
         public static void fixCardPileRender(CardDrawPiles3D __state)

@@ -107,7 +107,7 @@ namespace MagnificusMod
 
 			foreach (GameObject gameObject in MagnificusMod.Generation.nodes)
 			{
-			    if (gameObject == null) { return; }
+			    if (gameObject == null) { continue; }
 			    if (gameObject.name.Contains("nodeIcon") && config.isometricMode == true && RunState.Run.regionTier < 4)
 			    {
 				gameObject.transform.localRotation = Quaternion.Euler(30, (float)Singleton<FirstPersonController>.Instance.LookDirection * 90, 0);

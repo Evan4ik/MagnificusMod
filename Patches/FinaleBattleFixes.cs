@@ -1153,7 +1153,7 @@ namespace MagnificusMod
 				if (SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("PaintedSigils") && doPaint) 
 				{
 				    SaveManager.saveFile.randomSeed++;
-				    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed + slot.Index) < 85 - ( (RunState.Run.regionTier * 5) + Singleton<TurnManager>.Instance.TurnNumber))
+				    if (SeededRandom.Range(0, 100, SaveManager.saveFile.randomSeed + slot.Index) < 80 - ( (RunState.Run.regionTier * 5) + Singleton<TurnManager>.Instance.TurnNumber))
 					yield break;
 
 				    List<Ability> modAbilites = new List<Ability> {

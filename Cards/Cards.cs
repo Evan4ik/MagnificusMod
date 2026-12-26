@@ -484,10 +484,9 @@ namespace MagnificusMod
             list.Add(CardMetaCategory.ChoiceNode);
 
             CardInfo myCard = CardManager.New("mag", "mag_gemdetonator", "Gem Detonator", 1, 2, "It went berserk after hearing mysterious whispers in a crypt.")
-                    .SetCost(bloodCost: 1)
-                    .SetPortrait(Tools.getImage("mag_gemexploder.png"))
-                    .AddAbilities(Ability.ExplodeGems);
-            myCard.SetExtendedProperty("ManaCost", true);
+		.SetCost(gemsCost: new List<GemType> { GemType.Blue } )
+		.SetPortrait(Tools.getImage("mag_gemexploder.png"))
+		.AddAbilities(Ability.ExplodeGems);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -1025,11 +1024,9 @@ namespace MagnificusMod
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
             CardInfo myCard = CardManager.New("mag", "mag_gemshield", "Gem Guardian", 0, 3, "The inverse of the Gem Detonator, this one seeks to protect all mox.")
-
-                        .SetCost(bloodCost: 1)
-                        .SetPortrait(Tools.getImage("mag_gemshielder.png"))
-                        .AddAbilities(SigilCode.GemGuardianFix.ability);
-            myCard.SetExtendedProperty("ManaCost", true);
+		.SetCost(gemsCost: new List<GemType> { GemType.Orange } )
+		.SetPortrait(Tools.getImage("mag_gemshielder.png"))
+		.AddAbilities(SigilCode.GemGuardianFix.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -1052,12 +1049,11 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory>();
             list.Add(CardMetaCategory.ChoiceNode);
 
-            CardInfo myCard = CardManager.New("mag", "mag_gemabsorber", "Gem Absorber", 1, 1, "It seeks out to consume all mana within Mox to grow stronger.")
-                        .SetCost(bloodCost: 1)
-                        .SetPortrait(Tools.getImage("mag_gemabsorber.png"))
-                        .SetPixelPortrait(Tools.getSprite("pixelportrait_gemabsorber.png"))
-                        .AddAbilities(SigilCode.GemAbsorber.ability);
-            myCard.SetExtendedProperty("ManaCost", true);
+            CardInfo myCard = CardManager.New("mag", "mag_gemabsorber", "Gem Absorber", 0, 1, "It seeks out to consume all mana within Mox to grow stronger.")
+		.SetCost(gemsCost: new List<GemType> { GemType.Green } )
+		.SetPortrait(Tools.getImage("mag_gemabsorber.png"))
+		.SetPixelPortrait(Tools.getSprite("pixelportrait_gemabsorber.png"))
+		.AddAbilities(SigilCode.GemAbsorber.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -1313,7 +1309,7 @@ namespace MagnificusMod
 
         public static void AddRuneMage()
         {
-            CardInfo myCard = CardManager.New("mag", "mag_runemage", "Rune Mage", 1, 2, "It conjures explosive runes alongside it when summoned. Not a good idea, I must say.")
+            CardInfo myCard = CardManager.New("mag", "mag_runemage", "Rune Mage", 1, 2, "An expert in magick runes, manipulating them to tip the scales of combat.")
                                 .SetCost(bloodCost: 1)
                                 .SetPortrait(Tools.getImage("runemage.png"))
                                 .AddAbilities(SigilCode.SummonRunes.ability)

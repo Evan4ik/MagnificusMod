@@ -29,7 +29,6 @@ namespace MagnificusMod
 		[HarmonyPatch(typeof(CardChoicesSequencer), "ChooseCards")]
 		public class SelectFix0
 		{
-			// Token: 0x06000103 RID: 259 RVA: 0x00019361 File Offset: 0x00017561
 			public static void Prefix(out CardChoicesSequencer __state, ref CardChoicesSequencer __instance)
 			{
 				__state = __instance;
@@ -86,13 +85,11 @@ namespace MagnificusMod
 		[HarmonyPatch(typeof(CardSingleChoicesSequencer), "TutorialTextSequence")]
 		public class SelectFix
 		{
-			// Token: 0x06000103 RID: 259 RVA: 0x00019361 File Offset: 0x00017561
 			public static void Prefix(out CardSingleChoicesSequencer __state, ref CardSingleChoicesSequencer __instance)
 			{
 				__state = __instance;
 			}
 
-			// Token: 0x06000104 RID: 260 RVA: 0x00019368 File Offset: 0x00017568
 			public static IEnumerator Postfix(IEnumerator enumerator, SelectableCard card, CardSingleChoicesSequencer __state)
 			{
 			    if (SceneLoader.ActiveSceneName != "finale_magnificus") {
@@ -150,7 +147,6 @@ namespace MagnificusMod
 			    }
 				yield return new WaitForSeconds(0.6f);
 				CardChoicesNodeData choicesData = nodeData as CardChoicesNodeData;
-				bool flag = !SavedVars.LearnedMechanics.Contains("cardchoice;");
 				__state.chosenReward = null;
 				int randomSeed = SaveManager.SaveFile.GetCurrentRandomSeed();
 				while (__state.chosenReward == null)
@@ -164,7 +160,6 @@ namespace MagnificusMod
 					List<CardChoice> choices = __state.choiceGenerator.GenerateChoices(choicesData, randomSeed);
 					float x = (float)(choices.Count - 1) * 0.5f * -1.5f;
 					yield return (object)new WaitForSeconds(0.2f);
-					List<int> moxTypes = new List<int>();
 					((CardChoicesSequencer)__state).selectableCards = ((CardChoicesSequencer)__state).SpawnCards(choices.Count, ((Component)__state).transform, new Vector3(x, 5.01f, 1f), 1.5f);
 					for (int i = 0; i < choices.Count; i++)
 					{
@@ -180,66 +175,27 @@ namespace MagnificusMod
 						}
 						else if ((int)cardChoice.resourceType > 0)
 						{
-							if (SceneLoader.ActiveSceneName == "finale_magnificus" && cardChoice.resourceType == ResourceType.Blood)
-							{
-								if (moxTypes.IndexOf((int)cardChoice.resourceAmount) < 0)
-								{
-									moxTypes.Add((int)cardChoice.resourceAmount);
-								}
-								else
-								{
-									List<int> possible = new List<int> { 1, 2, 3 };
-									possible.RemoveAll((int x) => moxTypes.IndexOf(x) > -1);
-									cardChoice.resourceAmount = possible[0];
-									cardChoice.resourceType = ResourceType.Blood;
-								}
-							}
-							if (cardChoice.resourceType == ResourceType.Energy || cardChoice.resourceType == ResourceType.Gems) { cardChoice.resourceType = ResourceType.Bone; }
 							card.Initialize(__state.GetCardbackTexture(cardChoice), (Action<SelectableCard>)__state.OnRewardChosen, (Action<SelectableCard>)__state.OnCardFlipped, (Action<SelectableCard>)((CardChoicesSequencer)__state).OnCardInspected);
-						}
-						else if ((int)cardChoice.tribe > 0)
-						{
-							card.Initialize(__state.GetCardbackTexture(cardChoice), (Action<SelectableCard>)__state.OnRewardChosen, (Action<SelectableCard>)__state.OnCardFlipped, (Action<SelectableCard>)((CardChoicesSequencer)__state).OnCardInspected);
-						}
-						if (cardChoice.isDeathcardChoice)
-						{
-							((Card)card).SetCardback(ResourceBank.Get<Texture>("Art/Cards/card_back_deathcard"));
 						}
 						((Card)card).SetFaceDown(true, true);
 						Vector3 positio2n = card.transform.position;
 						card.transform.position = card.transform.position + Vector3.forward * 5f + new Vector3(9.5f, 0f, 0f);
 						Tween.Position(((Component)card).transform, positio2n, 0.3f, 0f, Tween.EaseInOut, 0, null, null, true);
 						Tween.Rotate(((Component)card).transform, new Vector3(0f, 0f, UnityEngine.Random.value * 1.5f), (Space)1, 0.4f, 0f, Tween.EaseOut, 0, (Action)null, (Action)null, true);
-						yield return (object)new WaitForSeconds(0.2f);
+						yield return new WaitForSeconds(0.2f);
 						((Component)card).GetComponentInChildren<ParticleSystem>();
 					}
-					yield return (object)new WaitForSeconds(0.2f);
-					if ((int)choicesData.choicesType == 1 && !ProgressionData.LearnedMechanic((MechanicsConcept)3))
-					{
-						yield return Singleton<TextDisplayer>.Instance.PlayDialogueEvent("TutorialCost__statedChoice", TextDisplayer.MessageAdvanceMode.Input, 0, (string[])null, null);
-						yield return (object)new WaitForSeconds(0.2f);
-					}
-					else if ((int)choicesData.choicesType == 2 && !ProgressionData.LearnedMechanic((MechanicsConcept)2))
-					{
-						yield return Singleton<TextDisplayer>.Instance.PlayDialogueEvent("TutorialTribe__statedChoice", TextDisplayer.MessageAdvanceMode.Input, 0, (string[])null, null);
-						yield return (object)new WaitForSeconds(0.2f);
-					}
-					else if ((int)choicesData.choicesType == 3 && !ProgressionData.LearnedMechanic((MechanicsConcept)60))
-					{
-						yield return Singleton<TextDisplayer>.Instance.PlayDialogueEvent("TutorialDeathcardChoice", TextDisplayer.MessageAdvanceMode.Input, 0, (string[])null, null);
-						yield return (object)new WaitForSeconds(0.2f);
-						ProgressionData.SetMechanicLearned((MechanicsConcept)60);
-					}
-					if (flag && SceneLoader.ActiveSceneName == "finale_magnificus" && !SaveManager.saveFile.ascensionActive)
+					yield return new WaitForSeconds(0.2f);
+					if (!SavedVars.LearnedMechanics.Contains("cardchoice;") && SceneLoader.ActiveSceneName == "finale_magnificus" && !SaveManager.saveFile.ascensionActive)
 					{
 						SavedVars.LearnedMechanics += "cardchoice;";
 						yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Through this maze of paintings and illusions, there may be some that deign to join your deck.\nChoose carefully.", -2.5f, 0.5f, (Emotion)0, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Magnificus, (string[])null, true);
 					}
-					((CardChoicesSequencer)__state).SetCollidersEnabled(true);
+					__state.SetCollidersEnabled(true);
 					__state.choicesRerolled = false;
-					((CardChoicesSequencer)__state).EnableViewDeck(__state.viewControlMode, __state.basePosition);
+					__state.EnableViewDeck(__state.viewControlMode, __state.basePosition);
 					yield return (object)new WaitUntil((Func<bool>)(() => __state.chosenReward != null || __state.choicesRerolled));
-					((CardChoicesSequencer)__state).DisableViewDeck();
+					__state.DisableViewDeck();
 					__state.CleanUpCards(true);
 				}
 				__state.CleanUpRerollItem();
@@ -280,72 +236,69 @@ namespace MagnificusMod
 		[HarmonyPatch(typeof(Part1CardChoiceGenerator), "GenerateDirectChoices")]
 		public class SelectFix5
 		{
-			public static bool Prefix(ref List<CardChoice> __result, ref CardSingleChoicesSequencer __instance, int randomSeed)
+		    public static bool Prefix(ref List<CardChoice> __result, ref CardSingleChoicesSequencer __instance, int randomSeed)
+		    {
+			if (SceneLoader.ActiveSceneName != "finale_magnificus")
 			{
-				if (SceneLoader.ActiveSceneName != "finale_magnificus")
-				{
-					return true;
-				}
-				List<CardChoice> list = new List<CardChoice>();
-				List<CardInfo> allChoices = CardLoader.GetUnlockedCards(CardMetaCategory.ChoiceNode, CardTemple.Wizard);
-				if (SaveManager.saveFile.part3Data.bountyHunterMods.Count > 0 && !SaveManager.saveFile.ascensionActive)
-                {
-					List<string> modNames = new List<string>();
-					List<List<CardModificationInfo>> modList = RunState.Run.playerDeck.cardIdModInfos.Values.ToList();
-
-					foreach(List<CardModificationInfo> mods in modList)//verry messi
-					{
-						if (mods.Count > 0)
-                        {
-							foreach (CardModificationInfo mod in mods)//messi
-							{
-								if (mod.nameReplacement != null && mod.nameReplacement != "")
-								{
-									if (mod.decalIds != null && mod.decalIds.Count > 0)
-									{
-										if (mod.decalIds[0] == "MAGNIFICUSDEATHCARD")
-										{
-											modNames.Add(mod.nameReplacement);
-										}
-									}
-								}
-							}
-						}
-					}
-
-					foreach(CardModificationInfo mod in SaveManager.saveFile.part3Data.bountyHunterMods)
-                    {
-						if (mod.decalIds != null)
-                        {
-							if (mod.decalIds.Count < 1) { continue; }
-							if (mod.decalIds[0] == "MAGNIFICUSDEATHCARD" && !modNames.Contains(mod.nameReplacement)) 
-							{
-								CardInfo DeathCard = CardLoader.GetCardByName("mag_deathcardbase");
-								DeathCard.mods.Add(mod);
-								allChoices.Add(DeathCard);
-							}
-                        }
-                    }
-                }
-				while (list.Count < 3)
-				{
-					CardInfo card = allChoices[SeededRandom.Range(0, allChoices.Count, randomSeed++)];
-					while (list.Exists((CardChoice x) => x.CardInfo.name == card.name))
-					{
-						card = allChoices[SeededRandom.Range(0, allChoices.Count, randomSeed++)];
-					}
-					if (card.name != "mag_deathcardbase")
-					{
-						card.mods = new List<CardModificationInfo>();
-					}
-					list.Add(new CardChoice
-					{
-						CardInfo = card
-					});
-				}
-				__result = list;
-				return false;
+			    return true;
 			}
+			List<CardChoice> list = new List<CardChoice>();
+			List<CardInfo> allChoices = CardLoader.GetUnlockedCards(CardMetaCategory.ChoiceNode, CardTemple.Wizard);
+			Debug.Log("All choices: " + allChoices.Count);
+			foreach (CardInfo card in allChoices) {
+			    Debug.Log(card.name);
+			}
+			if (SaveManager.saveFile.part3Data.bountyHunterMods.Count > 0 && !SaveManager.saveFile.ascensionActive)
+			{
+			    List<string> modNames = new List<string>();
+			    List<List<CardModificationInfo>> modList = RunState.Run.playerDeck.cardIdModInfos.Values.ToList();
+			    modList.RemoveAll((List<CardModificationInfo> x) => x.Count <= 0);
+
+			    foreach(List<CardModificationInfo> mods in modList)
+			    {
+				foreach (CardModificationInfo mod in mods)
+				{
+				    if (mod.nameReplacement == null || mod.nameReplacement == "")
+					continue;
+				    if (mod.decalIds == null || mod.decalIds.Count <= 0)
+					continue;
+				    if (mod.decalIds[0] == "MAGNIFICUSDEATHCARD")
+				    {
+					modNames.Add(mod.nameReplacement);
+				    }
+				}
+			    }
+
+			    foreach(CardModificationInfo mod in SaveManager.saveFile.part3Data.bountyHunterMods)
+			    {
+				if (mod.decalIds != null)
+				{
+				    if (mod.decalIds.Count < 1) { continue; }
+				    if (mod.decalIds[0] == "MAGNIFICUSDEATHCARD" && !modNames.Contains(mod.nameReplacement)) 
+				    {
+					CardInfo DeathCard = CardLoader.GetCardByName("mag_deathcardbase");
+					DeathCard.mods.Add(mod);
+					allChoices.Add(DeathCard);
+				    }
+				}
+			    }
+			}
+			while (list.Count < 3)
+			{
+			    CardInfo card = allChoices[SeededRandom.Range(0, allChoices.Count, randomSeed++)];
+			    allChoices.RemoveAll((CardInfo x) => x.name == card.name);
+			    if (card.name != "mag_deathcardbase")
+			    {
+				card.mods = new List<CardModificationInfo>();
+			    }
+			    list.Add(new CardChoice
+			    {
+				CardInfo = card
+			    });
+			}
+			__result = list;
+			return false;
+		    }
 		}
 
 		[HarmonyAfter(new string[] { "cyantist.inscryption.api" })]
@@ -380,34 +333,33 @@ namespace MagnificusMod
 		[HarmonyPatch(typeof(CardChoicesSequencer), "OnViewChanged")]
 		public class DeckFix
 		{
-			public static void Prefix(ref CardChoicesSequencer __instance, ref View newView, ref View oldView)
+		    public static void Prefix(ref CardChoicesSequencer __instance, ref View newView, ref View oldView)
+		    {
+			if (SceneLoader.ActiveSceneName == "finale_magnificus")
 			{
-				if (SceneLoader.ActiveSceneName == "finale_magnificus")
-				{
-					bool flag = newView != View.MapDeckReview;
-					if (flag)
-					{//DeckReviewCardArray
-						__instance.SetCollidersEnabled(true);
-						Vector3 endValue = new Vector3(GameObject.Find("GameTable").transform.position.x, 9.72f, GameObject.Find("GameTable").transform.position.z - 2f);
-						Tween.Position(__instance.transform, endValue, 0.2f, 0.2f, null, Tween.LoopType.None, null, null, true);
-					}
-					if (newView == View.MapDeckReview)
-					{
-						GameObject theDeck = GameObject.Find("DeckReviewCardArray");
-						theDeck.transform.parent = GameObject.Find("GameTable").transform;
-						theDeck.transform.localPosition = new Vector3(0, 5.01f, 1.5f);
-						theDeck.transform.localScale = new Vector3(1, 1, 1);
-						__instance.SetCollidersEnabled(false);
-						Vector3 endValue = new Vector3(GameObject.Find("GameTable").transform.position.x - 5f, 9.72f, GameObject.Find("GameTable").transform.position.z - 2f);
-						Tween.Position(__instance.transform, endValue, 0.2f, 0.2f, null, Tween.LoopType.None, null, null, true);
-					}
-					if (newView == View.TradingTopDown)
-                    {
-						Tween.LocalPosition(GameObject.Find("TradePeltsSequencer").transform, new Vector3(0, 0, 0), 0.01f, 0.35f);
-						//GameObject.Find("TradePeltsSequencer").transform.localPosition = new Vector3(0, 0, 0);
-                    }
-				}
+			    if (newView != View.MapDeckReview)
+			    {//DeckReviewCardArray
+			    __instance.SetCollidersEnabled(true);
+			    Vector3 endValue = new Vector3(GameObject.Find("GameTable").transform.position.x, 9.72f, GameObject.Find("GameTable").transform.position.z - 2f);
+			    Tween.Position(__instance.transform, endValue, 0.2f, 0.2f, null, Tween.LoopType.None, null, null, true);
+			    }
+			    if (newView == View.MapDeckReview)
+			    {
+				GameObject theDeck = GameObject.Find("DeckReviewCardArray");
+				theDeck.transform.parent = GameObject.Find("GameTable").transform;
+				theDeck.transform.localPosition = new Vector3(0, 5.01f, 1.5f);
+				theDeck.transform.localScale = new Vector3(1, 1, 1);
+				__instance.SetCollidersEnabled(false);
+				Vector3 endValue = new Vector3(GameObject.Find("GameTable").transform.position.x - 5f, 9.72f, GameObject.Find("GameTable").transform.position.z - 2f);
+				Tween.Position(__instance.transform, endValue, 0.2f, 0.2f, null, Tween.LoopType.None, null, null, true);
+			    }
+			    if (newView == View.TradingTopDown)
+			    {
+				Tween.LocalPosition(GameObject.Find("TradePeltsSequencer").transform, new Vector3(0, 0, 0), 0.01f, 0.35f);
+				//GameObject.Find("TradePeltsSequencer").transform.localPosition = new Vector3(0, 0, 0);
+			    }
 			}
+		    }
 		}
 	}
 }
