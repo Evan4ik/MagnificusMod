@@ -1840,7 +1840,7 @@ namespace MagnificusMod
                     Singleton<ViewManager>.Instance.SwitchToView(View.WizardBattleSlots);
                     CardInfo cardLol = CardLoader.GetCardByName(base.Card.slot.opposingSlot.Card.Info.name);
 
-                    List<CardModificationInfo> mods = base.Card.Info.mods;
+                    List<CardModificationInfo> mods = new List<CardModificationInfo>(base.Card.Info.mods);
                     mods.AddRange(base.Card.slot.opposingSlot.Card.temporaryMods);
                     mods.AddRange(base.Card.slot.opposingSlot.Card.Info.Mods);
 

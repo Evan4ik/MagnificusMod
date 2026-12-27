@@ -1093,16 +1093,37 @@ namespace MagnificusMod
         {
             public static void Postfix(ref AscensionRunEndScreen __instance, bool victory)
             {
-                bool isKaycee = KayceeStorage.IsKaycee;
-                if (isKaycee)
-                {
-                    __instance.backgroundSpriteRenderer.sprite = (victory ? Tools.getSprite("ascension_endscreen_victory.png") : Tools.getSprite("ascension_endscreen_defeat.png"));
-                    //for (int i = 0; i < __instance.transform.Find("Stats").Find("ScreenAnchor").childCount; i++)
-                    //{
-		    //Debug.Log(__instance.transform.Find("Stats").Find("ScreenAnchor").GetChild(i).Find("PixelText").gameObject.GetComponent<GBC.PixelText>().Text);
-		    //
-                    //}
-                }
+                if (!KayceeStorage.IsKaycee || KayceeStorage.ScreenState != CardTemple.Wizard)
+		    return;
+		__instance.backgroundSpriteRenderer.sprite = (victory ? Tools.getSprite("ascension_endscreen_victory.png") : Tools.getSprite("ascension_endscreen_defeat.png"));
+		Transform statsParent = __instance.transform.Find("Stats").GetChild(0);
+		List<string> newStats = new List<string> {
+		    String.Format("BOSSES DEFEATED: {0}", AscensionStatsData.GetStatValue(AscensionStat.Type.BossesDefeated, false)),
+		    String.Format("CARDS DRAWN: {0}",     AscensionStatsData.GetStatValue(AscensionStat.Type.CardsDrawn, false)),
+		    String.Format("MOX PLAYED: {0}"	, SavedVars.AS_Mox),
+		    String.Format("MOX SHATTERED: {0}"	, SavedVars.AS_Shattered),
+		    String.Format("DAMAGE TAKEN: {0}"	, SavedVars.AS_DamageTaken),
+		    String.Format("DAMAGE DEALT: {0}"	, SavedVars.AS_DamageDealt),
+		    String.Format("SPELLS PLAYED: {0}"	, SavedVars.AS_Spells),
+		    String.Format("EVENTS VISITED: {0}"	, SavedVars.AS_Nodes),
+		    String.Format("SHOP PURCHASES: {0}"	, SavedVars.AS_Purchases),
+		    String.Format("BRILLIANCE: {0}"	, SavedVars.AS_Brilliance)
+		};
+		for (int i = 0; i < 4; i++) { // We need more stats!
+		    GameObject newStat = GameObject.Instantiate(statsParent.GetChild(0).gameObject);
+		    newStat.transform.parent = statsParent;
+		    newStat.transform.localPosition = Vector3.down * (0.44f + (0.11f * i));
+		    newStat.SetActive(true);
+		}
+		int idx = 0;
+		foreach(Transform stat in statsParent) {
+		    if (stat.childCount <= 0)
+			continue;
+		    stat.GetChild(0).gameObject.GetComponent<GBC.PixelText>().SetText(newStats[idx]);
+		    stat.gameObject.GetComponent<BoxCollider2D>().enabled = true;
+		    if (idx < newStats.Count - 1)
+			idx++;
+		}
             }
         }
 

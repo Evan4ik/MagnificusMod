@@ -373,6 +373,7 @@ namespace MagnificusMod
 			openingCardPack = true;
 			base.StartCoroutine(cardpackOpen(component, type));
 			RunState.Run.currency -= 5;
+			SavedVars.AS_Purchases++;
 		    }
 		}
 		else if (component.Info.name == "MoxSapphire" && component.Info.mods.Count < 1)
@@ -422,6 +423,7 @@ namespace MagnificusMod
 		{
 		    if (RunState.Run.currency >= 7)
 		    {
+			SavedVars.AS_Purchases++;
 			RunState.Run.currency -= 7;
 			component.ExitBoard(0.3f, new Vector3(-1f, -1f, 6f));
 			RunState.Run.playerDeck.AddCard(CardLoader.GetCardByName(component.Info.name));
@@ -444,6 +446,7 @@ namespace MagnificusMod
 		    if (RunState.Run.currency >= 4)
 		    {
 			RunState.Run.currency -= 4;
+			SavedVars.AS_Purchases++;
 			RunState.Run.playerDeck.AddCard(CardLoader.GetCardByName("mag_magnusspell"));
 			Singleton<ItemsManager>.Instance.UpdateItems(false);
 			component.ExitBoard(0.3f, new Vector3(-1f, -1f, 6f));
@@ -459,6 +462,7 @@ namespace MagnificusMod
 		    {
 			GameObject.DestroyImmediate(GameObject.Find("MapParent"));
 			Generation.minimap = true;
+			SavedVars.AS_Purchases++;
 			SavedVars.HasMapIcons = true;
 			SavedVars.ExploredRooms = "all";
 			SaveManager.SaveToFile();

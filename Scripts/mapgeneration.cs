@@ -317,23 +317,25 @@ namespace MagnificusMod
 		    spawnableNodes = new Dictionary<string, Vector2> {
 			{"bleach",		new Vector2(30, 3)},
 			{"enchant",		new Vector2(30, 4)},
-			{"costchng",		new Vector2(18, 2)},
+			{"costchng",		new Vector2(20, 2)},
 			{"goobert",		new Vector2(15,  1)},
 			{"painting",		new Vector2(7,  1)},
 			{"spellupgrade",	new Vector2(3,  1)},
 		    };
 		    if (!SavedVars.LearnedMechanics.Contains("beatamber;"))
 			spawnableNodes.Remove("spellupgrade");
+		    if (!SavedVars.LearnedMechanics.Contains("beatlonely;"))
+			spawnableNodes.Remove("painting");
 		    break;
 		case 2:
 		    spawnableNodes = new Dictionary<string, Vector2> {
 			{"bleach",		new Vector2(28, 3)},
 			{"enchant",		new Vector2(20, 4)},
 			{"costchng",		new Vector2(10, 1)},
-			{"merge",		new Vector2(8,  2)},
-			{"spellupgrade",	new Vector2(6,  2)},
+			{"spellupgrade",	new Vector2(8,  2)},
+			{"merge",		new Vector2(7,  2)},
 			{"goobert",		new Vector2(3,  1)},
-			{"cauldron",		new Vector2(4,  1)},
+			{"cauldron",		new Vector2(6,  1)},
 		    };
 		    if (!SavedVars.LearnedMechanics.Contains("beatlonely;"))
 			spawnableNodes.Remove("cauldron");
@@ -342,8 +344,8 @@ namespace MagnificusMod
 		    spawnableNodes = new Dictionary<string, Vector2> {
 			{"bleach",		new Vector2(28, 3)},
 			{"enchant",		new Vector2(20, 3)},
-			{"costchng",		new Vector2(13, 1)},
-			{"cauldron",		new Vector2(15, 1)},
+			{"costchng",		new Vector2(15, 1)},
+			{"cauldron",		new Vector2(13, 2)},
 			{"painting",		new Vector2(15, 2)},
 			{"goobert",		new Vector2(8,  2)},
 			{"spellupgrade",	new Vector2(8,  1)},
@@ -3125,7 +3127,8 @@ namespace MagnificusMod
             {
                 SavedVars.NodesCleared = 0;
                 KayceeStorage.FleetingLife = 75;
-                SavedVars.AscensionStats = new int[] { 0, 0, 0, 0, 0 };
+                SavedVars.AscensionStats = new int[] { 0, 0, 0, 0, 0, 0, 0, 0 };
+		KayceeStorage.ScreenState = CardTemple.Wizard;
                 SavedVars.HasMap = true;
                 SavedVars.HasMapIcons = false;
                 SavedVars.ExploredRooms = "";
@@ -4797,19 +4800,15 @@ namespace MagnificusMod
             {
                 yield return new WaitForSeconds(1f);
             }
+
             List<GameObject> whoToKill = new List<GameObject>();
             foreach (GameObject node in nodes)
             {
                 if (node == null)
-                {
                     whoToKill.Add(node);
-                }
             }
-
             foreach (GameObject node in whoToKill)
-            {
                 nodes.Remove(node);
-            }
 
             if (location == "goobert" || location == "espeara" || location == "lonely") { GameObject.Find("walls").transform.position = new Vector3(0, 0, 9); }
 

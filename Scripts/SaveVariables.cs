@@ -75,8 +75,14 @@ namespace MagnificusMod
         {
             get
             {
-                int[] stats = new int[] { ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Mox"), ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_DamageTaken"),
-                  ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_DamageDealt"), ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Nodes"), ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Brilliance") };
+                int[] stats = new int[] {
+		    ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Mox"),
+		    ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_DamageTaken"),
+		    ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_DamageDealt"),
+		    ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Nodes"),
+		    ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Purchases"),
+		    ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Brilliance"),
+		};
                 return stats;
             }
             set
@@ -85,8 +91,10 @@ namespace MagnificusMod
                 ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_DamageTaken", value[1]);
                 ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_DamageDealt", value[2]);
                 ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Nodes", value[3]);
-                ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Brilliance", value[4]);
-
+                ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Purchases", value[4]);
+                ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Shattered", value[5]);
+                ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Spells", value[6]);
+                ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Brilliance", value[7]);
             }
         }
 
@@ -115,13 +123,28 @@ namespace MagnificusMod
             set { ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Nodes", value); }
         }
 
+        public static int AS_Purchases
+        {
+            get { return ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Purchases"); }
+            set { ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Purchases", value); }
+        }
+
+        public static int AS_Shattered
+        {
+            get { return ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Shattered"); }
+            set { ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Shattered", value); }
+        }
+
+        public static int AS_Spells
+        {
+            get { return ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Spells"); }
+            set { ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Spells", value); }
+        }
+
         public static int AS_Brilliance
         {
             get { return ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "AS_Brilliance"); }
             set { ModdedSaveManager.SaveData.SetValue(PluginGuid, "AS_Brilliance", value); }
         }
-
-
-
     }
 }

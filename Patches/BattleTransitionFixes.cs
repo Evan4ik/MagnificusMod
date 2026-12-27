@@ -161,15 +161,18 @@ namespace MagnificusMod
                     if (GameObject.Find(name).transform.childCount > 0 && GameObject.Find(name).transform.GetChild(0).gameObject.name.Contains("nodeIconBL"))
                     {
                         string[] theSplit = GameObject.Find(name).transform.GetChild(0).gameObject.name.Split(';');
-                        for (int i = 1; i < 9; i++)
+                        for (int i = 0; i < 9; i++)
                         {
-			    if (GameObject.Find(theSplit[0] + ";N" + i) == null)
-				continue;
-			    GameObject painting = GameObject.Find(theSplit[0] + ";N" + i);
-			    painting.transform.parent.gameObject.GetComponent<NavigationZone3D>().events.Clear();
-			    Debug.Log(painting.transform.parent.gameObject.name);
-			    GameObject.Destroy(painting);
-			    MagSave.ClearNode(painting.transform.parent.gameObject.name);
+			    GameObject painting = GameObject.Find(name).transform.GetChild(0).gameObject;
+			    if (i > 0) { 
+				if (GameObject.Find(theSplit[0] + ";N" + i) == null)
+				    continue;
+				painting = GameObject.Find(theSplit[0] + ";N" + i);
+				painting.transform.parent.gameObject.GetComponent<NavigationZone3D>().events.Clear();
+				Debug.Log(painting.transform.parent.gameObject.name);
+				GameObject.Destroy(painting);
+				MagSave.ClearNode(painting.transform.parent.gameObject.name);
+			    }
 
 			    string[] x1 = painting.transform.parent.gameObject.name.Split('x');
 			    string[] x2 = x1[1].Split(' ');
@@ -200,17 +203,15 @@ namespace MagnificusMod
                     SaveManager.SaveToFile();
 
                     if (RunState.Run.regionTier != 0 && !GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").gameObject.activeSelf)
-                    {
                         SavedVars.NodesCleared++;
-                    }
+		    if (SaveManager.saveFile.ascensionActive)
+			SavedVars.AS_Nodes++;
 
                     if (GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").gameObject.activeSelf)
                     {
 
                         if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("FadingMox") && Singleton<MagnificusLifeManager>.Instance.playerLife < 75)
-                        {
                             KayceeStorage.FleetingLife = Singleton<MagnificusLifeManager>.Instance.playerLife;
-                        }
 
                         for (int i = 0; i < 4; i++)
                         {

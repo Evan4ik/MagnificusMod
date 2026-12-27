@@ -574,7 +574,6 @@ namespace MagnificusMod
 
         public static void FrostSpellAbility()
         {
-	    // TODO @Artwork , freeze spell ability
             AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Freeze", "When a spell bearing this sigil is played, both sides of the board will be immune to direct damage for a turn.", typeof(SigilCode.FrostSpell), Tools.getImage("spell of frost_ability.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("spell of frost_ability.png"));
@@ -625,7 +624,6 @@ namespace MagnificusMod
 
         public static void FlameSpellAbility()
         {
-	    // TODO @Artwork: Engulf. Something that reflects turn count and damage.
             AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Engulf", "When a spell bearing this sigil is played, both sides will take 1 direct damage for 3 turns, at the start of every turn.", typeof(SigilCode.Engulf), Tools.getImage("spell of flame_ability.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("spell of flame_ability.png"));

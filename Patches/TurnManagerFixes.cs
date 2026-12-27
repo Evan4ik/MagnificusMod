@@ -87,6 +87,15 @@ namespace MagnificusMod
 			Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.WaitThenDisable(portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").gameObject, 0.752f));
 		    }
 		}
+		if (SaveManager.saveFile.ascensionActive) {
+		    int turns = 15 - (Singleton<TurnManager>.Instance.TurnNumber);
+		    int addBrilliance = 0;
+		    for (int i = 0; i < turns; i++) { // You get more brilliance the less turns you do it in.
+			if (Random.RandomRangeInt(0, 100) < 7)
+			    addBrilliance++;
+		    }
+		    SavedVars.AS_Brilliance += addBrilliance;
+		}
             }
         }
 
@@ -512,6 +521,7 @@ namespace MagnificusMod
                 bool overrideAll = frozenHp;
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default);
                 yield return new WaitForSeconds(0.3f);
+
                 while (Math.Abs(amount) > 0 && !overrideAll)
                 {
                     int change = (amount > 0) ? -1 : 1;
@@ -528,7 +538,6 @@ namespace MagnificusMod
                     yield return new WaitForSeconds(0.15f);
                 }
                 yield return new WaitForSeconds(0.3f);
-
             }
 
         }

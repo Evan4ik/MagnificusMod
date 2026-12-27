@@ -752,7 +752,8 @@ namespace MagnificusMod
 						if (card.TriggerHandler.RespondsToTrigger(Trigger.Die, diedArgs))
 						    yield return card.TriggerHandler.OnTrigger(Trigger.Die, diedArgs);
 
-
+						if (KayceeStorage.IsKaycee)
+						    SavedVars.AS_Spells++;
 
 						yield return new WaitUntil(() => Singleton<GlobalTriggerHandler>.Instance.StackSize == 0);
 

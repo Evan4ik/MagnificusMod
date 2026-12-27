@@ -57,6 +57,8 @@ namespace MagnificusMod
 					yield return otherCard.TriggerHandler.OnTrigger(Trigger.SlotTargetedForAttack, targetArgs);
 				    }
 				}
+				if (KayceeStorage.IsKaycee)
+				    SavedVars.AS_Spells++;
 				yield return new WaitForSeconds(0.3f);
 				yield return otherCard.Die(false);
 				yield break;
@@ -69,6 +71,8 @@ namespace MagnificusMod
 				
 				if (KayceeStorage.IsKaycee && MagnificusMod.Generation.challenges.Contains("IronMaiden"))
 				    DoIronMaiden(otherCard);
+				if (KayceeStorage.IsKaycee && otherCard.Info.HasTrait(Trait.Gem))
+				    SavedVars.AS_Mox++;
 			    }
 
 			    if (!otherCard.slot.IsPlayerSlot)
@@ -540,20 +544,14 @@ namespace MagnificusMod
 				bool hasStrongPull = false;
 				int dex = 0;
 				List<CardSlot> cardSlots = attackingSlot.IsPlayerSlot ? Singleton<BoardManager>.Instance.OpponentSlotsCopy : Singleton<BoardManager>.Instance.PlayerSlotsCopy;
-				if (RunState.Run.regionTier == 4)
+				foreach (CardSlot slot in cardSlots)
 				{
-				    foreach (CardSlot slot in cardSlots)
-				    {
-					if (slot.Card != null)
-					{
-					    if (slot.Card.HasAbility(SigilCode.StrongPull.ability))
-					    {
-						dex = slot.Index;
-						hasStrongPull = true;
-					    }
-					}
-				    }
+				    if (slot.Card == null || !slot.Card.HasAbility(SigilCode.StrongPull.ability))
+					continue;
+				    dex = slot.Index;
+				    hasStrongPull = true;
 				}
+
 				if (attackingSlot.Card.Anim.DoingAttackAnimation)
 				{
 				    yield return new WaitUntil(() => !attackingSlot.Card.Anim.DoingAttackAnimation);
@@ -567,6 +565,12 @@ namespace MagnificusMod
 				else if (attackingSlot.Card.CanAttackDirectly(opposingSlot) && !hasStrongPull)
 				{
 				    MagnificusMod.Generation.damageDoneThisTurn += attackingSlot.Card.Attack;
+
+				    if (SaveManager.saveFile.ascensionActive && attackingSlot.IsPlayerSlot)
+					SavedVars.AS_DamageDealt += attackingSlot.Card.Attack;
+				    if (SaveManager.saveFile.ascensionActive && !attackingSlot.IsPlayerSlot)
+					SavedVars.AS_DamageTaken += attackingSlot.Card.Attack;
+
 				    if (attackingSlot.Card.TriggerHandler.RespondsToTrigger(Trigger.DealDamageDirectly, new object[]
 				    {
 					attackingSlot.Card.Attack
@@ -676,8 +680,8 @@ namespace MagnificusMod
 								yield return new WaitForSeconds(0.35f);
 
 								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").gameObject.SetActive(false);
-								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").gameObject.SetActive(false);
 								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").localScale = originScale;
+								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").localPosition = originPos;
 
 							}
 						}

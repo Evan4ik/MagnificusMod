@@ -178,6 +178,7 @@ namespace MagnificusMod
 
             }
 
+	    // Battlelocked rooms should not be adjacent.
 	    if (id2[id2.Count - 2].Count > spawnX && id2[id2.Count - 2][spawnX].Contains("bl"))
 		id2[id2.Count - 2][spawnX] = id2[id2.Count - 2][spawnX].Split('b')[0];
 	    if (spawnX > 0 && id2[id2.Count - 1][spawnX - 1].Contains("bl"))
@@ -200,12 +201,12 @@ namespace MagnificusMod
 		}
 	    }
 
-	    int shopRowX = room == "goobert" ? 2 : Random.RandomRangeInt(2, id2.Count - 2);
+	    int shopRowX = room == "goobert" ? id2.Count - 2 : Random.RandomRangeInt(2, id2.Count - 1);
             if (Random.Range(0, 100) > 51)//append shop (not that messy ( i think ))
             {
                 List<string> shopRow = id2[shopRowX];
                 int randomThing = Random.RandomRangeInt(0, shopRow.Count);
-                id2[id2.Count - 2][randomThing] = "s";
+                id2[shopRowX][randomThing] = "s";
             }
             else
             {

@@ -244,10 +244,12 @@ namespace MagnificusMod
 			}
 			List<CardChoice> list = new List<CardChoice>();
 			List<CardInfo> allChoices = CardLoader.GetUnlockedCards(CardMetaCategory.ChoiceNode, CardTemple.Wizard);
+			/*
 			Debug.Log("All choices: " + allChoices.Count);
 			foreach (CardInfo card in allChoices) {
 			    Debug.Log(card.name);
 			}
+			*/
 			if (SaveManager.saveFile.part3Data.bountyHunterMods.Count > 0 && !SaveManager.saveFile.ascensionActive)
 			{
 			    List<string> modNames = new List<string>();

@@ -199,25 +199,23 @@ namespace MagnificusMod
                     if (random < 25)
                     {
                         random = Random.RandomRangeInt(0, 100);
-                        if (random < 55 || component.Info.Attack < 1 && mod.attackAdjustment < 1)
+                        if (random < 55 || (component.Info.Attack < 1 && mod.attackAdjustment < 1))
                         {
                             mod.attackAdjustment += 1;
-                        }
-                        else if (component.Info.Attack > 1 || component.Info.Attack == 0 && mod.attackAdjustment > 0)
-                        {
-                            mod.attackAdjustment += -1;
-                        }
+                        } else if (component.Info.Attack >= 1) {
+			    mod.attackAdjustment -= 1;
+			}
                     }
                     else if (random < 45)
                     {
                         random = Random.RandomRangeInt(0, 100);
-                        if (random < 60 || component.Info.Health < 2 && mod.healthAdjustment < 2)
+                        if (random < 60 || (component.Info.Health < 2 && mod.healthAdjustment < 2))
                         {
                             mod.healthAdjustment += Random.RandomRangeInt(1, 2);
                         }
-                        else if (component.Info.Health > 1 || component.Info.Health == 1 && mod.healthAdjustment > 0)
+                        else if (component.Info.Health >= 1 && mod.healthAdjustment > 0)
                         {
-                            mod.healthAdjustment += -1;
+                            mod.healthAdjustment -= 1;
                         }
                     }
                     else if (random < 65)
@@ -252,7 +250,7 @@ namespace MagnificusMod
                         if (component.Info.name == "GemFiend" && !gemfriend)
                         {
                             random = Random.RandomRangeInt(0, 100);
-                            if (random > 45)
+                            if (random > 40)
                             {
                                 gemfriend = true;
                             }

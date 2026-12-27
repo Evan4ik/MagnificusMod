@@ -629,20 +629,16 @@ namespace MagnificusMod
                         SavedVars.LearnedMechanics += "beatmagnificus;";
                     if (SaveFile.IsAscension)
                     {
-
                         AscensionMenuScreens.ReturningFromSuccessfulRun = true;
+			KayceeStorage.ScreenState = CardTemple.Wizard;
                         AscensionStatsData.TryIncrementStat(AscensionStat.Type.Victories);
                         AscensionStatsData.TryIncrementStat(AscensionStat.Type.BossesDefeated);
                         foreach (AscensionChallenge item in AscensionSaveData.Data.activeChallenges)
                         {
-                            bool flag2 = !AscensionSaveData.Data.conqueredChallenges.Contains(item);
-                            if (flag2)
-                            {
+                            if (!AscensionSaveData.Data.conqueredChallenges.Contains(item))
                                 AscensionSaveData.Data.conqueredChallenges.Add(item);
-                            }
                         }
-                        bool flag3 = !string.IsNullOrEmpty(AscensionSaveData.Data.currentStarterDeck) && !AscensionSaveData.Data.conqueredStarterDecks.Contains(AscensionSaveData.Data.currentStarterDeck);
-                        if (flag3)
+                        if (!string.IsNullOrEmpty(AscensionSaveData.Data.currentStarterDeck) && !AscensionSaveData.Data.conqueredStarterDecks.Contains(AscensionSaveData.Data.currentStarterDeck))
                         {
                             AscensionSaveData.Data.conqueredStarterDecks.Add(AscensionSaveData.Data.currentStarterDeck);
                         }

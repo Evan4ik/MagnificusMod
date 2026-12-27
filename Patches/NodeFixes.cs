@@ -94,6 +94,10 @@ namespace MagnificusMod
 		    {
 			if (SceneLoader.ActiveSceneName != "finale_magnificus")
 			    return;
+
+			if (Singleton<FirstPersonController>.Instance == null || GameObject.Find("PixelCameraParent") == null)
+			    return;
+
 			if (Singleton<UIManager>.Instance.leftHintShown || Singleton<UIManager>.Instance.rightHintShown) { 
 			    foreach (NavigationEvent navigationEvent in __instance.events)
 			    {
@@ -138,10 +142,11 @@ namespace MagnificusMod
 			    } else if (gameObject.name.Contains("nodeIcon") && RunState.Run.regionTier > 3) {
 				gameObject.transform.localPosition = new Vector3(0f, 22.72f, 0);
 			    }
+
 			    float oldRot = gameObject.transform.eulerAngles.y;
 			    float xRot = gameObject.transform.eulerAngles.x;
 			    float zRot = gameObject.transform.eulerAngles.z;
-			    gameObject.transform.LookAt(2f * gameObject.transform.position - GameObject.Find("Player").GetComponent<FirstPersonController>().currentZone.gameObject.transform.position);
+			    gameObject.transform.LookAt(2f * gameObject.transform.position - Singleton<FirstPersonController>.Instance.currentZone.transform.position);
 			    float newRot = gameObject.transform.eulerAngles.y;
 			    if (gameObject.name != "pedestalMox" && gameObject.name != "GooWizardBottle")
 			    {

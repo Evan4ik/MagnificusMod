@@ -420,6 +420,8 @@ namespace MagnificusMod
 				yield break;
 			    }
 				AscensionStatsData.TryIncrementStat(AscensionStat.Type.SacrificesMade);
+				if (__state.HasTrait(Trait.Gem))
+				    SavedVars.AS_Shattered++;
 				__state.Anim.PlaySacrificeSound();
 				if (__state.HasAbility(Ability.Sacrificial))
 				{

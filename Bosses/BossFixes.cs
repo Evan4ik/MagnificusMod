@@ -598,6 +598,7 @@ namespace MagnificusMod
 			    AudioController.Instance.SetLoopVolumeImmediate(0.55f);
 			    yield return new WaitForSeconds(1f);
 			    CustomTextDisplayerStuff.switchToSpeakerStyle(0);
+			    Singleton<TextDisplayer>.Instance.Clear();
 			    if (!SavedVars.LearnedMechanics.Contains("beatbosswithdamage;") && RunState.Run.playerLives != RunState.Run.maxPlayerLives)
 			    {
 				SavedVars.LearnedMechanics += "beatbosswithdamage;";
@@ -606,7 +607,7 @@ namespace MagnificusMod
 				yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Hmm.. That's not how it works here, challenger..", 0f, 0f, Emotion.None, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null);
 				yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Bleach is not easily restorable.", 0f, 0f, Emotion.None, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null);
 				yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("You may only pick a [c:g3]rare card[c:].", 0.5f, 0f, Emotion.None, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null);
-			    } /*else {
+			    } /*else { // Maybe?
 				int dialog = UnityEngine.Random.Range(0, 100);
 				if (dialog < 25)
 				    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Here's", 0.25f, 0f));
@@ -650,7 +651,6 @@ namespace MagnificusMod
 			    __state.gamepadGrid.enabled = true;
 			    __state.chosenReward = null;
 			    yield return new WaitForSeconds(0.5f);
-			    Singleton<TextDisplayer>.Instance.Clear();
 			    yield return new WaitUntil(() => __state.chosenReward != null);
 			    __state.chosenReward.transform.parent = null;
 			    Singleton<RuleBookController>.Instance.SetShown(false, true);
@@ -694,6 +694,7 @@ namespace MagnificusMod
 				SaveManager.saveFile.ouroborosDeaths = 0;
 			    }
 			    regionTier++;
+			    AscensionStatsData.TryIncrementStat(AscensionStat.Type.Victories);
 			    MagSave.clearedNode = new List<string>();
 			    MagSave.SaveLayout(regionTier.ToString());
 			    RunState.Run.regionTier = 0;
