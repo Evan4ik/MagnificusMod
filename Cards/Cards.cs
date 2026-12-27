@@ -2087,6 +2087,23 @@ namespace MagnificusMod
             myCard.metaCategories = list;
         }
 
+        public static void AddWhirlwindSpell()
+        {
+            List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
+
+            CardInfo myCard = CardManager.New("mag", "mag_whirlwindspell", "Disarray Pendant", 0, 1, "A small pendant, but while swaying, the entire board swings along.")
+                    .SetPortrait(Tools.getImage("spell_whirlwind.png"))
+                    .AddAbilities(SigilCode.WhirlwindSpell.ability)
+                    .AddTraits(Trait.EatsWarrens)
+                    .SetBloodCost(0)
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
+
+            myCard.SetExtendedProperty("TargetedSpell", true);
+            myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("ManaCost", true);
+            myCard.metaCategories = list;
+        }
+
         public static void AddWaterspell()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
@@ -2240,6 +2257,40 @@ namespace MagnificusMod
                     .AddTraits(Trait.EatsWarrens)
                     .SetBloodCost(0)
                     .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
+            myCard.SetExtendedProperty("TargetedSpell", true);
+            myCard.SetExtendedProperty("TargetAllSpell", true);
+            myCard.SetExtendedProperty("ManaCost", true);
+            myCard.metaCategories = list;
+        }
+
+        public static void AddScaleSpell()
+        {
+            List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
+
+            CardInfo myCard = CardManager.New("mag", "mag_scalesspell", "Flourish", 0, 1, "Rapid growth. Both sides will suddenly blossom, gaining additional health in combat.")
+                    .SetPortrait(Tools.getImage("spell_scales.png"))
+                    .AddAbilities(SigilCode.ScalesSpell.ability)
+                    .AddTraits(Trait.EatsWarrens)
+                    .SetBloodCost(0)
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
+
+            myCard.SetExtendedProperty("TargetedSpell", true);
+            myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("ManaCost", true);
+            myCard.metaCategories = list;
+        }
+
+        public static void AddPolymorphSpell()
+        {
+            List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
+
+            CardInfo myCard = CardManager.New("mag", "mag_polymorphspell", "Polymorph", 0, 1, "A small puff of magick smoke, enough to transmute a mage into anything imaginable.")
+                    .SetPortrait(Tools.getImage("spell_polymorph.png"))
+                    .AddAbilities(SigilCode.Polymorph.ability)
+                    .AddTraits(Trait.EatsWarrens)
+                    .SetBloodCost(0)
+                    .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
+
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);

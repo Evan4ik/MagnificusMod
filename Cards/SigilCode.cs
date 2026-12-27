@@ -2140,7 +2140,8 @@ namespace MagnificusMod
 
                 base.Card.SetCardback(Tools.getImage("magcardback.png"));
 
-                base.Card.Anim.SetFaceDown(true);
+                if (base.Card.slot.IsPlayerSlot)
+		    base.Card.Anim.SetFaceDown(true);
 
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
                 if (base.Card.Info.name == "mag_crystalworm") {
@@ -2158,10 +2159,9 @@ namespace MagnificusMod
                     base.Card.Status.hiddenAbilities.Add(this.Ability);
 		    base.Card.RenderCard();
                 }
-                if (base.Card.slot.IsPlayerSlot) { 
+                if (base.Card.slot.IsPlayerSlot)
 		    yield return new WaitForSeconds(0.1f);
-		    base.Card.Anim.SetFaceDown(false);
-		}
+		base.Card.Anim.SetFaceDown(false);
 
                 Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
 
@@ -3167,6 +3167,53 @@ namespace MagnificusMod
             }
         }
 
+        public class ScalesSpell : TargetedSpell
+        {
+            public override bool TargetAlly
+            {
+                get
+                {
+                    return true;
+                }
+            }
+
+            public override bool TargetAll
+            {
+                get
+                {
+                    return true;
+                }
+            }
+            public override bool ConditionForOnPlayFromHand() => false;
+            public override bool ConditionForOnDie(bool wasSacrifice, PlayableCard killer) => false;
+            public override bool ConditionForOnSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)
+            {
+                return true;
+            }
+
+            public static Ability ability;
+            public override Ability Ability
+            {
+                get
+                {
+                    return ability;
+                }
+            }
+
+            public override bool RespondsToSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)
+            {
+                return true;
+            }
+
+            public override IEnumerator OnSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)
+            {
+                AudioController.Instance.PlaySound2D("wizard_opponent_summon", MixerGroup.TableObjectsSFX, 1f, 0f, null, null, null, null, false);
+		base.StartCoroutine(Singleton<MagnificusLifeManager>.Instance.ShowLifeLoss(true, -2));
+		yield return Singleton<MagnificusLifeManager>.Instance.ShowLifeLoss(false, -2);
+                yield break;
+            }
+        }
+
         public class OneTimeSpell : AbilityBehaviour
         {
             public static Ability ability;
@@ -3431,10 +3478,7 @@ namespace MagnificusMod
             public override bool ConditionForOnDie(bool wasSacrifice, PlayableCard killer) => false;
             public override bool ConditionForOnSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)
             {
-                if (slot.Card != null)
-                    return slot.Card != null;
-
-                return false;
+		return slot.Card != null && slot.Card.OpponentCard;
             }
 
             public static Ability ability;
@@ -3449,12 +3493,7 @@ namespace MagnificusMod
 
             public override bool RespondsToSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)
             {
-                if (slot.Card != null)
-                {
-                    return slot.Card != null;
-                }
-
-                return false;
+		return slot.Card != null && slot.Card.OpponentCard;
             }
 
             public override IEnumerator OnSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)
@@ -3635,6 +3674,68 @@ namespace MagnificusMod
                         }
                     }
                 }
+                yield break;
+            }
+        }
+
+        public class Polymorph : TargetedSpell
+        {
+            public override bool TargetAlly
+            {
+                get
+                {
+                    return true;
+                }
+            }
+
+            public override bool TargetAll
+            {
+                get
+                {
+                    return true;
+                }
+            }
+            public override bool ConditionForOnPlayFromHand() => false;
+            public override bool ConditionForOnDie(bool wasSacrifice, PlayableCard killer) => false;
+            public override bool ConditionForOnSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)
+            {
+		return slot.Card != null && !slot.Card.Info.HasTrait(Trait.Gem);
+            }
+
+            public static Ability ability;
+            public override Ability Ability
+            {
+                get
+                {
+                    return ability;
+                }
+            }
+
+
+            public override bool RespondsToSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)
+            {
+		return slot.Card != null && !slot.Card.Info.HasTrait(Trait.Gem);
+            }
+
+            public override IEnumerator OnSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)
+            {
+                if (slot.Card == null)
+		    yield break;
+		AudioController.Instance.PlaySound2D("wizard_opponent_summon", MixerGroup.TableObjectsSFX, 1f, 0f, null, null, null, null, false);
+
+		List<CardInfo> randomPool = new List<CardInfo>(CardLoader.allData);
+		if (base.Card.Attack < 1)
+		    randomPool.RemoveAll((CardInfo x) => x.temple != CardTemple.Wizard || !(x.metaCategories.Contains(CardMetaCategory.ChoiceNode) | x.metaCategories.Contains(CardMetaCategory.Rare)) || x.HasTrait(Trait.EatsWarrens));
+		else 
+		    randomPool.RemoveAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens) || x.HasTrait(Trait.Giant) || x.portraitTex == null); // Chaos!
+
+		CardInfo info = randomPool[Random.Range(0, randomPool.Count)].Clone() as CardInfo;
+		slot.Card.Anim.PlayTransformAnimation();
+		yield return new WaitForSeconds(0.15f);
+		slot.Card.SetInfo(info);
+		slot.Card.temporaryMods = new List<CardModificationInfo>();
+		slot.Card.Status.damageTaken = Math.Min(slot.Card.Status.damageTaken, slot.Card.MaxHealth - 1);
+		Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
                 yield break;
             }
         }

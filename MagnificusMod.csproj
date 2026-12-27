@@ -321,6 +321,8 @@
     <EmbeddedResource Include="Resources\cardbacks\finalespellback.png" />
     <EmbeddedResource Include="Resources\cards\fireball.png" />
     <EmbeddedResource Include="Resources\sigils\fireballA.png" />
+    <EmbeddedResource Include="Resources\sigils\scalesspell.png" />
+    <EmbeddedResource Include="Resources\sigils\polymorph.png" />
     <EmbeddedResource Include="Resources\fonts" />
     <EmbeddedResource Include="Resources\sigils\frosty.png" />
     <EmbeddedResource Include="Resources\sigils\gaingemtriple.png" />
@@ -497,8 +499,12 @@
     <EmbeddedResource Include="Resources\cards\spell of water.png" />
     <EmbeddedResource Include="Resources\sigils\spell of water_ability.png" />
     <EmbeddedResource Include="Resources\sigils\spell_of_whirlwind.png" />
+    <EmbeddedResource Include="Resources\sigils\chaos.png" />
     <EmbeddedResource Include="Resources\cards\spell of wind.png" />
     <EmbeddedResource Include="Resources\sigils\spell of wind_ability.png" />
+    <EmbeddedResource Include="Resources\cards\spell_whirlwind.png" />
+    <EmbeddedResource Include="Resources\cards\spell_scales.png" />
+    <EmbeddedResource Include="Resources\cards\spell_polymorph.png" />
     <EmbeddedResource Include="Resources\battlestuff\spellbook.png" />
     <EmbeddedResource Include="Resources\sigils\spellbooksigil.png" />
     <EmbeddedResource Include="Resources\cardbacks\spellcardback.png" />

@@ -411,7 +411,7 @@ namespace MagnificusMod
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.WeakStarterDeck, CreateChallengeInfo(
 								       ChallengeManagement.IronMaiden,
 	       // TODO @Artwork, Iron Maiden needs new icon and title
-								       "Consumabloe Gems",
+								       "Consumable Gems",
 								       "When a gem-cost card is played, the providing gem sigil(s) will be erased.",
 								       Tools.getSprite("challenge_ironmaiden.png"),
 								       Tools.getSprite("challenge_base_active.png"),

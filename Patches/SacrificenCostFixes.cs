@@ -733,7 +733,7 @@ namespace MagnificusMod
 		    data[2] -= 1f;
 		}
 		else if (info.BonesCost > 0) {
-		    data = new List<float> { 0.2f, 0.55f, 0.3f };
+		    data = new List<float> { 0.78f, 0.65f, 0.4f };
 		}
 		else if (info.EnergyCost > 0) {
 		    data = new List<float> { 0.2f, 0.55f, 0.3f };

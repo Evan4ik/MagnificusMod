@@ -251,6 +251,8 @@ namespace MagnificusMod
             Sigils.FireballAbility();
             Sigils.RageAbility();
             Sigils.CalculusAbility();
+            Sigils.ScalesSpellAbility();
+            Sigils.PolymorphAbility();
 
 	    // Spells
 
@@ -268,6 +270,9 @@ namespace MagnificusMod
             Cards.AddGoranjSpell();
             Cards.AddBleeneSpell();
             Cards.AddFireball();
+	    Cards.AddWhirlwindSpell();
+	    Cards.AddScaleSpell();
+	    Cards.AddPolymorphSpell();
 
             //           //Cards.AddPotion();
 

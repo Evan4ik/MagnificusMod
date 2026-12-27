@@ -595,10 +595,9 @@ namespace MagnificusMod
 
         public static void ChaosAbility()
         {
-	    // TODO @Artwork Chaos Ability. Doubled Ruckus
-            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Chaos", "When a card bearing this sigil is played, both halves of the board will move clockwise.", typeof(SigilCode.Chaos), Tools.getImage("spell_of_whirlwind.png"))
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Chaos", "When a card bearing this sigil is played, both halves of the board will move clockwise.", typeof(SigilCode.Chaos), Tools.getImage("chaos.png"))
                 .SetDefaultPart1Ability()
-                .SetIcon(Tools.getImage("spell_of_whirlwind.png"));
+                .SetIcon(Tools.getImage("chaos.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
             newAbility.powerLevel = 3;
             SigilCode.Chaos.ability = newAbility.ability;
@@ -627,7 +626,7 @@ namespace MagnificusMod
         public static void FlameSpellAbility()
         {
 	    // TODO @Artwork: Engulf. Something that reflects turn count and damage.
-            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Engulf", "When a spell bearing this sigil is played, both players will take 1 direct damage for 3 turns, at the start of every turn.", typeof(SigilCode.Engulf), Tools.getImage("spell of flame_ability.png"))
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Engulf", "When a spell bearing this sigil is played, both sides will take 1 direct damage for 3 turns, at the start of every turn.", typeof(SigilCode.Engulf), Tools.getImage("spell of flame_ability.png"))
                 .SetDefaultPart1Ability()
                 .SetIcon(Tools.getImage("spell of flame_ability.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
@@ -714,6 +713,26 @@ namespace MagnificusMod
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
             newAbility.powerLevel = 10;
             SigilCode.Fireball.ability = newAbility.ability;
+        }
+
+        public static void ScalesSpellAbility()
+        {
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Balance", "When a spell bearing this sigil is played, both sides have 2 health points added to their life counters.", typeof(SigilCode.ScalesSpell), Tools.getImage("scalesspell.png"))
+                .SetDefaultPart1Ability()
+                .SetIcon(Tools.getImage("scalesspell.png"));
+            newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
+            newAbility.powerLevel = 10;
+            SigilCode.ScalesSpell.ability = newAbility.ability;
+        }
+
+        public static void PolymorphAbility()
+        {
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Polymorph", "Select a non-gem card to transform into a random card.", typeof(SigilCode.Polymorph), Tools.getImage("polymorph.png"))
+                .SetDefaultPart1Ability()
+                .SetIcon(Tools.getImage("polymorph.png"));
+            newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
+            newAbility.powerLevel = 10;
+            SigilCode.Polymorph.ability = newAbility.ability;
         }
 
         public static void FrostyAbility()
