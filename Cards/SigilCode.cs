@@ -3106,6 +3106,15 @@ namespace MagnificusMod
                     }
                 }
 		Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
+
+		if (TurnManagerStuff.turnEffects.Count > 0) {
+		    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
+		    yield return new WaitForSeconds(0.25f);
+		    TurnManagerStuff.turnEffects = new List<int[]>();
+		    if (!TurnManagerStuff.frozenHp) { TurnManagerStuff.setLifeColor(new Color(0f, 0, 0, 1), new Color(0f, 0f, 0, 1)); }
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("And the all-encompassing flame, extinguished as well.", -0.5f, 0.5f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null);
+		}
+
                 yield break;
             }
 

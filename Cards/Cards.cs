@@ -2021,7 +2021,7 @@ namespace MagnificusMod
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
 
-            CardInfo myCard = CardManager.New("mag", "mag_hpspell", "Revitilization", 0, 1, "This spell casts several healing auras to all of your cards.")
+            CardInfo myCard = CardManager.New("mag", "mag_hpspell", "Revitilization", 0, 1, "This spell casts several healing auras to your side of the board.")
                     .SetPortrait(Tools.getImage("health_spell.png"))
                     .AddAbilities(SigilCode.HPSpell.ability)
                     .SetBloodCost(0)
@@ -2030,6 +2030,7 @@ namespace MagnificusMod
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("IgnoreCardSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }
@@ -2048,6 +2049,7 @@ namespace MagnificusMod
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("IgnoreCardSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }
@@ -2066,6 +2068,7 @@ namespace MagnificusMod
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("IgnoreCardSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }
@@ -2074,7 +2077,7 @@ namespace MagnificusMod
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { Plugin.SpellPool };
 
-            CardInfo myCard = CardManager.New("mag", "mag_windspell", "Cyclone", 0, 1, "This spell shall summon a whirlwind that boosts your cards into the air.")
+            CardInfo myCard = CardManager.New("mag", "mag_windspell", "Cyclone", 0, 1, "This spell summons a sudden updraft that propells your cards into the air.")
                     .SetPortrait(Tools.getImage("spell of wind.png"))
                     .AddAbilities(SigilCode.WindSpell.ability)
                     .AddTraits(Trait.EatsWarrens)
@@ -2083,6 +2086,7 @@ namespace MagnificusMod
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("IgnoreCardSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }
@@ -2100,6 +2104,7 @@ namespace MagnificusMod
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("IgnoreCardSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }
@@ -2117,6 +2122,7 @@ namespace MagnificusMod
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("IgnoreCardSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }
@@ -2133,6 +2139,7 @@ namespace MagnificusMod
                     .AddAppearances(CardAppearanceBehaviour.Appearance.TerrainLayout);
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("IgnoreCardSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }
@@ -2164,6 +2171,7 @@ namespace MagnificusMod
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("IgnoreCardSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }
@@ -2276,6 +2284,7 @@ namespace MagnificusMod
 
             myCard.SetExtendedProperty("TargetedSpell", true);
             myCard.SetExtendedProperty("TargetAllSpell", false);
+            myCard.SetExtendedProperty("IgnoreCardSpell", true);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.metaCategories = list;
         }

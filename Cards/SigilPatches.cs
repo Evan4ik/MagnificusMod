@@ -672,7 +672,7 @@ namespace MagnificusMod
 						slot.ShowState(isValidTarget ? HighlightedInteractable.State.Interactable : HighlightedInteractable.State.NonInteractable);
 						slot.Chooseable = isValidTarget;
 					}
-					SacrificeAndCostFixes.choosingSpell = true;
+					SacrificeAndCostFixes.choosingSpell = card.Info.GetExtendedPropertyAsBool("IgnoreCardSpell") != true;
 
 					yield return chooseSlotEnumerator.Current;
 					// Run through the rest of the code to determine what slot has been targeted
