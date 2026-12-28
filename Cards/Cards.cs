@@ -778,12 +778,12 @@ namespace MagnificusMod
         public static void AddTeaMage()
         {
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
-            List<GemType> gemCost = new List<GemType> { GemType.Blue, GemType.Blue };
+            List<GemType> gemCost = new List<GemType> { GemType.Blue };
 
-            CardInfo myCard = CardManager.New("mag", "mag_teamage", "Brewer Sage", 0, 4, "A sage, sitting still and perfecting his art of brewing..")
+            CardInfo myCard = CardManager.New("mag", "mag_teamage", "Brewer Sage", 0, 3, "A sage, sitting still and perfecting his art of brewing..")
                     .SetPortrait(Tools.getImage("teamage.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
-                    .AddAbilities(SigilCode.DrawMoxFromSideDeck.ability);
+                    .AddAbilities(SigilCode.DrawMoxOnHit.ability);
             myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
         }
@@ -816,15 +816,14 @@ namespace MagnificusMod
 
         public static void AddPuppeteer()
         {
-            List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
             List<GemType> gemCost = new List<GemType> { GemType.Blue, GemType.Blue };
 
             CardInfo myCard = CardManager.New("mag", "mag_puppeteer", "Puppeteer", 1, 2, "Its mastery of control magicks lets even Practice Wizards contribute.")
                     .SetPortrait(Tools.getImage("puppeteer.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
                     .AddAbilities(SigilCode.Animator.ability);
-            myCard.metaCategories = list;
             myCard.temple = CardTemple.Wizard;
+            myCard.metaCategories = new List<CardMetaCategory>();
         }
 
         public static void AddJester()
@@ -1218,7 +1217,7 @@ namespace MagnificusMod
 		.SetPixelPortrait(Tools.getSprite("pixelportrait_thewiz.png"))
 		.AddAbilities(Ability.SplitStrike)
 		.AddMetaCategories(list[0]);
-
+            myCard.SetExtendedProperty("EnchantStupid", true);
             myCard.temple = CardTemple.Wizard;
         }
 
@@ -1284,8 +1283,6 @@ namespace MagnificusMod
 
         public static void AddBell()
         {
-            List<CardMetaCategory> list = new List<CardMetaCategory>();
-
             CardInfo myCard = CardManager.New("mag", "mag_bell", "Bell", 0, 2, "memphis bells")
 		.SetCost(bloodCost: 0)
 		.SetPortrait(Tools.getImage("bell.png"))
@@ -1299,12 +1296,12 @@ namespace MagnificusMod
         public static void AddAlmondCookie()
         {
             CardInfo myCard = CardManager.New("mag", "mag_almondcookie", "Revivor", 0, 3, "It brings a mage back from the dead, at the cost of its own health.")
-                                .SetCost(bloodCost: 1)
-                                .SetPortrait(Tools.getImage("almond cookie.png"))
-                                .AddAbilities(SigilCode.LifeUpOmega.ability)
-                                .AddMetaCategories(CardMetaCategory.ChoiceNode);
+		.SetCost(bloodCost: 1)
+		.SetPortrait(Tools.getImage("almond cookie.png"))
+		.AddAbilities(SigilCode.LifeUpOmega.ability);
             myCard.SetExtendedProperty("ManaCost", true);
             myCard.temple = CardTemple.Wizard;
+            myCard.metaCategories = new List<CardMetaCategory>();
         }
 
         public static void AddRuneMage()
@@ -1398,6 +1395,7 @@ namespace MagnificusMod
 		.AddAbilities(Ability.BuffEnemy, SigilCode.FadingA.ability);
             myCard.temple = CardTemple.Wizard;
             myCard.metaCategories = new List<CardMetaCategory>();
+            myCard.SetExtendedProperty("Fire", true);
         }
 
         public static void AddMoxRabbit()
@@ -1610,7 +1608,7 @@ namespace MagnificusMod
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Orange })
                     .AddAbilities(Ability.Sharp);
             sharp.metaCategories = list;
-            CardInfo gold = CardManager.New("mag", "mag_bleenebookgold", "Gilded Codex", 0, 4, "[c:g2]Gold-Encrusted Codex[c:]\n[c:g3]Possibly[c:] [c:g1]the[c:] [c:g3]most[c:] [c:g1]valueable[c:] [c:g3]book[c:] [c:g1]I[c:] [c:g3]own.[c:]")
+            CardInfo gold = CardManager.New("mag", "mag_bleenebookgold", "Gilded Codex", 0, 4, "[c:g2]Gilded Codex[c:]\n[c:g3]Possibly[c:] [c:g1]the[c:] [c:g3]most[c:] [c:g1]valueable[c:] [c:g3]book[c:] [c:g1]I[c:] [c:g3]own.[c:]")
 
                     .SetPortrait(Tools.getImage("bleenebook_gold.png"))
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Orange })
@@ -1652,6 +1650,13 @@ namespace MagnificusMod
                     .AddAbilities(SigilCode.Animator.ability)
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Blue });
             animator.metaCategories = list;
+
+            CardInfo manuscript = CardManager.New("mag", "mag_bleenebookmanuscript", "Manuscript", 0, 2, "[c:g2]My new manuscript![c:]\n[c:g3]We[c:] [c:g1]wrote[c:] [c:g3]it[c:] [c:g1]it[c:] [c:g3]together![c:]")
+
+                    .SetPortrait(Tools.getImage("bleenebook_manuscript.png"))
+                    .SetCost(bloodCost: 1);
+            manuscript.metaCategories = list;
+            manuscript.SetExtendedProperty("ManaCost", true);
         }
 
         public static void AddMoon()

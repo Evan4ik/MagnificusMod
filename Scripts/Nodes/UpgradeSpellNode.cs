@@ -246,6 +246,7 @@ namespace MagnificusMod
                 GameObject.Find("GameTable").transform.Find("Espeara").gameObject.GetComponent<SineWaveRotation>().originalRotation = new Vector3(1, 270, 0);
                 GameObject.Find("GameTable").transform.Find("Espeara").gameObject.GetComponent<SineWaveRotation>().xMagnitude = -2f;
                 GameObject.Find("GameTable").transform.Find("Espeara").gameObject.GetComponent<SineWaveRotation>().speed = 1;
+                CustomTextDisplayerStuff.switchToSpeakerStyle(1);
                 switch (RunState.Run.regionTier)
                 {
                     case 2:

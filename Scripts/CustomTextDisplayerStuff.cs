@@ -111,7 +111,8 @@ namespace MagnificusMod
 					style.voiceSoundIdPrefix = "magnificus";
 					style.voiceSoundVolume = 1f;
 					style.color = new Color(0, 0.75f, 1, 1);
-					style.font = GameObject.Find("Fonts").transform.Find("BleeneFont").GetComponent<UnityEngine.UI.Text>().font;
+					//BleeneFont
+					style.font = GameObject.Find("Fonts").transform.Find("StimFont").GetComponent<UnityEngine.UI.Text>().font;
 					style.fontSizeChange = 2;
 					style.speaker = DialogueEvent.Speaker.Single;
 					style.triangleSprite = Tools.getSprite("dialogue_triangle.png");

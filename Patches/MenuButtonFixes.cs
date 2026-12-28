@@ -325,7 +325,7 @@ namespace MagnificusMod
                             __instance.SetPaused(true);
                             return false;
                         }
-                        else if (InputButtons.GetButtonDown(Button.AltMenu))
+                        else if (InputButtons.GetButtonDown(Button.AltMenu) && (config.isometricMode == false || !IsometricStuff.rotating))
                         {
                             __instance.StartCoroutine(ViewDeckbutton(null, true));
                             return false;

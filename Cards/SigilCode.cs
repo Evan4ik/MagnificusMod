@@ -2315,6 +2315,13 @@ namespace MagnificusMod
             public override Ability Ability => ability;
         }
 
+        public class DrawMoxOnHit : DrawVesselOnHit
+        {
+            public static Ability ability;
+
+            public override Ability Ability => ability;
+        }
+
         public class MidasTouchA : AbilityBehaviour
         {
             public override Ability Ability
@@ -3074,37 +3081,39 @@ namespace MagnificusMod
                 List<CardSlot> list = Singleton<BoardManager>.Instance.GetSlots(false);
                 foreach (CardSlot cslot in list)
                 {
-                    if (cslot.Card != null && cslot.Card.Info.name != "mag_waterspell")
-                    {
-                        int dex;
-                        dex = cslot.Index;
-                        RemoveCardAbilities(cslot.Card);
-                        if (GameObject.Find("OpponentSlots").transform.GetChild(dex).childCount > 5)
-                        {
-                            GameObject model = GameObject.Find("OpponentSlots").transform.GetChild(dex).GetChild(5).gameObject;
-                            model.transform.Find("RenderStatsLayer").Find("Quad").gameObject.SetActive(true);
-                            model.transform.Find("RenderStatsLayer").Find("Quad").GetComponent<MeshRenderer>().material.color = new Color(0.72f, 0.8f, 1f, 0.5f);
-                            model.GetComponent<Card>().RenderCard();
-                        }
-                    }
+                    if (cslot.Card == null || cslot.Card.Info.name == "mag_waterspell")
+			continue;
+		    if (cslot.Card.Info.GetExtendedPropertyAsBool("Fire") == true)
+			yield return cslot.Card.Die(false, null, true);
+		    int dex;
+		    dex = cslot.Index;
+		    RemoveCardAbilities(cslot.Card);
+		    if (GameObject.Find("OpponentSlots").transform.GetChild(dex).childCount > 5)
+		    {
+			GameObject model = GameObject.Find("OpponentSlots").transform.GetChild(dex).GetChild(5).gameObject;
+			model.transform.Find("RenderStatsLayer").Find("Quad").gameObject.SetActive(true);
+			model.transform.Find("RenderStatsLayer").Find("Quad").GetComponent<MeshRenderer>().material.color = new Color(0.72f, 0.8f, 1f, 0.5f);
+			model.GetComponent<Card>().RenderCard();
+		    }
                 }
                 list = Singleton<BoardManager>.Instance.GetSlots(true);
                 foreach (CardSlot cslot in list)
-                {
-                    if (cslot.Card != null && cslot.Card.Info.name != "mag_waterspell")
-                    {
-                        int dex;
-                        dex = cslot.Index;
-                        RemoveCardAbilities(cslot.Card);
-                        if (GameObject.Find("PlayerSlots").transform.GetChild(dex).childCount > 5)
-                        {
-                            GameObject model = GameObject.Find("PlayerSlots").transform.GetChild(dex).GetChild(5).gameObject;
-                            model.transform.Find("RenderStatsLayer").Find("Quad").gameObject.SetActive(true);
-                            model.transform.Find("RenderStatsLayer").Find("Quad").GetComponent<MeshRenderer>().material.color = new Color(0.72f, 0.8f, 1f, 0.5f);
-                            model.GetComponent<Card>().RenderCard();
-                        }
-                    }
-                }
+		{
+		    if (cslot.Card == null || cslot.Card.Info.name == "mag_waterspell")
+			continue;
+		    if (cslot.Card.Info.GetExtendedPropertyAsBool("Fire") == true)
+			yield return cslot.Card.Die(false, null, true);
+		    int dex;
+		    dex = cslot.Index;
+		    RemoveCardAbilities(cslot.Card);
+		    if (GameObject.Find("PlayerSlots").transform.GetChild(dex).childCount > 5)
+		    {
+			GameObject model = GameObject.Find("PlayerSlots").transform.GetChild(dex).GetChild(5).gameObject;
+			model.transform.Find("RenderStatsLayer").Find("Quad").gameObject.SetActive(true);
+			model.transform.Find("RenderStatsLayer").Find("Quad").GetComponent<MeshRenderer>().material.color = new Color(0.72f, 0.8f, 1f, 0.5f);
+			model.GetComponent<Card>().RenderCard();
+		    }
+		}
 		Singleton<ResourcesManager>.Instance.ForceGemsUpdate();
 
 		if (TurnManagerStuff.turnEffects.Count > 0) {

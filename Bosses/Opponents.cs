@@ -1149,7 +1149,7 @@ namespace MagnificusMod
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default);
 
                 CustomTextDisplayerStuff.switchToSpeakerStyle(3);
-                yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]Irritating,[c:] [c:g2]you[c:] [c:g1]persist.[c:] [c:g2]You[c:] [c:g1]have[c:] [c:g2]bound[c:] [c:g1]me[c:] [c:g2]to[c:] [c:g1]excert[c:] [c:g2]my[c:] [c:g1]blade.[c:]", 2f, 0f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter);
+                yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]Irritating,[c:] [c:g2]you[c:] [c:g1]persist.[c:] [c:g2]You[c:] [c:g1]have[c:] [c:g2]bound[c:] [c:g1]me[c:] [c:g2]to[c:] [c:g1]excert[c:] [c:g2]my[c:] [c:g1]blade.[c:]", 2f, 0.5f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter);
                 CustomTextDisplayerStuff.switchToSpeakerStyle(0);
 
                 base.Blueprint = ScriptableObject.CreateInstance<BossBlueprints.GoranjP2Blueprint>();
@@ -1382,6 +1382,8 @@ namespace MagnificusMod
                 }
             }
 
+	    public static List<Ability> notedSigils = new List<Ability>();
+
             public override IEnumerator IntroSequence(EncounterData encounter)
             {
                 for (int j = 0; j < 3; j++)
@@ -1408,6 +1410,7 @@ namespace MagnificusMod
                     }
                 }
                 AudioController.Instance.FadeOutLoop(0.75f, Array.Empty<int>());
+		notedSigils = new List<Ability>();
                 yield return base.IntroSequence(encounter);
                 yield return new WaitForSeconds(0.75f);
                 GameObject bossPainting = GameObject.Instantiate(GameObject.Find("GameTable").transform.Find("LifePainting").gameObject);
@@ -1487,25 +1490,57 @@ namespace MagnificusMod
                 CustomTextDisplayerStuff.switchToSpeakerStyle(5);
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Locked;
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default);
-                yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g3]Hmm..[c:] [c:g1]I[c:] [c:g3]think[c:] [c:g1]it's[c:] [c:g3]time[c:] [c:g1]to[c:] [c:g3]play[c:] [c:g1]some[c:] [c:g3]more...[c:]  [c:g2]forbidden[c:] [c:g1]books[c:]", 2f, 0f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter);
+                yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g3]Eureka![c:] [c:g1]Your[c:] [c:g3]elegant[c:] [c:g1]card[c:] [c:g3]play[c:] [c:g1]has[c:] [c:g3]inspired[c:] [c:g3]me[c:] [c:g1]to[c:] [c:g3]pen[c:] [c:g1]some[c:] [c:g3]new[c:] [c:g1]books![c:]", 2f, 0f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter);
 
+		notedSigils.RemoveAll((Ability x) => AbilitiesUtil.GetInfo(x).powerLevel > 5 || AbilitiesUtil.GetInfo(x).powerLevel < 0);
+		List<int> selectedIndeces = new List<int>();
+		for (int i = 0; i < 4; i++) selectedIndeces.Add(i);
 
-                List<string> bigBooks = new List<string> { "mag_bleenebookfamiliar", "mag_bleenebookhorde", "mag_bleenebookanimator" };
+		for (int j = 0; j < (notedSigils.Count <= 5 ? 3 : 2); j++) { // 1 book if less than 5 sigils
+		    selectedIndeces.RemoveAt(UnityEngine.Random.RandomRangeInt(0, selectedIndeces.Count));
+		}
 
-                yield return base.ClearQueue();
                 foreach (CardSlot slot in Singleton<BoardManager>.Instance.OpponentSlotsCopy)
                 {
-                    if (slot.Card != null)
-                    {
-                        yield return slot.Card.Die(false);
-                    }
+                    if (!selectedIndeces.Contains(slot.Index) || slot.Card == null)
+			continue;
+		    yield return slot.Card.Die(false);
                 }
+                foreach (CardSlot slot in Singleton<BoardManager>.Instance.OpponentSlotsCopy)
+                {
+                    if (!selectedIndeces.Contains(slot.Index) || slot.Card == null)
+			continue;
+		    yield return slot.Card.Die(false);
+                }
+		
+		foreach(Ability x in notedSigils) {
+		    Debug.Log(AbilitiesUtil.GetInfo(x).rulebookName);
+		}
+		//notedSigils.AddRange(EnchantNode.subrare);
 
-                string selectedBook = bigBooks[UnityEngine.Random.RandomRangeInt(0, bigBooks.Count)];
-                int summonSlot = selectedBook == "mag_bleenebookanimator" ? UnityEngine.Random.RandomRangeInt(0, 3) : 0;
-                int summon = selectedBook == "mag_bleenebookanimator" ? 3 : 2;
-                int summoned = 0;
-                CardInfo book = CardLoader.GetCardByName(selectedBook);
+		foreach (int index in selectedIndeces) {
+		    CardInfo book = CardLoader.GetCardByName("mag_bleenebookmanuscript");
+		    CardModificationInfo manuscriptMods = new CardModificationInfo();
+		    foreach (CardSlot friendSlot in Singleton<BoardManager>.Instance.PlayerSlotsCopy) {
+			if (friendSlot.Card == null)
+			    continue;
+			manuscriptMods.attackAdjustment += friendSlot.Card.Info.Attack;
+			manuscriptMods.healthAdjustment += friendSlot.Card.Info.Health;
+		    }
+		    manuscriptMods.attackAdjustment = Math.Min(manuscriptMods.attackAdjustment, 2) + UnityEngine.Random.Range(-3, 2);
+		    manuscriptMods.healthAdjustment = Math.Min(manuscriptMods.attackAdjustment, 5) + UnityEngine.Random.Range(-2, 1);
+		    if (manuscriptMods.healthAdjustment < 0) manuscriptMods.healthAdjustment = 0;
+		    for (int i = 0; i < UnityEngine.Random.Range(1, 4) && notedSigils.Count > 0; i++) {
+			Ability randomAb = notedSigils[UnityEngine.Random.Range(0, notedSigils.Count)];
+			notedSigils.RemoveAll((Ability x) => (int)x == (int)randomAb);
+			manuscriptMods.abilities.Add(randomAb);
+		    }
+		    book.mods.Add(manuscriptMods);
+		    CardSlot slot = Singleton<BoardManager>.Instance.OpponentSlotsCopy[index];
+		    yield return Singleton<BoardManager>.Instance.CreateCardInSlot(book, slot, 0.2f, true);
+		}
+
+/*
                 foreach (CardSlot slot in Singleton<BoardManager>.Instance.OpponentSlotsCopy)
                 {
                     if (slot.Index == summonSlot)
@@ -1532,7 +1567,12 @@ namespace MagnificusMod
                         }
                     }
                 }
-                yield return Singleton<TextDisplayer>.Instance.ShowUntilInput(book.description, 2f, 0f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter);
+		*/
+		if (selectedIndeces.Count < 2) {
+		    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g3]A[c:] [c:g1]new[c:] [c:g3]book,[c:] [c:g1]which[c:] [c:g3]we[c:] [c:g1]wrote[c:] [c:g3]together![c:]", 2f, 0f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter);
+		} else {
+		yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]You[c:] [c:g3]had[c:] [c:g1]so[c:] [c:g3]many[c:] [c:g1]sigils,[c:] [c:g3]I[c:] [c:g1]had[c:] [c:g3]to[c:] [c:g1]write[c:] [c:g3]two![c:]", 2f, 0f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter);
+		}
 
                 Singleton<BleeneSequencer>.Instance.doneBookLast = true;
                 base.Blueprint = ScriptableObject.CreateInstance<BossBlueprints.BleeneP2Blueprint>();
@@ -1751,13 +1791,7 @@ namespace MagnificusMod
                     base.TurnPlan.Clear();
                     yield return Singleton<BoardManager>.Instance.CreateCardInSlot(CardLoader.GetCardByName("mag_giantmagnus"), Singleton<BoardManager>.Instance.OpponentSlotsCopy[0], 0.1f, true);
                     if (Singleton<MagnusSequencer>.Instance.eventState == 1)
-                    {
-                        for (float i = 0; i < 100; i++)
-                        {
-                            GameObject.Find("DungeonFloor").transform.Find("Background").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1f - i / 100, 1f - i / 100, 1f - i / 100, 1);
-                            yield return new WaitForSeconds(0.01f);
-                        }
-                    }
+			Tween.Color(GameObject.Find("DungeonFloor").transform.Find("Background").gameObject.GetComponent<MeshRenderer>().material, new Color(0f,0f,0f,1f), 1f, 0f, Tween.EaseOut);
                 }
                 Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
                 yield break;
@@ -2112,7 +2146,7 @@ namespace MagnificusMod
 
             public override bool RespondsToOtherCardResolve(PlayableCard otherCard)
             {
-                return otherCard.slot.IsPlayerSlot && (otherCard.Info.name == "mag_bleenehound" || otherCard.Info.name == "MasterBleene");
+                return otherCard.slot.IsPlayerSlot;
             }
 
             public override IEnumerator OnOtherCardResolve(PlayableCard otherCard)
@@ -2126,6 +2160,9 @@ namespace MagnificusMod
                 {
                     yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g3]Looks[c:] [c:g1]like[c:] [c:g3]you[c:] [c:g1]got[c:] [c:g3]a[c:] [c:g1]hound[c:] [c:g3]of[c:] [c:g1]your[c:] [c:g3]own![c:]", -0.65f, 0.4f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter, DialogueEvent.Speaker.Single, null, true);
                 }
+		if (!otherCard.Info.HasTrait(Trait.Gem))
+		    BleeneOpponent.notedSigils.AddRange(otherCard.Info.Abilities);
+		Debug.Log(BleeneOpponent.notedSigils.Count);
                 CustomTextDisplayerStuff.switchToSpeakerStyle(0);
                 yield break;
             }
@@ -2236,7 +2273,7 @@ namespace MagnificusMod
                         }
                     }
                 }
-                return (card.Info.name == "mag_BOSStrapspear" && (deathSlot.Card == null || deathSlot.Card.Dead)) || isDeckCard && (deathSlot.Card == null || deathSlot.Card.Dead) || (card.Info.name == "mag_giantmagnus" && (deathSlot.Card == null || deathSlot.Card.Dead));
+                return (deathSlot.Card == null || deathSlot.Card.Dead) && (card.Info.name == "mag_BOSStrapspear" || isDeckCard || card.Info.name == "mag_giantmagnus" || card.Info.name.Contains("mag_hydra"));
             }
 
             public static bool removePlanetMods = false;
@@ -2270,6 +2307,38 @@ namespace MagnificusMod
                     Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
                     Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
                 }
+                else if (card.Info.name == "mag_hydragreen")
+                {
+                    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Do you think it bothers us? To see the snake, the [c:g1]protectors[c:] perishs.", -0.5f, 1.15f, Emotion.Neutral, TextDisplayer.LetterAnimation.WavyJitter);
+                    yield return new WaitForSeconds(0.1f);
+                    Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
+                    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
+                }
+                else if (card.Info.name == "mag_hydrablue")
+                {
+                    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("To Think; To Think [c:g3]Knowledge[c:], [c:g3]Information[c:] could be lost so easily. Its so easy.", -0.5f, 1f, Emotion.Neutral, TextDisplayer.LetterAnimation.WavyJitter);
+                    yield return new WaitForSeconds(0.1f);
+                    Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
+                    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
+                }
+                else if (card.Info.name == "mag_hydraorange")
+                {
+                    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("The crystal. No matter. The [c:g2]Power[c:], the [c:g2]Source[c:]. It's gone. But its no matter. No matter.", -0.5f, 1f, Emotion.Neutral, TextDisplayer.LetterAnimation.WavyJitter);
+                    yield return new WaitForSeconds(0.1f);
+                    Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
+                    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
+                }
+                else if (card.Info.name == "mag_hydrablack")
+                {
+                    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("I will follow you to your last days. To the end of the earth. To the end of the moon. I follow.", -0.5f, 1f, Emotion.Neutral, TextDisplayer.LetterAnimation.WavyJitter);
+                    yield return new WaitForSeconds(0.1f);
+                    Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
+                    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
+                }
                 else
                 {
                     yield return new WaitForSeconds(0.1f);
@@ -2284,10 +2353,19 @@ namespace MagnificusMod
                 return playerUpkeep && Singleton<TurnManager>.Instance.TurnNumber > 1 && Singleton<MagnusOpponent>.Instance.NumLives > 1 || playerUpkeep && Singleton<MagnusOpponent>.Instance.NumLives == 1 && removePlanetMods;
             }
 
-            public List<Texture2D> textures = new List<Texture2D> { WallTextures.goo, WallTextures.lava, Tools.getImage("magnusstars.png"), WallTextures.goo, Tools.getImage("cloudfloor.png"), Tools.getImage("magnusstars.png") };
+	    // TODO Replace goranj with castle brick texture
+            public List<Texture2D> textures = new List<Texture2D> {
+            WallTextures.goo,
+	    WallTextures.lava,
+            Tools.getImage("magnusstars.png"),
+	    WallTextures.goo,
+            Tools.getImage("cloudfloor.png"),
+            Tools.getImage("magnusstars.png")
+	    };
 
             public override IEnumerator OnUpkeep(bool playerUpkeep)
             {
+		GameObject dungeonFloor = GameObject.Find("DungeonFloor").transform.Find("Background").gameObject;
                 if (Singleton<MagnusOpponent>.Instance.NumLives == 1 && removePlanetMods)
                 {
                     removePlanetMods = false;
@@ -2313,12 +2391,8 @@ namespace MagnificusMod
                 {
                     eventState = 1;
                     if (eventsDone >= textures.Count) { eventsDone = 0; }
-                    GameObject.Find("DungeonFloor").transform.Find("Background").gameObject.GetComponent<MeshRenderer>().material.mainTexture = textures[eventsDone];
-                    for (float i = 0; i < 100; i++)
-                    {
-                        GameObject.Find("DungeonFloor").transform.Find("Background").gameObject.GetComponent<MeshRenderer>().material.color = new Color(0f + i / 100, 0f + i / 100, 0f + i / 100, 1);
-                        yield return new WaitForSeconds(0.01f);
-                    }
+		    dungeonFloor.GetComponent<MeshRenderer>().material.mainTexture = textures[eventsDone];
+		    Tween.Color(dungeonFloor.GetComponent<MeshRenderer>().material, new Color(1f, 1f, 1f, 1f), 1f, 0f, Tween.EaseIn);
                     if (eventsDone == 3) { base.StartCoroutine(ChooseTargetsSequence()); }
                     yield break;
                 }
@@ -2538,11 +2612,7 @@ namespace MagnificusMod
                     }
                     eventsDone++;
                     eventState = 2;
-                    for (float i = 0; i < 100; i++)
-                    {
-                        GameObject.Find("DungeonFloor").transform.Find("Background").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1f - i / 100, 1f - i / 100, 1f - i / 100, 1);
-                        yield return new WaitForSeconds(0.01f);
-                    }
+		    Tween.Color(dungeonFloor.GetComponent<MeshRenderer>().material, new Color(0f,0f,0f,1f), 1f, 0f, Tween.EaseOut);
                 }
                 else
                 {

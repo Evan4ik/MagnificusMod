@@ -3074,6 +3074,7 @@ namespace MagnificusMod
                 SavedVars.HasMap = true;
                 SavedVars.HasMapIcons = false;
                 SavedVars.ExploredRooms = "";
+		SavedVars.MixCards = "";
 		exploredRooms = "";
                 Singleton<FirstPersonController>.Instance.enabled = false;
                 SavedVars.KilledCards = "";
@@ -3132,6 +3133,7 @@ namespace MagnificusMod
                 SavedVars.HasMap = true;
                 SavedVars.HasMapIcons = false;
                 SavedVars.ExploredRooms = "";
+		SavedVars.MixCards = "";
 		exploredRooms = "";
                 if (challenges.Contains("FadingMox"))
                     RunState.Run.playerLives = 1;
@@ -3476,6 +3478,7 @@ namespace MagnificusMod
             SavedVars.HasMap = true;
             SavedVars.HasMapIcons = false;
 	    SavedVars.ExploredRooms = "";
+	    SavedVars.MixCards = "";
 
             KayceeStorage.IsKaycee = false;
             AscensionSaveData.Data.currentRun = null;

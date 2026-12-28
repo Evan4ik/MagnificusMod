@@ -85,6 +85,7 @@ namespace MagnificusMod
             Sigils.MadeOfGold();
             Sigils.Purity();
             Sigils.Brewery();
+            Sigils.DrawMoxOnHit();
             Sigils.FecundityCycleAbility();
             Sigils.Gemification();
             Sigils.SummonRunes();

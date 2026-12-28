@@ -617,6 +617,7 @@ namespace MagnificusMod
 		    }
 
 		    int[] amts = { 0, 0, 0 };
+		    string[] mixCards = SavedVars.MixCards != null ?  SavedVars.MixCards.Split(';') : new string[0];
 		    foreach (CardInfo card in cards)
 		    {
 			int idx = 0;
@@ -624,10 +625,16 @@ namespace MagnificusMod
 			else if (card.name == "MoxSapphire") { idx = 2; }
 
 			//if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("IronMaiden")) { card.mods.Add(new CardModificationInfo(0, 1)); }
-			if (!RunState.Run.playerDeck.cardIdModInfos.ContainsKey(card.name + "#" + amts[idx])) { continue; }
+			string mixMox = "";
+			foreach (string mix in mixCards) {
+			    if (!mix.Contains(card.name + "#" + amts[idx])) continue;
+			    mixMox = mix;
+			    break;
+			}
+			if (mixMox == "")
+			    continue;
 
-			card.mods.AddRange(RunState.Run.playerDeck.cardIdModInfos[card.name + "#" + amts[idx]]);
-			card.SetPortrait(MagCurrentNode.getMixPortrait(card.mods[0].nameReplacement));
+			CardPileFixes.AddMixMod(mixMox, card);
 			amts[idx]++;
 		    }
 

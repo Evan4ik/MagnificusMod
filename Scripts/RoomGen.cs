@@ -53,7 +53,7 @@ namespace MagnificusMod
                             }
                             lastChar = room2add.ToString();
                             string room2add2 = room2add.ToString();
-                            if (Random.RandomRangeInt(0, 100) > 72 + ( y * 2))
+                            if (Random.RandomRangeInt(0, 100) > 79 + ( y * 2))
                             {
                                 room2add2 += "bl";
                             }
@@ -184,9 +184,8 @@ namespace MagnificusMod
 	    if (spawnX > 0 && id2[id2.Count - 1][spawnX - 1].Contains("bl"))
 		id2[id2.Count - 1][spawnX - 1] = id2[id2.Count - 1][spawnX - 1].Split('b')[0];
 		
-	    if (room == "goobert" && roomsMade < 10)
+	    if (room == "goobert" && roomsMade <= 10)
 	    {
-		Debug.Log("New row!");
 		id2.Add(new List<string>());
 		int newCount = id2[id2.Count - 2].Count + Random.RandomRangeInt(0, 1);
 		for (int i = 0; i < newCount; i++)

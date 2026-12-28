@@ -77,6 +77,8 @@ namespace MagnificusMod
 		GameObject.Find("GameTable").transform.Find("CardBattle_Magnificus").Find("CombatBell_Magnificus").transform.Find("Anim").localPosition = new Vector3(0, 0, 0);
 		for (int i = 0; i < portraitSlots.transform.childCount; i++)
 		{
+		    if (portraitSlots.transform.GetChild(i).childCount < 4)
+			continue;
 		    if (portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").gameObject.activeSelf)
 		    {
 			Vector3 originPos = portraitSlots.transform.GetChild(i).Find("QueuedCardFrame").position;
@@ -347,24 +349,25 @@ namespace MagnificusMod
                 {
                     return;
                 }
-                bool boss = (GameObject.Find("GameTable").transform.Find("Goober").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("Espeara").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("LonelyMage").gameObject.activeSelf || RunState.Run.regionTier == 4 || GameObject.Find("goranjPainting") != null || GameObject.Find("orluPainting") != null || GameObject.Find("bleenePainting") != null);
-                int turns = boss ? 14 : 9;
 
-		Transform bellModel = Singleton<MagnificusGameFlowManager>.Instance.combatBell.transform.Find("Anim").GetChild(1);
-		for (int i = 0; i < 7; i++) {
-		    bellModel = bellModel.transform.GetChild(0);
+                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("TurnWipeout")) {
+		    bool boss = (GameObject.Find("GameTable").transform.Find("Goober").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("Espeara").gameObject.activeSelf || GameObject.Find("GameTable").transform.Find("LonelyMage").gameObject.activeSelf || RunState.Run.regionTier == 4 || GameObject.Find("goranjPainting") != null || GameObject.Find("orluPainting") != null || GameObject.Find("bleenePainting") != null);
+		    int turns = boss ? 14 : 9;
+
+		    Transform bellModel = Singleton<MagnificusGameFlowManager>.Instance.combatBell.transform.Find("Anim").GetChild(1);
+		    for (int i = 0; i < 7; i++) {
+			bellModel = bellModel.transform.GetChild(0);
+		    }
+		    // 228, 380
+		    float startRot = boss ? 103 : 20;
+		    Tween.LocalRotation(bellModel.transform, new Vector3(0, startRot - (16.8f * Mathf.Min(__instance.TurnNumber, turns)), 0), 0.65f, 0f);
+
+		    if (__instance.TurnNumber > turns)
+		    {
+			ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.TurnWipeout);
+			__instance.StartCoroutine(Singleton<MagnificusLifeManager>.Instance.ShowLifeLoss(true, 1));
+		    }
 		}
-		// 228, 380
-		float startRot = boss ? 103 : 20;
-		Tween.LocalRotation(bellModel.transform, new Vector3(0, startRot - (16.8f * Mathf.Min(__instance.TurnNumber, turns)), 0), 0.65f, 0f);
-		//float wipeoutColor = 1f - Mathf.Min((float)__instance.TurnNumber / (float)turns, 1f);
-		//bellModel.gameObject.GetComponent<MeshRenderer>().materials[1].color = new Color(1f,wipeoutColor,wipeoutColor,1f);
-
-                if (SaveManager.saveFile.ascensionActive && MagnificusMod.Generation.challenges.Contains("TurnWipeout") && __instance.TurnNumber > turns)
-                {
-                    ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.TurnWipeout);
-                    __instance.StartCoroutine(Singleton<MagnificusLifeManager>.Instance.ShowLifeLoss(true, 1));
-                }
 
                 foreach (CardSlot slot in Singleton<BoardManager>.Instance.PlayerSlotsCopy)
                 {

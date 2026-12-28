@@ -319,12 +319,13 @@ namespace MagnificusMod
                 component.RenderCard();
 
                 int amts = 0;
-                foreach (string modName in RunState.Run.playerDeck.cardIdModInfos.Keys)
+		string[] mixCards = SavedVars.MixCards != null ?  SavedVars.MixCards.Split(';') : new string[0];
+                foreach (string modName in mixCards)
                 {
                     if (modName.Contains(choice1.Info.name))
                         amts++;
                 }
-                RunState.Run.playerDeck.cardIdModInfos[choice1.Info.name + "#" + amts] = new List<CardModificationInfo>() { potionMod }; // Shitty hack but I dont know where else to store this information without it being needlessly complex
+		SavedVars.MixCards += String.Format("{0}#{1}:{2}:{3};", choice1.Info.name, amts, (int)potionMod.abilities[0], potionMod.nameReplacement);
 
                 GameObject.Destroy(choice1.gameObject);
 

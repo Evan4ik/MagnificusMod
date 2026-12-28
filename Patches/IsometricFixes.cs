@@ -168,58 +168,58 @@ namespace MagnificusMod
 			public static bool Prefix(ref NavigationZone3D __instance)
 			{
 
-                if (config.isometricMode == false || SceneLoader.ActiveSceneName != "finale_magnificus") { return true; }
+			    if (config.isometricMode == false || SceneLoader.ActiveSceneName != "finale_magnificus") { return true; }
 
-				if (Singleton<UIManager>.Instance.rightHintShown) Singleton<UIManager>.Instance.SetControlsHintShown(false, true);
+			    if (Singleton<UIManager>.Instance.rightHintShown) Singleton<UIManager>.Instance.SetControlsHintShown(false, true);
 
-				bool delete = false;
-				foreach (NavigationEvent navigationEvent in __instance.events)
+			    bool delete = false;
+			    foreach (NavigationEvent navigationEvent in __instance.events)
+			    {
+				if (__instance.ValidEvent(navigationEvent) && navigationEvent.triggerOnEnter)
 				{
-					if (__instance.ValidEvent(navigationEvent) && navigationEvent.triggerOnEnter)
+				    Singleton<UIManager>.Instance.SetControlsHintShown(shown: false);
+				    float delay = 0;
+				    if (Generation.nodeEvents.Contains(navigationEvent))
+				    {
+					Texture nodeIcon = Generation.battleTex;
+					if (GameObject.Find(__instance.gameObject.name).transform.childCount >= 1)
 					{
-						Singleton<UIManager>.Instance.SetControlsHintShown(shown: false);
-						float delay = 0;
-						if (Generation.nodeEvents.Contains(navigationEvent))
-                        {
-							Texture nodeIcon = Generation.battleTex;
-							if (GameObject.Find(__instance.gameObject.name).transform.childCount >= 1)
-							{
-								nodeIcon = GameObject.Find(__instance.gameObject.name).transform.GetChild(0).Find("Frame").Find("CanvasQuad").gameObject.GetComponent<MeshRenderer>().material.mainTexture;
-								Tween.LocalPosition(GameObject.Find(__instance.gameObject.name).transform.GetChild(0), new Vector3(1, 90, 0), 0.65f, 0);
+					    nodeIcon = GameObject.Find(__instance.gameObject.name).transform.GetChild(0).Find("Frame").Find("CanvasQuad").gameObject.GetComponent<MeshRenderer>().material.mainTexture;
+					    Tween.LocalPosition(GameObject.Find(__instance.gameObject.name).transform.GetChild(0), new Vector3(1, 90, 0), 0.65f, 0);
 
-							}
-							delay = 0.25f;
-							__instance.StartCoroutine(Generation.isometricTransition(nodeIcon));
-							IsometricStuff.moveDisabled = true;
-							delete = true;
-						}
-						__instance.StartCoroutine(delayTrigger(navigationEvent, delay));
-						if (navigationEvent.forceLookInDirection)
-						{
-							Singleton<FirstPersonController>.Instance.LookAtDirection(navigationEvent.direction, false);
-						}
 					}
+					delay = 0.25f;
+					__instance.StartCoroutine(Generation.isometricTransition(nodeIcon));
+					IsometricStuff.moveDisabled = true;
+					delete = true;
+				    }
+				    __instance.StartCoroutine(delayTrigger(navigationEvent, delay));
+				    if (navigationEvent.forceLookInDirection)
+				    {
+					Singleton<FirstPersonController>.Instance.LookAtDirection(navigationEvent.direction, false);
+				    }
 				}
-				if (delete)
-                {
-					__instance.events = new List<NavigationEvent>();
-                }
-				Action entered = __instance.Entered;
-				if (entered == null)
-				{
-					return false;
-				}
-				entered();
+			    }
+			    if (delete)
+			    {
+				__instance.events = new List<NavigationEvent>();
+			    }
+			    Action entered = __instance.Entered;
+			    if (entered == null)
+			    {
 				return false;
+			    }
+			    entered();
+			    return false;
 			}
 		}
 
 		public static IEnumerator delayTrigger(NavigationEvent navigationEvent, float delay = 0f)
-        {
-			yield return new WaitForSeconds(delay);
-			navigationEvent.eventToTrigger();
-			yield break;
-        }
+		{
+		    yield return new WaitForSeconds(delay);
+		    navigationEvent.eventToTrigger();
+		    yield break;
+		}
 
 		[HarmonyPatch(typeof(FirstPersonController), "UpdateRotation")]
 		public class rotation

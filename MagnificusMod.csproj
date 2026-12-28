@@ -162,6 +162,7 @@
     <EmbeddedResource Include="Resources\cards\bleenebook_familiar.png" />
     <EmbeddedResource Include="Resources\cards\bleenebook_gold.png" />
     <EmbeddedResource Include="Resources\cards\bleenebook_impaled.png" />
+    <EmbeddedResource Include="Resources\cards\bleenebook_manuscript.png" />
     <EmbeddedResource Include="Resources\cards\bleenebook_repulsive.png" />
     <EmbeddedResource Include="Resources\cards\bleenebook_revivor.png" />
     <EmbeddedResource Include="Resources\cards\bleenebook_runes.png" />
@@ -249,6 +250,7 @@
     <EmbeddedResource Include="Resources\cards\boss stimmage.png" />
     <EmbeddedResource Include="Resources\battlestuff\bossdefeated.png" />
     <EmbeddedResource Include="Resources\sigils\brewery.png" />
+    <EmbeddedResource Include="Resources\sigils\drawmoxonhit.png" />
     <EmbeddedResource Include="Resources\sigils\candle proximity.png" />
     <EmbeddedResource Include="Resources\nodeassets\cardbattlenode.png" />
     <EmbeddedResource Include="Resources\nodeassets\cardchoicenode.png" />

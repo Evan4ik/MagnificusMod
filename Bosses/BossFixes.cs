@@ -694,7 +694,7 @@ namespace MagnificusMod
 				SaveManager.saveFile.ouroborosDeaths = 0;
 			    }
 			    regionTier++;
-			    AscensionStatsData.TryIncrementStat(AscensionStat.Type.Victories);
+			    AscensionStatsData.TryIncrementStat(AscensionStat.Type.BossesDefeated);
 			    MagSave.clearedNode = new List<string>();
 			    MagSave.SaveLayout(regionTier.ToString());
 			    RunState.Run.regionTier = 0;

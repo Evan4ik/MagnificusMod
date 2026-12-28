@@ -440,6 +440,17 @@ namespace MagnificusMod
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
             SigilCode.DrawMoxFromSideDeck.ability = newAbility.ability;
         }
+
+        public static void DrawMoxOnHit()
+        {
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Mox Summoner", "When a card bearing this sigil is struck, draw a Mox from your side deck.", typeof(SigilCode.DrawMoxOnHit), Tools.getImage("drawmoxonhit.png"))
+                .SetDefaultPart1Ability()
+                .SetIcon(Tools.getImage("drawmoxonhit.png"));
+            newAbility.powerLevel = 2;
+            newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
+            SigilCode.DrawMoxOnHit.ability = newAbility.ability;
+        }
+
         public static void Ignition()
         {
             AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Ignite", "When a card bearing this sigil is played, every empty opposing slot will be filled with flames. A flame is defined as: 0/3, Annoying, Fading.", typeof(SigilCode.Ignite), Tools.getImage("igniteability.png"))

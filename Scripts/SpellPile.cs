@@ -22,29 +22,29 @@ namespace MagnificusMod
 
 		public virtual IEnumerator initialize(Vector3 pos, float time = 3.3f, bool dosine = true)
 		{
-			if (initializing || this.gameObject == null) { yield break; }
-			initializing = true;
-			this.gameObject.GetComponent<SineWaveMovement>().enabled = false;
-			this.transform.localPosition = pos + new Vector3(0, 15f, 0);
-			Tween.LocalPosition(this.transform, pos, time - 0.05f, 0);
-			yield return new WaitForSeconds(time);
-			initializing = false;
-			if (!SavedVars.LearnedMechanics.Contains("spellbook;") && base.transform.parent.gameObject.name == "CardBattle_Magnificus")
-			{
-				Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.spellBookTutorial());
-			}
-			if (dosine)
-			{
-				this.gameObject.GetComponent<SineWaveMovement>().originalPosition = pos;
-				this.gameObject.GetComponent<SineWaveMovement>().enabled = true;
-			}
-			yield break;
-        }
+		    if (initializing || this.gameObject == null || this.gameObject.GetComponent<SineWaveMovement>() == null) { yield break; }
+		    initializing = true;
+		    this.gameObject.GetComponent<SineWaveMovement>().enabled = false;
+		    this.transform.localPosition = pos + new Vector3(0, 15f, 0);
+		    Tween.LocalPosition(this.transform, pos, time - 0.05f, 0);
+		    yield return new WaitForSeconds(time);
+		    initializing = false;
+		    if (!SavedVars.LearnedMechanics.Contains("spellbook;") && base.transform.parent.gameObject.name == "CardBattle_Magnificus")
+		    {
+			Singleton<MagnificusGameFlowManager>.Instance.StartCoroutine(MagnificusMod.Generation.spellBookTutorial());
+		    }
+		    if (dosine)
+		    {
+			this.gameObject.GetComponent<SineWaveMovement>().originalPosition = pos;
+			this.gameObject.GetComponent<SineWaveMovement>().enabled = true;
+		    }
+		    yield break;
+		}
 
 
 
 		public void initializeItems()
-        {
+		{
 
 			bool makeSmall = SaveManager.saveFile.ascensionActive && Generation.challenges.Contains("SmallSpellbook");
 

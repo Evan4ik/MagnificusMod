@@ -95,6 +95,7 @@ namespace MagnificusMod
 	    Ability.DrawRandomCardOnDeath,
 	    SigilCode.AddCardToDeck.ability,
 	    Ability.CreateBells,
+	    SigilCode.DrawMoxOnHit.ability,
 	    // special
 	    Ability.EdaxioLegs,
 	    SigilCode.FadingA.ability,
@@ -290,7 +291,7 @@ namespace MagnificusMod
                 if (mods.Count > 0) { rareValue = RarityValue.SubRare; }
                 if (mods.Count > 2) { rareValue = RarityValue.Rare; }
                 if (component.Info.metaCategories.Contains(CardMetaCategory.Rare)) { rareValue = RarityValue.Rare; } 
-		if (component.Info.name == "mag_duncemage") { rareValue = RarityValue.SuperWeak; }
+		if (component.Info.GetExtendedPropertyAsBool("EnchantSupid") == true) { rareValue = RarityValue.SuperWeak; }
 
                 generateAbilities(component.Info.GemsCost, rareValue, component.Info.DisplayedNameLocalized, true);
 
@@ -443,8 +444,9 @@ namespace MagnificusMod
 		if (component.Info.Attack < 1) { bannedAbilities.AddRange(new List<Ability> { Ability.Sniper, Ability.Flying, Ability.SplitStrike, SigilCode.OrluHit.ability, SigilCode.FrostyA.ability, SigilCode.MidasTouchA.ability, Ability.SwapStats, Ability.EdaxioTorso }); }
                 if (component.Info.Health < 2) { bannedAbilities.AddRange(new List<Ability> { Ability.SwapStats }); }
                 if (component.Info.Health < 1) { bannedAbilities.AddRange(new List<Ability> { Ability.EdaxioLegs, Ability.EdaxioArms }); }
-
                 if (component.Info.GemsCost.Count < 1 && component.Info.BloodCost < 1 && component.Info.BonesCost < 1 && component.Info.EnergyCost < 1) { bannedAbilities.AddRange(new List<Ability> { SigilCode.FamiliarA.ability }); }
+		if (component.Info.Abilities.Count >= 3) { bannedAbilities.Add(Ability.DrawCopyOnDeath); }
+
 
 		bannedAbilities.AddRange(component.Info.Abilities);
 
@@ -836,7 +838,7 @@ namespace MagnificusMod
 			hpChange = 0;
 		    description = "Your {0} has gleamed the knowledge of orbital mechanics!";
 		} else if (selectedAbility == Ability.DrawCopyOnDeath) {
-		    if (info.BloodCost < 1 && info.BonesCost < 1 && info.EnergyCost < 1) {
+		    if (info.BloodCost < 1 && info.BonesCost < 1 && info.EnergyCost < 1 && info.GemsCost.Count <= 1) {
 			cardModificationInfo.abilities.Add(Ability.Brittle);
 			description = "Your {0} has achieved immortality, at a price..";
 		    } else {

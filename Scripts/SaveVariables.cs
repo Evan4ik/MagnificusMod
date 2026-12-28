@@ -41,6 +41,12 @@ namespace MagnificusMod
             set { ModdedSaveManager.SaveData.SetValue(PluginGuid, "KilledCards", value); }
         }
 
+        public static string MixCards
+        {
+            get { return ModdedSaveManager.SaveData.GetValue(PluginGuid, "MixCards"); }
+            set { ModdedSaveManager.SaveData.SetValue(PluginGuid, "MixCards", value); }
+        }
+
         public static int NodesCleared
         {
             get { return ModdedSaveManager.SaveData.GetValueAsInt(PluginGuid, "NodesCleared"); }

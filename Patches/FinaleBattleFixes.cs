@@ -681,7 +681,8 @@ namespace MagnificusMod
 
 								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").gameObject.SetActive(false);
 								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").localScale = originScale;
-								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").localPosition = originPos;
+								upPos.y -= 1f;
+								portraitSlots.transform.GetChild(dex).Find("QueuedCardFrame").position = upPos;
 
 							}
 						}

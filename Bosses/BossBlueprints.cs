@@ -2104,6 +2104,13 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
+						card = CardLoader.GetCardByName("mag_pheonix")
+					}
+				});
+				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
+				{
+					new EncounterBlueprintData.CardBlueprint
+					{
 
 					}
 				});
@@ -2118,7 +2125,7 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("PracticeMage")
+						card = CardLoader.GetCardByName("FlyingMage")
 					},
 					new EncounterBlueprintData.CardBlueprint
 					{
@@ -2127,10 +2134,6 @@ namespace MagnificusMod
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
 				{
-					new EncounterBlueprintData.CardBlueprint
-					{
-						card = CardLoader.GetCardByName("mag_puppeteer")
-					},
 					new EncounterBlueprintData.CardBlueprint
 					{
 						card = CardLoader.GetCardByName("MoxSapphire")
@@ -2154,7 +2157,7 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("PracticeMage")
+						card = CardLoader.GetCardByName("FlyingMage")
 					}
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
@@ -2375,8 +2378,8 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("mag_puppeteer")
-					}
+						card = CardLoader.GetCardByName("mag_bleenehound")
+					},
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
 				{
