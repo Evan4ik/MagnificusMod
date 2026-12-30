@@ -207,6 +207,8 @@
     <EmbeddedResource Include="Resources\environment\turnwipeoutbellboss.png" />
     <EmbeddedResource Include="Resources\environment\cloudfloor.png" />
     <EmbeddedResource Include="Resources\environment\cloudfloornormal.png" />
+    <EmbeddedResource Include="Resources\environment\castlewall.png" />
+    <EmbeddedResource Include="Resources\environment\castlewallnormal.png" />
     <EmbeddedResource Include="Resources\nodeassets\copycardnode.png" />
   </ItemGroup>
 

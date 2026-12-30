@@ -1321,10 +1321,12 @@ namespace MagnificusMod
 		    }
 		}
 
+		bool noGemMod = true;
                 foreach (CardModificationInfo mod in base.Card.temporaryMods)
                 {
                     if (mod.singletonId != "gemification")
 			continue;
+		    noGemMod = false;
 		    mod.attackAdjustment = attackBonus;
 		    mod.healthAdjustment = healthBonus;
 		    List<GemType> baseGemCost = base.Card.Info.GemsCost;
@@ -1334,6 +1336,10 @@ namespace MagnificusMod
 		    }
 		    break;
                 }
+		if (noGemMod) {
+		    yield return OnDrawn();
+		    yield break;
+		}
 	        base.Card.RenderCard();
 		
 		int predict = base.Card.Health + healthBonus;
@@ -2045,8 +2051,8 @@ namespace MagnificusMod
 			slot.Card.Anim.PlayTransformAnimation();
 
 			List<CardModificationInfo> mods = new List<CardModificationInfo>();
-			mods.AddRange(base.Card.temporaryMods);
-			mods.AddRange(base.Card.Info.Mods);
+			mods.AddRange(slot.Card.temporaryMods);
+			mods.AddRange(slot.Card.Info.Mods);
 			info.Mods.AddRange(mods);
                         yield return new WaitForSeconds(0.15f);
                         slot.Card.SetInfo(info);

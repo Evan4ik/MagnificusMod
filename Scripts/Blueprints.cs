@@ -823,15 +823,8 @@ namespace MagnificusMod
 			{
 				new EncounterBlueprintData.CardBlueprint
 				{
-
-				}
-			});
-				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
-			{
-				new EncounterBlueprintData.CardBlueprint
-				{
-
-				}
+					card = CardLoader.GetCardByName("mag_crystalworm")
+				},
 			});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
 			{
@@ -839,6 +832,9 @@ namespace MagnificusMod
 				{
 					card = CardLoader.GetCardByName("MoxRuby")
 				},
+			});
+				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>
+			{
 				new EncounterBlueprintData.CardBlueprint
 				{
 					card = CardLoader.GetCardByName("mag_gemabsorber")

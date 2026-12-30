@@ -167,6 +167,10 @@ namespace MagnificusMod
 			Tween.Position(GameObject.Find("PixelCameraParent").transform, new Vector3(x, 16.5f, z), 0f, 0f, null, Tween.LoopType.None, null, null, true);
 			Singleton<FirstPersonController>.Instance.enabled = true;
 			Singleton<ViewController>.Instance.allowedViews = new List<View>();
+			if (__instance.gameObject.GetComponent<NodeFootstepSound>() != null)
+			    Singleton<FirstPersonController>.Instance.footstepSound = __instance.gameObject.GetComponent<NodeFootstepSound>().FootstepSound;
+			else
+			    Singleton<FirstPersonController>.Instance.footstepSound = Singleton<FirstPersonController>.Instance.gameObject.GetComponent<NodeFootstepSound>().FootstepSound;
 			if (MagnificusMod.Generation.minimap && RunState.Run.regionTier > 0 && RunState.Run.regionTier < 4)
 			{
 			    string nodeName = Singleton<FirstPersonController>.Instance.currentZone.gameObject.name;
@@ -183,7 +187,7 @@ namespace MagnificusMod
 			    yP /= 7;
 			    if (!Generation.exploredRooms.Contains(xP + "," + yP + ";")) {
 				Generation.exploredRooms += (";" + xP + "," + yP + ";");
-				Generation.UpdateMiniMap(true);
+				Minimap.UpdateMiniMap(true);
 			    }
 			    float yPos2 = 0.0305f * yP;
 			    float xPos2 = 0.032f  * xP;

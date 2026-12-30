@@ -51,13 +51,13 @@ namespace MagnificusMod
 		{
 		    GameObject.Find("TESTSTONE").GetComponent<BoxCollider>().size = new Vector3(0f, 0f, 0f);
 		    GameObject.Find("TESTSTONE").SetActive(false);
-		    GameObject.Destroy(GameObject.Find("costPillar"));
 		    component.ExitBoard(0.3f, new Vector3(-1f, -1f, 6f));
 		    Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
 		    this.confirmStone.Exit();
 		    if (Singleton<GameFlowManager>.Instance != null)
 			Singleton<GameFlowManager>.Instance.TransitionToGameState(GameState.Map, null);
 		    SaveManager.SaveToFile(true);
+		    GameObject.Destroy(GameObject.Find("costPillar"));
 		}
 		else
 		{

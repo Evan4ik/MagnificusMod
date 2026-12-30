@@ -466,7 +466,7 @@ namespace MagnificusMod
 			SavedVars.HasMapIcons = true;
 			SavedVars.ExploredRooms = "all";
 			SaveManager.SaveToFile();
-			Generation.CreateMiniMap(true);
+			Minimap.CreateMiniMap(true);
 			RunState.Run.currency -= 4;
 			component.ExitBoard(0.3f, new Vector3(-1f, -1f, 6f));
 		    }

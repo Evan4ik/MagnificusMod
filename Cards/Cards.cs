@@ -767,7 +767,7 @@ namespace MagnificusMod
             List<CardMetaCategory> list = new List<CardMetaCategory> { CardMetaCategory.ChoiceNode };
             List<GemType> gemCost = new List<GemType> { GemType.Orange, GemType.Orange };
 
-            CardInfo myCard = CardManager.New("mag", "mag_coffeemage", "Cider Mage", 1, 2, "This mage has a secret formula of cider that nullifies the opponents spells..")
+            CardInfo myCard = CardManager.New("mag", "mag_coffeemage", "Cider Mage", 2, 2, "This mage has a secret formula of cider that nullifies the opponents spells..")
                     .SetPortrait(Tools.getImage("coffeemage.png"))
                     .SetCost(bloodCost: 0, gemsCost: gemCost)
                     .AddAbilities(SigilCode.NullifySigils.ability);

@@ -1026,6 +1026,7 @@ namespace MagnificusMod
                     else if (RunState.Run.regionTier == 1)
                     {
                         Singleton<FirstPersonController>.Instance.GetComponentInChildren<Camera>().farClipPlane = 100f;
+                        GameObject.Find("deckLight").GetComponent<Light>().enabled = false;
                     }
 
                     CardBattleNodeData cardBattleNodeData = new CardBattleNodeData();
@@ -1495,6 +1496,134 @@ namespace MagnificusMod
             WeightUtil.part1Prefab.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
 
         }
+
+        public static void setupNodeStuff(MagnificusGameFlowManager instance, bool doBattleRoom = false)
+        {
+            if (doBattleRoom)
+            {
+                GameObject.Find("walls").SetActive(false);
+                GameObject.Find("GameEnvironment").transform.Find("battleRoom").gameObject.SetActive(true);
+                GameObject.Find("GameEnvironment").transform.Find("battleRoom").position = new Vector3(GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.x - 60, 0, GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.z + 100);
+		for (int i = 0; i < GameObject.Find("scenery").transform.childCount; i++)
+		{
+		    GameObject child = GameObject.Find("scenery").transform.GetChild(i).gameObject;
+		    child.SetActive(false);
+		}
+            }
+            Generation.lastView = GameObject.Find("Player").GetComponent<FirstPersonController>().LookDirection;
+            SaveManager.saveFile.randomSeed *= 2;
+            SaveManager.saveFile.randomSeed += 5;
+
+            GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.North, true);
+            GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().enabled = false;
+            GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.North, true);
+            GameObject.Find("Player").GetComponentInChildren<ViewManager>().enabled = true;
+            GameObject.Find("Player").GetComponentInChildren<ViewController>().enabled = true;
+            GameObject.Find("GameTable").transform.position = new Vector3(GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.x, -9.72f, GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.z);
+            Tween.Position(GameObject.Find("GameTable").transform, new Vector3(GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.x, 9.72f, GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.z), 0.5f, 0.1f, null, Tween.LoopType.None, null, null, true);
+
+            NavigationZone3D currentZone2 = GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone;
+            string name2 = currentZone2.name;
+            if (GameObject.Find(name2).transform.Find("nodeIcon") != null)
+            {
+                nodes.Remove(GameObject.Find(name2).transform.Find("nodeIcon").gameObject);
+                GameObject.Destroy(GameObject.Find(name2).transform.Find("nodeIcon").gameObject);
+            }
+            Tween.Rotation(GameObject.Find("Player").transform, Quaternion.Euler(0, 0, 0), 0.25f, 1);
+        }
+
+        public static void setupBattle(MagnificusGameFlowManager instance, bool removeMap = false)
+        {
+            Generation.lastView = GameObject.Find("Player").GetComponent<FirstPersonController>().LookDirection;
+            GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.North, true);
+            SaveManager.saveFile.randomSeed += 9;
+
+            GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.North, true);
+            GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().enabled = false;
+            GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().LookAtDirection(LookDirection.North, true);
+            GameObject.Find("Player").GetComponentInChildren<ViewManager>().enabled = true;
+            GameObject.Find("Player").GetComponentInChildren<ViewController>().enabled = true;
+            GameObject.Find("GameTable").transform.position = new Vector3(GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.x, 9.72f, GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.z);
+            GameObject.Find("tbPillar").transform.position = new Vector3(GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.x, 9.72f - 6.83f, GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone.transform.position.z + 6.5f);
+
+            if (MagnificusMod.Generation.minimap && removeMap)
+            {
+                MagnificusMod.Generation.minimap = true;
+                SavedVars.HasMap = true;
+                SavedVars.HasMapIcons = false;
+		SavedVars.ExploredRooms = "";
+                GameObject.Destroy(GameObject.Find("MapParent"));
+
+            }
+
+            if (!instance.cardbattleParent.activeSelf)
+            {
+                instance.cardbattleParent.SetActive(true);
+            }
+
+            GameObject.Find("Player").GetComponentInChildren<ViewManager>().SwitchToView(View.WizardBattleUnits, true, false);
+            NavigationZone3D currentZone2 = GameObject.Find("Player").GetComponentInChildren<FirstPersonController>().currentZone;
+            string name2 = currentZone2.name;
+            if (GameObject.Find(name2).transform.Find("nodeIcon") != null)
+            {
+                nodes.Remove(GameObject.Find(name2).transform.Find("nodeIcon").gameObject);
+                GameObject.Destroy(GameObject.Find(name2).transform.Find("nodeIcon").gameObject);
+            }
+
+            GameObject.Find("Player").GetComponentInChildren<ViewManager>().SwitchToView(View.WizardBattleUnits, true, false);
+
+            Singleton<ViewController>.Instance.SwitchToControlMode(ViewController.ControlMode.WizardBattleDefault);
+            Singleton<ViewManager>.Instance.SwitchToView(View.WizardBattleUnits);
+            instance.duelDiskParent.SetActive(true);
+            GameObject.Find("hammerStuff").transform.parent = instance.duelDiskParent.transform;
+            GameObject.Find("hammerStuff").transform.localPosition = new Vector3(3.74f, 0.5f, 5.1599f);
+            GameObject.Find("hammerStuff").SetActive(false);
+            instance.StartCoroutine(startHammer());
+            instance.playerHand.SetActive(true);
+            instance.combatBell.transform.Find("Anim").localPosition = new Vector3(0, 0, 0);
+            GameObject.Find("Hand").transform.Find("Anim").Find("HandModel_Female").localPosition = new Vector3(4.349f, -11.0045f, 2.0401f);
+            GameObject.Find("Hand").transform.Find("Anim").Find("HandModel_Male").localPosition = new Vector3(4.349f, -11.0045f, 2.5801f);
+            instance.combatBell.transform.localPosition = new Vector3(-7.64f, 9.75f, 6.42f);
+            instance.combatBell.transform.Find("Anim").gameObject.SetActive(true);
+            instance.combatBell.gameObject.SetActive(true);
+            instance.combatBell.SetBesideBoard(false, true);
+	    Transform bellModel = Singleton<MagnificusGameFlowManager>.Instance.combatBell.transform.Find("Anim").GetChild(1);
+	    for (int i = 0; i < 7; i++) {
+		bellModel = bellModel.transform.GetChild(0);
+	    }
+	    bellModel.transform.localRotation = Quaternion.Euler(0, removeMap ? 103 : 20, 0);
+
+	    if (removeMap && Generation.challenges.Contains("TurnWipeout")) // Assume removeMap is a bossfight (which it is)
+		bellModel.gameObject.GetComponent<MeshRenderer>().materials[1].mainTexture = Tools.getImage("turnwipeoutbellboss.png");
+
+
+            Tween.Rotation(GameObject.Find("Player").transform, Quaternion.Euler(0, 0, 0), 0.25f, 1);
+            Singleton<MagnificusDuelDisk>.Instance.basePosition = new Vector3(0.89f, 4.2424f, -2.8576f);
+            instance.duelDiskParent.transform.localPosition = new Vector3(0.89f, 4.2424f, -2.8576f);
+            instance.playerHand.transform.localPosition = new Vector3(1.42f, 3.12f, -5.47f);
+            GameObject.Find("3DPortraitSlots").transform.localPosition = new Vector3(0, 3.62f, 4.14f);
+            GameObject.Find("3DPortraitSlots").transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
+            Singleton<ViewManager>.Instance.SwitchToView(View.WizardBattleSlots, false, false);
+            instance.cardbattleParent.gameObject.transform.Find("Part1Scales").gameObject.SetActive(true);
+            Singleton<MagnificusCardDrawPiles>.Instance.Awake();
+	    SacrificeAndCostFixes.choosingSpell = false;
+
+	    /*
+	    if (!SaveManager.saveFile.ascensionActive || (SaveManager.saveFile.ascensionActive && !Generation.challenges.Contains("TurnWipeout")))
+		return;
+
+	    ChallengeActivationUI.TryShowActivation(KayceeFixes.ChallengeManagement.TurnWipeout);
+	    GameObject turnWipeout = GameObject.Instantiate(Singleton<MagnificusLifeManager>.Instance.transform.Find("PlayerLife").gameObject);
+	    turnWipeout.transform.parent = instance.cardbattleParent.transform;
+	    turnWipeout.name = "wipeoutTimer";
+	    turnWipeout.SetActive(true);
+	    turnWipeout.transform.localRotation = Quaternion.Euler(0, 65, 0);
+	    turnWipeout.transform.localScale = Vector3.one * 0.15f;
+	    turnWipeout.transform.localPosition = new Vector3(7.8f, 20.28f, 1.35f);
+	    turnWipeout.GetComponent<LifeTotalCounter3D>().ShowValue(10, true);
+	    */
+        }
+
 
     }
 }

@@ -14,6 +14,8 @@ namespace MagnificusMod
         public static List<Sprite> gooDrips = new List<Sprite>();
         public static Texture2D dungeon;
         public static Texture dungeonNormal;
+        public static Texture2D castle;
+        public static Texture castleNormal;
         public static Texture2D lava;
         public static Texture2D lavaNormal;
         public static Texture2D bookShelf;
@@ -25,7 +27,7 @@ namespace MagnificusMod
         public static List<Sprite> gridTiles = new List<Sprite>();
         public static List<Texture2D> cardBackTextures = new List<Texture2D>();
 
-	public static Material[] WallMaterials = new Material[8];
+	public static Material[] WallMaterials = new Material[9];
 
         public static void getImages()
         {
@@ -42,6 +44,8 @@ namespace MagnificusMod
             {
                 runes.Add(Tools.getSprite("runes" + i + ".png"));
             }
+            castle = Tools.getImage("castlewall.png");
+            castleNormal = Tools.getImage("castlewallnormal.png");
             lava = Tools.getImage("LavaWall.png");
             lavaNormal = Tools.getImage("LavaWallNormal.png");
             dungeon = (Resources.Load("art/generictexture3d/stonewall/Stone_Wall_001_COLOR") as Texture2D);
@@ -74,6 +78,24 @@ namespace MagnificusMod
 	    Material defaultWall = new Material(brickGround.material);
 	    defaultWall.enableInstancing = true;
 	    defaultWall.color = new Color(1, 0.6866f, 0.1936f, 1);
+	    defaultWall.mainTexture = WallTextures.castle;
+	    defaultWall.SetTexture("_BumpMap", WallTextures.castleNormal);
+	    WallMaterials[1] = defaultWall;
+
+	    // 2
+	    Material shopWall = new Material(brickGround.material);
+	    shopWall.enableInstancing = true;
+	    shopWall.color = new Color(0.7f, 0.55f, 0.1f, 1);
+	    shopWall.mainTexture = WallTextures.castle;
+	    shopWall.SetTexture("_BumpMap", WallTextures.castleNormal);
+	    WallMaterials[2] = shopWall;
+
+	    /*
+	      OLD
+	    // 1
+	    Material defaultWall = new Material(brickGround.material);
+	    defaultWall.enableInstancing = true;
+	    defaultWall.color = new Color(1, 0.6866f, 0.1936f, 1);
 	    WallMaterials[1] = defaultWall;
 
 	    // 2
@@ -81,6 +103,7 @@ namespace MagnificusMod
 	    shopWall.enableInstancing = true;
 	    shopWall.color = new Color(1f, 0.7487f, 0.1241f, 1);
 	    WallMaterials[2] = shopWall;
+	    */
 
 	    // 3
 	    Material dungeonWall = new Material(brickGround.material);
@@ -104,6 +127,7 @@ namespace MagnificusMod
 	    gooMaterial.color = new Color(0.51f, 1f, 0.51f, 1);
 	    gooMaterial.mainTexture = WallTextures.goo;
 	    gooMaterial.SetTexture("_BumpMap", WallTextures.gooNormal);
+	    //
 	    WallMaterials[5] = gooMaterial;
 
 	    // 6
@@ -122,6 +146,16 @@ namespace MagnificusMod
 	    lavaFloorMaterial.mainTextureScale = new Vector2(1, 1);
 	    lavaFloorMaterial.shaderKeywords = new string[0];
 	    WallMaterials[7] = lavaFloorMaterial;
+
+	    // 8
+	    Material gooFloorMaterial = new Material(brickGround.material);
+	    gooFloorMaterial.enableInstancing = true;
+	    gooFloorMaterial.mainTexture = WallTextures.goo;
+	    gooFloorMaterial.mainTextureOffset = new Vector2(0, 0);
+	    gooFloorMaterial.mainTextureScale = new Vector2(1, 1);
+	    gooFloorMaterial.color = new Color(0.51f, 1f, 0.51f, 1);
+	    gooFloorMaterial.SetTexture("_BumpMap", WallTextures.gooNormal);
+	    WallMaterials[8] = gooFloorMaterial;
 	}
     }
 }
