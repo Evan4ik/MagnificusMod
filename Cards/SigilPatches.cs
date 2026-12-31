@@ -167,7 +167,7 @@ namespace MagnificusMod
 			yield return new WaitForSeconds(0.5f);
 			target.Anim.PlayHitAnimation();
 			GameObject.Destroy(bomb);
-			yield return target.TakeDamage((SceneLoader.ActiveSceneName != "finale_magnificus") ? 10 : 5 , attacker);
+			yield return target.TakeDamage(5, attacker);
 			yield break;
 		    }
 		}

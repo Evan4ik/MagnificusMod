@@ -512,6 +512,7 @@ namespace MagnificusMod
                     GameObject.Find("DungeonFloor").transform.Find("BrickGround").gameObject.SetActive(false);
                     if (!config.isometricMode) { Singleton<FirstPersonController>.Instance.GetComponentInChildren<Camera>().farClipPlane = 75f; }
                     GameObject.Find("Player").transform.Find("Directional Light").gameObject.GetComponent<Light>().intensity = 0;
+                    if (!SaveManager.saveFile.ascensionActive || !Generation.challenges.Contains("MasterBosses")) GameObject.Find("bgStarParent").transform.GetChild(0).gameObject.SetActive(false);
                 }
                 Singleton<FirstPersonController>.Instance.currentZone = GameObject.Find(coords).GetComponent<NavigationZone3D>();
                 GameObject.Find("Player").transform.position = new Vector3(GameObject.Find(coords).transform.position.x, 9.5f, GameObject.Find(coords).transform.position.z);
@@ -1944,29 +1945,30 @@ namespace MagnificusMod
                     GameObject starParent = new GameObject("bgStarParent");
                     starParent.transform.parent = GameObject.Find("Player").transform;
                     starParent.transform.localPosition = new Vector3(0, 0, 0);
+
+		    GameObject bgStars = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+		    bgStars.transform.parent = starParent.transform;
+		    bgStars.name = "bgStars";
+		    bgStars.transform.localPosition = new Vector3(0f, 0f, 50);
+		    bgStars.transform.localScale = new Vector3(600f, 300f, 600f);
                     if (config.isometricMode)
                     {
-                        starParent.transform.localPosition = new Vector3(0, 0, -100);
                         starParent.transform.localRotation = Quaternion.Euler(0, 45, 0);
+			bgStars.transform.localPosition = new Vector3(0f, 0f, 0f);
                     }
-                    GameObject bgStars = GameObject.Instantiate(GameObject.Find("wall"));
-                    bgStars.transform.parent = starParent.transform;
-                    bgStars.name = "bgStars";
-                    bgStars.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("stars.png");
-                    bgStars.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.shaderKeywords = new string[0];
-                    bgStars.transform.Find("BrickGround").gameObject.AddComponent<UVScroller>();
-                    bgStars.transform.Find("BrickGround").gameObject.GetComponent<UVScroller>().XscrollSpeed = 0.025f;
-                    bgStars.transform.localPosition = new Vector3(0.1f, 93.3f, 212.75f);
-                    bgStars.transform.rotation = Quaternion.Euler(325, 0, 0);
-                    bgStars.transform.localScale = new Vector3(200, 150, 1);
-                    GameObject stars2 = GameObject.Instantiate(bgStars);
-                    stars2.transform.parent = starParent.transform;
-                    stars2.transform.localPosition = new Vector3(-101.95f, 93.3f, 201.5f);
-                    stars2.transform.rotation = Quaternion.Euler(325, 290f, 0);
-                    GameObject stars3 = GameObject.Instantiate(bgStars);
-                    stars3.transform.parent = starParent.transform;
-                    stars3.transform.localPosition = new Vector3(106f, 93.3f, 136.75f);
-                    stars3.transform.rotation = Quaternion.Euler(325, 70f, 0);
+		    GameObject.DestroyImmediate(bgStars.GetComponent<SphereCollider>());
+		    MeshFilter meshCollider = bgStars.GetComponent<MeshFilter>();
+
+		    var mesh = meshCollider.mesh;
+		    mesh.triangles = mesh.triangles.Reverse().ToArray();
+		    mesh.normals = mesh.normals.Select(n => -n).ToArray();
+
+		    bgStars.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("stars.png");
+		    bgStars.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(7, 7);
+		    bgStars.GetComponent<MeshRenderer>().material.color = new Color(1f, 1f, 1f, 1f);
+		    bgStars.gameObject.AddComponent<UVScroller>();
+		    bgStars.GetComponent<UVScroller>().XscrollSpeed = 0.0025f;
+
                     floor.SetActive(false);
                     break;
                 case "espeara":
@@ -2132,36 +2134,30 @@ namespace MagnificusMod
 
                     GameObject voidParent = new GameObject("bgStarParent");
                     voidParent.transform.parent = GameObject.Find("Player").transform;
-                    voidParent.transform.localPosition = new Vector3(0, 0, 125);
-                    GameObject bgVoid = GameObject.Instantiate(GameObject.Find("wall"));
-                    bgVoid.transform.parent = voidParent.transform;
-                    bgVoid.name = "bgVoid";
-                    bgVoid.transform.Find("BrickGround").gameObject.SetActive(false);
-                    bgVoid.transform.localPosition = new Vector3(0, 0, 0);
-                    GameObject fade = new GameObject("starFade");
-                    fade.AddComponent<SpriteRenderer>().sprite = Tools.getSprite("stars.png");
-                    fade.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.5f);
-                    fade.transform.parent = bgVoid.transform;
-                    fade.transform.localPosition = new Vector3(0f, 0f, 0f);
-                    fade.transform.rotation = Quaternion.Euler(0, 0, 0);
-                    fade.transform.localScale = new Vector3(200, 150, 1);
+                    voidParent.transform.localPosition = new Vector3(0, 0, 0);
 
-
-                    GameObject voidStars = GameObject.Instantiate(GameObject.Find("wall"));
-                    voidStars.transform.parent = voidParent.transform;
-                    voidStars.name = "bgStars";
-                    voidStars.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("stars.png");
-                    voidStars.transform.Find("BrickGround").gameObject.GetComponent<MeshRenderer>().material.shaderKeywords = new string[0];
-                    voidStars.transform.Find("BrickGround").gameObject.AddComponent<UVScroller>();
-                    voidStars.transform.Find("BrickGround").gameObject.GetComponent<UVScroller>().YscrollSpeed = 0.025f;
-                    voidStars.transform.localPosition = new Vector3(0f, 52f, 25f);
-                    voidStars.transform.rotation = Quaternion.Euler(325, 0, 0);
-                    voidStars.transform.localScale = new Vector3(200, 150, 1);
-                    if (config.isometricActive)
+		    GameObject voidStars = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+		    voidStars.transform.parent = voidParent.transform;
+		    voidStars.name = "bgStars";
+		    voidStars.transform.localPosition = new Vector3(0f, 0f, 50);
+		    voidStars.transform.localScale = new Vector3(300, 150, 300f);
+                    if (config.isometricMode)
                     {
-                        voidParent.transform.localPosition = new Vector3(50, 0, 50);
                         voidParent.transform.localRotation = Quaternion.Euler(0, 45, 0);
+			voidStars.transform.localPosition = new Vector3(0f, 0f, 0f);
                     }
+		    GameObject.DestroyImmediate(voidStars.GetComponent<SphereCollider>());
+		    meshCollider = voidStars.GetComponent<MeshFilter>();
+
+		    mesh = meshCollider.mesh;
+		    mesh.triangles = mesh.triangles.Reverse().ToArray();
+		    mesh.normals = mesh.normals.Select(n => -n).ToArray();
+
+		    voidStars.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("stars.png");
+		    voidStars.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(5, 5);
+		    voidStars.GetComponent<MeshRenderer>().material.color = new Color(0.5f, 0.5f, 0.5f, 1);
+		    voidStars.gameObject.AddComponent<UVScroller>();
+		    voidStars.GetComponent<UVScroller>().YscrollSpeed = 0.0025f;
 
                     GameObject.Find("deckLight").transform.localPosition = new Vector3(0, 0, -10f);
                     GameObject.Find("deckLight").transform.parent.localPosition = new Vector3(0, 10, 0f);
@@ -2727,12 +2723,9 @@ namespace MagnificusMod
             {
                 levelTitle = "~ Goo Dungeon ~";
                 if (!config.isometricActive)
-                { Tween.LocalRotation(GameObject.Find("bgStarParent").transform, Quaternion.Euler(0, 0, 0), 0.5f, 0); }
+		    Tween.LocalRotation(GameObject.Find("bgStarParent").transform, Quaternion.Euler(0, 0, 0), 0.5f, 0); 
                 else
-                {
-                    Tween.LocalRotation(GameObject.Find("bgStarParent").transform, Quaternion.Euler(0, 45, 0), 0.5f, 0);
-                    Tween.LocalPosition(GameObject.Find("bgStarParent").transform, new Vector3(0, 0, -100), 0.5f, 0);
-                }
+		    Tween.LocalRotation(GameObject.Find("bgStarParent").transform, Quaternion.Euler(0, 0, 0), 0.5f, 0);
 
                 if (!SavedVars.LearnedMechanics.Contains("newgoodungeonintro;"))
                 {
@@ -2770,14 +2763,12 @@ namespace MagnificusMod
                 if (!config.isometricActive)
                 {
                     Tween.LocalRotation(GameObject.Find("bgStarParent").transform, Quaternion.Euler(0, 0, 0), 0.5f, 0);
-                    Tween.LocalPosition(GameObject.Find("bgStarParent").transform, new Vector3(0, 0, 125), 0.5f, 0);
-                    Tween.LocalPosition(GameObject.Find("starFade").transform, new Vector3(0, 0, 0), 0.5f, 0);
+                    Tween.LocalPosition(GameObject.Find("bgStarParent").transform, new Vector3(0, 0, 0), 0.5f, 0);
                 }
                 else
                 {
-                    Tween.LocalRotation(GameObject.Find("bgStarParent").transform, Quaternion.Euler(0, 45, 0), 0.5f, 0);
-                    Tween.LocalPosition(GameObject.Find("bgStarParent").transform, new Vector3(50, 0, 50), 0.5f, 0);
-                    Tween.LocalPosition(GameObject.Find("starFade").transform, new Vector3(0, 0, 0), 0.5f, 0);
+                    Tween.LocalRotation(GameObject.Find("bgStarParent").transform, Quaternion.Euler(0, 0, 0), 0.5f, 0);
+                    Tween.LocalPosition(GameObject.Find("bgStarParent").transform, new Vector3(0, 0, 0), 0.5f, 0);
                 }
 
                 if (!SavedVars.LearnedMechanics.Contains("voiddungeonintro"))

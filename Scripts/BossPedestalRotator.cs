@@ -96,7 +96,7 @@ namespace MagnificusMod
 		}
 
 		public IEnumerator deleteTheUseless(GameObject rotator)
-        {
+		{
 			rotator.GetComponent<BoxCollider>().size = new Vector3(0, 0, 0);
 			yield return new WaitForSeconds(0.5f);
 			rotator.GetComponent<GemPedestalRotator3D>().enabled = false;
@@ -109,7 +109,7 @@ namespace MagnificusMod
 			this.transform.Find("Icon_1").gameObject.GetComponent<MeshRenderer>().material.mainTexture = this.iconTextures[this.IconIndex];
 			this.UpdateIcon();
 			yield break;
-        }
+		}
 
 		public Action Rotated;
 

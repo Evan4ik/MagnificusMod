@@ -25,7 +25,7 @@ namespace MagnificusMod
             int seperatePart = Random.RandomRangeInt(1, limit); // These select a random part to skip generating,
             int seperatePartX = Random.RandomRangeInt(1, 3);    // Since it gets filled in with a the bridge algorithm. 
 	                                                        // Produces more interesting dungeons
-	    int roomsMade = 0; // Goobert has a minimum room count.
+	    int roomsMade = 0; // If a dungeon has 10 or less rooms, then a new row of rooms is added below spawn.
             switch (room)
             {
                 case "goobert":
@@ -65,7 +65,6 @@ namespace MagnificusMod
                             id2.Add(new List<string>());
                         }
                     }
-		    Debug.Log(roomsMade);
                     break;
                 case "espeara":
                     for (int y = 0; y < limit; y++)
@@ -97,6 +96,7 @@ namespace MagnificusMod
                             {
                                 room2add2 += "bl";
                             }
+			    roomsMade++;
                             id2[y].Add(room2add2);
                         }
                         if (y != limit - 1)
@@ -135,6 +135,7 @@ namespace MagnificusMod
                             {
                                 room2add2 += "bl";
                             }
+			    roomsMade++;
                             id2[y].Add(room2add2);
                         }
                         if (y != limit - 1)
@@ -184,7 +185,7 @@ namespace MagnificusMod
 	    if (spawnX > 0 && id2[id2.Count - 1][spawnX - 1].Contains("bl"))
 		id2[id2.Count - 1][spawnX - 1] = id2[id2.Count - 1][spawnX - 1].Split('b')[0];
 		
-	    if (room == "goobert" && roomsMade <= 10)
+	    if (roomsMade <= 10)
 	    {
 		id2.Add(new List<string>());
 		int newCount = id2[id2.Count - 2].Count + Random.RandomRangeInt(0, 1);
@@ -200,7 +201,7 @@ namespace MagnificusMod
 		}
 	    }
 
-	    int shopRowX = room == "goobert" ? id2.Count - 2 : Random.RandomRangeInt(2, id2.Count - 1);
+	    int shopRowX = room == "goobert" ? (id2.Count - 2) : (Random.RandomRangeInt(2, id2.Count - 1));
             if (Random.Range(0, 100) > 51)//append shop (not that messy ( i think ))
             {
                 List<string> shopRow = id2[shopRowX];

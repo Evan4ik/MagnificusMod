@@ -65,6 +65,11 @@ namespace MagnificusMod
         {
             public static void Postfix(ref RuleBookInfo __instance, ref List<RuleBookPageInfo> __result, AbilityMetaCategory metaCategory)
 	    {
+		AbilityInfo detonator = AbilityManager.AllAbilityInfos.FirstOrDefault((AbilityInfo x) => x.ability == Ability.ExplodeOnDeath);
+		if (detonator != null)  // Detonator deals less damage in magmod
+		    detonator.rulebookDescription = String.Format("When [creature] dies, the creature opposing it, as well as adjacent friendly creatures, are dealt {0} damage.", SceneLoader.ActiveSceneName == "finale_magnificus" ? 5 : 10);
+		
+
 		if (SceneLoader.ActiveSceneName != "finale_magnificus")
 		    return;
 

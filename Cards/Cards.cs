@@ -1594,7 +1594,7 @@ namespace MagnificusMod
 
                     .SetPortrait(Tools.getImage("bleenebook_repulsive.png"))
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Blue })
-                    .AddAbilities(Ability.PreventAttack, Ability.GemDependant);
+                    .AddAbilities(Ability.PreventAttack);
             repulsive.metaCategories = list;
             CardInfo revivor = CardManager.New("mag", "mag_bleenebookrevivor", "Life and Death", 0, 3, "[c:g2]The Secrets of Life and Death[c:]\n[c:g3]A[c:] [c:g1]forbidden[c:] [c:g3]book,[c:] [c:g1]I[c:] [c:g3]had[c:] [c:g1]to[c:] [c:g3]read[c:] [c:g1]it[c:] [c:g3]in[c:] [c:g1]secret![c:]")
 
@@ -1651,7 +1651,7 @@ namespace MagnificusMod
                     .SetCost(bloodCost: 0, gemsCost: new List<GemType> { GemType.Blue });
             animator.metaCategories = list;
 
-            CardInfo manuscript = CardManager.New("mag", "mag_bleenebookmanuscript", "Manuscript", 0, 2, "[c:g2]My new manuscript![c:]\n[c:g3]We[c:] [c:g1]wrote[c:] [c:g3]it[c:] [c:g1]it[c:] [c:g3]together![c:]")
+            CardInfo manuscript = CardManager.New("mag", "mag_bleenebookmanuscript", "Manuscript", 1, 2, "[c:g2]My new manuscript![c:]\n[c:g3]We[c:] [c:g1]wrote[c:] [c:g3]it[c:] [c:g1]it[c:] [c:g3]together![c:]")
 
                     .SetPortrait(Tools.getImage("bleenebook_manuscript.png"))
                     .SetCost(bloodCost: 1);
@@ -1944,8 +1944,16 @@ namespace MagnificusMod
                     .SetCost()
                     .SetPortrait(Tools.getImage("mag_goo.png"))
                     .AddAbilities(SigilCode.GoobertDebuff.ability)
+                    .AddSpecialAbilities(MagMod.RandomGoo)
                     .AddMetaCategories();
             myCard.metaCategories = new List<CardMetaCategory>();
+
+            CardInfo goo2 = CardManager.New("mag", "mag_gooset", "Goo", 0, 1, "")
+                    .SetCost()
+                    .SetPortrait(Tools.getImage("mag_goo.png"))
+                    .AddAbilities(SigilCode.GoobertDebuff.ability)
+                    .AddMetaCategories();
+            goo2.metaCategories = new List<CardMetaCategory>();
 
             CardInfo myCard2 = CardManager.New("mag", "mag_scarecrow", "Scarecrow", 1, 1, "")
                     .SetCost()

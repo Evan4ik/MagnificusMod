@@ -360,7 +360,6 @@ namespace MagnificusMod
 
             //talking card renderer
 
-
             GameObject newCardElements = GameObject.Instantiate(Singleton<CardDisplayer>.Instance.gameObject);
             GameObject liveRenderer = Singleton<CardRenderCamera>.Instance.liveCardCameraPrefab.gameObject;
             if (liveRenderer.transform.Find("CardsPlane").GetChild(0).GetChild(0).gameObject.activeSelf)
@@ -430,7 +429,11 @@ namespace MagnificusMod
             crates.transform.Find("CratesRight").localScale = new Vector3(1.5f, 1.5f, 1.5f);
             crates.transform.parent = GameObject.Find("MagnificusEnvironment").transform;
 
-
+            GameObject barrel = GameObject.Instantiate(Resources.Load("prefabs/cabinindoors/Barrel") as GameObject);
+            barrel.name = "barrel";
+            barrel.transform.position = new Vector3(0, -90, 0);
+	    barrel.transform.localScale = Vector3.one * 3.5f;
+            barrel.transform.parent = GameObject.Find("MagnificusEnvironment").transform;
 
             GameObject gooBottle = GameObject.Instantiate(Resources.Load("prefabs/items/GooBottleItem") as GameObject);
             gooBottle.name = "gooBottle";
@@ -1132,26 +1135,36 @@ namespace MagnificusMod
 
                     instance.StartCoroutine(instance.TransitionTo(GameState.CardBattle, bossBattleNodeData, true, true));
 
+		    if (bossBattleNodeData.specialBattleId == "GoobertSequencer") {
+			GameObject gooOrbSpawner = GameObject.Instantiate(Resources.Load("prefabs/factoryindoors/gooplane3d/GooOrbSpawner") as GameObject);
+			gooOrbSpawner.transform.parent = GameObject.Find("GameTable").transform;
+			gooOrbSpawner.transform.localPosition = new Vector3(-16.25f, 0f, 9.5f);
+			gooOrbSpawner.GetComponent<GooOrbSpawner>().frequency = 1.5f;
+			gooOrbSpawner.GetComponent<GooOrbSpawner>().originalFrequency = 1.5f;
+			gooOrbSpawner.GetComponent<GooOrbSpawner>().orbScale = 1f;
+			gooOrbSpawner.name = "gooOrbSpawner1";
 
-                    GameObject gooOrbSpawner = GameObject.Instantiate(Resources.Load("prefabs/factoryindoors/gooplane3d/GooOrbSpawner") as GameObject);
-                    gooOrbSpawner.transform.parent = GameObject.Find("GameTable").transform;
-                    gooOrbSpawner.transform.localPosition = new Vector3(-16.25f, 0f, 9.5f);
-                    gooOrbSpawner.GetComponent<GooOrbSpawner>().frequency = 1.5f;
-                    gooOrbSpawner.GetComponent<GooOrbSpawner>().originalFrequency = 1.5f;
-                    gooOrbSpawner.GetComponent<GooOrbSpawner>().orbScale = 1f;
-                    gooOrbSpawner.name = "gooOrbSpawner1";
+			GameObject gooOrbSpawner2 = GameObject.Instantiate(gooOrbSpawner);
+			gooOrbSpawner2.transform.parent = GameObject.Find("GameTable").transform;
+			gooOrbSpawner2.transform.localPosition = new Vector3(16.25f, 0f, 9.5f);
+			gooOrbSpawner2.name = "gooOrbSpawner2";
 
-                    GameObject gooOrbSpawner2 = GameObject.Instantiate(gooOrbSpawner);
-                    gooOrbSpawner2.transform.parent = GameObject.Find("GameTable").transform;
-                    gooOrbSpawner2.transform.localPosition = new Vector3(16.25f, 0f, 9.5f);
-                    gooOrbSpawner2.name = "gooOrbSpawner2";
-
-                    GameObject.Find("bgStarParent").transform.localRotation = Quaternion.Euler(0, 0, 0);
+			GameObject.Find("bgStarParent").transform.localRotation = Quaternion.Euler(0, 0, 0);
+			Tween.LocalPosition(GameObject.Find("walls").transform, new Vector3(0, -40f, 9), 5f, 10f);
+			float height = config.isometricMode ? -30f : -43;
+			Tween.LocalPosition(GameObject.Find("walls").transform, new Vector3(0, -255, 9), 0.25f, 15f);
+		    }
                     Tween.Rotation(GameObject.Find("Player").transform, Quaternion.Euler(0, 0, 0), 0.25f, 1);
-                    Tween.LocalPosition(GameObject.Find("walls").transform, new Vector3(0, -31, 9), 5f, 10f);
-                    float height = config.isometricMode ? -30f : -43;
-                    Tween.LocalPosition(GameObject.Find("bgStarParent").transform, new Vector3(0, height, 0), 5f, 10f);
-                    Tween.LocalPosition(GameObject.Find("walls").transform, new Vector3(0, -255, 9), 0.25f, 15f);
+                    //Tween.LocalPosition(GameObject.Find("bgStarParent").transform, new Vector3(0, height, 0), 5f, 10f);
+		    foreach(Transform light in GameObject.Find("scenery").transform.Find("lights")) {
+			if (light.position.z < -100) {
+			    light.gameObject.SetActive(false);
+			    continue;
+			}
+			light.gameObject.GetComponent<Light>().range = 350f;
+			light.gameObject.GetComponent<Light>().intensity = 1.25f;
+			light.gameObject.GetComponent<Light>().color =new Color(0.75f, 1f, 0.75f, 1);
+		    }
                 }
             };
 
@@ -1203,7 +1216,9 @@ namespace MagnificusMod
                     if (SaveManager.saveFile.ascensionActive && challenges.Contains("MasterBosses"))
                     {
                         bossBattleNodeData.specialBattleId = "BleeneSequencer";
-                    }
+                    } else {
+			GameObject.Find("bgStarParent").transform.GetChild(0).gameObject.SetActive(false);
+		    }
 
                     instance.StartCoroutine(instance.TransitionTo(GameState.CardBattle, bossBattleNodeData, true, true));
 

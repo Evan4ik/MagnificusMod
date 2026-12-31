@@ -462,7 +462,6 @@
     <EmbeddedResource Include="Resources\cards\rascal1.png" />
     <EmbeddedResource Include="Resources\cards\rascalpack.png" />
     <EmbeddedResource Include="Resources\nodeassets\removecardnode.png" />
-    <EmbeddedResource Include="Resources\romanrobotstatues" />
     <EmbeddedResource Include="Resources\cards\rubyfiend.png" />
     <EmbeddedResource Include="Resources\cards\rubyfiend_pixel.png" />
     <EmbeddedResource Include="Resources\cards\runeexplosive.png" />
@@ -484,6 +483,7 @@
     <EmbeddedResource Include="Resources\environment\runes8.png" />
     <EmbeddedResource Include="Resources\environment\runes9.png" />
     <EmbeddedResource Include="Resources\nodeassets\sacrifice.png" />
+    <EmbeddedResource Include="Resources\nodeassets\carpet.png" />
     <EmbeddedResource Include="Resources\environment\sandtexture.png" />
     <EmbeddedResource Include="Resources\cards\saturn.png" />
     <EmbeddedResource Include="Resources\environment\shadow_glow.png" />
@@ -599,6 +599,10 @@
     <EmbeddedResource Include="Resources\cards\mag_gemexploder.png" />
     <EmbeddedResource Include="Resources\cards\mag_gemshielder.png" />
     <EmbeddedResource Include="Resources\cards\mag_goo.png" />
+    <EmbeddedResource Include="Resources\cards\mag_goo1.png" />
+    <EmbeddedResource Include="Resources\cards\mag_goo2.png" />
+    <EmbeddedResource Include="Resources\cards\mag_goo3.png" />
+    <EmbeddedResource Include="Resources\cards\mag_goo4.png" />
     <EmbeddedResource Include="Resources\sigils\mag_goobertability.png" />
     <EmbeddedResource Include="Resources\sigils\mag_impaled.png" />
     <EmbeddedResource Include="Resources\sigils\mag_loot.png" />

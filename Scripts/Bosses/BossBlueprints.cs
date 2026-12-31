@@ -1854,7 +1854,7 @@ namespace MagnificusMod
 				{
 					new EncounterBlueprintData.CardBlueprint
 					{
-						card = CardLoader.GetCardByName("StimMage")
+						card = CardLoader.GetCardByName("mag_orcunderling")
 					}
 				});
 				this.turns.Add(new List<EncounterBlueprintData.CardBlueprint>

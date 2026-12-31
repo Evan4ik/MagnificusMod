@@ -302,6 +302,7 @@ namespace MagnificusMod
 					npcPos.y = -8f;
 					Tween.LocalPosition(npc.transform, npcPos, 5f, 0);
 					Tween.LocalPosition(GameObject.Find("bgStarParent").transform, new Vector3(0, 0, 0), 5f, 0);
+					GameObject.Find("deckLight").transform.parent.gameObject.GetComponent<Light>().intensity = 1.0f;
 					yield return new WaitForSeconds(4.5f);
 					if (rand <= 33)
 					{
@@ -559,7 +560,7 @@ namespace MagnificusMod
 				playableCard.ExitBoard(0.4f, Vector3.zero);
 				yield return new WaitForSeconds(0.1f);
 			    }
-			    for (int i = 0; i < GameObject.Find("OpponentSlots").transform.childCount; i++)
+			    for (int i = 0; i < 4; i++)
 			    {
 				GameObject.Find("OpponentSlots").transform.GetChild(i).transform.Find("QueuedCardFrame").gameObject.SetActive(false);
 			    }

@@ -32,58 +32,58 @@ namespace MagnificusMod
 		{
 			public static void Prefix()
 			{
-				if (SceneLoader.ActiveSceneName == "finale_magnificus")
+			    if (SceneLoader.ActiveSceneName == "finale_magnificus")
+			    {
+				foreach (GameObject gameObject in MagnificusMod.Generation.nodes)
 				{
-					foreach (GameObject gameObject in MagnificusMod.Generation.nodes)
-					{
-						if (gameObject == null) { return; }
-						if (gameObject.name.Contains("nodeIcon") && config.isometricMode == true)
-						{
-							//gameObject.transform.localRotation = Quaternion.Euler(30, 45 + (float)Singleton<FirstPersonController>.Instance.LookDirection * 90, 0);
-							continue;
-						}
-						float oldRot = gameObject.transform.eulerAngles.y;
-						float xRot = gameObject.transform.eulerAngles.x;
-						float zRot = gameObject.transform.eulerAngles.z;
-						gameObject.transform.LookAt(2f * gameObject.transform.position - Singleton<FirstPersonController>.Instance.currentZone.gameObject.transform.position);
-						float newRot = gameObject.transform.eulerAngles.y;
-						if (gameObject.name != "pedestalMox" && gameObject.name != "GooWizardBottle")
-						{
-							gameObject.transform.localRotation = Quaternion.Euler(xRot, oldRot, zRot);
-							Tween.Rotation(gameObject.transform, Quaternion.Euler(xRot, newRot, zRot), 0.25f, 0);
-						}
-						else
-						{
-							gameObject.transform.rotation = Quaternion.Euler(xRot, newRot, zRot);
-						}
-						//bool flag = gameObject.transform.parent.name == "x17 y4" && GameObject.Find("Player").GetComponent<FirstPersonController>().currentZone.gameObject.name == "x17 y4" && GameObject.Find("Player").GetComponent<FirstPersonController>().LookDirection == LookDirection.North;
-						//gameObject.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
-					}
-					if (MagnificusMod.Generation.minimap && RunState.Run.regionTier > 0 && RunState.Run.regionTier < 4)
-					{
-						float rotation = 0;
-						switch (Singleton<FirstPersonController>.Instance.LookDirection)
-						{
-							case LookDirection.South:
-								rotation = 180;
-								break;
-							case LookDirection.East:
-								rotation = 270;
-								break;
-							case LookDirection.West:
-								rotation = 90;
-								break;
-
-						}
-						if (config.isometricMode == true)
-                        {
-							rotation = Singleton<FirstPersonController>.Instance.gameObject.transform.Find("figure").localRotation.eulerAngles.y + IsometricStuff.getMapRotationOffset((float)Singleton<FirstPersonController>.Instance.LookDirection * 90);
-
-						}
-						GameObject playerIcon = GameObject.Find("playerMapNode");
-						Tween.Rotation(playerIcon.transform.Find("Header").Find("IconSprite"), Quaternion.Euler(0, 0, rotation), 0.25f, 0);
-					}
+				    if (gameObject == null) { continue; }
+				    if (gameObject.name.Contains("nodeIcon") && config.isometricMode == true)
+				    {
+					//gameObject.transform.localRotation = Quaternion.Euler(30, 45 + (float)Singleton<FirstPersonController>.Instance.LookDirection * 90, 0);
+					continue;
+				    }
+				    float oldRot = gameObject.transform.eulerAngles.y;
+				    float xRot = gameObject.transform.eulerAngles.x;
+				    float zRot = gameObject.transform.eulerAngles.z;
+				    gameObject.transform.LookAt(2f * gameObject.transform.position - Singleton<FirstPersonController>.Instance.currentZone.gameObject.transform.position);
+				    float newRot = gameObject.transform.eulerAngles.y;
+				    if (gameObject.name != "pedestalMox" && gameObject.name != "GooWizardBottle")
+				    {
+					gameObject.transform.localRotation = Quaternion.Euler(xRot, oldRot, zRot);
+					Tween.Rotation(gameObject.transform, Quaternion.Euler(xRot, newRot, zRot), 0.25f, 0);
+				    }
+				    else
+				    {
+					gameObject.transform.rotation = Quaternion.Euler(xRot, newRot, zRot);
+				    }
+				    //bool flag = gameObject.transform.parent.name == "x17 y4" && GameObject.Find("Player").GetComponent<FirstPersonController>().currentZone.gameObject.name == "x17 y4" && GameObject.Find("Player").GetComponent<FirstPersonController>().LookDirection == LookDirection.North;
+				    //gameObject.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
 				}
+				if (MagnificusMod.Generation.minimap && RunState.Run.regionTier > 0 && RunState.Run.regionTier < 4)
+				{
+				    float rotation = 0;
+				    switch (Singleton<FirstPersonController>.Instance.LookDirection)
+				    {
+					case LookDirection.South:
+					    rotation = 180;
+					    break;
+					case LookDirection.East:
+					    rotation = 270;
+					    break;
+					case LookDirection.West:
+					    rotation = 90;
+					    break;
+
+				    }
+				    if (config.isometricMode == true)
+				    {
+					rotation = Singleton<FirstPersonController>.Instance.gameObject.transform.Find("figure").localRotation.eulerAngles.y + IsometricStuff.getMapRotationOffset((float)Singleton<FirstPersonController>.Instance.LookDirection * 90);
+
+				    }
+				    GameObject playerIcon = GameObject.Find("playerMapNode");
+				    Tween.Rotation(playerIcon.transform.Find("Header").Find("IconSprite"), Quaternion.Euler(0, 0, rotation), 0.25f, 0);
+				}
+			    }
 			}
 		}
 

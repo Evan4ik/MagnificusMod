@@ -124,10 +124,9 @@ namespace MagnificusMod
 	    // 5
 	    Material gooMaterial = new Material(brickGround.material);
 	    gooMaterial.enableInstancing = true;
-	    gooMaterial.color = new Color(0.51f, 1f, 0.51f, 1);
+	    gooMaterial.color = new Color(0.81f, 1f, 0.01f, 1);
 	    gooMaterial.mainTexture = WallTextures.goo;
 	    gooMaterial.SetTexture("_BumpMap", WallTextures.gooNormal);
-	    //
 	    WallMaterials[5] = gooMaterial;
 
 	    // 6
@@ -153,7 +152,7 @@ namespace MagnificusMod
 	    gooFloorMaterial.mainTexture = WallTextures.goo;
 	    gooFloorMaterial.mainTextureOffset = new Vector2(0, 0);
 	    gooFloorMaterial.mainTextureScale = new Vector2(1, 1);
-	    gooFloorMaterial.color = new Color(0.51f, 1f, 0.51f, 1);
+	    gooFloorMaterial.color = new Color(0.81f, 1f, 0.01f, 1);
 	    gooFloorMaterial.SetTexture("_BumpMap", WallTextures.gooNormal);
 	    WallMaterials[8] = gooFloorMaterial;
 	}

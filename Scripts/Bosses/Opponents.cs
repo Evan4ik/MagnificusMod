@@ -88,7 +88,7 @@ namespace MagnificusMod
             {
                 get
                 {
-                    return "Dissapointing...";
+                    return "Disappointing...";
                 }
             }
 
@@ -107,20 +107,67 @@ namespace MagnificusMod
                 GameObject.Find("GameTable").transform.Find("Goober").transform.localPosition = new Vector3(0, 6, 26);
                 GameObject.Find("GameTable").transform.Find("Goober").transform.rotation = Quaternion.Euler(0, 180, 0);
                 GameObject.Find("GameTable").transform.Find("Goober").gameObject.SetActive(true);
-                GameObject.Find("deckLight").transform.parent.gameObject.GetComponent<Light>().intensity = 3.5f;
-                GameObject.Find("deckLight").transform.parent.gameObject.GetComponent<Light>().color = new Color(0.8f, 1, 0.2f, 1);
+		GameObject goo = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+		goo.name = "bossGooFloor";
+		GameObject.DestroyImmediate(goo.GetComponent<CapsuleCollider>());
+		goo.transform.position = GameObject.Find("GameTable").transform.Find("Goober").transform.position + new Vector3(0, -15f, 34);
+		goo.transform.localScale = new Vector3(20f, 0.1f, 20f);
+		goo.GetComponent<MeshRenderer>().material = new Material(WallTextures.WallMaterials[8]);
+		goo.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(5, 5);
+		goo.gameObject.AddComponent<UVScroller>();
+		goo.GetComponent<UVScroller>().XscrollSpeed = 0.001f;
+		goo.GetComponent<UVScroller>().YscrollSpeed = 0.001f;
                 yield return new WaitForSeconds(0.75f);
+		GameObject.Find("deckLight").transform.parent.gameObject.GetComponent<Light>().intensity = 2.25f;
+		GameObject.Find("deckLight").transform.parent.gameObject.GetComponent<Light>().color = new Color(0.8f, 1, 0.2f, 1);
                 Singleton<ViewManager>.Instance.SwitchToView(View.BossCloseup, false, true);
                 base.StartCoroutine(GameObject.Find("TextDisplayer").GetComponent<TextDisplayer>().ShowThenClear("ARRGH!!!", 1.5f, 0f, Emotion.Anger, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Goo, null));
                 yield return new WaitForSeconds(0.7f);
+		Tween.LocalScale(goo.transform, new Vector3(400f, 0.1f, 400f), 10f, 0.15f, Tween.EaseOut);
                 AudioController.Instance.SetLoopAndPlay("Goo_Mage", 0, true, true);
                 AudioController.Instance.SetLoopVolume(0.35f, 0.25f, 0, true);
                 yield return new WaitForSeconds(0.81f);
                 CustomTextDisplayerStuff.setBaseTextDisplayerOn(false);
+
+		GameObject obj = CreateBattleBg();
+
+		obj.GetComponent<MeshRenderer>().material.mainTexture = Tools.getImage("stars.png");
+		obj.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(7, 7);
+		obj.GetComponent<MeshRenderer>().material.color = new Color(1f, 1f, 1f, 1f);
+		obj.gameObject.AddComponent<UVScroller>();
+		obj.GetComponent<UVScroller>().XscrollSpeed = 0.0025f;
+		obj.GetComponent<UVScroller>().YscrollSpeed = 0.0005f;
+
+		Tween.LocalScale(obj.transform, new Vector3(180, 165, 165), 8.5f, 1.5f, Tween.EaseOut);
                 Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
-                yield return new WaitForSeconds(0.75f);
                 yield break;
             }
+
+	    private static GameObject CreateBattleBg(string name = "battlebg", bool transparent = false) {
+		GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+		obj.transform.parent = GameObject.Find("GameTable").transform;
+		obj.name = name;
+		obj.transform.localPosition = new Vector3(0f, 0f, 50);
+		obj.transform.localScale = Vector3.one * 1500;
+		GameObject.DestroyImmediate(obj.GetComponent<SphereCollider>());
+		MeshFilter meshCollider = obj.GetComponent<MeshFilter>();
+
+		var mesh = meshCollider.mesh;
+		mesh.triangles = mesh.triangles.Reverse().ToArray();
+		mesh.normals = mesh.normals.Select(n => -n).ToArray();
+
+		if (!transparent)
+		    return obj;
+
+		obj.GetComponent<MeshRenderer>().material.SetFloat("_Mode", 3f);
+		obj.GetComponent<MeshRenderer>().material.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+		obj.GetComponent<MeshRenderer>().material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+		obj.GetComponent<MeshRenderer>().material.SetInt("_ZWrite", 0);
+		obj.GetComponent<MeshRenderer>().material.DisableKeyword("_ALPHATEST_ON");
+		obj.GetComponent<MeshRenderer>().material.EnableKeyword("_ALPHABLEND_ON");
+		obj.GetComponent<MeshRenderer>().material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+		return obj;
+	    }
 
             public override void SetSceneEffectsShown(bool showEffects)
             {
@@ -172,68 +219,84 @@ namespace MagnificusMod
                 int num = 0;
                 foreach (CardSlot cardSlot2 in Singleton<BoardManager>.Instance.PlayerSlotsCopy)
                 {
-                    bool flag = cardSlot2.Card != null;
-                    if (flag)
-                    {
-                        int num2 = num;
-                        num = num2 + 1;
-                    }
+                    if (cardSlot2.Card != null)
+			num++;
                 }
-                if (num > 0)
-                {
-                    for (int i = 0; i < GameObject.Find("OpponentSlots").transform.childCount; i++)
-                    {
-                        GameObject.Find("OpponentSlots").transform.GetChild(i).transform.Find("QueuedCardFrame").gameObject.SetActive(false);
-                    }
-                    Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue);
-                    CustomTextDisplayerStuff.setBaseTextDisplayerOn(true);
-                    yield return GameObject.Find("TextDisplayer").GetComponent<TextDisplayer>().ShowUntilInput("Don't you think those cards are a little too powerful?", -0.65f, 0.4f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Goo, null, true);
-                    foreach (CardSlot cardSlot in Singleton<BoardManager>.Instance.PlayerSlotsCopy)
-                    {
-                        bool flag3 = cardSlot.Card != null;
-                        if (flag3)
-                        {
-                            CardModificationInfo cardModificationInfo = new CardModificationInfo();
-                            cardModificationInfo.nonCopyable = true;
-                            cardModificationInfo.singletonId = "goodebuff";
-                            if (cardSlot.Card.Attack > 0)
-                            {
-                                cardModificationInfo.attackAdjustment = -1;
-                            }
-                            cardModificationInfo.healthAdjustment = 0;
-                            cardSlot.Card.AddTemporaryMod(cardModificationInfo);
-                            int dex = cardSlot.Index;
-                            GameObject model = GameObject.Find("PlayerSlots").transform.GetChild(dex).GetChild(5).gameObject;
+		Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue);
+		CustomTextDisplayerStuff.setBaseTextDisplayerOn(true);
+                if (num <= 0) {
+		    yield return GameObject.Find("TextDisplayer").GetComponent<TextDisplayer>().ShowUntilInput("WHAT? You have NOTHING?", -0.65f, 0.4f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Goo, null, true);
+		    yield return GameObject.Find("TextDisplayer").GetComponent<TextDisplayer>().ShowUntilInput("Alright..", -0.65f, 0.4f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Goo, null, true);
+		    CustomTextDisplayerStuff.setBaseTextDisplayerOn(false);
+		    yield break;
+		}
+		for (int i = 0; i < GameObject.Find("OpponentSlots").transform.childCount; i++)
+		{
+		    GameObject.Find("OpponentSlots").transform.GetChild(i).transform.Find("QueuedCardFrame").gameObject.SetActive(false);
+		}
 
-                            GameObject gooDecal = GameObject.Instantiate(model.transform.Find("RenderStatsLayer").Find("Quad").gameObject);
-                            gooDecal.transform.parent = model.transform.Find("RenderStatsLayer");
-                            gooDecal.name = "gooDecal";
-                            gooDecal.GetComponent<MeshRenderer>().material.mainTexture = Resources.Load("art/cards/decals/decal_paint_" + (Random.RandomRangeInt(1, 3))) as Texture2D;
-                            gooDecal.transform.localPosition = new Vector3(0, 0, -0.001f);
-                            gooDecal.transform.localRotation = Quaternion.Euler(0, 0, 0);
-                            gooDecal.transform.localScale = new Vector3(1.075f, 1.045f, 1);
-                            gooDecal.SetActive(true);
+		GameObject obj = CreateBattleBg("gooBattleBg", true);
 
-                            model.GetComponent<Card>().RenderCard();
-                        }
-                    }
-                    AudioController.Instance.PlaySound2D("magnificus_brush_splatter_bleach", MixerGroup.None, 0.5f, 0f, null, null, null, null, false);
-                    yield return new WaitForSeconds(0.25f);
-                    AudioController.Instance.PlaySound2D("Footsteps_Goo#5", MixerGroup.None, 0.5f, 0f, null, null, null, null, false);
-                    yield return new WaitForSeconds(0.1f);
-                    yield return GameObject.Find("TextDisplayer").GetComponent<TextDisplayer>().ShowUntilInput("That's better.", -0.65f, 0.4f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Goo, null, true);
-                    yield return new WaitForSeconds(0.1f);
-                    CustomTextDisplayerStuff.setBaseTextDisplayerOn(false);
-                    List<CardSlot> list = Singleton<BoardManager>.Instance.OpponentSlotsCopy.FindAll((CardSlot x) => x.opposingSlot.Card == null);
-                    foreach (CardSlot slot in list)
-                    {
-                        yield return Singleton<BoardManager>.Instance.CreateCardInSlot(CardLoader.GetCardByName("mag_goo"), slot, 0.2f, true);
-                        yield return new WaitForSeconds(0.25f);
-                        GameObject.Find("OpponentSlots").transform.GetChild(slot.Index).transform.Find("QueuedCardFrame").gameObject.SetActive(false);
-                    }
-                    gooedCards = true;
-                }
+		obj.GetComponent<MeshRenderer>().material.mainTexture = WallTextures.goo;
+		obj.GetComponent<MeshRenderer>().material.color = new Color(0f, 0f, 0f, 0f);
+		obj.GetComponent<MeshRenderer>().material.mainTextureScale = new Vector2(5, 4);
+		obj.transform.localScale = new Vector3(120, 100, 100);
+		obj.gameObject.AddComponent<UVScroller>();
+		obj.GetComponent<UVScroller>().XscrollSpeed = 0.0055f;
+		obj.GetComponent<UVScroller>().YscrollSpeed = 0.0010f;
+		Tween.Color(obj.GetComponent<MeshRenderer>().material, new Color(1f, 1f, 0.65f, 0.55f), 4.0f, 4f, Tween.EaseIn);
+
+		yield return GameObject.Find("TextDisplayer").GetComponent<TextDisplayer>().ShowUntilInput("Don't you think those cards are a little too powerful?", -0.65f, 0.4f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Goo, null, true);
+		foreach (CardSlot cardSlot in Singleton<BoardManager>.Instance.PlayerSlotsCopy)
+		{
+		    if (cardSlot.Card == null)
+			continue;
+		    CardModificationInfo cardModificationInfo = new CardModificationInfo();
+		    cardModificationInfo.nonCopyable = true;
+		    cardModificationInfo.singletonId = "goodebuff";
+		    if (cardSlot.Card.Attack > 0)
+		    {
+			cardModificationInfo.attackAdjustment = -1;
+		    }
+		    cardModificationInfo.healthAdjustment = 0;
+		    cardSlot.Card.AddTemporaryMod(cardModificationInfo);
+		    int dex = cardSlot.Index;
+		    GameObject model = GameObject.Find("PlayerSlots").transform.GetChild(dex).GetChild(5).gameObject;
+
+		    GameObject gooDecal = GameObject.Instantiate(model.transform.Find("RenderStatsLayer").Find("Quad").gameObject);
+		    gooDecal.transform.parent = model.transform.Find("RenderStatsLayer");
+		    gooDecal.name = "gooDecal";
+		    gooDecal.GetComponent<MeshRenderer>().material.mainTexture = Resources.Load("art/cards/decals/decal_paint_" + (Random.RandomRangeInt(1, 3))) as Texture2D;
+		    gooDecal.transform.localPosition = new Vector3(0, 0, -0.001f);
+		    gooDecal.transform.localRotation = Quaternion.Euler(0, 0, 0);
+		    gooDecal.transform.localScale = new Vector3(1.075f, 1.045f, 1);
+		    gooDecal.SetActive(true);
+
+		    model.GetComponent<Card>().RenderCard();
+		}
+		AudioController.Instance.PlaySound2D("magnificus_brush_splatter_bleach", MixerGroup.None, 0.5f, 0f, null, null, null, null, false);
+		yield return new WaitForSeconds(0.25f);
+		AudioController.Instance.PlaySound2D("Footsteps_Goo#5", MixerGroup.None, 0.5f, 0f, null, null, null, null, false);
+		yield return new WaitForSeconds(0.1f);
+		yield return GameObject.Find("TextDisplayer").GetComponent<TextDisplayer>().ShowUntilInput("That's better.", -0.65f, 0.4f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Goo, null, true);
+		yield return new WaitForSeconds(0.1f);
+		CustomTextDisplayerStuff.setBaseTextDisplayerOn(false);
+		List<CardSlot> list = Singleton<BoardManager>.Instance.OpponentSlotsCopy.FindAll((CardSlot x) => x.opposingSlot.Card == null);
+		foreach (CardSlot slot in list)
+		{
+		    yield return Singleton<BoardManager>.Instance.CreateCardInSlot(CardLoader.GetCardByName("mag_goo"), slot, 0.2f, true);
+		    yield return new WaitForSeconds(0.25f);
+		    GameObject.Find("OpponentSlots").transform.GetChild(slot.Index).transform.Find("QueuedCardFrame").gameObject.SetActive(false);
+		}
+		gooedCards = true;
                 yield break;
+            }
+
+            public override IEnumerator OutroSequence(bool wasDefeated)
+            {
+		Tween.Color(GameObject.Find("gooBattleBg").GetComponent<MeshRenderer>().material, new Color(1f, 1f, 1f, 0f), 3.0f, 0f, Tween.EaseIn);
+		Tween.LocalScale(GameObject.Find("bossGooFloor").transform, new Vector3(0.1f, 0.1f, 0.1f), 3f, 0f, Tween.EaseIn);
+                yield return base.OutroSequence(wasDefeated);
             }
         }
 
@@ -314,12 +377,13 @@ namespace MagnificusMod
                 yield break;
             }
 
-	    public static GameObject CreateBattleBg(string name = "battlebg") {
+	    private static GameObject CreateBattleBg(string name = "battlebg") {
 		GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
 		obj.transform.parent = GameObject.Find("GameTable").transform;
 		obj.name = name;
 		obj.transform.localPosition = new Vector3(0f, 0f, 50);
 		obj.transform.localScale = Vector3.one * 1500;
+		GameObject.DestroyImmediate(obj.GetComponent<SphereCollider>());
 		MeshFilter meshCollider = obj.GetComponent<MeshFilter>();
 
 		var mesh = meshCollider.mesh;
@@ -1817,20 +1881,21 @@ namespace MagnificusMod
                 }
             }
 
+	    public static bool gooComment = false;
+
             public override bool RespondsToOtherCardResolve(PlayableCard otherCard)
             {
-                return true;
+                return !gooComment && otherCard.Info.name == "mag_goo";
             }
 
             public override IEnumerator OnOtherCardResolve(PlayableCard otherCard)
             {
-                bool flag = otherCard.Info.name == "mag_goobert";
-                if (flag)
-                {
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]How did you get that?[c:]", -0.65f, 0.4f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Single, null, true);
-                    yield return new WaitForSeconds(0.1f);
-                }
-                yield break;
+		gooComment = true;
+		Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue);
+		CustomTextDisplayerStuff.setBaseTextDisplayerOn(true);
+		yield return GameObject.Find("TextDisplayer").GetComponent<TextDisplayer>().ShowUntilInput("Did I tell you I was also practicing my [c:g1]sculpting[c:]?", -0.65f, 0.4f, Emotion.Neutral, TextDisplayer.LetterAnimation.Jitter, DialogueEvent.Speaker.Goo, null, true);
+		CustomTextDisplayerStuff.setBaseTextDisplayerOn(false);
+		yield break;
             }
 
             public override bool RespondsToUpkeep(bool playerUpkeep)
@@ -1849,6 +1914,7 @@ namespace MagnificusMod
                 encounterData.Blueprint = blueprint;
                 encounterData.opponentType = GoobertOpponnent.FullOpponent.Id;
                 encounterData.opponentTurnPlan = EncounterBuilder.BuildOpponentTurnPlan(blueprint, 15 + 3, false);
+		gooComment = false;
                 return encounterData;
             }
         }
@@ -1892,17 +1958,184 @@ namespace MagnificusMod
                 yield break;
             }
 
+	    public static int gooCleaned = 0;
+
             public override bool RespondsToUpkeep(bool playerUpkeep)
             {
-                return playerUpkeep && Singleton<TurnManager>.Instance.Opponent.NumLives < 2;
+		return playerUpkeep && (Singleton<TurnManager>.Instance.Opponent.NumLives < 2 || (Singleton<TurnManager>.Instance.TurnNumber > 1 && gooCleaned < 3));
             }
 
             public override IEnumerator OnUpkeep(bool playerUpkeep)
             {
+		if (Singleton<TurnManager>.Instance.TurnNumber > 1 && gooCleaned < 3 && Singleton<TurnManager>.Instance.Opponent.NumLives > 1)
+		{
+		    CustomTextDisplayerStuff.switchToSpeakerStyle(3);
+		    switch (gooCleaned) {
+			case 0:
+			    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]What[c:] [c:g2]is[c:] [c:g1]all[c:] [c:g2]this[c:] [c:g1]FILTH[c:] [c:g2]covering[c:] [c:g1]my[c:] [c:g2]grand[c:] [c:g1]castle's[c:] [c:g2]walls?[c:]", -0.65f, 0.6f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter, DialogueEvent.Speaker.Single, null, true);
+			    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]Get[c:] [c:g2]it[c:] [c:g1]OFF![c:]", -0.25f, 0.5f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter, DialogueEvent.Speaker.Single, null, true);
+			    foreach(Transform wall in GameObject.Find("walls").transform) {
+				if (wall == null || wall.childCount < 1 || wall.Find("BrickGround") == null) continue;
+				if (wall.position.z < -130) break;
+
+				if (wall.gameObject.name.Contains("gooFloor")) { 
+				    if (Random.RandomRangeInt(0, 100) > 85)
+					GameObject.Destroy(wall.gameObject);
+				    continue;
+				}
+				
+				wall.GetChild(0).gameObject.GetComponent<MeshRenderer>().material = WallTextures.WallMaterials[1];
+				wall.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.8f, 1f, 0.2f, 1);
+			    }
+			    AudioController.Instance.PlaySound2D("Footsteps_Goo#3", MixerGroup.None, 1.25f, 0f, null, null, null, null, false);
+			    GameObject gooOrb = GameObject.Instantiate(Resources.Load("prefabs/factoryindoors/gooplane3d/GooOrb") as GameObject);
+			    gooOrb.name = "gooOrb";
+			    gooOrb.transform.position = GameObject.Find("goranjPainting").transform.position + new Vector3(0f, 10f, 5f);
+			    gooOrb.transform.localScale = Vector3.one * 3f;
+			    Vector3 targetPos = gooOrb.transform.position + new Vector3(0, -11f, -13f);
+			    Tween.Position(gooOrb.transform, targetPos, 1.25f, 0f, Tween.EaseOut);
+			    yield return new WaitForSeconds(1.26f);
+			    GameObject.DestroyImmediate(gooOrb);
+
+			    List<CardSlot> gooSlots = new List<CardSlot>();
+			    List<CardSlot> playerCards = Singleton<BoardManager>.Instance.PlayerSlotsCopy;
+			    playerCards.RemoveAll((CardSlot x) => x.Card == null);
+			    while (playerCards.Count > 2)
+				playerCards.RemoveAt(Random.RandomRangeInt(0, playerCards.Count));
+
+			    List<CardSlot> oppCards = Singleton<BoardManager>.Instance.OpponentSlotsCopy;
+			    oppCards.RemoveAll((CardSlot x) => x.Card == null);
+			    while (oppCards.Count > 1)
+				oppCards.RemoveAt(Random.RandomRangeInt(0, oppCards.Count));
+
+			    gooSlots.AddRange(playerCards);
+			    gooSlots.AddRange(oppCards);
+
+			    foreach (CardSlot cardSlot in gooSlots)
+			    {
+				if (cardSlot.Card == null)
+				    continue;
+				CardModificationInfo cardModificationInfo = new CardModificationInfo();
+				cardModificationInfo.nonCopyable = true;
+				cardModificationInfo.singletonId = "goodebuff";
+				if (cardSlot.Card.Attack > 0)
+				    cardModificationInfo.attackAdjustment = -1;
+				cardSlot.Card.AddTemporaryMod(cardModificationInfo);
+				int dex = cardSlot.Index;
+				GameObject model = GameObject.Find(cardSlot.IsPlayerSlot ? "PlayerSlots" : "OpponentSlots").transform.GetChild(dex).GetChild(5).gameObject;
+
+				GameObject gooDecal = GameObject.Instantiate(model.transform.Find("RenderStatsLayer").Find("Quad").gameObject);
+				gooDecal.transform.parent = model.transform.Find("RenderStatsLayer");
+				gooDecal.name = "gooDecal";
+				gooDecal.GetComponent<MeshRenderer>().material.mainTexture = Resources.Load("art/cards/decals/decal_paint_" + (Random.RandomRangeInt(1, 3))) as Texture2D;
+				gooDecal.transform.localPosition = new Vector3(0, 0, -0.001f);
+				gooDecal.transform.localRotation = Quaternion.Euler(0, 0, 0);
+				gooDecal.transform.localScale = new Vector3(1.075f, 1.045f, 1);
+				gooDecal.SetActive(true);
+
+				model.GetComponent<Card>().RenderCard();
+			    }
+			    AudioController.Instance.PlaySound2D("magnificus_brush_splatter_bleach", MixerGroup.None, 0.5f, 0f, null, null, null, null, false);
+			    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]Vile[c:] [c:g2]sludge![c:]", -0.25f, 0.5f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter, DialogueEvent.Speaker.Single, null, true);
+			    break;
+			case 1:
+			    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]It[c:] [c:g2]still[c:] [c:g1]lingers![c:]", -0.65f, 0.6f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter, DialogueEvent.Speaker.Single, null, true);
+			    foreach(Transform wall in GameObject.Find("walls").transform) {
+				if (wall == null || wall.childCount < 1 || wall.Find("BrickGround") == null) continue;
+				if (wall.position.z < -130) break;
+
+				if (wall.gameObject.name.Contains("gooFloor")) { 
+				    if (Random.RandomRangeInt(0, 100) > 45)
+					GameObject.Destroy(wall.gameObject);
+				    continue;
+				}
+				
+				wall.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = new Color(0.94f, 0.4f, 0.35f, 1f);
+				if (wall.GetChild(0).gameObject.GetComponent<UVScroller>() != null)
+				    GameObject.DestroyImmediate(wall.GetChild(0).gameObject.GetComponent<UVScroller>());
+			    }
+			    AudioController.Instance.PlaySound2D("Footsteps_Goo#2", MixerGroup.None, 1.25f, 0f, null, null, null, null, false);
+			    gooOrb = GameObject.Instantiate(Resources.Load("prefabs/factoryindoors/gooplane3d/GooOrb") as GameObject);
+			    gooOrb.name = "gooOrb";
+			    gooOrb.transform.position = GameObject.Find("goranjPainting").transform.position + new Vector3(0f, 10f, 5f);
+			    gooOrb.transform.localScale = Vector3.one * 3.5f;
+			    targetPos = gooOrb.transform.position + new Vector3(0, -11f, -13f);
+			    Tween.Position(gooOrb.transform, targetPos, 1.25f, 0f, Tween.EaseOut);
+			    yield return new WaitForSeconds(1.26f);
+			    GameObject.DestroyImmediate(gooOrb);
+
+			    gooSlots = new List<CardSlot>();
+			    playerCards = Singleton<BoardManager>.Instance.PlayerSlotsCopy;
+			    playerCards.RemoveAll((CardSlot x) => x.Card != null);
+			    while (playerCards.Count > 1) playerCards.RemoveAt(Random.RandomRangeInt(0, playerCards.Count));
+
+			    oppCards = Singleton<BoardManager>.Instance.OpponentSlotsCopy;
+			    oppCards.RemoveAll((CardSlot x) => x.Card != null);
+			    while (oppCards.Count > 3) oppCards.RemoveAt(Random.RandomRangeInt(0, oppCards.Count));
+
+			    gooSlots.AddRange(playerCards);
+			    gooSlots.AddRange(oppCards);
+
+			    foreach (CardSlot slot in gooSlots)
+			    {
+				base.StartCoroutine(Singleton<BoardManager>.Instance.CreateCardInSlot(CardLoader.GetCardByName("mag_gooset"), slot, 0.2f, true));
+			    }
+
+			    AudioController.Instance.PlaySound2D("Footsteps_Goo#5", MixerGroup.None, 1.25f, 0f, null, null, null, null, false);
+			    yield return new WaitForSeconds(1.25f);
+			    break;
+			case 2:
+			    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]Grraa[c:][c:g2]aaah!![c:]", -0.65f, 0.6f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter, DialogueEvent.Speaker.Single, null, true);
+			    foreach(Transform wall in GameObject.Find("walls").transform) {
+				if (wall == null || wall.childCount < 1 || wall.Find("BrickGround") == null) continue;
+				if (wall.position.z < -130) break;
+
+				if (wall.gameObject.name.Contains("gooFloor")) { 
+				    GameObject.Destroy(wall.gameObject);
+				    continue;
+				}
+				
+				wall.GetChild(0).gameObject.GetComponent<MeshRenderer>().material.color = wall.localScale.y <= 50 ? new Color(1f, 0.35f, 0f, 1f) : new Color(0.75f, 0.45f, 0f, 1f);
+			    }
+
+			    foreach(Transform light in GameObject.Find("scenery").transform.Find("lights")) {
+				if (light.position.z < -100)
+				    continue;
+				light.gameObject.GetComponent<Light>().color =new Color(0.95f, 0.8f, 0.5f, 1);
+			    }
+
+			    AudioController.Instance.PlaySound2D("Footsteps_Goo#3", MixerGroup.None, 1.25f, 0f, null, null, null, null, false);
+			    gooOrb = GameObject.Instantiate(Resources.Load("prefabs/factoryindoors/gooplane3d/GooOrb") as GameObject);
+			    gooOrb.name = "gooOrb";
+			    gooOrb.transform.position = GameObject.Find("goranjPainting").transform.position + new Vector3(0f, 10f, 5f);
+			    gooOrb.transform.localScale = Vector3.one * 4.0f;
+			    targetPos = gooOrb.transform.position + new Vector3(0, -11f, -13f);
+			    Tween.Position(gooOrb.transform, targetPos, 1.25f, 0f, Tween.EaseOut);
+			    yield return new WaitForSeconds(1.26f);
+			    GameObject.DestroyImmediate(gooOrb);
+
+                            Singleton<ViewManager>.Instance.SwitchToView(View.OpponentQueue, false, false);
+			    foreach (CardSlot slot in Singleton<BoardManager>.Instance.OpponentSlotsCopy)
+			    {
+				if (slot.Card == null)
+				    continue;
+				CardModificationInfo goo = new CardModificationInfo();
+				goo.abilities = new List<Ability> { SigilCode.GoobertDebuff.ability };
+				slot.Card.AddTemporaryMod(goo);
+			    }
+
+			    AudioController.Instance.PlaySound2D("Footsteps_Goo#5", MixerGroup.None, 1.25f, 0f, null, null, null, null, false);
+			    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("[c:g1]Now![c:] [c:g2]Back[c:] [c:g1]to[c:] [c:g2]its[c:] [c:g1]former[c:] [c:g2]glory![c:]", -0.65f, 0.6f, Emotion.Anger, TextDisplayer.LetterAnimation.WavyJitter, DialogueEvent.Speaker.Single, null, true);
+			    yield return new WaitForSeconds(0.65f);
+			    break;
+		    }
+		    gooCleaned++;
+		    CustomTextDisplayerStuff.switchToSpeakerStyle(0);
+		    yield break;
+		}
+
                 if (targetSlots.Count > 0)
-                {
                     yield return StrikeSwordSequence();
-                }
                 yield return ChooseTargetsSequence();
                 yield break;
             }
@@ -2023,6 +2256,7 @@ namespace MagnificusMod
                 encounterData.Blueprint = blueprint;
                 encounterData.opponentType = GoranjOpponent.FullOpponent.Id;
                 encounterData.opponentTurnPlan = EncounterBuilder.BuildOpponentTurnPlan(blueprint, 15 + 3, false);
+		gooCleaned = 0;
                 return encounterData;
             }
 
@@ -2310,7 +2544,7 @@ namespace MagnificusMod
                 else if (card.Info.name == "mag_hydragreen")
                 {
                     Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, true);
-                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Do you think it bothers us? To see the snake, the [c:g1]protectors[c:] perishs.", -0.5f, 1.15f, Emotion.Neutral, TextDisplayer.LetterAnimation.WavyJitter);
+                    yield return Singleton<TextDisplayer>.Instance.ShowUntilInput("Do you think it bothers us? To see the snake, the [c:g1]protectors[c:] perish.", -0.5f, 1.15f, Emotion.Neutral, TextDisplayer.LetterAnimation.WavyJitter);
                     yield return new WaitForSeconds(0.1f);
                     Singleton<ViewController>.Instance.LockState = ViewLockState.Unlocked;
                     Singleton<ViewManager>.Instance.SwitchToView(View.Default, false, false);
@@ -2358,7 +2592,7 @@ namespace MagnificusMod
             WallTextures.goo,
 	    WallTextures.lava,
             Tools.getImage("magnusstars.png"),
-	    WallTextures.goo,
+	    WallTextures.castle,
             Tools.getImage("cloudfloor.png"),
             Tools.getImage("magnusstars.png")
 	    };
@@ -2392,7 +2626,8 @@ namespace MagnificusMod
                     eventState = 1;
                     if (eventsDone >= textures.Count) { eventsDone = 0; }
 		    dungeonFloor.GetComponent<MeshRenderer>().material.mainTexture = textures[eventsDone];
-		    Tween.Color(dungeonFloor.GetComponent<MeshRenderer>().material, new Color(1f, 1f, 1f, 1f), 1f, 0f, Tween.EaseIn);
+		    Color texColor = eventsDone != 3 ? new Color(1f,1f,1f,1f) : new Color(1f, 0.5f, 0.2f, 1f);
+		    Tween.Color(dungeonFloor.GetComponent<MeshRenderer>().material, texColor, 1f, 0f, Tween.EaseIn);
                     if (eventsDone == 3) { base.StartCoroutine(ChooseTargetsSequence()); }
                     yield break;
                 }

@@ -22,11 +22,11 @@ namespace MagnificusMod
             new List<List<string>>
         {
              new List<string> { "W3C", "W3N", "W3J","W3D","W3J","W3N","W3C" },
-            new List<string> { "W3E", "-",   "-",  "-",  "-",  "-", "W3W" },
-            new List<string> { "W3K",  "-",   "-",  "-",  "-",  "-", "W3K" },
-            new List<string> { "W3d",  "-",   "-", "S","-",  "-", "W3d" },
+            new List<string> { "W3E", "BAR",   "TO1",  "-",  "-",  "CRTG", "W3W" },
+            new List<string> { "W3K",  "-",   "-",  "-",  "-",  "CRT", "W3K" },
+            new List<string> { "W3d",  "-",   "-", "S",      "-",  "-", "W3d" },
             new List<string> { "W3H",  "-",   "P4",  "SK",  "P4",  "-", "W3K" },
-            new List<string> { "W3E",  "-",   "-",  "-",  "-",  "-", "W3W" },
+            new List<string> { "W3E",  "CRT",   "-",  "-",  "-",  "-", "W3W" },
             new List<string> { "W3C", "W3S","W3H", "W3D","W3H","W3S", "W3C" }
             },
             new List<List<string>>
@@ -330,11 +330,11 @@ namespace MagnificusMod
          new List<List<string>>
         {
             new List<string> { "W1C", "W2N", "W1J","W1D","W1J","W1N","W1C" },
-            new List<string> { "W1E",  "WgF",   "-",  "-",  "-",  "-", "W1W" },
-            new List<string> { "W1K",  "-",   "-",  "-",  "-",  "-", "W2K" },
+            new List<string> { "W1E",  "WgF",   "-",  "-",  "-",  "WgF", "W1W" },
+            new List<string> { "W1K",  "-",   "-",  "-",  "-",  "WgF", "W2K" },
             new List<string> { "W1d",  "-",   "CRT", "CR","CRT",  "-", "W1d" },
             new List<string> { "W1H",  "-",   "-",  "-",  "-",  "-", "W1K" },
-            new List<string> { "W1E",  "-",   "-",  "-",  "-",  "-", "W1W" },
+            new List<string> { "W1E",  "-",   "-",  "-",  "-",  "BAR", "W1W" },
             new List<string> { "W1C", "W1S","W1H", "W1D","W1H","W1S", "W1C" }
         },
          new List<List<string>>
@@ -351,9 +351,9 @@ namespace MagnificusMod
         {
             new List<string> { "W1C", "W2N", "W1J","W1D","W1J","W1N","W1C" },
             new List<string> { "W1E",  "-",   "-",  "-",  "-",  "-", "W1W" },
-            new List<string> { "W1K",  "-",   "-",  "WgC",  "-",  "WgF", "W2K" },
-            new List<string> { "W1d",  "-",   "B", "EVN","P3",  "-", "W1d" },
-            new List<string> { "W1H",  "-",   "-",  "WgC",  "-",  "-", "W1K" },
+            new List<string> { "W1K",  "-",   "-",  "WgC",  "CRT",  "WgF", "W2K" },
+            new List<string> { "W1d",  "-",   "B", "EVN","BAR",  "-", "W1d" },
+            new List<string> { "W1H",  "-",   "-",  "WgC",  "CRTG",  "-", "W1K" },
             new List<string> { "W1E",  "-",   "-",  "-",  "-",  "-", "W1W" },
             new List<string> { "W1C", "W1S","W1H", "W1D","W1H","W1S", "W1C" }
         },
@@ -400,10 +400,10 @@ namespace MagnificusMod
           new List<List<string>>
         {
             new List<string> { "W1C", "W1N", "W1J","W1D","W1J","W1N","W1C" },
-            new List<string> { "W1E",  "EVN",   "WgC",  "-",  "WgC",  "-", "W1W" },
-            new List<string> { "W1K",  "B",   "-",  "WGF",  "-",  "-", "W1K" },
-            new List<string> { "W1d",  "WgF",   "WgF", "P3","WgF",  "C", "W1d" },
-            new List<string> { "W1H",  "-",   "-",  "WgF",  "-",  "CRT", "W1K" },
+            new List<string> { "W1E",  "EVN",   "WgC",  "WgF",  "WgC",  "WgF", "W1W" },
+            new List<string> { "W1K",  "B",   "WgF",  "WGF",  "WgF",  "-", "W1K" },
+            new List<string> { "W1d",  "-",   "WgF", "P3","WgF",  "C", "W1d" },
+            new List<string> { "W1H",  "-",   "WgF",  "WGF",  "WGF",  "CRT", "W1K" },
             new List<string> { "W1E",  "-",   "WgC",  "CR",  "TO1",  "CRTG", "W1W" },
             new List<string> { "W1C", "W1S","W1H", "W1D","W1H","W1S", "W1C" }
         },
@@ -461,7 +461,7 @@ namespace MagnificusMod
         {
             new List<string> { "W1C", "W2N", "W1J","W1D","W1J","W1N","W1C" },
             new List<string> { "W1E",  "CR",   "-",  "-",  "-",  "-", "W1W" },
-            new List<string> { "W1K",  "B",   "CRT",  "CRT",  "CRT",  "-", "W2K" },
+            new List<string> { "W1K",  "B",   "W2C",  "BAR",  "CRT",  "-", "W2K" },
             new List<string> { "W1d",  "-",   "-",    "EVN",  "CRT",   "EVN", "W1d" },
             new List<string> { "W1H",  "B",   "W1C",    "WgF",  "W2C",  "W1N", "W1K" },
             new List<string> { "W1E",  "CS",   "P1",    "WgF",  "W2W",  "W1C", "W1W" },
@@ -490,11 +490,11 @@ namespace MagnificusMod
          new List<List<string>>
         {
             new List<string> { "W1C", "W1N", "W1J","W1D","W1J","W1N","W1C" },
-            new List<string> { "W1E",  "P3",   "W2C",  "-",  "W2C",  "P2", "W1W" },
+            new List<string> { "W1E",  "P3",   "W2C",  "-",  "W2C",  "BAR", "W1W" },
             new List<string> { "W1K",  "-",   "-",  "-",  "-",  "-", "W1K" },
             new List<string> { "W1d",  "-",   "-", "EVN","-",  "-", "W1d" },
             new List<string> { "W1H",  "-",   "-",  "-",  "-",  "-", "W1K" },
-            new List<string> { "W1E",  "P3",   "W2C",  "-",  "W2C",  "P2", "W1W" },
+            new List<string> { "W1E",  "BAR",   "W2C",  "-",  "W2C",  "P2", "W1W" },
             new List<string> { "W1C", "W1S","W1H", "W1D","W1H","W1S", "W1C" }
         },
          new List<List<string>>
@@ -522,7 +522,7 @@ namespace MagnificusMod
             new List<string> { "WgC", "WgN", "WgJ","WgD","WgJ","WgN","WgC" },
             new List<string> { "WgE",  "-",   "EVN",  "-",  "-",  "-", "WgW" },
             new List<string> { "WgK",  "-",   "P2",  "WGF",  "WgF",  "P1", "WgK" },
-            new List<string> { "Wgd",  "-",   "P2", "B","P1",  "WgF", "Wgd" },
+            new List<string> { "Wgd",  "-",   "BAR", "B","P1",  "WgF", "Wgd" },
             new List<string> { "WgH",  "WgP",   "WgF",  "WgF",  "P1",  "-", "WgK" },
             new List<string> { "WgE",  "-",   "-",  "-",  "-",  "CR", "WgW" },
             new List<string> { "WgC", "WgS","WgH", "WgD","WgH","WgS", "WgC" }
@@ -532,7 +532,7 @@ namespace MagnificusMod
             new List<string> { "W1C", "W1N", "W1J","W1D","W1J","W1N","W1C" },
             new List<string> { "W1E", "W2C",   "W1E",  "WgF",  "WgF",  "W1C", "W1W" },
             new List<string> { "W1K",  "W1N",   "W2C",  "-",  "CR",  "WgF", "W1K" },
-            new List<string> { "W1d",  "WgF",   "-", "-","CRT",  "WgF", "W1d" },
+            new List<string> { "W1d",  "WgF",   "-",    "-",  "CRT",  "WgF", "W1d" },
             new List<string> { "W1H",  "W2C",   "-",  "CRT",  "W2C",  "W1S", "W1K" },
             new List<string> { "W1E",  "W1C",   "CS",  "WgF",  "WgF",  "W2W", "W1W" },
             new List<string> { "W1C", "W1S","W1H", "W1D","W1H","W1S", "W1C" }
@@ -561,7 +561,7 @@ namespace MagnificusMod
         {
             new List<string> { "W2C", "W2N", "W2J","W1D","W1J","W1N","W1C" },
             new List<string> { "W2E",  "W2P", "-",  "-",  "-", "W2C", "W1W" },
-            new List<string> { "W2K",  "-",   "-",  "-", "W2C",  "CS", "W1K" },
+            new List<string> { "W2K",  "-",   "-",  "-", "BAR",  "CS", "W1K" },
             new List<string> { "W1d",  "-",   "-", "-","-",  "-", "W1d" },
             new List<string> { "W1H",  "-", "-", "-",  "-",  "-", "W2K" },
             new List<string> { "W1E", "W2C", "-",  "-",  "-",  "W2P", "W2W" },
@@ -580,8 +580,8 @@ namespace MagnificusMod
         new List<List<string>>
         {
             new List<string> { "W2C", "W2N", "W2J","W1D","W1J","W1N","W1C" },
-            new List<string> { "W2E",  "W2P", "TO1",  "-",  "-", "W2C", "W1W" },
-            new List<string> { "W2K",  "TO1",   "-",  "-", "P2",  "-", "W1K" },
+            new List<string> { "W2E",  "W2P", "CRT",  "-",  "-", "W2C", "W1W" },
+            new List<string> { "W2K",  "BAR",   "-",  "-", "P2",  "-", "W1K" },
             new List<string> { "W1d",  "-",   "-", "CR","-",  "-", "W1d" },
             new List<string> { "W1H",  "-", "-", "-",  "-",  "-", "W2K" },
             new List<string> { "W1E", "W2C", "-",  "-",  "TO1",  "W2P", "W2W" },
@@ -631,10 +631,10 @@ namespace MagnificusMod
         {
             new List<string> { "W2C", "W1N", "W2J","W1D","W2J","W1N","W2C" },
             new List<string> { "W1E",  "P2",   "-",  "-",  "-",  "P3", "W1W" },
-            new List<string> { "W2K",  "TO1",   "-",  "-",  "-",  "W1P", "W2K" },
-            new List<string> { "W1d",  "-",    "B",  "TO1",   "CR",  "-", "W1d" },
-            new List<string> { "W2H",  "W1P",   "-",  "-",  "-",  "TO1", "W2K" },
-            new List<string> { "W1E",  "P3",   "-",  "-",  "-",  "P2", "W1W" },
+            new List<string> { "W2K",  "TO1",   "-",  "WGF",  "WGF",  "W2P", "W2K" },
+            new List<string> { "W1d",  "WgF",    "B",  "BAR",   "CR",  "WgF", "W1d" },
+            new List<string> { "W2H",  "W2P",   "-",  "WgF",  "WgF",  "TO1", "W2K" },
+            new List<string> { "W1E",  "P3",   "-",  "WGF",  "-",  "P2", "W1W" },
             new List<string> { "W2C", "W1S","W2H", "W1D","W2H","W1S", "W2C" }
         },
           new List<List<string>>
@@ -642,9 +642,9 @@ namespace MagnificusMod
             new List<string> { "W1C", "W2N", "W1J","W1D","W1J","W1N","W1C" },
             new List<string> { "W1E",  "CRT",   "-",  "-",  "-",  "-", "W1W" },
             new List<string> { "W1K",  "TO1",   "-",  "-",  "-",  "-", "W2K" },
-            new List<string> { "W1d",  "-",   "P1", "CR","TO1",  "-", "W1d" },
-            new List<string> { "W1H",  "-",   "-",  "-",  "TO1",  "TO1", "W1K" },
-            new List<string> { "W1E",  "-",   "-",  "-",  "CRT",  "TO1", "W1W" },
+            new List<string> { "W1d",  "-",   "P1", "CR","BAR",  "-", "W1d" },
+            new List<string> { "W1H",  "-",   "-",  "-",  "BAR",  "CRTG", "W1K" },
+            new List<string> { "W1E",  "-",   "-",  "-",  "CRT",  "CRT", "W1W" },
             new List<string> { "W1C", "W1S","W1H", "W1D","W1H","W1S", "W1C" }
         },
           new List<List<string>>
@@ -652,10 +652,30 @@ namespace MagnificusMod
             new List<string> { "W1C", "W2N", "W1J","W1D","W1J","W1N","W1C" },
             new List<string> { "W1E",  "CRT",   "WgF",  "-",  "-",  "-", "W1W" },
             new List<string> { "W1K",  "TO1",   "-",  "-",  "-",  "WgF", "W2K" },
-            new List<string> { "W1d",  "WgF",   "-", "-","TO1",  "WgF", "W1d" },
-            new List<string> { "W1H",  "WgF",   "-",  "-",  "TO1",  "TO1", "W1K" },
+            new List<string> { "W1d",  "WgF",   "-", "-","BAR",  "WgF", "W1d" },
+            new List<string> { "W1H",  "WgF",   "-",  "-",  "BAR",  "CRT", "W1K" },
             new List<string> { "W1E",  "WgF",   "-",  "-",  "-",  "CS", "W1W" },
             new List<string> { "W1C", "W1S","W1H", "W1D","W1H","W1S", "W1C" }
+        },
+	new List<List<string>>
+	{
+	    new List<string> { "W2C", "W1N", "W2J","W1D","W2J","W1N","W2C" },
+	    new List<string> { "W1E",  "BAR",   "-",  "-",  "-",  "BAR", "W1W" },
+	    new List<string> { "W2K",  "W1C",   "W2C",  "WGF",  "W2C",  "W1C", "W2K" },
+	    new List<string> { "W1d",  "-",    "WgF",  "EVN",   "WgF",  "-", "W1d" },
+	    new List<string> { "W2H",  "W1C",   "W2C",  "WgF",  "W2C",  "W1C", "W2K" },
+	    new List<string> { "W1E",  "BAR",   "-",  "-",  "-",  "BAR", "W1W" },
+	    new List<string> { "W2C", "W1S","W2H", "W1D","W2H","W1S", "W2C" }
+	},
+          new List<List<string>>
+        {
+            new List<string> { "W1C", "W2N", "W1J","W1D","W1J","W1N","W1C" },
+            new List<string> { "W1E",  "-",  "-",  "-",  "-",  "EVN", "W1W" },
+            new List<string> { "W1K",  "-", "W2C","W2C",  "-",  "W2C", "W2K" },
+            new List<string> { "W1d",  "WgF",   "WGF","W2C",  "WgF",  "WGF", "W1d" },
+            new List<string> { "W1H",  "W2C", "TO1","W2C","W2C",  "B", "W1K" },
+            new List<string> { "W1E",  "CR",   "WgF",  "WgF",  "WgF",  "WgF", "W1W" },
+            new List<string> { "W1C", "W1S","W1H", "W1D","W1H","W1S","W1C" }
         },
         };
 

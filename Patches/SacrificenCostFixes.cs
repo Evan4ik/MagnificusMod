@@ -622,10 +622,10 @@ namespace MagnificusMod
 				return;
 			    }
 
-			    if (SceneLoader.ActiveSceneName != "finale_magnificus")
+			    if (SceneLoader.ActiveSceneName != "finale_magnificus" || __instance == null)
 				return;
 
-			    if (config.paintSplashes)
+			    if (config.paintSplashes && __instance.info != null)
 			    {
 				List<float> data = getSplashData(__instance.info);
 				__instance.gameObject.transform.Find("PaintSplashes").gameObject.GetComponent<SpriteRenderer>().color = new Color(data[0], data[1], data[2], 1);
@@ -634,7 +634,7 @@ namespace MagnificusMod
 				__instance.gameObject.transform.Find("PaintSplashes").gameObject.GetComponent<SpriteRenderer>().flipY = data[5] > 0 ? true : false;
 			    }
 
-			    if (__instance.info.HasTrait(Trait.EatsWarrens) && (__instance.info.Attack > 0 || __instance.info.Health > 1)) {
+			    if (__instance.info != null && __instance.info.HasTrait(Trait.EatsWarrens) && (__instance.info.Attack > 0 || __instance.info.Health > 1)) {
 				__instance.gameObject.transform.Find("upgradeDecal").gameObject.GetComponent<SpriteRenderer>().sprite = Generation.upgradedSpells[(__instance.info.Attack > 0) ? 0 : 1];
 			    } else {
 				__instance.gameObject.transform.Find("upgradeDecal").gameObject.GetComponent<SpriteRenderer>().sprite = null;
@@ -645,7 +645,7 @@ namespace MagnificusMod
 
 			    __instance.costRenderer.sprite = GetCostSpriteForCard(__instance, playableCard, __instance.info);
 
-			    if (__instance.gameObject.transform.Find("AdditionalManaCost") == null)
+			    if (__instance.gameObject.transform.Find("AdditionalManaCost") == null || __instance.info == null)
 				return;
 			    // Aditional Cost Displayer Stuff (For mods)
 			    GameObject additionalManaCost = __instance.gameObject.transform.Find("AdditionalManaCost").gameObject;

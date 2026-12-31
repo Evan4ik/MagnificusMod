@@ -33,6 +33,7 @@ namespace MagnificusMod
         public readonly static SpecialTriggeredAbility PotionStuff = SpecialTriggeredAbilityManager.Add(PluginGuid, "PotionStuff", typeof(SpecialAbilities.Potion)).Id;
         public readonly static SpecialTriggeredAbility DeathCardPortrait = SpecialTriggeredAbilityManager.Add(PluginGuid, "DeathCardPortrait", typeof(SpecialAbilities.MagDeathCard)).Id;
         public readonly static SpecialTriggeredAbility CounterAttackGems = SpecialTriggeredAbilityManager.Add(PluginGuid, "CounterAttack Gems", typeof(SpecialAbilities.CounterAttackGems)).Id;
+        public readonly static SpecialTriggeredAbility RandomGoo = SpecialTriggeredAbilityManager.Add(PluginGuid, "RandomGoo", typeof(SpecialAbilities.RandomGoo)).Id;
         public static bool summonedMagnus = false;
         public static int[] lastHealth = new int[2] { 10, 10 };
         public static Sprite[] GBCmanaCostTextures = new Sprite[5];

@@ -96,10 +96,10 @@ namespace MagnificusMod
 		    break;
 		case 2:
 		    spawnableNodes = new Dictionary<string, Vector2> {
-			{"bleach",		new Vector2(28, 3)},
-			{"enchant",		new Vector2(20, 4)},
-			{"costchng",		new Vector2(10, 1)},
-			{"spellupgrade",	new Vector2(8,  2)},
+			{"bleach",		new Vector2(20, 3)},
+			{"enchant",		new Vector2(18, 4)},
+			{"costchng",		new Vector2(12, 1)},
+			{"spellupgrade",	new Vector2(6,  2)},
 			{"merge",		new Vector2(7,  2)},
 			{"goobert",		new Vector2(3,  1)},
 			{"cauldron",		new Vector2(6,  1)},
@@ -112,7 +112,7 @@ namespace MagnificusMod
 			{"bleach",		new Vector2(28, 3)},
 			{"enchant",		new Vector2(20, 3)},
 			{"costchng",		new Vector2(15, 1)},
-			{"cauldron",		new Vector2(13, 2)},
+			{"cauldron",		new Vector2(13, 1)},
 			{"painting",		new Vector2(15, 2)},
 			{"goobert",		new Vector2(8,  2)},
 			{"spellupgrade",	new Vector2(8,  1)},
@@ -528,12 +528,12 @@ namespace MagnificusMod
 			wall.transform.position = new Vector3((float)(x * 20), 6f, (float)(y * -20 + -9));
 			if (i == 3)
 			{
-			    wall.transform.localScale = new Vector3(10.5f, 50, 1);
+			    wall.transform.localScale = new Vector3(10.5f, gameObject.transform.localScale.y, 1);
 			    wall.transform.position += new Vector3(10, 0, 5.1f);
 			}
 			else if (i == 1)
 			{
-			    wall.transform.localScale = new Vector3(10.5f, 50, 1);
+			    wall.transform.localScale = new Vector3(10.5f, gameObject.transform.localScale.y, 1);
 			    wall.transform.position -= new Vector3(10, 0, -5.1f);
 			}
 			else if (i == 2)
@@ -600,7 +600,9 @@ namespace MagnificusMod
 			    GameObject downGoo = GameObject.Instantiate(gameObject);
 			    downGoo.transform.parent = gameObject.transform.parent;
 			    downGoo.transform.position = gameObject.transform.position + new Vector3(0,0,-20);
+			    downGoo.name = "downgooFloorx" + x + "y" + y;
 			}
+			gameObject.name = "gooFloorx" + x + "y" + y;
 		    } else {
 			brickGround.sharedMaterial = WallTextures.WallMaterials[0];
 			if (RunState.Run.regionTier == 2) {
@@ -690,10 +692,12 @@ namespace MagnificusMod
 			cover2.name = "x" + x.ToString() + " y" + y.ToString() + " cover2";
 			cover2.transform.parent = parent;
 			cover2.transform.Find("BrickGround").localPosition = new Vector3(0, 0, 0);
+			if (RunState.Run.regionTier == 1)
+			    yOffset += 5f;
 			cover2.transform.position = wallcover.transform.position + new Vector3(20, -yOffset, 0);
 			yOffset = UnityEngine.Random.Range(0, 10);
 			yOffset /= 100;
-			cover2.transform.position = wallcover.transform.position + Vector3.up * yOffset;
+			cover2.transform.position += Vector3.up * yOffset;
 			if (cover2.transform.childCount >= 2)
 			    GameObject.Destroy(cover2.transform.GetChild(1).gameObject);
 		    }
@@ -889,6 +893,15 @@ namespace MagnificusMod
 			crate.transform.Find("CratesRight").GetChild(i).GetChild(0).gameObject.GetComponent<MeshRenderer>().lightmapIndex = 0;
 		    }
 		}
+		return;
+	    }
+	    else if (map[y][x] == "BAR")
+	    {
+		GameObject barrel = GameObject.Instantiate(GameObject.Find("barrel"));
+		barrel.transform.position = new Vector3((float)(x * 20) + 3, -0.5f, (float)(y * -20));
+		barrel.transform.localScale = new Vector3(3.5f, 3.5f, UnityEngine.Random.Range(2.85f, 3.6f));
+		barrel.transform.rotation = Quaternion.Euler(270 + UnityEngine.Random.RandomRangeInt(-5, 5), UnityEngine.Random.RandomRangeInt(0, 360), UnityEngine.Random.RandomRangeInt(-5, 5));
+		barrel.transform.parent = GameObject.Find("scenery").transform;
 		return;
 	    }
 	    else if (map[y][x] == "EYE")

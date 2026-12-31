@@ -535,7 +535,6 @@ namespace MagnificusMod
                 this.timesDone = 0;
                 fireSlot.transform.localPosition = new Vector3(0.2f, 5f, 2.46f);
                 fireSlot.GetComponent<SelectCardFromDeckSlot>().Disable();
-                Plugin p = new Plugin();
                 Texture2D fire = Tools.getImage("sacrifice.png");
                 Texture2D slot = Generation.slotTextures[0];
                 fireSlot.transform.Find("Quad").gameObject.GetComponent<MeshRenderer>().material.color = new Color(1, 1, 1, 1);
@@ -643,7 +642,7 @@ namespace MagnificusMod
 		    tier.AddRange(GetModdedAbilities("Enchant_weak"));
 		} else if (rareValue == RarityValue.SubRare) {
 		    tier.RemoveAll((Ability x) => AbilitiesUtil.GetInfo(x).powerLevel <= 1);
-		    //tier.AddRange(subrare);
+		    tier.AddRange(subrare);
 		    tier.AddRange(GetModdedAbilities("Enchant_subrare"));
 		    guaranteed = new List<Ability>(subrare);
 		    guaranteed.AddRange(GetModdedAbilities("Enchant_subrare"));
@@ -662,9 +661,11 @@ namespace MagnificusMod
 		    guaranteed.AddRange(GetModdedAbilities("Enchant_weak"));
 		}
 
+		/*
 		Debug.Log("Full tier");
 		foreach(Ability ability in tier) 
 		    Debug.Log(AbilitiesUtil.GetInfo(ability).rulebookName);
+		*/
 
                 selected = new List<Ability>();
 

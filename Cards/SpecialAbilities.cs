@@ -24,8 +24,6 @@ namespace MagnificusMod
 {
     class SpecialAbilities
     {
-
-
 		public class OuroRandomize : SpecialCardBehaviour
 		{
 			public override bool RespondsToDrawn()
@@ -308,6 +306,18 @@ namespace MagnificusMod
 				splotches.transform.localPosition =new Vector3(0, -0.25f, 0);
 				splotches.transform.localScale = new Vector3(0.8f, 1, 0.535f);
 				splotches.transform.localRotation = Quaternion.Euler(270, 0, 0);
+			}
+		}
+
+		public class RandomGoo : SpecialCardBehaviour
+		{
+			public void Start()
+			{
+			    Sprite portraitOverride;
+			    int gooId = Random.RandomRangeInt(1, 5);
+			    portraitOverride = Tools.getSprite(String.Format("mag_goo{0}.png", gooId));
+			    base.Card.renderInfo.portraitOverride = portraitOverride;
+			    base.Card.RenderCard();
 			}
 		}
 

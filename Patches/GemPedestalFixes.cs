@@ -66,10 +66,11 @@ namespace MagnificusMod
 				Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetAlpha(0f);
 				Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetIntensity(1f, 20f);
 				if (RunState.Run.regionTier == 3)
-                {
+				{
 					GameObject.Find("DungeonFloor").transform.Find("BrickGround").gameObject.SetActive(false);
 					if (!config.isometricMode) { Singleton<FirstPersonController>.Instance.GetComponentInChildren<Camera>().farClipPlane = 75f; }
 					GameObject.Find("Player").transform.Find("Directional Light").gameObject.GetComponent<Light>().intensity = 0;
+					if (!SaveManager.saveFile.ascensionActive || !Generation.challenges.Contains("MasterBosses")) GameObject.Find("bgStarParent").transform.GetChild(0).gameObject.SetActive(false);
 				}
 				yield return new WaitForSeconds(0.25f);
 				if (config.isometricMode) { GameObject.Find("Player").transform.Find("figure").gameObject.SetActive(true); }
