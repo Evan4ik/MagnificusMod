@@ -2050,10 +2050,12 @@ namespace MagnificusMod
 
 			slot.Card.Anim.PlayTransformAnimation();
 
-			List<CardModificationInfo> mods = new List<CardModificationInfo>();
-			mods.AddRange(slot.Card.temporaryMods);
-			mods.AddRange(slot.Card.Info.Mods);
-			info.Mods.AddRange(mods);
+			if (slot.Card.Info != info) {
+			    List<CardModificationInfo> mods = new List<CardModificationInfo>();
+			    mods.AddRange(slot.Card.temporaryMods);
+			    mods.AddRange(slot.Card.Info.Mods);
+			    info.Mods.AddRange(mods);
+			}
                         yield return new WaitForSeconds(0.15f);
                         slot.Card.SetInfo(info);
 

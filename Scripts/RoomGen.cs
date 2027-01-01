@@ -191,6 +191,8 @@ namespace MagnificusMod
 		int newCount = id2[id2.Count - 2].Count + Random.RandomRangeInt(0, 1);
 		for (int i = 0; i < newCount; i++)
 		{
+		    if (i == spawnX && RunState.Run.regionTier == 2)
+			continue;
 		    int room2add = Random.Range(1, VoidRooms.Count);
 		    while (room2add.ToString() == lastChar)
 		    {

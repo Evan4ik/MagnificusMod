@@ -1112,7 +1112,7 @@ namespace MagnificusMod
 		for (int i = 0; i < 4; i++) { // We need more stats!
 		    GameObject newStat = GameObject.Instantiate(statsParent.GetChild(0).gameObject);
 		    newStat.transform.parent = statsParent;
-		    newStat.transform.localPosition = Vector3.down * (0.44f + (0.11f * i));
+		    //newStat.transform.localPosition = Vector3.down * (0.44f + (0.11f * i));
 		    newStat.SetActive(true);
 		}
 		int idx = 0;
@@ -1120,6 +1120,7 @@ namespace MagnificusMod
 		    if (stat.childCount <= 0)
 			continue;
 		    stat.GetChild(0).gameObject.GetComponent<GBC.PixelText>().SetText(newStats[idx]);
+		    stat.transform.localPosition = Vector3.up * (0.42f - (0.11f * idx));
 		    stat.gameObject.GetComponent<BoxCollider2D>().enabled = true;
 		    if (idx < newStats.Count - 1)
 			idx++;
