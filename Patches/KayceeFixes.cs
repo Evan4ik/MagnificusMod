@@ -414,7 +414,7 @@ namespace MagnificusMod
 								       "Consumable Gems",
 								       "When a gem-cost card is played, the providing gem sigil(s) will be erased.",
 								       Tools.getSprite("challenge_ironmaiden.png"),
-								       Tools.getSprite("challenge_base_active.png"),
+								       Tools.getSprite("challenge_ironmaiden_active.png"),
 								       40
                 ));
                 ChallengeManagement.PatchedChallengesReference.Add(AscensionChallenge.LessLives, CreateChallengeInfo(

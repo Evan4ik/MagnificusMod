@@ -1576,11 +1576,6 @@ namespace MagnificusMod
 			continue;
 		    yield return slot.Card.Die(false);
                 }
-		
-		foreach(Ability x in notedSigils) {
-		    Debug.Log(AbilitiesUtil.GetInfo(x).rulebookName);
-		}
-		//notedSigils.AddRange(EnchantNode.subrare);
 
 		foreach (int index in selectedIndeces) {
 		    CardInfo book = CardLoader.GetCardByName("mag_bleenebookmanuscript");
@@ -2396,7 +2391,6 @@ namespace MagnificusMod
                 }
 		if (!otherCard.Info.HasTrait(Trait.Gem))
 		    BleeneOpponent.notedSigils.AddRange(otherCard.Info.Abilities);
-		Debug.Log(BleeneOpponent.notedSigils.Count);
                 CustomTextDisplayerStuff.switchToSpeakerStyle(0);
                 yield break;
             }

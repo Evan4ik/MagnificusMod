@@ -72,6 +72,7 @@
     <EmbeddedResource Include="Resources\environment\templerug3.png" />
     <EmbeddedResource Include="Resources\environment\templerug_normal.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_ironmaiden.png" />
+    <EmbeddedResource Include="Resources\kayceestuff\challenge_ironmaiden_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_tuition.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_tuition_active.png" />
     <EmbeddedResource Include="Resources\kayceestuff\challenge_paintedsigils.png" />
@@ -245,6 +246,7 @@
     <EmbeddedResource Include="Resources\misc\BM_orangemox.png" />
     <EmbeddedResource Include="Resources\cards\bnuymage.png" />
     <EmbeddedResource Include="Resources\sigils\bones_stat_icon.png" />
+    <EmbeddedResource Include="Resources\sigils\mixmox.png" />
     <EmbeddedResource Include="Resources\nodeassets\boss goo.png" />
     <EmbeddedResource Include="Resources\minimap\boss goo_icon.png" />
     <EmbeddedResource Include="Resources\minimap\boss pike_icon.png" />

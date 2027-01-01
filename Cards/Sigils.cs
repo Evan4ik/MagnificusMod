@@ -495,9 +495,9 @@ namespace MagnificusMod
         public static void MixMoxAbility()
         {
 	    // TODO @Artwork Mix Moxes Ability
-            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Mixing", "When a card bearing this sigil is played, all gem cards on the owner's side of the board will turn into mixes of a same color.", typeof(SigilCode.MixMox), Tools.getImage("bones_stat_icon.png"))
+            AbilityInfo newAbility = AbilityManager.New(Plugin.PluginGuid, "Mixing", "When a card bearing this sigil is played, all gem cards on the owner's side of the board will turn into mixes of a same color.", typeof(SigilCode.MixMox), Tools.getImage("mixmox.png"))
                 .SetDefaultPart1Ability()
-                .SetIcon(Tools.getImage("bones_stat_icon.png"));
+                .SetIcon(Tools.getImage("mixmox.png"));
             newAbility.metaCategories = new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook };
             newAbility.powerLevel = 4;
             SigilCode.MixMox.ability = newAbility.ability;
