@@ -67,8 +67,17 @@ namespace MagnificusMod
 	    {
 		AbilityInfo detonator = AbilityManager.AllAbilityInfos.FirstOrDefault((AbilityInfo x) => x.ability == Ability.ExplodeOnDeath);
 		if (detonator != null)  // Detonator deals less damage in magmod
-		    detonator.rulebookDescription = String.Format("When [creature] dies, the creature opposing it, as well as adjacent friendly creatures, are dealt {0} damage.", SceneLoader.ActiveSceneName == "finale_magnificus" ? 5 : 10);
+		    detonator.rulebookDescription = String.Format(
+			"When [creature] dies, the creature opposing it, as well as adjacent friendly creatures, are dealt {0} damage.",
+			SceneLoader.ActiveSceneName == "finale_magnificus" ? 5 : 10
+		    );
 		
+		AbilityInfo gemDetonator = AbilityManager.AllAbilityInfos.FirstOrDefault((AbilityInfo x) => x.ability == Ability.ExplodeGems);
+		if (gemDetonator != null)  
+		    gemDetonator.rulebookDescription = String.Format(
+			"When Gem Cards on the owner's side of the board die, they Detonate (the creature opposing them, as well as adjacent friendly creatures, are dealt {0} damage).",
+			SceneLoader.ActiveSceneName == "finale_magnificus" ? 5 : 10
+		    );
 
 		if (SceneLoader.ActiveSceneName != "finale_magnificus")
 		    return;

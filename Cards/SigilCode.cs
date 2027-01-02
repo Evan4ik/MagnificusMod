@@ -3751,7 +3751,7 @@ namespace MagnificusMod
 
 		List<CardInfo> randomPool = new List<CardInfo>(CardLoader.allData);
 		if (base.Card.Attack < 1)
-		    randomPool.RemoveAll((CardInfo x) => x.temple != CardTemple.Wizard || !(x.metaCategories.Contains(CardMetaCategory.ChoiceNode) | x.metaCategories.Contains(CardMetaCategory.Rare)) || x.HasTrait(Trait.EatsWarrens));
+		    randomPool.RemoveAll((CardInfo x) => x.temple != CardTemple.Wizard || !(x.metaCategories.Contains(CardMetaCategory.ChoiceNode) || x.metaCategories.Contains(CardMetaCategory.Rare)) || x.HasTrait(Trait.EatsWarrens) || x.portraitTex == null);
 		else 
 		    randomPool.RemoveAll((CardInfo x) => x.HasTrait(Trait.EatsWarrens) || x.HasTrait(Trait.Giant) || x.portraitTex == null); // Chaos!
 

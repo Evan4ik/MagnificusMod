@@ -106,11 +106,6 @@ namespace MagnificusMod
 		abilityIcons.gameObject.GetComponent<CardAbilityIcons>().defaultIconGroups.Add(defaultIcons4Abilities);
 	    }
 
-	    //abilityIcons.Find("DefaultIcons_4Abilities").GetChild(0).localPosition = new Vector3(-0.2f, -0.1f, 0f);
-	    //abilityIcons.Find("DefaultIcons_4Abilities").GetChild(1).localPosition = new Vector3(0.0f, 0.07f, 0f);
-	    //abilityIcons.Find("DefaultIcons_4Abilities").GetChild(2).localPosition = new Vector3(0.2f, -0.1f, 0f);
-	    //abilityIcons.Find("DefaultIcons_4Abilities").GetChild(2).localPosition = new Vector3(0.2f, -0.1f, 0f);
-
             GameObject.Find("CardElements").transform.Find("Cost").gameObject.GetComponent<SpriteRenderer>().sortingOrder = 2;
             GameObject.Find("CardElements").transform.Find("Portrait").gameObject.GetComponent<SpriteRenderer>().sortingOrder = 1;
             GameObject manaCostSprite = GameObject.Instantiate(GameObject.Find("CardElements").transform.Find("Cost").gameObject);

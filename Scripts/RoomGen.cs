@@ -203,7 +203,7 @@ namespace MagnificusMod
 		}
 	    }
 
-	    int shopRowX = room == "goobert" ? (id2.Count - 2) : (Random.RandomRangeInt(2, id2.Count - 1));
+	    int shopRowX = room == "goobert" ? (id2.Count - 2) : (Random.RandomRangeInt(2, id2.Count - (room == "espeara" ? 2 : 1) ));
             if (Random.Range(0, 100) > 51)//append shop (not that messy ( i think ))
             {
                 List<string> shopRow = id2[shopRowX];

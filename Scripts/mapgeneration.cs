@@ -249,13 +249,24 @@ namespace MagnificusMod
 
 
         [HarmonyPatch(typeof(Part1GameFlowManager), "Awake")]
-        public class cabinZonething0
+        public class act1miscfixes
         {
             public static void Prefix(ref Part1GameFlowManager __instance)
 	    {
 		WeightUtil.part1Prefab = GameObject.Find("CurrencyBowl").transform.Find("Weights").Find("Weight").gameObject;
 		Singleton<CombatPhaseManager3D>.Instance.weightPrefab = GameObject.Find("CurrencyBowl").transform.Find("Weights").Find("Weight").gameObject;
 
+		Transform abilityIcons = Singleton<SelectableCardArray>.Instance.selectableCardPrefab.transform.Find("Quad").Find("CardBase").Find("CardAbilityIcons_Invisible");
+		if (abilityIcons == null)
+		    return;
+		CardAbilityIcons icons = abilityIcons.gameObject.GetComponent<CardAbilityIcons>();
+		for (int i = 0; i < icons.defaultIconGroups.Count; i++) {
+		    if (icons.defaultIconGroups[i] != null)
+			continue;
+		    icons.defaultIconGroups.RemoveAt(i);
+		    i--;
+		}
+		
 	    }
 	}
 
